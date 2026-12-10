@@ -32,6 +32,16 @@ Each lesson has these parts:
 6. **Source tag (small, in a corner)**: e.g. "AMIE 2026 Q3(c)". Do not copy the question paper layout.
 Rule: one lesson may cover several exam questions that use the same idea; list all tags.
 
+
+## 3b. VOICE TEACHER (owner's big requirement - every lesson must have it)
+Lessons teach by an English voice, like a real teacher, not only by clicking.
+- Each lesson has a clear **Play button**. Nothing starts automatically when the page opens; the voice and animation start only after the student presses Play.
+- After Play: an **English voice narrates each step while the animation / motion graphics / 3D runs by itself**, in the order of understanding: "this comes from that, which gives this". The voice and the visuals must be synchronised (each narration line triggers its animation).
+- Controls: Pause/Resume, Replay, Next/Back step (manual clicking still works), speed, and a captions line showing the spoken words.
+- All voice is **English**. Narration script is written per lesson (a `narration` list next to the steps), written like a patient teacher speaking to one student.
+- Technical idea: free browser text-to-speech (Web Speech API, speechSynthesis) so it works on GitHub Pages with no server or cost; choose the best English voice available; each step advances when its speech ends. Browsers block sound until the user taps, which matches the Play-button design. Mention in the lesson if the device has no voice. Later option: pre-recorded audio files if better quality is wanted.
+- Owner's own motivation: he wants to learn from this teacher himself; the voice teacher is the heart of the product, others benefit too.
+
 ## 4. Technical approach
 - Website, works on phone and laptop. Three.js for 3D, canvas/SVG for 2D, plain JS. No heavy framework needed.
 - One folder per lesson: lessons/<subject>/<topic>/lesson.html plus exam_answer.md.

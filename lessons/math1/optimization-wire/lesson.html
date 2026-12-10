@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Wire, circle and square: how maximum and minimum really work</title>
+<title>Wire, circle and square: how maximum and minimum really work (voice lesson)</title>
 <meta name="claude:search" content="Interactive maths lesson on optimization (maxima and minima). A 12 inch wire is cut into a circle and a square; slide the cut point and watch the total area change, then see why the derivative finds the answer. Based on AMIE Mathematics-I exam questions.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -24,6 +24,10 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 .read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
 .read b{color:var(--ink)}
 .ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
 </style></head><body><main>
 <a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
 <div class="tag">Mathematics-I · Optimization · AMIE 2026 Q3(c)</div>
@@ -36,6 +40,9 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 <div class="read"><span>Circle area <b id="ac"></b></span><span>Square area <b id="as"></b></span><span>Total <b id="at"></b> sq in</span></div></div>
 
 <div class="card" id="story">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture moves.</div>
 <div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div>
 <div id="txt" class="say"></div></div>
 </main>
@@ -84,9 +91,35 @@ function draw(){
  document.getElementById('as').textContent=((12-x)**2/16).toFixed(2);
  document.getElementById('at').textContent=A(x).toFixed(2);
 }
-function show(){document.getElementById('txt').innerHTML=S[st].t;document.getElementById('dots').textContent='Part '+(st+1)+' of '+S.length;
- document.getElementById('prev').disabled=st==0;document.getElementById('next').disabled=st==S.length-1;
- if(st==5||st==6)sl.value=xmin.toFixed(2);if(st==7)sl.value=12;draw()}
-document.getElementById('next').onclick=()=>{st++;show()};document.getElementById('prev').onclick=()=>{st--;show()};
-sl.oninput=draw;matchMedia('(prefers-color-scheme:dark)').onchange=draw;show();
+const N=[
+"Welcome. Here is a real question. You have a twelve inch wire. You cut it anywhere, bend one piece into a circle and the other into a square. Watch the slider move: every cut gives a different total area. Which cut gives the biggest area, and which gives the smallest? Instead of trying every cut, mathematics will find the answer exactly.",
+"Step one. Give the unknown a name. Let x inches of wire go to the circle. Whatever is left, twelve minus x, goes to the square. Now everything depends on just one number, x. That is what lets us use calculus.",
+"Step two. The circle's wire is its edge, so x equals two pi r. That gives r equals x over two pi. The area of a circle is pi r squared. Putting r in, we get x squared over four pi.",
+"Step three. The square's wire is its perimeter, twelve minus x. A square has four equal sides, so one side is twelve minus x, over four. Its area is the side squared, twelve minus x all squared, over sixteen.",
+"Step four. Add the two areas. The total area A of x is x squared over four pi, plus twelve minus x all squared over sixteen. Look at the graph. As the cut moves, the dot slides along this curve. The best cut is the lowest or the highest point of the curve.",
+"Step five. At the very bottom of a curve, the road is flat, so the slope is zero. The slope is the derivative. We set the derivative of A to zero: x over two pi, minus twelve minus x over eight, equals zero. Solving gives x equals twelve pi over pi plus four, about five point two eight inches. See how the tangent line becomes flat exactly there.",
+"Step six. Is this flat point a bottom or a top? Check how the slope itself changes. The second derivative is one over two pi, plus one over eight, which is positive. Positive means the curve bends upward like a bowl. So this is a minimum, with area about five point zero four square inches.",
+"Step seven. A bowl has no top inside, so the maximum must be at an end. If all the wire makes a square, the area is nine. If all of it makes a circle, the area is about eleven point four six. So the maximum is when the whole wire becomes a circle. That is why, for a fixed fence length, a circle encloses the most ground."];
+const K=[()=>[0,12,6],()=>[6,6],()=>[6,10,6],()=>[6,2,6],()=>[0,12,6],()=>[+sl.value,xmin],()=>[xmin,xmin],()=>[xmin,0,0,12]];
+let tok=0,playing=false,rate=1;const $=id=>document.getElementById(id),last=S.length-1,ss=window.speechSynthesis;
+function show(snap=true){$('txt').innerHTML=S[st].t;$('dots').textContent='Part '+(st+1)+' of '+S.length;
+ $('prev').disabled=st==0;$('next').disabled=st==last;
+ if(snap){if(st==5||st==6)sl.value=xmin.toFixed(2);if(st==7)sl.value=12}draw()}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function tween(keys,D,my){const t0=performance.now();(function f(n){if(my!==tok)return;const p=Math.min((n-t0)/D,1),g=(keys.length-1)*p,i=Math.min(Math.floor(g),keys.length-2);
+ sl.value=keys[i]+(keys[i+1]-keys[i])*(g-i);draw();if(p<1)requestAnimationFrame(f)})(t0)}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;
+ tween(K[st](),Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};
+ ss.speak(u)}
+function pause(){playing=false;tok++;if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing&&sl.value==12)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);
+$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing){runStep()}};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+sl.oninput=draw;matchMedia('(prefers-color-scheme:dark)').onchange=draw;if(ss)ss.getVoices();show();
 </script></body></html>
