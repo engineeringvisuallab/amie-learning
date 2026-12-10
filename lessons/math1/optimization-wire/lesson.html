@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wire, circle and square: how maximum and minimum really work</title>
+<meta name="claude:search" content="Interactive maths lesson on optimization (maxima and minima). A 12 inch wire is cut into a circle and a square; slide the cut point and watch the total area change, then see why the derivative finds the answer. Based on AMIE Mathematics-I exam questions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I · Optimization · AMIE 2026 Q3(c)</div>
+<h1>A 12-inch wire, a circle and a square: where is the area biggest, and smallest?</h1>
+
+<canvas id="cv" width="820" height="440" aria-label="Wire bent into a circle and a square, with a graph of total area"></canvas>
+
+<div class="card"><label for="sl"><b>Cut the wire</b>: length used for the circle = <b id="xv">6.00</b> in</label>
+<input id="sl" type="range" min="0" max="12" step="0.01" value="6">
+<div class="read"><span>Circle area <b id="ac"></b></span><span>Square area <b id="as"></b></span><span>Total <b id="at"></b> sq in</span></div></div>
+
+<div class="card" id="story">
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div>
+<div id="txt" class="say"></div></div>
+</main>
+<script>
+const S=[
+{t:"<b>The question.</b> You have a 12-inch wire. Cut it anywhere. Bend one piece into a circle and the other into a square. Which cut gives the <b>most</b> total area, and which gives the <b>least</b>? Drag the slider above and watch: the total changes with every cut. Maths will find the exact best cut without trying every one."},
+{t:"<b>Step 1: name the unknown.</b> Let <b>x</b> inches go to the circle. Then the square gets what is left: <b>12 − x</b>.<span class='math'>circle wire = x, square wire = 12 − x</span>Everything now depends on one number, x. That is what lets us use calculus."},
+{t:"<b>Step 2: area of the circle from its wire.</b> The wire is the circle's perimeter: x = 2πr, so r = x / 2π.<span class='math'>Area = πr² = π(x/2π)² = x² / 4π</span>"},
+{t:"<b>Step 3: area of the square from its wire.</b> Wire 12 − x is the perimeter, so one side = (12 − x)/4.<span class='math'>Area = ((12 − x)/4)² = (12 − x)² / 16</span>"},
+{t:"<b>Step 4: add them.</b> Total area as a function of x:<span class='math'>A(x) = x²/4π + (12 − x)²/16, 0 ≤ x ≤ 12</span>The graph on the right is exactly this. The best cut is the lowest or highest point of the curve."},
+{t:"<b>Step 5: where is the curve flat?</b> At a top or bottom, the slope is zero. The slope is the derivative:<span class='math'>A'(x) = x/2π − (12 − x)/8 = 0</span>Solve: x(1/2π + 1/8) = 12/8, so <span class='math'>x = 12π/(π+4) ≈ 5.28 in</span>The dot has stopped at the flat point."},
+{t:"<b>Step 6: is it a top or a bottom?</b> Look at how the slope itself changes (second derivative):<span class='math'>A''(x) = 1/2π + 1/8 > 0</span>Positive means the curve bends upward like a bowl, so x ≈ 5.28 in is a <b>minimum</b>: smallest area = 36/(π+4) ≈ <b>5.04 sq in</b>."},
+{t:"<b>Step 7: the maximum.</b> A bowl-shaped curve has no top inside, so check the two ends. Ends are x = 0 (all square) and x = 12 (all circle):<span class='math'>A(0) = 9,   A(12) = 144/4π ≈ 11.46</span>So the <b class='ok'>maximum</b> is when <b>all 12 in go to the circle</b>. Real-life meaning: for a fixed fence length, a circle encloses the most ground."}
+];
+let st=0;const cv=document.getElementById('cv'),c=cv.getContext('2d'),sl=document.getElementById('sl');
+const A=x=>x*x/(4*Math.PI)+(12-x)**2/16, xmin=12*Math.PI/(Math.PI+4);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){
+ const x=+sl.value,ink=css('--ink'),wire=css('--wire'),mute=css('--mute'),line=css('--line');
+ c.clearRect(0,0,820,440);c.lineWidth=4;c.lineCap='round';
+ // wire bar
+ const bx=30,by=40,bw=760,k=bw/12;
+ c.strokeStyle=wire;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+x*k,by);c.stroke();
+ c.strokeStyle=ink;c.beginPath();c.moveTo(bx+x*k,by);c.lineTo(bx+bw,by);c.stroke();
+ c.fillStyle=mute;c.font='14px system-ui';c.fillText('circle: '+x.toFixed(2)+' in',bx,by-12);c.textAlign='right';c.fillText('square: '+(12-x).toFixed(2)+' in',bx+bw,by-12);c.textAlign='left';
+ // shapes (scaled so they fit)
+ const r=x/(2*Math.PI),s=(12-x)/4,u=26;
+ c.strokeStyle=wire;c.fillStyle=wire+'33';c.beginPath();c.arc(130,200,Math.max(r*u,0.1),0,7);c.fill();c.stroke();
+ c.strokeStyle=ink;c.fillStyle=ink+'22';c.beginPath();c.rect(250-s*u/2,200-s*u/2,s*u,s*u);c.fill();c.stroke();
+ c.fillStyle=mute;c.fillText('r = '+r.toFixed(2),100,320);c.fillText('side = '+s.toFixed(2),215,320);
+ // graph
+ const gx=400,gy=90,gw=390,gh=300,ymin=4,ymax=12;
+ c.lineWidth=1;c.strokeStyle=line;c.strokeRect(gx,gy,gw,gh);
+ const X=v=>gx+v/12*gw,Y=v=>gy+gh-(v-ymin)/(ymax-ymin)*gh;
+ c.fillStyle=mute;c.fillText('Total area',gx,gy-8);c.fillText('x (circle wire)',gx+gw-86,gy+gh+20);
+ [4,6,8,10,12].forEach(v=>{c.fillText(v,gx-22,Y(v)+4)});[0,3,6,9,12].forEach(v=>{c.fillText(v,X(v)-4,gy+gh+16)});
+ c.lineWidth=3;c.strokeStyle=ink;c.beginPath();for(let i=0;i<=200;i++){const v=i*.06;i?c.lineTo(X(v),Y(A(v))):c.moveTo(X(v),Y(A(v)))}c.stroke();
+ if(st>=5){ // tangent slope at x
+  const m=x/(2*Math.PI)-(12-x)/8,a=A(x),dx=1.6;c.strokeStyle=wire;c.lineWidth=2;c.beginPath();c.moveTo(X(x-dx),Y(a-m*dx));c.lineTo(X(x+dx),Y(a+m*dx));c.stroke();
+  c.fillStyle=wire;c.fillText('slope = '+m.toFixed(2),X(x)-30,Y(a)-18);}
+ if(st>=5){c.fillStyle=css('--good');c.beginPath();c.arc(X(xmin),Y(A(xmin)),6,0,7);c.fill();c.fillText('minimum',X(xmin)-24,Y(A(xmin))+22);}
+ if(st>=7){c.fillStyle=css('--good');c.beginPath();c.arc(X(12),Y(A(12)),6,0,7);c.fill();c.fillText('maximum',X(12)-62,Y(A(12))-10);}
+ c.fillStyle=wire;c.beginPath();c.arc(X(x),Y(A(x)),7,0,7);c.fill();
+ document.getElementById('xv').textContent=x.toFixed(2);
+ document.getElementById('ac').textContent=(x*x/(4*Math.PI)).toFixed(2);
+ document.getElementById('as').textContent=((12-x)**2/16).toFixed(2);
+ document.getElementById('at').textContent=A(x).toFixed(2);
+}
+function show(){document.getElementById('txt').innerHTML=S[st].t;document.getElementById('dots').textContent='Part '+(st+1)+' of '+S.length;
+ document.getElementById('prev').disabled=st==0;document.getElementById('next').disabled=st==S.length-1;
+ if(st==5||st==6)sl.value=xmin.toFixed(2);if(st==7)sl.value=12;draw()}
+document.getElementById('next').onclick=()=>{st++;show()};document.getElementById('prev').onclick=()=>{st--;show()};
+sl.oninput=draw;matchMedia('(prefers-color-scheme:dark)').onchange=draw;show();
+</script></body></html>

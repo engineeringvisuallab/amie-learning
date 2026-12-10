@@ -1,0 +1,55 @@
+# AMIE Visual Learning System - HANDOFF
+
+Read this file first. Uploading only this zip must be enough to continue the work.
+
+## 1. Purpose (what the owner wants)
+A free, open-source learning system for students of AMIE (Institution of Engineers, Bangladesh).
+Goal: students do not just memorize or practice; they truly UNDERSTAND what each subject is, what a topic is asking, why it works, and where it is used in real life.
+- Teaches like the best teacher possible, and more: animation, motion graphics, and 3D that can be rotated, showing cause and effect ("this comes from that").
+- Published free on GitHub (GitHub Pages or main branch) so everyone benefits.
+- Also a study tool for the owner himself: he learns while building, and others benefit.
+- Start with Mathematics-I. Other AMIE subjects will be added later using the SAME structure.
+
+## 2. Source material
+Past AMIE Math-I papers (Section A/B, 2021-2026), supplied as PDF/images. Topic families seen:
+1. Continuity and differentiability, piecewise functions, graph sketching
+2. Successive derivatives, Leibnitz theorem, derivatives of inverse trig
+3. Rolle, Mean Value, Cauchy MVT, Taylor and Maclaurin, L'Hopital limits
+4. Partial derivatives, chain rule, Euler homogeneous function theorem
+5. Maxima/minima and real optimization (wire, tin can, profit), concavity, inflection
+6. Tangent/normal, orthogonal curves, curvature, pedal equations, asymptotes, evolute, envelope
+7. Vectors: dot/cross/triple products, coplanarity, reciprocal vectors, work, moment, torque, rigid-body velocity
+8. 3D geometry: direction cosines, lines, planes, shortest distance, pair of planes, polar coordinates
+
+## 3. How every lesson must be built (MOST IMPORTANT RULES)
+Order = order of understanding, NOT order of the exam paper. Go simple to advanced, A to Z, BSc-level maths explained step by step, no skipped steps.
+Each lesson has these parts:
+1. **Plain question**: what is being asked, in everyday words.
+2. **Real-life meaning**: where this is used (bridges, wires, refineries, forces, planes, roads).
+3. **Visual / motion / 3D**: interactive scene with sliders; student changes a value and sees the result change.
+4. **Step-by-step build-up**: each step visibly comes from the previous one (cause then effect).
+5. **Exam answer (BUET-pattern, full-marks style)**: the question is ALSO fully answered the way a BUET-style examiner gives full marks, because the student must write it in the exam script. Format: Given, To find, Formula/theorem stated, numbered steps with each algebra line, boxed final answer, units, a one-line conclusion. Understanding does NOT replace this; both are required.
+6. **Source tag (small, in a corner)**: e.g. "AMIE 2026 Q3(c)". Do not copy the question paper layout.
+Rule: one lesson may cover several exam questions that use the same idea; list all tags.
+
+## 4. Technical approach
+- Website, works on phone and laptop. Three.js for 3D, canvas/SVG for 2D, plain JS. No heavy framework needed.
+- One folder per lesson: lessons/<subject>/<topic>/lesson.html plus exam_answer.md.
+- Shared look and shared template so new subjects are just more lessons.
+- Host free on GitHub Pages.
+- Bilingual idea (English + Bangla explanation) is under consideration; ask the owner.
+
+## 5. Owner and working rules
+- Owner has NO coding experience: do the coding, explain in simple words, give ready-to-use files.
+- Owner writes in romanized Bangla; ALWAYS reply in English.
+- Always deliver as ONE zip with all resource files inside, plus this HANDOFF.md and PROGRESS.md (step order) so any new chat can continue from the zip alone.
+- Update PROGRESS.md after every step.
+
+## 6. Reusing for other subjects
+Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unchanged (purpose, lesson anatomy, exam-answer rule), replace section 2 with that subject's past papers, and keep the same visual style.
+
+## 7. Contents of this zip (GitHub-ready: root = repository root)
+- index.html (home page listing lessons; add each new lesson here), README.md, LICENSE (MIT), PUBLISH_ON_GITHUB.md (owner's step-by-step upload guide)
+- HANDOFF.md (this file), PROGRESS.md (step order and status), LESSON_TEMPLATE.md
+- lessons/math1/optimization-wire/lesson.html (finished example lesson, 2D animation)
+- reference/exam_answer_example_wire.md (example of the full-marks answer format)
