@@ -42,6 +42,17 @@ Lessons teach by an English voice, like a real teacher, not only by clicking.
 - Technical idea: free browser text-to-speech (Web Speech API, speechSynthesis) so it works on GitHub Pages with no server or cost; choose the best English voice available; each step advances when its speech ends. Browsers block sound until the user taps, which matches the Play-button design. Mention in the lesson if the device has no voice. Later option: pre-recorded audio files if better quality is wanted.
 - Owner's own motivation: he wants to learn from this teacher himself; the voice teacher is the heart of the product, others benefit too.
 
+
+## 3c. SPLIT-SCREEN LAYOUT (owner's requirement)
+Every lesson screen has two sides working together:
+- **Left (or top on phone): the REAL-LIFE EXAMPLE**: the animation / motion graphics / 3D that shows the situation (wire, force, plane, road...).
+- **Right (or below on phone): the MATH SOLUTION in BUET pattern** (Given, To find, formula/theorem, numbered steps, boxed answer, conclusion), written out as **animated text, line by line, like a teacher writing on the board**, in sync with the English voice. When the voice says a step, that line appears (and the matching part of the picture highlights). Finished lines stay on screen so the whole solution is visible at the end and can be copied into the exam script.
+- The key formula/term currently being spoken is highlighted. Controls (Play, Pause, Replay, speed, Next/Back) apply to both sides together.
+- Content for each lesson therefore has: scene (left), solution lines (right), narration (voice), and a mapping saying which line + which visual change happens at each spoken step.
+
+## 3d. ANSWER SCRIPT STYLE (owner's rule)
+The solution panel must look exactly like a real exam answer script, written the way it must be written in the exam: heading "Ans. to the Q. No. X(y)", Given, To find, "Solution:", "Let ...", "&there4; ...", equations centred on their own line with equation numbers (1), (2), (3) at the right and later referred to ("from (2) and (4)"), stacked fractions, "Differentiating (5) w.r.t. x", "For maximum or minimum", boxed "Ans." at the end. Ruled-paper look with a red margin line. Never use bullet-point style.
+
 ## 4. Technical approach
 - Website, works on phone and laptop. Three.js for 3D, canvas/SVG for 2D, plain JS. No heavy framework needed.
 - One folder per lesson: lessons/<subject>/<topic>/lesson.html plus exam_answer.md.

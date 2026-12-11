@@ -6,10 +6,18 @@ Done:
 - Step 2b: GitHub-ready package (index.html home, README, LICENSE, PUBLISH_ON_GITHUB.md). Pages: Settings > Pages > main / root.
 - Step 2c: Voice-teacher requirement recorded in HANDOFF.md section 3b (not yet built).
 - Step 3a DONE: wire lesson now has Play button, English browser voice (Web Speech API), step-synced auto animation, captions, speed, replay, pause; Next/Back still manual. Pattern: narration list N[], animation keyframes K[], runStep() advances when speech ends. Use this as the model for all lessons. Not yet tested on all devices; voice quality depends on device.
+- Step 3c DONE (v0.7): solution panel restyled as a true exam answer script (see HANDOFF 3d).
+- Step 5a DONE (v0.8): 3D lesson lessons/math1/vectors-moment (AMIE 2026 Q6(b), moment of two forces; own lightweight 3D, drag to rotate, voice + exam-script solution). Added to index.html. Not yet tested by owner. Note: the question says 'concurrent forces' but gives two different points A and B; solved with each force at its own point.
+- Step 5b DONE (v0.9): 3D lesson lessons/math1/vectors-torque-axis (AMIE 2026 Q6(c), torque about line PQ = tau.n = 25*sqrt3/sqrt17 = 10.50). Built from vectors-moment template (reuse it: copy lesson.html, replace SOL/N/T/data/draw()). Not yet tested by owner.
+- Step 5c DONE (v1.0): 3D lesson lessons/math1/planes-skew-lines (AMIE Apr 2023 Q7(c): lines (x-1)/2=(y-2)/3=(z-3)/4 and (x-2)/3=(y-4)/4=(z-5)/5, shortest distance = 1/sqrt6; feet of common perpendicular C1(5/3,3,13/3), C2(3/2,10/3,25/6)). Not yet tested by owner.
+- Step 5d DONE (v1.1): 3D lesson lessons/math1/plane-perpendicular (AMIE 2026 Q7(b): plane through (-1,3,2) perpendicular to x+2y+2z-5=0 and 3x+3y+2z-8=0 => 2x-4y+3z+8=0; normal N = n1 x n2 = (-2,4,-3) is along the ridge line of the two planes). Not yet tested by owner.
+- Step 6a DONE (v1.2): lesson lessons/math1/partial-derivatives (AMIE Oct 2024 Q3(a): u=f(y-z,z-x,x-y) => u_x+u_y+u_z=0; picture: point slides along (1,1,1), u constant, gradient perpendicular to diagonal). Not yet tested by owner.
 Next (in order):
+- Step 3b DONE (v0.6): split-screen wire lesson: left = scene + graph, right = BUET-pattern solution lines revealed one by one in sync with the voice, current lines highlighted, final boxed answer. Model for all lessons. Not yet tested by owner.
+- (was) Step 3b: Rebuild wire lesson as split-screen (real example left, BUET-pattern solution animated line by line on the right, synced with voice). This also covers the old 'Exam answer tab' step. Then use it as the model for all lessons.
 - Step 3: Add an "Exam answer" tab inside the wire lesson using reference/exam_answer_example_wire.md.
 - Step 4: Grow shared site shell (topic menu, common style); basic index.html already exists.
-- Step 5: Build the 3D lessons: vectors (work, moment, torque), planes and lines, shortest distance.
+- Step 5: More 3D lessons: work done, pair of planes, direction cosines. Calculus topics remaining: Euler's theorem, curvature, asymptotes, tangent/normal, Taylor/Maclaurin, limits, continuity/differentiability, Rolle/MVT, Leibnitz.
 - Step 6: Remaining topic families one by one (section 2 of HANDOFF.md), each with lesson + exam answer.
 - Step 7: GitHub publishing guide for the owner.
 Open question for owner: English only, or English + Bangla explanations?

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Wire, circle and square: how maximum and minimum really work (voice lesson)</title>
+<title>Wire, circle and square: voice lesson with BUET-pattern solution</title>
 <meta name="claude:search" content="Interactive maths lesson on optimization (maxima and minima). A 12 inch wire is cut into a circle and a square; slide the cut point and watch the total area change, then see why the derivative finds the answer. Based on AMIE Mathematics-I exam questions.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -8,7 +8,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
-main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
 .tag{font:13px system-ui,sans-serif;color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
@@ -28,14 +28,30 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 .voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
 #play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
 </style></head><body><main>
 <a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
 <div class="tag">Mathematics-I · Optimization · AMIE 2026 Q3(c)</div>
 <h1>A 12-inch wire, a circle and a square: where is the area biggest, and smallest?</h1>
 
-<canvas id="cv" width="820" height="440" aria-label="Wire bent into a circle and a square, with a graph of total area"></canvas>
+<div class="split"><div><canvas id="cv" width="520" height="620" aria-label="Wire bent into a circle and a square, with a graph of total area"></canvas></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q3(c) · 6 marks</span></h3><div id="sol"></div></div></div>
 
-<div class="card"><label for="sl"><b>Cut the wire</b>: length used for the circle = <b id="xv">6.00</b> in</label>
+<div class="card" style="margin-top:14px"><label for="sl"><b>Cut the wire</b>: length used for the circle = <b id="xv">6.00</b> in</label>
 <input id="sl" type="range" min="0" max="12" step="0.01" value="6">
 <div class="read"><span>Circle area <b id="ac"></b></span><span>Square area <b id="as"></b></span><span>Total <b id="at"></b> sq in</span></div></div>
 
@@ -62,19 +78,19 @@ const A=x=>x*x/(4*Math.PI)+(12-x)**2/16, xmin=12*Math.PI/(Math.PI+4);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function draw(){
  const x=+sl.value,ink=css('--ink'),wire=css('--wire'),mute=css('--mute'),line=css('--line');
- c.clearRect(0,0,820,440);c.lineWidth=4;c.lineCap='round';
+ c.clearRect(0,0,520,620);c.lineWidth=4;c.lineCap='round';
  // wire bar
- const bx=30,by=40,bw=760,k=bw/12;
+ const bx=20,by=40,bw=480,k=bw/12;
  c.strokeStyle=wire;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+x*k,by);c.stroke();
  c.strokeStyle=ink;c.beginPath();c.moveTo(bx+x*k,by);c.lineTo(bx+bw,by);c.stroke();
  c.fillStyle=mute;c.font='14px system-ui';c.fillText('circle: '+x.toFixed(2)+' in',bx,by-12);c.textAlign='right';c.fillText('square: '+(12-x).toFixed(2)+' in',bx+bw,by-12);c.textAlign='left';
  // shapes (scaled so they fit)
- const r=x/(2*Math.PI),s=(12-x)/4,u=26;
- c.strokeStyle=wire;c.fillStyle=wire+'33';c.beginPath();c.arc(130,200,Math.max(r*u,0.1),0,7);c.fill();c.stroke();
- c.strokeStyle=ink;c.fillStyle=ink+'22';c.beginPath();c.rect(250-s*u/2,200-s*u/2,s*u,s*u);c.fill();c.stroke();
- c.fillStyle=mute;c.fillText('r = '+r.toFixed(2),100,320);c.fillText('side = '+s.toFixed(2),215,320);
+ const r=x/(2*Math.PI),s=(12-x)/4,u=20;
+ c.strokeStyle=wire;c.fillStyle=wire+'33';c.beginPath();c.arc(120,180,Math.max(r*u,0.1),0,7);c.fill();c.stroke();
+ c.strokeStyle=ink;c.fillStyle=ink+'22';c.beginPath();c.rect(340-s*u/2,180-s*u/2,s*u,s*u);c.fill();c.stroke();
+ c.fillStyle=mute;c.fillText('r = '+r.toFixed(2),90,270);c.fillText('side = '+s.toFixed(2),310,270);
  // graph
- const gx=400,gy=90,gw=390,gh=300,ymin=4,ymax=12;
+ const gx=50,gy=330,gw=440,gh=230,ymin=4,ymax=12;
  c.lineWidth=1;c.strokeStyle=line;c.strokeRect(gx,gy,gw,gh);
  const X=v=>gx+v/12*gw,Y=v=>gy+gh-(v-ymin)/(ymax-ymin)*gh;
  c.fillStyle=mute;c.fillText('Total area',gx,gy-8);c.fillText('x (circle wire)',gx+gw-86,gy+gh+20);
@@ -101,20 +117,34 @@ const N=[
 "Step six. Is this flat point a bottom or a top? Check how the slope itself changes. The second derivative is one over two pi, plus one over eight, which is positive. Positive means the curve bends upward like a bowl. So this is a minimum, with area about five point zero four square inches.",
 "Step seven. A bowl has no top inside, so the maximum must be at an end. If all the wire makes a square, the area is nine. If all of it makes a circle, the area is about eleven point four six. So the maximum is when the whole wire becomes a circle. That is why, for a fixed fence length, a circle encloses the most ground."];
 const K=[()=>[0,12,6],()=>[6,6],()=>[6,10,6],()=>[6,2,6],()=>[0,12,6],()=>[+sl.value,xmin],()=>[xmin,xmin],()=>[xmin,0,0,12]];
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const P='&pi;',TH='&there4;',IM='&rArr;';
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(c)</div>","<u>Given:</u> Total length of wire = 12 inches. It is cut into two pieces; one piece is bent into a circle and the other into a square.","<u>To find:</u> The length of wire for the circle so that the total area enclosed is (i) maximum and (ii) minimum."],
+["<u>Solution:</u>","Let <b>x</b> inches of wire be used for the circle.",TH+" Length of wire for the square = <b>(12 &minus; x)</b> inches."],
+["<u>For the circle:</u> circumference = x, i.e. 2"+P+"r = x",eq("r = "+f("x","2"+P),1),TH+" Area of the circle = "+P+"r&sup2; = "+P+"("+f("x","2"+P)+")&sup2;",eq("= "+f("x&sup2;","4"+P),2)],
+["<u>For the square:</u> perimeter = 12 &minus; x, i.e. 4s = 12 &minus; x",eq("s = "+f("12 &minus; x","4"),3),TH+" Area of the square = s&sup2;",eq("= "+f("(12 &minus; x)&sup2;","16"),4)],
+["Let <b>A</b> be the total area enclosed. Then from (2) and (4),",eq("A = "+f("x&sup2;","4"+P)+" + "+f("(12 &minus; x)&sup2;","16")+", &nbsp; 0 &le; x &le; 12",5)],
+["Differentiating (5) with respect to x,",eq(f("dA","dx")+" = "+f("x","2"+P)+" &minus; "+f("12 &minus; x","8"),6),"For maximum or minimum, "+f("dA","dx")+" = 0",eq(f("x","2"+P)+" = "+f("12 &minus; x","8")),eq(IM+" 8x = 2"+P+"(12 &minus; x) &nbsp;"+IM+"&nbsp; x(8 + 2"+P+") = 24"+P),eq("<b>x = "+f("12"+P,P+" + 4")+" &asymp; 5.28 in</b>",7)],
+["Again differentiating (6),",eq(f("d&sup2;A","dx&sup2;")+" = "+f("1","2"+P)+" + "+f("1","8")+" &gt; 0"),TH+" A is <b>minimum</b> at x = "+f("12"+P,P+" + 4")+" in.","Putting this value in (5),",eq("A<sub>min</sub> = "+f("36"+P,"("+P+" + 4)&sup2;")+" + "+f("144","("+P+" + 4)&sup2;")+" = "+f("36",P+" + 4")+" &asymp; 5.04 sq. in")],
+["Since d&sup2;A/dx&sup2; &gt; 0 everywhere, A has no maximum inside the interval. So we check the end points.","At x = 0 (all wire to the square): A = 144/16 = 9 sq. in","At x = 12 (all wire to the circle): A = 144/4"+P+" = "+f("36",P)+" &asymp; 11.46 sq. in","Since 11.46 &gt; 9, the area is maximum at x = 12.","<div class='box'><b>Ans.</b> Area is <b>minimum</b> (&asymp; 5.04 sq. in) when the wire for the circle = 12"+P+"/("+P+"+4) &asymp; 5.28 in.<br>Area is <b>maximum</b> (&asymp; 11.46 sq. in) when the whole 12 in is used for the circle.</div>"]];
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
 let tok=0,playing=false,rate=1;const $=id=>document.getElementById(id),last=S.length-1,ss=window.speechSynthesis;
 function show(snap=true){$('txt').innerHTML=S[st].t;$('dots').textContent='Part '+(st+1)+' of '+S.length;
  $('prev').disabled=st==0;$('next').disabled=st==last;
- if(snap){if(st==5||st==6)sl.value=xmin.toFixed(2);if(st==7)sl.value=12}draw()}
+ if(snap)renderSol(st,false);if(snap){if(st==5||st==6)sl.value=xmin.toFixed(2);if(st==7)sl.value=12}draw()}
 function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
 function tween(keys,D,my){const t0=performance.now();(function f(n){if(my!==tok)return;const p=Math.min((n-t0)/D,1),g=(keys.length-1)*p,i=Math.min(Math.floor(g),keys.length-2);
  sl.value=keys[i]+(keys[i+1]-keys[i])*(g-i);draw();if(p<1)requestAnimationFrame(f)})(t0)}
 function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
-function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
  tween(K[st](),Math.max(3500,text.split(' ').length*380/rate),my);
  ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
  u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};
  ss.speak(u)}
-function pause(){playing=false;tok++;if(ss)ss.cancel();setBtn()}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
 function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
  if(from0||st==last&&!playing&&sl.value==12)st=0;playing=true;setBtn();show(false);runStep()}
 $('play').onclick=()=>playing?pause():start(false);

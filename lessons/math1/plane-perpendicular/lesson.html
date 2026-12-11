@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Equation of a plane perpendicular to two planes: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 3D lesson on finding the equation of a plane through a point and perpendicular to two given planes, like a wall cutting across a roof ridge. Rotate the scene, hear an English teacher, and watch the BUET-style solution appear line by line. Based on AMIE Mathematics-I 2026 Q7(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; 3D Geometry &middot; AMIE 2026 Q7(b)</div>
+<h1>A wall across a roof: the plane perpendicular to two planes</h1>
+<div class="card rl"><b>Real life:</b> two roof slopes meet along a ridge, and a wall must cut across at right angles to both slopes. A plane is fixed by its <b>normal arrow</b>. The wall's normal must be at right angles to both slopes' normals, and the <b>cross product</b> gives exactly that.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="3D scene of two planes, their ridge line and the new perpendicular plane"></canvas><div id="hint">Drag the picture to rotate it. Planes are drawn as small see-through sheets; really they extend forever.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q7(b) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 7(b)</div>","<u>Given:</u> The point (&minus;1, 3, 2) and the planes",eq("x + 2y + 2z &minus; 5 = 0","A"),eq("3x + 3y + 2z &minus; 8 = 0","B"),"<u>To find:</u> The equation of the plane through (&minus;1, 3, 2) and perpendicular to each of the planes (A) and (B)."],
+["<u>Solution:</u> Let the equation of the required plane be",eq("ax + by + cz + d = 0",1),"It passes through (&minus;1, 3, 2), so",eq("&minus;a + 3b + 2c + d = 0",2)],
+["Plane (1) is perpendicular to (A) and (B), so its normal is perpendicular to their normals:",eq("a + 2b + 2c = 0",3),eq("3a + 3b + 2c = 0",4),"By cross-multiplication from (3) and (4),",eq(f("a","2&middot;2 &minus; 2&middot;3")+" = "+f("b","2&middot;3 &minus; 1&middot;2")+" = "+f("c","1&middot;3 &minus; 2&middot;3")),eq(f("a","&minus;2")+" = "+f("b","4")+" = "+f("c","&minus;3")+" = k (say)"),TH+" a = &minus;2k, &nbsp; b = 4k, &nbsp; c = &minus;3k"],
+["Putting these values in (2),",eq("2k + 12k &minus; 6k + d = 0 &nbsp;"+IM+"&nbsp; d = &minus;8k"),"Putting a, b, c, d in (1),",eq("&minus;2kx + 4ky &minus; 3kz &minus; 8k = 0")],
+["Dividing by &minus;k (k &ne; 0), the required plane is",eq("<b>2x &minus; 4y + 3z + 8 = 0</b>",5)],
+["<u>Check:</u> The normal (2, &minus;4, 3) with that of (A): 2(1) &minus; 4(2) + 3(2) = 0; with that of (B): 2(3) &minus; 4(3) + 3(2) = 0. The point: 2(&minus;1) &minus; 4(3) + 3(2) + 8 = 0.","<div class='box'><b>Ans.</b> The required plane is <b>2x &minus; 4y + 3z + 8 = 0</b>.</div>"]];
+const N=[
+"Welcome. Picture a roof with two sloping sides meeting along a ridge. Now imagine a wall that cuts across the roof at exactly ninety degrees to both slopes, passing through a chosen point. That wall is the plane we want to find. Drag the picture to look from every side.",
+"Step one. Any plane can be written as a x plus b y plus c z plus d equals zero. The numbers a, b, c give the direction of the plane's normal, an arrow standing straight out of it. Our plane must pass through the point minus one, three, two, so those numbers must fit the equation. That gives equation two. In the picture, the two arrows are the normals of the two given planes.",
+"Step two. Our plane is perpendicular to both given planes. That means its normal arrow is at right angles to both of their normals. Writing this as dot products gives two equations. Solving them by cross multiplication gives a, b, c in the ratio minus two, four, minus three. Notice this red arrow N points exactly along the ridge, where the two planes meet. That makes sense: a wall that cuts the roof at right angles stands across the ridge.",
+"Step three. We still need d. Put the values of a, b and c into equation two. Two k, plus twelve k, minus six k, plus d equals zero, so d equals minus eight k. Now the new plane appears, passing through our point and standing across the ridge.",
+"Step four. Divide every term by minus k. The required plane is two x minus four y plus three z plus eight equals zero.",
+"Step five. Always check. The normal two, minus four, three, has zero dot product with both given normals, so it is truly perpendicular to both planes. And the point fits the equation. So the answer is two x minus four y plus three z plus eight equals zero."];
+const T=["Welcome: a wall across a roof","Part 1: the plane through the point","Part 2: perpendicular to both planes","Part 3: finding d","Part 4: the equation","Part 5: check and answer"];
+const S=N,PT=[-1,3,2],R=p=>p.map((v,i)=>v-PT[i]),O=[0,0,0],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const n1=[1,2,2],n2=[3,3,2],N3=[-2,4,-3],h1=sc(n1,5/9),h2=sc(n2,8/22),Q1=R(h1),Q2=R(h2),LP=R([1/3,7/3,0]),ND=nrm(N3);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+function patch(p0,n,half,col,al,lw){const nn=nrm(n),hp=Math.abs(nn[0])<.9?[1,0,0]:[0,1,0],u=nrm(cr(nn,hp)),v=nrm(cr(nn,u));
+ const cs=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>pr(ad(p0,ad(sc(u,a*half),sc(v,b*half)))));
+ c.beginPath();cs.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.globalAlpha=al;c.fillStyle=col;c.fill();c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=lw;c.stroke()}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');
+ c.clearRect(0,0,520,520);c.lineWidth=1;c.strokeStyle=line;
+ for(let i=-6;i<=6;i+=2){let a=pr([i,-6,-6]),b=pr([i,6,-6]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();a=pr([-6,i,-6]);b=pr([6,i,-6]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+ patch(Q1,n1,3.2,wire,.18,2);patch(Q2,n2,3.2,good,.18,2);
+ c.font='bold 14px system-ui';let q=pr(ad(Q1,sc(nrm(cr(n1,[0,0,1])),3.2)));c.fillStyle=wire;c.fillText('plane A',q[0],q[1]-6);q=pr(ad(Q2,sc(nrm(cr(n2,[0,0,1])),3.2)));c.fillStyle=good;c.fillText('plane B',q[0],q[1]-6);
+ seg(ad(LP,sc(ND,-4)),ad(LP,sc(ND,4)),ink,st==2?6:3.5,false);
+ q=pr(ad(LP,sc(ND,4)));c.fillStyle=ink;c.fillText('ridge (planes A and B meet)',q[0]-60,q[1]-10);
+ if(st>=1){arrow(Q1,ad(Q1,sc(nrm(n1),2)),wire,3,false,'normal of A');arrow(Q2,ad(Q2,sc(nrm(n2),2)),good,3,false,'normal of B')}
+ if(st>=3)patch(O,N3,2.9,red,st==3?.3:.22,st>=4?4:2.5);
+ if(st>=2)arrow(O,sc(ND,3),red,st==2?5:3,false,'N = (a, b, c)');
+ dot(O,ink,'(\u22121, 3, 2)');
+ if(playing&&!drag)yaw+=.004}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>

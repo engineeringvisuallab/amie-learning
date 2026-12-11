@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Partial derivatives: why the three partials add to zero (voice lesson with BUET-pattern solution)</title>
+<meta name="claude:search" content="Interactive 3D lesson on partial derivatives and the chain rule for u = f(y-z, z-x, x-y), showing that sliding a point along the diagonal (1,1,1) leaves u unchanged so the three partial derivatives sum to zero. Rotate the scene, hear an English teacher, and watch the BUET-style solution appear line by line. Based on AMIE Mathematics-I Oct 2024 Q3(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; Partial derivatives &middot; AMIE Oct 2024 Q3(a)</div>
+<h1>Why do the three partial derivatives add up to zero?</h1>
+<div class="card rl"><b>Real life:</b> three voltages x, y, z, and a reading u that depends only on the <b>differences</b> between them. Raise all three by the same amount and the reading does not change. The <b>chain rule</b> turns this into a clean fact: the three partial derivatives sum to zero.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="3D scene of a point sliding along the diagonal while u stays constant"></canvas><div id="hint">Drag the picture to rotate it. Picture example: u = r&sup2; + s&sup2; + t&sup2;, a particular f of the differences.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q3(a) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(a)</div>","<u>Given:</u> <b>u</b> = f(y &minus; z, &nbsp;z &minus; x, &nbsp;x &minus; y).","<u>To show:</u> "+pd("u","x")+" + "+pd("u","y")+" + "+pd("u","z")+" = 0."],
+["<u>Proof:</u> Let",eq("r = y &minus; z, &nbsp; s = z &minus; x, &nbsp; t = x &minus; y",1),"Then u = f(r, s, t). From (1),",eq(pd("r","x")+" = 0, "+pd("r","y")+" = 1, "+pd("r","z")+" = &minus;1",2),eq(pd("s","x")+" = &minus;1, "+pd("s","y")+" = 0, "+pd("s","z")+" = 1 &nbsp;; &nbsp; "+pd("t","x")+" = 1, "+pd("t","y")+" = &minus;1, "+pd("t","z")+" = 0")],
+["By the chain rule,",eq(pd("u","x")+" = "+pd("u","r")+"&middot;"+pd("r","x")+" + "+pd("u","s")+"&middot;"+pd("s","x")+" + "+pd("u","t")+"&middot;"+pd("t","x")),eq("= 0 &minus; "+pd("u","s")+" + "+pd("u","t"),3)],
+["Similarly,",eq(pd("u","y")+" = "+pd("u","r")+"(1) + "+pd("u","s")+"(0) + "+pd("u","t")+"(&minus;1) = "+pd("u","r")+" &minus; "+pd("u","t"),4),eq(pd("u","z")+" = "+pd("u","r")+"(&minus;1) + "+pd("u","s")+"(1) + "+pd("u","t")+"(0) = &minus;"+pd("u","r")+" + "+pd("u","s"),5)],
+["Adding (3), (4) and (5),",eq(pd("u","x")+" + "+pd("u","y")+" + "+pd("u","z")+" = ( &minus;"+pd("u","s")+" + "+pd("u","t")+" ) + ( "+pd("u","r")+" &minus; "+pd("u","t")+" ) + ( &minus;"+pd("u","r")+" + "+pd("u","s")+" )"),eq("= 0"),"<div class='box'>"+pd("u","x")+" + "+pd("u","y")+" + "+pd("u","z")+" = 0 &nbsp; (Showed)</div>"],
+["<u>Remark:</u> If x, y, z all increase by the same h, then r, s, t do not change, so u does not change. Hence the rate of change of u along the direction (1, 1, 1) is zero, i.e. <b>&nabla;u</b> &middot; (1, 1, 1) = "+pd("u","x")+" + "+pd("u","y")+" + "+pd("u","z")+" = 0."]];
+const N=[
+"Welcome. Imagine three voltages x, y and z at three points. A meter that reads only the differences between them shows the same reading if you raise all three voltages by the same amount. That reading is u. Watch the picture: the point slides along the diagonal, and u stays fixed. We will prove that this idea means the three partial derivatives add up to zero. Drag the picture to rotate it.",
+"Step one. u depends on x, y and z only through the three differences. Give them names: r equals y minus z, s equals z minus x, and t equals x minus y. Now u is a function f of r, s and t. The small derivatives of r, s and t with respect to x, y and z are just plus one, minus one or zero, as listed.",
+"Step two. To find how u changes when only x moves, use the chain rule. x does not appear in r. It appears in s with a minus sign, and in t with a plus sign. So the partial of u with respect to x is minus u s, plus u t.",
+"Step three. The same for y: it appears in r with a plus, and in t with a minus. So u y is u r, minus u t. For z: it appears in r with a minus, and in s with a plus. So u z is minus u r, plus u s.",
+"Step four. Now add all three. Minus u s, plus u t, plus u r, minus u t, minus u r, plus u s. Every term cancels in pairs. The sum is zero, which is what we had to show.",
+"Step five. What does this mean in the picture? Increasing x, y and z by the same amount means moving along the diagonal arrow. Along it, u does not change. The rate of change of u along the diagonal is the dot product of the gradient with the diagonal direction, and that is u x plus u y plus u z. Since u never changes there, this is zero. The red gradient arrow stands at right angles to the diagonal."];
+const T=["Welcome: voltage differences","Part 1: name the differences","Part 2: chain rule for x","Part 3: chain rule for y and z","Part 4: add them up","Part 5: what it means"];
+const S=N,c0=[1,2,-1],O=[0,0,0],R=p=>p.map((v,i)=>v-c0[i]),ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),DG=[1,1,1],GR=[2,8,-10].map(v=>v*.25);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');
+ c.clearRect(0,0,520,520);c.lineWidth=1;c.strokeStyle=line;
+ for(let i=-6;i<=6;i+=2){let a=pr([i,-6,-6]),b=pr([i,6,-6]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();a=pr([-6,i,-6]);b=pr([6,i,-6]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+ const og=R([0,0,0]);c.fillStyle=mute;[['x',[4,0,0]],['y',[0,4,0]],['z',[0,0,4]]].forEach(([l,p])=>arrow(og,ad(og,p),mute,1.2,false,l));
+ const lam=1.8*Math.sin(performance.now()/1100),pt=sc(DG,lam);
+ seg(sc(DG,-3),sc(DG,3),ink,st>=4?5:3,false);
+ let q=pr(sc(DG,3));c.fillStyle=ink;c.font='bold 13px system-ui';c.fillText('diagonal (1, 1, 1)',q[0]-40,q[1]-12);
+ const X=1+lam,Y=2+lam,Z=-1+lam,r=Y-Z,s2=Z-X,t=X-Y,u=r*r+s2*s2+t*t;
+ if(st>=4){arrow(pt,ad(pt,GR),red,5,false,'gradient of u');arrow(pt,ad(pt,sc(DG,1.2)),wire,3,false)}
+ dot(pt,good,'');
+ c.fillStyle=ink;c.font='14px ui-monospace,Menlo,monospace';
+ c.fillText('point (x, y, z) = ('+X.toFixed(1)+', '+Y.toFixed(1)+', '+Z.toFixed(1)+')',14,26);
+ if(st>=1){c.fillText('r = y\u2212z = '+r.toFixed(1)+'   s = z\u2212x = '+s2.toFixed(1)+'   t = x\u2212y = '+t.toFixed(1),14,48)}
+ c.fillStyle=good;c.font='bold 15px ui-monospace,Menlo,monospace';c.fillText('u = r\u00b2+s\u00b2+t\u00b2 = '+u.toFixed(1)+'  (never changes)',14,72);
+ if(st>=4){c.fillStyle=red;c.fillText('\u2207u\u00b7(1,1,1) = 2 + 8 \u2212 10 = 0',14,96)}
+ if(playing&&!drag)yaw+=.004}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>

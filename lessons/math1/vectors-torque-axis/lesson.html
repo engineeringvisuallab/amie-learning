@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Torque about a line in 3D: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 3D vector lesson on the component of a torque about a line, like a door turning on its hinge. Uses cross product and dot product; rotate the scene, hear an English teacher, and watch the BUET-style solution appear line by line. Based on AMIE Mathematics-I 2026 Q6(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; Vectors &middot; AMIE 2026 Q6(c)</div>
+<h1>Only part of a push turns the door: torque about a line</h1>
+<div class="card rl"><b>Real life:</b> a door on its hinges. You push at a point, but the door can only turn around the hinge line. The <b>cross product</b> gives the full turning effect as one arrow; the <b>dot product</b> then picks out the part of it that lies along the hinge line. The rest is taken by the hinges.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="3D scene of a force, its torque about P, and the part along the line PQ"></canvas><div id="hint">Drag the picture to rotate it. Arrows for torque are drawn smaller than their real size.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q6(c) &middot; 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(c)</div>","<u>Given:</u> A force of magnitude 15 N acts at A(1, &minus;2, 3), parallel to the vector <b>i</b> + <b>j</b> + <b>k</b>. A line passes through P(2, 0, &minus;1) and Q(4, 3, 1).","<u>To find:</u> The magnitude of the component of the torque of this force about the line PQ."],
+["<u>Solution:</u> Unit vector along the force = "+f("<b>i</b> + <b>j</b> + <b>k</b>","&radic;3"),TH+" Force vector",eq("<b>F</b> = 15 &times; "+f("<b>i</b> + <b>j</b> + <b>k</b>","&radic;3")+" = 5&radic;3 (<b>i</b> + <b>j</b> + <b>k</b>)",1)],
+["Position vector of A with respect to P (P is a point on the line),",eq("<b>r</b> = PA = (1&minus;2)<b>i</b> + (&minus;2&minus;0)<b>j</b> + (3+1)<b>k</b> = &minus;<b>i</b> &minus; 2<b>j</b> + 4<b>k</b>",2)],
+["Torque of the force about P,",eq("<b>&tau;</b> = <b>r</b> &times; <b>F</b> = 5&radic;3 "+det(['&minus;1','&minus;2','4'],['1','1','1'])),eq("= 5&radic;3 [ <b>i</b>(&minus;2 &minus; 4) &minus; <b>j</b>(&minus;1 &minus; 4) + <b>k</b>(&minus;1 + 2) ]"),eq("= 5&radic;3 (&minus;6<b>i</b> + 5<b>j</b> + <b>k</b>)",3)],
+["Direction of the line PQ,",eq("PQ = (4&minus;2)<b>i</b> + (3&minus;0)<b>j</b> + (1+1)<b>k</b> = 2<b>i</b> + 3<b>j</b> + 2<b>k</b>",4),"|PQ| = &radic;(4 + 9 + 4) = &radic;17",TH+" Unit vector along PQ,",eq("<b>n</b> = "+f("2<b>i</b> + 3<b>j</b> + 2<b>k</b>","&radic;17"),5)],
+["Component of the torque about the line PQ = <b>&tau;</b> &middot; <b>n</b>",eq("= 5&radic;3 "+f("(&minus;6)(2) + (5)(3) + (1)(2)","&radic;17")),eq("= 5&radic;3 &times; "+f("5","&radic;17")+" = "+f("25&radic;3","&radic;17")+" = "+f("25&radic;51","17")+" &asymp; 10.50"),"<div class='box'><b>Ans.</b> The magnitude of the component of the torque about the line PQ is "+f("25&radic;3","&radic;17")+" &asymp; <b>10.50</b> N&middot;(unit length).</div>"]];
+const N=[
+"Welcome. Look at a door. You push it, but it swings only because of the part of your push that turns it around the hinge line. The rest of the turning effect is simply taken by the hinges. Here a force acts at point A, and the axis is the line through P and Q. We want only the part of the torque that acts about this line. Drag the picture to rotate it and look from every side.",
+"Step one. The force has size fifteen and points along i plus j plus k. To get its direction we divide by the length of that vector, root three. So the force vector is five root three times i plus j plus k.",
+"Step two. The position vector r goes from P, a point on the axis, to A, where the force acts: minus i, minus two j, plus four k.",
+"Step three. Torque about P is r cross F. Take the five root three outside, and the determinant gives minus six i, plus five j, plus k. This big arrow is the full torque about P, but it does not point along our line.",
+"Step four. The direction of the line is P to Q: two i, plus three j, plus two k. Its length is root seventeen, so dividing gives the unit vector n along the axis. See the line and its direction arrow.",
+"Step five. The part of the torque along the axis is the dot product of the torque and n. Minus twelve, plus fifteen, plus two, is five. So we get twenty five root three over root seventeen, about ten point five zero. In the picture, this short arrow along the line is the only part that really turns the body about that line. The rest is taken by the supports."];
+const T=["Welcome: a door and its hinge","Part 1: the force vector","Part 2: position vector from P","Part 3: torque about P","Part 4: direction of the line","Part 5: the part along the line"];
+const S=N,AA=[-1,-2,4],d=[2,3,2],nn=Math.hypot(2,3,2),nv=d.map(v=>v/nn),O=[0,0,0],sq=5*Math.sqrt(3),FF=[sq*.25,sq*.25,sq*.25],TAU=[-6,5,1].map(v=>v*sq*.08),dotv=(-12+15+2)*sq/nn,COMP=nv.map(v=>v*dotv*.08),NV=nv.map(v=>v*2.5);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');
+ c.clearRect(0,0,520,520);c.lineWidth=1;c.strokeStyle=line;
+ for(let i=-6;i<=6;i+=2){let a=pr([i,-6,0]),b=pr([i,6,0]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();a=pr([-6,i,0]);b=pr([6,i,0]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+ c.fillStyle=mute;[['x',[7,0,0]],['y',[0,7,0]],['z',[0,0,7]]].forEach(([l,p])=>{arrow(O,p,mute,1,false,l)});
+ seg(d.map(v=>-1.3*v),d.map(v=>2.3*v),ink,st==4?6:4,false);
+ const q=pr(d.map(v=>2.3*v));c.fillStyle=ink;c.font='bold 13px system-ui';c.fillText('axis (line PQ)',q[0]-30,q[1]-12);
+ arrow(AA,ad(AA,FF),ink,st==1?5:2.5,false,'F');
+ if(st>=2)arrow(O,AA,mute,st==2?3.5:2,true,'r');
+ if(st>=3)arrow(O,TAU,wire,st==3?5:3,false,'torque about P');
+ if(st>=4)arrow(O,NV,good,st==4?5:2.5,false,'n');
+ if(st>=5){seg(TAU,COMP,mute,1.5,true);arrow(O,COMP,red,6,false,'part along axis')}
+ dot(O,ink,'P');dot(AA,ink,'A');dot(d,ink,'Q');
+ if(playing&&!drag)yaw+=.004}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>
