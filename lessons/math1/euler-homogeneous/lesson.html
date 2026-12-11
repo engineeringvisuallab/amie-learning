@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Euler's theorem for homogeneous functions: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive lesson on Euler's theorem for homogeneous functions, shown as zooming along a ray from the origin. Verified for u = x/y + y/z + z/x (degree 0). Rotate the scene, hear an English teacher, and watch the BUET-style solution appear line by line. Based on AMIE Mathematics-I 2026 Q3(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; Partial derivatives &middot; AMIE 2026 Q3(b)</div>
+<h1>Euler's theorem: what happens when you zoom everything by the same factor?</h1>
+<div class="card rl"><b>Real life:</b> zooming a photograph or scaling a design. An area grows by t&sup2;, a length by t, a ratio like width/height not at all. A function that scales like a power t<sup>n</sup> is <b>homogeneous of degree n</b>, and <b>Euler's theorem</b> connects its partial derivatives to n.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="3D scene of a point moving along a ray from the origin, with a graph of how value changes with zoom"></canvas><div id="hint">Drag the picture to rotate it. The dot slides along the ray; the small graph shows how a degree 0, 1 or 2 quantity would change with the zoom.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q3(b) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(b)</div>","<u>Euler's theorem:</u> If u is a homogeneous function of x, y, z of degree n, then",eq("x"+pd("u","x")+" + y"+pd("u","y")+" + z"+pd("u","z")+" = n u"),"<u>Given:</u> u = "+f("x","y")+" + "+f("y","z")+" + "+f("z","x")+".","<u>To verify:</u> Euler's theorem for this u."],
+["<u>Solution:</u> Replacing x, y, z by tx, ty, tz,",eq("u(tx, ty, tz) = "+f("tx","ty")+" + "+f("ty","tz")+" + "+f("tz","tx")+" = "+f("x","y")+" + "+f("y","z")+" + "+f("z","x")+" = t<sup>0</sup> u"),TH+" u is homogeneous of degree <b>n = 0</b>."],
+["Differentiating partially,",eq(pd("u","x")+" = "+f("1","y")+" &minus; "+f("z","x&sup2;"),1),eq(pd("u","y")+" = &minus;"+f("x","y&sup2;")+" + "+f("1","z"),2),eq(pd("u","z")+" = &minus;"+f("y","z&sup2;")+" + "+f("1","x"),3)],
+["From (1), (2), (3),",eq("x"+pd("u","x")+" = "+f("x","y")+" &minus; "+f("z","x")),eq("y"+pd("u","y")+" = &minus;"+f("x","y")+" + "+f("y","z")),eq("z"+pd("u","z")+" = &minus;"+f("y","z")+" + "+f("z","x"))],
+["Adding,",eq("x"+pd("u","x")+" + y"+pd("u","y")+" + z"+pd("u","z")+" = ( "+f("x","y")+" &minus; "+f("z","x")+" ) + ( &minus;"+f("x","y")+" + "+f("y","z")+" ) + ( &minus;"+f("y","z")+" + "+f("z","x")+" )"),eq("= 0 = 0&middot;u = n u &nbsp;(since n = 0)"),"<div class='box'>Hence Euler's theorem is verified.</div>"],
+["<u>Why it works:</u> Let g(t) = u(tx, ty, tz). By the chain rule, g&prime;(1) = x"+pd("u","x")+" + y"+pd("u","y")+" + z"+pd("u","z")+". But g(t) = t<sup>n</sup>u gives g&prime;(1) = n u. Equating, the theorem follows."]];
+const N=[
+"Welcome. Think of zooming a photograph. If a quantity is an area, zooming by t multiplies it by t squared. If it is a length, by t. But a ratio, like width over height, does not change at all. A function that scales like a power of t when you scale all its inputs is called homogeneous. Euler found a neat rule linking its partial derivatives. Drag the picture to rotate it. The point moves along a ray from the origin. That is the zoom.",
+"Step one. Euler's theorem says: if u is homogeneous of degree n, meaning u at t x, t y, t z equals t to the power n times u, then x u x, plus y u y, plus z u z, equals n times u. In the small graph, each curve shows how a quantity would change with the zoom t, for n equal to zero, one and two.",
+"Step two. Check our function. Replace x, y, z by t x, t y, t z. Every t cancels inside each ratio, so u does not change at all. That is t to the power zero, so the degree n is zero. In the picture, u stays the same all along the ray: the flat line.",
+"Step three. Differentiate. Partial u by partial x is one over y, minus z over x squared. Partial u by partial y is minus x over y squared, plus one over z. Partial u by partial z is minus y over z squared, plus one over x.",
+"Step four. Multiply each by its own variable and add. x u x is x over y, minus z over x. y u y is minus x over y, plus y over z. z u z is minus y over z, plus z over x. Adding, everything cancels and we get zero. And n times u is zero times u, which is zero. So Euler's theorem is verified.",
+"Step five. Why does the theorem work? Along the ray, the value is g of t, equal to u at t x, t y, t z. Its slope at t equals one, by the chain rule, is x u x plus y u y plus z u z. But g of t is also t to the n times u, whose slope at one is n times u. The same slope, so the two are equal. See the tangent line at t equals one."];
+const T=["Welcome: zooming and scaling","Part 1: Euler's theorem","Part 2: find the degree","Part 3: partial derivatives","Part 4: multiply and add","Part 5: why it works"];
+const S=N,O=[0,0,0],PP=[1,2,3],ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),U=p=>p[0]/p[1]+p[1]/p[2]+p[2]/p[0],U0=U(PP);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line'),card=css('--card');
+ c.clearRect(0,0,520,520);
+ [['x',[4,0,0]],['y',[0,4,0]],['z',[0,0,4]]].forEach(([l,p])=>arrow(O,p,mute,1.2,false,l));
+ const t=1+.9*Math.sin(performance.now()/1100),pt=sc(PP,t);
+ seg(O,sc(PP,2.1),ink,3,false);let q=pr(sc(PP,2.1));c.fillStyle=ink;c.font='bold 13px system-ui';c.fillText('ray from origin (zoom)',q[0]-60,q[1]-10);
+ dot(sc(PP,1),mute,'');dot(pt,good,'');
+ c.font='14px ui-monospace,Menlo,monospace';c.fillStyle=ink;
+ c.fillText('t = '+t.toFixed(2)+'   point = ('+pt.map(v=>v.toFixed(1)).join(', ')+')',14,26);
+ c.fillStyle=good;c.font='bold 15px ui-monospace,Menlo,monospace';c.fillText('u = x/y + y/z + z/x = '+U(pt).toFixed(2)+'  (same for every t)',14,50);
+ // inset graph
+ const gx=300,gy=380,gw=200,gh=120,ym=12;c.fillStyle=card;c.globalAlpha=.92;c.fillRect(gx-34,gy-24,gw+44,gh+50);c.globalAlpha=1;
+ c.strokeStyle=line;c.lineWidth=1;c.strokeRect(gx,gy,gw,gh);
+ const GX=v=>gx+v/2*gw,GY=v=>gy+gh-Math.min(v,ym)/ym*gh;
+ c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip();
+ [[0,good],[1,wire],[2,red]].forEach(([n,col])=>{const em=st>=2?(n==0):true;c.strokeStyle=col;c.lineWidth=em?3.5:1.5;c.setLineDash(em?[]:[4,4]);c.beginPath();for(let i=0;i<=60;i++){const v=i/30,y=U0*Math.pow(v,n);i?c.lineTo(GX(v),GY(y)):c.moveTo(GX(v),GY(y))}c.stroke()});
+ c.setLineDash([]);
+ if(st>=5){c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(GX(.4),GY(U0));c.lineTo(GX(1.6),GY(U0));c.stroke()}
+ c.restore();
+ c.fillStyle=good;c.beginPath();c.arc(GX(t),GY(U0),5,0,7);c.fill();
+ c.fillStyle=mute;c.font='12px system-ui';c.fillText('t (zoom)',gx+gw-44,gy+gh+16);c.fillText('value',gx-32,gy+10);
+ c.fillStyle=good;c.fillText('n=0 (ours)',gx+4,GY(U0)-6);c.fillStyle=wire;c.fillText('n=1',gx+gw-60,gy+24);c.fillStyle=red;c.fillText('n=2',gx+gw/2-34,gy+14);
+ if(st>=5){c.fillStyle=ink;c.font='bold 12px system-ui';c.fillText('slope at t=1: n\u00b7u = 0\u00b7u = 0',gx+30,gy+gh-8)}
+ if(playing&&!drag)yaw+=.004}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>
