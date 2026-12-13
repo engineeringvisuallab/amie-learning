@@ -108,3 +108,5 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 - HANDOFF.md (this file), PROGRESS.md (step order and status), LESSON_TEMPLATE.md
 - lessons/math1/optimization-wire/lesson.html (finished example lesson, 2D animation)
 - reference/exam_answer_example_wire.md (example of the full-marks answer format)
+
+- Owner's later rule: when delivering an update, give a zip with ONLY the changed or new files (same folder paths).

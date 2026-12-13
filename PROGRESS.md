@@ -36,3 +36,4 @@ Next (in order):
 Open question for owner: English only, or English + Bangla explanations?
 
 - Step S1 (v2.4): Strength of Materials started (id som). Lessons from the AMIE Oct 2024 paper: Q1 beam-overhang-sfd-bmd, Q2 principal-stress (built by tools/build_som_lessons.py). Checked in a stubbed browser only; owner should check on a real screen. Next: Q3 to Q10, one by one.
+- Step S2 (v2.5): SOM Q3 cantilever-elastic-curve, Q4 box-beam-bending, Q5 t-beam-glue-shear. Stubbed-browser check only. Q4 assumes A = top outer face, B = inner face of bottom board; owner to confirm. Next: Q6, Q7, Q8.

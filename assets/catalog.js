@@ -1254,7 +1254,9 @@ window.AMIE = {
   },
   "topics": [
    "Beam diagrams",
-   "Stress transformation"
+   "Stress transformation",
+   "Deflection",
+   "Stresses in beams"
   ],
   "lessons": [
    {
@@ -1277,6 +1279,42 @@ window.AMIE = {
      [
       "2024",
       "Q2",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "cantilever-elastic-curve",
+    "title": "Cantilever: elastic curve, slope and deflection",
+    "topic": "Deflection",
+    "qs": [
+     [
+      "2024",
+      "Q3",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "box-beam-bending",
+    "title": "Box beam: bending stress at A and B",
+    "topic": "Stresses in beams",
+    "qs": [
+     [
+      "2024",
+      "Q4",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "t-beam-glue-shear",
+    "title": "T beam: shear stress in the glue",
+    "topic": "Stresses in beams",
+    "qs": [
+     [
+      "2024",
+      "Q5",
       12.5
      ]
     ]
