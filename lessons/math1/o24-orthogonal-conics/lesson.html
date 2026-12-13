@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Condition for ax&sup2; + by&sup2; = 1 and a<sub>1</sub>x&sup2; + b<sub>1</sub>y&sup2; = 1 to cut orthogonally</title>
+<meta name="claude:search" content="Condition for ax&sup2; + by&sup2; = 1 and a<sub>1</sub>x&sup2; + b<sub>1</sub>y&sup2; = 1 to cut orthogonally. AMIE Mathematics-I October 2024.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
+<div class="tag">Mathematics-I &middot; Tangent & normal &middot; AMIE Oct 2024 Q4(a)</div>
+<h1>Condition for ax&sup2; + by&sup2; = 1 and a<sub>1</sub>x&sup2; + b<sub>1</sub>y&sup2; = 1 to cut orthogonally</h1>
+<div class="card rl"><b>Real life:</b> two roads crossing at a perfect crossroads: &ldquo;cut orthogonally&rdquo; means that where the curves cross, their tangent lines are at 90&deg;.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="An ellipse and a hyperbola crossing at right angles"></canvas><div id="hint">An ellipse and a hyperbola with the same foci F. At the crossing point P the two dashed tangents meet at a right angle.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q4(a) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 4(a)</div>", "<u>Given:</u> the curves", "<div class=\"eq\">ax&sup2; + by&sup2; = 1<span class=\"no\">(1)</span></div>", "<div class=\"eq\">a<sub>1</sub>x&sup2; + b<sub>1</sub>y&sup2; = 1<span class=\"no\">(2)</span></div>", "<u>To find:</u> the condition that they cut orthogonally."], ["<u>Solution:</u> Let the curves meet at P(x<sub>1</sub>, y<sub>1</sub>). Then P satisfies (1) and (2). Subtracting,", "<div class=\"eq\">(a &minus; a<sub>1</sub>)x<sub>1</sub>&sup2; + (b &minus; b<sub>1</sub>)y<sub>1</sub>&sup2; = 0<span class=\"no\">(3)</span></div>"], ["Differentiating (1) w.r.t. x: &nbsp; 2ax + 2by <span class=\"fr\"><span>dy</span><span>dx</span></span> = 0.", "<div class=\"eq\">m<sub>1</sub> = <span class=\"fr\"><span>dy</span><span>dx</span></span> at P = &minus;<span class=\"fr\"><span>a x<sub>1</sub></span><span>b y<sub>1</sub></span></span><span class=\"no\">(4)</span></div>", "Similarly, from (2),", "<div class=\"eq\">m<sub>2</sub> = &minus;<span class=\"fr\"><span>a<sub>1</sub> x<sub>1</sub></span><span>b<sub>1</sub> y<sub>1</sub></span></span><span class=\"no\">(5)</span></div>"], ["For orthogonal intersection, m<sub>1</sub> m<sub>2</sub> = &minus;1. From (4) and (5),", "<div class=\"eq\"><span class=\"fr\"><span>a a<sub>1</sub> x<sub>1</sub>&sup2;</span><span>b b<sub>1</sub> y<sub>1</sub>&sup2;</span></span> = &minus;1</div>", "<div class=\"eq\">a a<sub>1</sub> x<sub>1</sub>&sup2; + b b<sub>1</sub> y<sub>1</sub>&sup2; = 0<span class=\"no\">(6)</span></div>"], ["From (3) and (6),", "<div class=\"eq\"><span class=\"fr\"><span>x<sub>1</sub>&sup2;</span><span>y<sub>1</sub>&sup2;</span></span> = &minus;<span class=\"fr\"><span>b &minus; b<sub>1</sub></span><span>a &minus; a<sub>1</sub></span></span> = &minus;<span class=\"fr\"><span>b b<sub>1</sub></span><span>a a<sub>1</sub></span></span></div>", "<div class=\"eq\">a a<sub>1</sub>(b &minus; b<sub>1</sub>) = b b<sub>1</sub>(a &minus; a<sub>1</sub>)</div>", "Dividing by a a<sub>1</sub> b b<sub>1</sub>,", "<div class=\"eq\"><span class=\"fr\"><span>b &minus; b<sub>1</sub></span><span>b b<sub>1</sub></span></span> = <span class=\"fr\"><span>a &minus; a<sub>1</sub></span><span>a a<sub>1</sub></span></span> &nbsp;&rArr; &nbsp; <span class=\"fr\"><span>1</span><span>b<sub>1</sub></span></span> &minus; <span class=\"fr\"><span>1</span><span>b</span></span> = <span class=\"fr\"><span>1</span><span>a<sub>1</sub></span></span> &minus; <span class=\"fr\"><span>1</span><span>a</span></span></div>"], ["<div class=\"box\"><b><span class=\"fr\"><span>1</span><span>a</span></span> &minus; <span class=\"fr\"><span>1</span><span>b</span></span> = <span class=\"fr\"><span>1</span><span>a<sub>1</sub></span></span> &minus; <span class=\"fr\"><span>1</span><span>b<sub>1</sub></span></span></b></div>", "Check with the figure: ellipse 25 &minus; 9 = 16; hyperbola 10 + 6 = 16. (Both have foci (&plusmn;4, 0).)"]];
+const N=["Welcome. Two curves cut orthogonally when, at every point where they cross, their tangent lines are at right angles, like two roads at a perfect crossroads. Here are our two curves, a x squared plus b y squared equals one, and a one x squared plus b one y squared equals one. We must find the condition on the four constants. Look at the picture: an ellipse and a hyperbola, crossing at four points.", "Step one. Let the curves meet at the point P, x one, y one. Then P satisfies both equations. Subtracting the second from the first removes the one, and we get a minus a one, times x one squared, plus b minus b one, times y one squared, equals zero. Keep this as equation three.", "Step two. Slopes. Differentiate the first curve: two a x plus two b y times d y by d x equals zero, so the slope at P is minus a x one over b y one. In the same way, the second curve has slope minus a one x one over b one y one.", "Step three. At right angles means the product of the two slopes is minus one. Multiply them and clear the fractions: a a one x one squared, plus b b one y one squared, equals zero. This is equation six.", "Step four. Equations three and six both give the ratio x one squared over y one squared. Equate the two ratios and cross-multiply. Divide everything by a a one b b one, and the condition appears.", "Step five. So the condition is one over a minus one over b equals one over a one minus one over b one. In our picture the ellipse gives twenty five minus nine, sixteen. The hyperbola gives ten plus six, also sixteen. They share the same foci, and the tangents meet at ninety degrees."];
+const T=["The question", "Subtract the equations", "The two slopes", "Right angle: product of slopes", "Eliminate x1 and y1", "Answer"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+win(-8.5,8.5,-6.47,6.47);frame();clipOn();function pl(fx,fy,a,b,col,w){c.strokeStyle=col;c.lineWidth=w;c.setLineDash([]);c.beginPath();for(let i=0;i<=300;i++){const s=a+(b-a)*i/300;i?c.lineTo(GX(fx(s)),GY(fy(s))):c.moveTo(GX(fx(s)),GY(fy(s)))}c.stroke()}
+pl(s=>5*Math.cos(s),s=>3*Math.sin(s),0,2*Math.PI,wire,3.5);pl(s=>Math.sqrt(10)*Math.cosh(s),s=>Math.sqrt(6)*Math.sinh(s),-2.2,2.2,red,3.5);pl(s=>-Math.sqrt(10)*Math.cosh(s),s=>Math.sqrt(6)*Math.sinh(s),-2.2,2.2,red,3.5);
+const X1=Math.sqrt(15.625),Y1=Math.sqrt(3.375),m1=-9*X1/(25*Y1),m2=0.6*X1/Y1;ln2(X1-2.2,Y1-2.2*m1,X1+2.2,Y1+2.2*m1,wire,2,true);ln2(X1-1.2,Y1-1.2*m2,X1+1.6,Y1+1.6*m2,red,2,true);pt(X1,Y1,ink,false,"P");pt(4,0,good,false,"F");pt(-4,0,good,false);c.restore();
+tx("ellipse x\u00b2/25 + y\u00b2/9 = 1   (a = 1/25, b = 1/9)",14,28,wire,12);tx("hyperbola x\u00b2/10 \u2212 y\u00b2/6 = 1   (a1 = 1/10, b1 = \u22121/6)",14,48,red,12);tx("tangents at P: m1 \u00d7 m2 = "+(m1*m2).toFixed(3),14,68,ink,12);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){const X1=Math.sqrt(15.625),Y1=Math.sqrt(3.375);
+return [
+[[0,g2(-3,2.4),"curve (1): an ellipse"],[.45,g2(-4.5,Math.sqrt(6*(20.25/10-1))),"curve (2): a hyperbola"],[.85,g2(X1,Y1),"they cross at P"]],
+[[0,g2(X1,Y1),"P lies on both curves"],[.6,[300,108],"subtract (1) \u2212 (2): equation (3)"]],
+[[0,g2(X1-1.8,Y1+1.8*.7746),"slope of curve (1) at P"],[.55,g2(X1+1.2,Y1+1.2*1.291),"slope of curve (2) at P"]],
+[[0,g2(X1,Y1),"tangents at 90\u00b0: m1 \u00d7 m2 = \u22121"],[.6,[300,108],"a a1 x\u00b2 + b b1 y\u00b2 = 0"]],
+[[0,[300,108],"eliminate x\u00b2 and y\u00b2"],[.6,g2(X1,Y1),"the crossing is a right angle"]],
+[[0,g2(4,0),"both curves share the foci (\u00b14, 0)"],[.6,[300,108],"1/a \u2212 1/b = 1/a1 \u2212 1/b1"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

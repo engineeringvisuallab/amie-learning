@@ -364,7 +364,7 @@ tx("G = (a + b + c + d)/4",14,26,st>=2?red:mute,14);
 ''')
 
 # ---------------------------------------------------------------- Q5(b)
-lesson(folder='orthonormal-vectors', tag='AMIE 2026 Q5(b)', marks=7, topic='Vectors',
+lesson(folder='orthonormal-vectors', tag='AMIE 2026 Q5(b) &amp; Oct 2024 Q5(b)', marks=7, topic='Vectors',
  title='Orthogonal unit vectors (a tilted set of axes): voice lesson with BUET-pattern solution',
  meta='Interactive 3D lesson: verify that u=(2i-2j+k)/3, v=(i+2j+2k)/3, w=(2i+j-2k)/3 are mutually orthogonal unit vectors, like the tilted axes of a drone. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Mathematics-I 2026 Q5(b).',
  h1='Are these a tilted set of axes? Orthogonal unit vectors',

@@ -44,3 +44,5 @@ Open question for owner: English only, or English + Bangla explanations?
 - v3.0: voice slowed for all lessons (default 0.7, 'Very slow' 0.55 added). Not yet heard on a real device.
 - v3.1: khata figures added to SOM Q2-Q10. Owner said the book (PDF) questions are not wanted now; finish the image (AMIE paper) questions first.
 - v3.2: voice speed restored to the earlier default 0.85; khata drawing back to 2.4s.
+
+- Step M-O24b (v3.3): Oct 2024 Q3(b) o24-euler-atan, Q3(c) o24-max-min-cubic, Q4(a) o24-orthogonal-conics, Q4(b) o24-cardioid-curvature, Q4(c) o24-asymptotes-cubic built with q2() in tools/build_oct2024_lessons.py; Q5(b) tagged on the existing orthonormal-vectors lesson (same question as 2026 Q5(b)). Teacher's pointers added to all 11 o24 lessons (new file tools/o24_pointers.py). Answers checked numerically (sympy). Checked in headless Chromium; real voice NOT RUN. Next: Oct 2024 Q5(a), Q5(c), Q6, Q7, then Apr 2024.

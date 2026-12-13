@@ -992,6 +992,138 @@ window.AMIE = {
     ]
    },
    {
+    "folder": "o24-continuity-joint",
+    "title": "Continuity and differentiability at x = 1",
+    "topic": "Continuity & differentiability",
+    "qs": [
+     [
+      "oct2024",
+      "Q1(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-leibnitz-xcoslog",
+    "title": "Leibnitz theorem: x cos(ln x)",
+    "topic": "Successive differentiation",
+    "qs": [
+     [
+      "oct2024",
+      "Q1(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-log-derivative",
+    "title": "dy/dx when x^y = e^(x-y)",
+    "topic": "Differentiation",
+    "qs": [
+     [
+      "oct2024",
+      "Q1(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-rolle-exp",
+    "title": "Rolle's theorem: x(x+3)e^(-x/2)",
+    "topic": "Mean value theorems",
+    "qs": [
+     [
+      "oct2024",
+      "Q2(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-series-sin",
+    "title": "Expand sin(pi/4 + x)",
+    "topic": "Series",
+    "qs": [
+     [
+      "oct2024",
+      "Q2(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-limit-xlnsin",
+    "title": "Limit of x ln(sin x)",
+    "topic": "Limits",
+    "qs": [
+     [
+      "oct2024",
+      "Q2(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-euler-atan",
+    "title": "Euler's theorem: tan⁻¹[(x³ + y³)/(x + y)]",
+    "topic": "Partial derivatives",
+    "qs": [
+     [
+      "oct2024",
+      "Q3(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-max-min-cubic",
+    "title": "Max, min, concavity and inflection of x³ − 3x² + x − 2",
+    "topic": "Maxima & minima",
+    "qs": [
+     [
+      "oct2024",
+      "Q3(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-orthogonal-conics",
+    "title": "Orthogonal curves: ax² + by² = 1 and a₁x² + b₁y² = 1",
+    "topic": "Tangent & normal",
+    "qs": [
+     [
+      "oct2024",
+      "Q4(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-cardioid-curvature",
+    "title": "Radius of curvature of the cardioid r = a(1 − cos θ)",
+    "topic": "Curvature & pedal equations",
+    "qs": [
+     [
+      "oct2024",
+      "Q4(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-asymptotes-cubic",
+    "title": "Asymptotes of a cubic with a repeated slope",
+    "topic": "Asymptotes",
+    "qs": [
+     [
+      "oct2024",
+      "Q4(c)",
+      6
+     ]
+    ]
+   },
+   {
     "folder": "optimization-wire",
     "title": "A wire cut into a circle and a square",
     "topic": "Maxima & minima",
@@ -1058,6 +1190,11 @@ window.AMIE = {
     "qs": [
      [
       "2026",
+      "Q5(b)",
+      7
+     ],
+     [
+      "oct2024",
       "Q5(b)",
       7
      ]
