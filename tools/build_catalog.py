@@ -106,11 +106,12 @@ for l in LESSONS:
 # ---- Basic Fluid Mechanics (subject id bfm; lessons live in lessons/bfm/)
 BFM_PAPERS = [('2026', '2026', '2026 paper', 'Section A (Old & New) \u00b7 October 2025 exam \u00b7 dated 29/06/2026')]
 BFM_PARTS = {1: 'abc', 2: 'ab', 3: 'ab', 4: 'ab', 5: 'ab', 6: 'abc', 7: 'ab'}   # which sub-parts each question has (answer any 5 of 7)
-BFM_TOPICS = ['Fluid properties & flow types', 'Pressure & manometers', 'Hydrostatic force on surfaces', 'Relative equilibrium', 'Jets & impulse', 'Flow measurement',
+BFM_TOPICS = ['Fluid properties & flow types', 'Pressure & manometers', 'Hydrostatic force on surfaces', 'Relative equilibrium', 'Orifice flow', 'Jets & impulse', 'Flow measurement',
               'Pipe flow & losses', 'Dimensional analysis', 'Open channel flow', 'Compressible flow']
 BFM_LESSONS = [
  ('manometer-oil-mercury', 'U-tube manometer: oil above, mercury below', 'Pressure & manometers', [('2026', 'Q2(b)', 8)]),
  ('triangular-notch', 'Triangular notch: add up thin strips of flow', 'Flow measurement', [('2026', 'Q6(b)', 7)]),
+ ('orifice-coefficient', 'Orifice under 12 m head: the coefficient of discharge', 'Orifice flow', [('2026', 'Q5(a)', 8)]),
 ]
 data['bfm'] = dict(papers=[dict(id=a, short=b, label=c, info=d) for a, b, c, d in BFM_PAPERS], parts={str(k): v for k, v in BFM_PARTS.items()}, topics=BFM_TOPICS,
                    lessons=[dict(folder=f, title=t, topic=tp, qs=[list(q) for q in qs]) for f, t, tp, qs in BFM_LESSONS])

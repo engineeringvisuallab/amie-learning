@@ -1183,6 +1183,7 @@ window.AMIE = {
    "Pressure & manometers",
    "Hydrostatic force on surfaces",
    "Relative equilibrium",
+   "Orifice flow",
    "Jets & impulse",
    "Flow measurement",
    "Pipe flow & losses",
@@ -1212,6 +1213,18 @@ window.AMIE = {
       "2026",
       "Q6(b)",
       7
+     ]
+    ]
+   },
+   {
+    "folder": "orifice-coefficient",
+    "title": "Orifice under 12 m head: the coefficient of discharge",
+    "topic": "Orifice flow",
+    "qs": [
+     [
+      "2026",
+      "Q5(a)",
+      8
      ]
     ]
    }

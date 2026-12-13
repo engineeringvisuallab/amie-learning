@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Coefficient of discharge of an orifice: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 2D lesson: water leaves a tank through a 10 cm circular orifice under 12 m head, 13.5 m3 in 3 minutes. Derive Q = Cd a sqrt(2gH) from Bernoulli, then find Cd = 0.622. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Basic Fluid Mechanics 2026 Q5(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Orifice flow &middot; AMIE 2026 Q5(a)</div>
+<h1>A hole in a tank: why the real flow is only 62% of the ideal flow</h1>
+<div class="card rl"><b>Real life:</b> a hole in the side of a water tank, a sluice in a dam, or a drain valve. Engineers must know how much water will really come out. The ideal formula gives too much, because the jet <b>narrows</b> just outside the hole and friction slows it. The <b>coefficient of discharge</b> C<sub>d</sub> is the fraction that really flows.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Cross-section of a water tank with a circular orifice, a narrowing jet and a bar comparison of ideal and actual flow"></canvas><div id="hint">Dots are water. They move slowly in the tank, speed up near the hole, and the jet narrows at the vena contracta. The bars at the bottom compare ideal and real flow.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q5(a) &middot; 8 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const TX0=90,TX1=260,YSF=60,YOR=260,OD=24,XV=298;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(a)</div>","<u>Given:</u> head over the orifice, H = 12 m; diameter, d = 10 cm = 0.10 m; volume 13.5 m&sup3; in t = 3 min = 180 s.","<u>To find:</u> the coefficient of discharge C<sub>d</sub>, and to derive the equation used."],
+["<u>Derivation:</u> Apply Bernoulli's equation between point 1 on the free surface of the tank and point 2 at the vena contracta of the jet (datum through the orifice centre):",eq(f("p<sub>1</sub>","&gamma;")+" + "+f("v<sub>1</sub>&sup2;","2g")+" + H = "+f("p<sub>2</sub>","&gamma;")+" + "+f("v<sub>2</sub>&sup2;","2g")+" + 0",1),"Here p<sub>1</sub> = p<sub>2</sub> = atmospheric and v<sub>1</sub> &asymp; 0 (large tank). So",eq("H = "+f("v<sub>th</sub>&sup2;","2g")+" &nbsp;"+IM+"&nbsp; v<sub>th</sub> = &radic;(2gH)",2)],
+["Theoretical discharge through the orifice of area a,",eq("Q<sub>th</sub> = a v<sub>th</sub> = a&radic;(2gH)",3),"The jet contracts to area a<sub>c</sub> = C<sub>c</sub> a at the vena contracta, and friction gives the velocity v = C<sub>v</sub> v<sub>th</sub>. So the actual discharge is",eq("Q = a<sub>c</sub> v = C<sub>c</sub>C<sub>v</sub> a&radic;(2gH) = C<sub>d</sub> a&radic;(2gH)",4),eq(TH+" C<sub>d</sub> = "+f("Q","a&radic;(2gH)")+" &nbsp; (= C<sub>c</sub>C<sub>v</sub>)",5)],
+["<u>Numbers:</u>",eq("Q = "+f("13.5","180")+" = 0.075 m&sup3;/s",6),eq("a = "+f("&pi;","4")+" d&sup2; = "+f("&pi;","4")+"(0.10)&sup2; = 7.854 &times; 10<sup>&minus;3</sup> m&sup2;",7),eq("v<sub>th</sub> = &radic;(2 &times; 9.81 &times; 12) = 15.34 m/s",8)],
+["Theoretical discharge, Q<sub>th</sub> = a v<sub>th</sub> = 7.854 &times; 10<sup>&minus;3</sup> &times; 15.34 = 0.1205 m&sup3;/s. From (5),",eq("C<sub>d</sub> = "+f("0.075","0.1205")+" = 0.622",9),"<div class='box'><b>Ans.</b> &nbsp; C<sub>d</sub> &asymp; 0.622</div>"],
+["<u>Check:</u> Q = C<sub>d</sub> Q<sub>th</sub> = 0.622 &times; 0.1205 = 0.0750 m&sup3;/s &nbsp;&#10003;",TH+" the orifice passes only about 62% of the ideal flow, a usual value for a sharp-edged orifice."]];
+const N=[
+"Welcome. Think of a big water tank with a round hole near its bottom, like a sluice or a drain. Water shoots out as a jet. The question gives the head of water above the hole, twelve metres, the diameter of the hole, ten centimetres, and says thirteen point five cubic metres come out in three minutes. We must find the coefficient of discharge, and we must also derive the equation we use. Watch the water: it moves slowly in the tank, speeds up near the hole, and the jet becomes narrower just outside.",
+"Step one. First we derive the speed of the jet. Take point one on the free surface of the tank, and point two in the jet at its narrowest part. Write Bernoulli's equation. Both points touch the atmosphere, so the pressures are equal and cancel. The tank is large, so the surface sinks very slowly, and v one is almost zero. The height difference is H. What remains is H equals v squared over two g. So the ideal speed is the square root of two g H. This is Torricelli's law: the water leaves as fast as a stone that falls through the height H.",
+"Step two. The ideal discharge is speed times the area of the hole: a times root two g H. But the real flow is smaller, for two reasons. First, the streamlines cannot turn sharply, so the jet contracts to a smaller area, a c, at a place called the vena contracta. That ratio is the coefficient of contraction, C c. Second, friction makes the real speed a little less than the ideal speed, by the coefficient of velocity, C v. Multiply them: the actual discharge is C c times C v times a root two g H. We call C c times C v the coefficient of discharge, C d. So C d equals the actual discharge divided by a root two g H. This is the equation we need.",
+"Step three. Now the numbers. Thirteen point five cubic metres in one hundred eighty seconds, which is three minutes, gives Q equals zero point zero seven five cubic metres per second. The area of the hole is pi by four times zero point one squared, which is seven point eight five four times ten to the minus three square metres. The ideal speed is the square root of two times nine point eight one times twelve, which is fifteen point three four metres per second.",
+"Step four. The ideal discharge is the area times the ideal speed: seven point eight five four times ten to the minus three, times fifteen point three four, which is zero point one two zero five cubic metres per second. The bars show it. The long bar is the ideal flow, and the shorter bar is the real flow. Their ratio is the coefficient of discharge: zero point zero seven five divided by zero point one two zero five equals zero point six two two.",
+"Step five. Check. Multiply the coefficient by the ideal discharge: zero point six two two times zero point one two zero five gives zero point zero seven five, our measured flow. So the answer is C d equals about zero point six two two. In words: this orifice passes only about sixty-two percent of the ideal flow, which is a usual value for a sharp-edged orifice."];
+const T=["Welcome: a hole in a tank","Part 1: the ideal speed (Bernoulli)","Part 2: contraction and Cd","Part 3: the numbers","Part 4: ideal flow and Cd","Part 5: check and conclude"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const hd=OD/2,hc=hd*.787,S=[196,222,248,274,290],bez=(P0,C,P2,e)=>[(1-e)*(1-e)*P0[0]+2*(1-e)*e*C[0]+e*e*P2[0],(1-e)*(1-e)*P0[1]+2*(1-e)*e*C[1]+e*e*P2[1]];
+c.fillStyle=wc;c.fillRect(TX0,YSF,TX1-TX0,300-YSF);
+c.beginPath();c.moveTo(TX1,YOR-hd);c.quadraticCurveTo(XV-14,YOR-hd,XV,YOR-hc);c.lineTo(500,YOR-hc);c.lineTo(500,YOR+hc);c.lineTo(XV,YOR+hc);c.quadraticCurveTo(XV-14,YOR+hd,TX1,YOR+hd);c.closePath();c.fill();
+Ln(TX0,YSF,TX1,YSF,wl,2.5);
+c.globalAlpha=.3;S.forEach(ys=>{c.beginPath();for(let i=0;i<=30;i++){const e=i/30,p=bez([TX0+24,ys],[TX1-30,ys],[TX1,YOR+(ys-YOR)*.08],e);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.strokeStyle=wl;c.lineWidth=1;c.stroke()});c.globalAlpha=1;
+S.forEach((ys,j)=>{for(let i=0;i<3;i++){const u=(t*.12+i/3+j*.13)%1,y2=YOR+(ys-YOR)*.08,y3=YOR+(ys-YOR)*.07;let p;
+ if(u<.7){const v=u/.7;p=bez([TX0+24,ys],[TX1-30,ys],[TX1,y2],v*v)}else{const v=(u-.7)/.3;p=[TX1+v*(500-TX1),y2+(y3-y2)*v]}
+ c.fillStyle=wl;c.beginPath();c.arc(p[0],p[1],2.4,0,7);c.fill()}});
+c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(TX1,40);c.lineTo(TX1,YOR-hd);c.moveTo(TX1,YOR+hd);c.lineTo(TX1,300);c.lineTo(TX0,300);c.lineTo(TX0,40);c.stroke();
+Dm(70,YSF,YOR,ink);Tx('H = 12 m',6,(YSF+YOR)/2+4,ink,12,true);Ln(70,YSF,TX0,YSF,mute,1,true);Ln(70,YOR,TX1,YOR,mute,1,true);
+Tx('orifice, d = 10 cm',TX1+8,YOR+40,mute,12,true);Tx('jet',450,YOR-18,mute,12,true);
+if(st>=1){Dt(175,YSF,red);Tx('1  free surface, v \u2248 0',100,52,red,11,true);Dt(XV,YOR,red);Tx('2  jet, p = atm',XV+8,YOR-14,red,12,true);
+ Ln(400,YOR+30,478,YOR+30,red,3);Ln(478,YOR+30,470,YOR+26,red,3);Ln(478,YOR+30,470,YOR+34,red,3);Tx('v = \u221a(2gH)',396,YOR+48,red,12,true)}
+if(st>=2){Ln(XV,YOR-30,XV,YOR+30,red,1.5,true);Tx('vena contracta',XV-30,YOR+66,red,12,true);Tx('a',TX1+4,YOR-hd-6,ink,12,true);Tx('a_c = Cc a',XV+4,YOR-hc-18,red,12,true)}
+Tx(['','Bernoulli: surface (1) to jet (2)','the jet narrows: real flow < ideal flow','put in the numbers','Cd = actual flow / ideal flow','check: Cd \u00d7 ideal = actual'][st],24,326,ink,13,true);
+const LG=[[1,'H = v\u00b2/2g  \u21d2  v = \u221a(2gH)',ink],[2,'Q_th = a \u221a(2gH)',wire],[2,'Q = Cc Cv a \u221a(2gH) = Cd a \u221a(2gH)',good],[2,'Cd = Q / (a \u221a(2gH))',red],[3,'Q = 13.5/180 = 0.075 m\u00b3/s',ink],[3,'a = \u03c0/4 \u00d7 0.1\u00b2 = 7.854\u00d710\u207b\u00b3 m\u00b2',ink],[3,'v = \u221a(2\u00d79.81\u00d712) = 15.34 m/s',ink],[4,'Cd = 0.075 / 0.1205 = 0.622',red]];
+let k=0;LG.forEach(e=>{if(st>=e[0]){Tx(e[1],300,86+k*19,e[2],12,true);k++}});
+if(st>=4){const W2=440,bw=W2*.6223;Tx('ideal flow  Q_th = a \u221a(2gH) = 0.1205 m\u00b3/s',40,350,wire,12,true);c.globalAlpha=.5;c.fillStyle=wire;c.fillRect(40,358,W2,22);c.globalAlpha=1;c.strokeStyle=wire;c.lineWidth=2;c.strokeRect(40,358,W2,22);
+ Tx('actual flow  Q = 0.0750 m\u00b3/s',40,404,good,12,true);c.globalAlpha=.55;c.fillStyle=good;c.fillRect(40,412,bw,22);c.globalAlpha=1;c.strokeStyle=good;c.lineWidth=2;c.strokeRect(40,412,bw,22);
+ Ln(40+bw,358,40+bw,434,red,1.5,true);Tx('Cd = 0.622',40+bw+8,428,red,14,true);Tx('100%',486,374,mute,11);
+ if(st>=5)Tx('check: 0.622 \u00d7 0.1205 = 0.0750 \u2713',40,462,good,13,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[175,YSF],"free surface: head H = 12 m"],[.3,[TX1,YOR],"the orifice: d = 10 cm"],[.6,[XV+80,YOR],"the jet leaves here"],[.85,[170,YOR],"water speeds up near the hole"]],
+[[0,[175,YSF],"point 1: free surface, v is almost 0"],[.4,[XV,YOR],"point 2: the jet, pressure = atmosphere"],[.75,[440,YOR+30],"ideal speed = \u221a(2gH)"]],
+[[0,[TX1,YOR-12],"orifice area a"],[.3,[XV,YOR-9],"vena contracta: area a_c < a"],[.6,[300,143],"Cd = actual / ideal"]],
+[[0,[300,162],"Q = 0.075 m\u00b3/s"],[.35,[300,181],"a = 7.854\u00d710\u207b\u00b3 m\u00b2"],[.7,[300,200],"v = 15.34 m/s"]],
+[[0,[300,219],"Cd = 0.075 / 0.1205"],[.4,[480,369],"ideal flow: 0.1205"],[.8,[314,423],"actual flow: 0.075"]],
+[[0,[314,423],"actual = Cd \u00d7 ideal"],[.5,[40,462],"check: 0.0750 = 0.075"],[.85,[TX1,YOR],"62% of the ideal flow passes"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

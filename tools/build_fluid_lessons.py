@@ -141,6 +141,59 @@ if(st===1){c.fillStyle=cd;c.globalAlpha=.96;c.fillRect(30,50,460,250);c.globalAl
  nm.forEach((s,i)=>Tx(s,60,112+i*30,i===ac?wire:ink,i===ac?16:15,i===ac))}
 ''')
 
+# ---------------------------------------------------------------- Q5(a)  (2026 paper, Section A, 8 marks)
+lesson(folder='orifice-coefficient', tag='AMIE 2026 Q5(a)', marks=8, topic='Orifice flow',
+ title='Coefficient of discharge of an orifice: voice lesson with BUET-pattern solution',
+ meta='Interactive 2D lesson: water leaves a tank through a 10 cm circular orifice under 12 m head, 13.5 m3 in 3 minutes. Derive Q = Cd a sqrt(2gH) from Bernoulli, then find Cd = 0.622. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Basic Fluid Mechanics 2026 Q5(a).',
+ h1='A hole in a tank: why the real flow is only 62% of the ideal flow',
+ real='a hole in the side of a water tank, a sluice in a dam, or a drain valve. Engineers must know how much water will really come out. The ideal formula gives too much, because the jet <b>narrows</b> just outside the hole and friction slows it. The <b>coefficient of discharge</b> C<sub>d</sub> is the fraction that really flows.',
+ hint="Dots are water. They move slowly in the tank, speed up near the hole, and the jet narrows at the vena contracta. The bars at the bottom compare ideal and real flow.",
+ aria='Cross-section of a water tank with a circular orifice, a narrowing jet and a bar comparison of ideal and actual flow',
+ card='Orifice under 12 m head: the coefficient of discharge',
+ data=r'''const TX0=90,TX1=260,YSF=60,YOR=260,OD=24,XV=298;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(a)</div>","<u>Given:</u> head over the orifice, H = 12 m; diameter, d = 10 cm = 0.10 m; volume 13.5 m&sup3; in t = 3 min = 180 s.","<u>To find:</u> the coefficient of discharge C<sub>d</sub>, and to derive the equation used."],
+["<u>Derivation:</u> Apply Bernoulli's equation between point 1 on the free surface of the tank and point 2 at the vena contracta of the jet (datum through the orifice centre):",eq(f("p<sub>1</sub>","&gamma;")+" + "+f("v<sub>1</sub>&sup2;","2g")+" + H = "+f("p<sub>2</sub>","&gamma;")+" + "+f("v<sub>2</sub>&sup2;","2g")+" + 0",1),"Here p<sub>1</sub> = p<sub>2</sub> = atmospheric and v<sub>1</sub> &asymp; 0 (large tank). So",eq("H = "+f("v<sub>th</sub>&sup2;","2g")+" &nbsp;"+IM+"&nbsp; v<sub>th</sub> = &radic;(2gH)",2)],
+["Theoretical discharge through the orifice of area a,",eq("Q<sub>th</sub> = a v<sub>th</sub> = a&radic;(2gH)",3),"The jet contracts to area a<sub>c</sub> = C<sub>c</sub> a at the vena contracta, and friction gives the velocity v = C<sub>v</sub> v<sub>th</sub>. So the actual discharge is",eq("Q = a<sub>c</sub> v = C<sub>c</sub>C<sub>v</sub> a&radic;(2gH) = C<sub>d</sub> a&radic;(2gH)",4),eq(TH+" C<sub>d</sub> = "+f("Q","a&radic;(2gH)")+" &nbsp; (= C<sub>c</sub>C<sub>v</sub>)",5)],
+["<u>Numbers:</u>",eq("Q = "+f("13.5","180")+" = 0.075 m&sup3;/s",6),eq("a = "+f("&pi;","4")+" d&sup2; = "+f("&pi;","4")+"(0.10)&sup2; = 7.854 &times; 10<sup>&minus;3</sup> m&sup2;",7),eq("v<sub>th</sub> = &radic;(2 &times; 9.81 &times; 12) = 15.34 m/s",8)],
+["Theoretical discharge, Q<sub>th</sub> = a v<sub>th</sub> = 7.854 &times; 10<sup>&minus;3</sup> &times; 15.34 = 0.1205 m&sup3;/s. From (5),",eq("C<sub>d</sub> = "+f("0.075","0.1205")+" = 0.622",9),"<div class='box'><b>Ans.</b> &nbsp; C<sub>d</sub> &asymp; 0.622</div>"],
+["<u>Check:</u> Q = C<sub>d</sub> Q<sub>th</sub> = 0.622 &times; 0.1205 = 0.0750 m&sup3;/s &nbsp;&#10003;",TH+" the orifice passes only about 62% of the ideal flow, a usual value for a sharp-edged orifice."]];
+const N=[
+"Welcome. Think of a big water tank with a round hole near its bottom, like a sluice or a drain. Water shoots out as a jet. The question gives the head of water above the hole, twelve metres, the diameter of the hole, ten centimetres, and says thirteen point five cubic metres come out in three minutes. We must find the coefficient of discharge, and we must also derive the equation we use. Watch the water: it moves slowly in the tank, speeds up near the hole, and the jet becomes narrower just outside.",
+"Step one. First we derive the speed of the jet. Take point one on the free surface of the tank, and point two in the jet at its narrowest part. Write Bernoulli's equation. Both points touch the atmosphere, so the pressures are equal and cancel. The tank is large, so the surface sinks very slowly, and v one is almost zero. The height difference is H. What remains is H equals v squared over two g. So the ideal speed is the square root of two g H. This is Torricelli's law: the water leaves as fast as a stone that falls through the height H.",
+"Step two. The ideal discharge is speed times the area of the hole: a times root two g H. But the real flow is smaller, for two reasons. First, the streamlines cannot turn sharply, so the jet contracts to a smaller area, a c, at a place called the vena contracta. That ratio is the coefficient of contraction, C c. Second, friction makes the real speed a little less than the ideal speed, by the coefficient of velocity, C v. Multiply them: the actual discharge is C c times C v times a root two g H. We call C c times C v the coefficient of discharge, C d. So C d equals the actual discharge divided by a root two g H. This is the equation we need.",
+"Step three. Now the numbers. Thirteen point five cubic metres in one hundred eighty seconds, which is three minutes, gives Q equals zero point zero seven five cubic metres per second. The area of the hole is pi by four times zero point one squared, which is seven point eight five four times ten to the minus three square metres. The ideal speed is the square root of two times nine point eight one times twelve, which is fifteen point three four metres per second.",
+"Step four. The ideal discharge is the area times the ideal speed: seven point eight five four times ten to the minus three, times fifteen point three four, which is zero point one two zero five cubic metres per second. The bars show it. The long bar is the ideal flow, and the shorter bar is the real flow. Their ratio is the coefficient of discharge: zero point zero seven five divided by zero point one two zero five equals zero point six two two.",
+"Step five. Check. Multiply the coefficient by the ideal discharge: zero point six two two times zero point one two zero five gives zero point zero seven five, our measured flow. So the answer is C d equals about zero point six two two. In words: this orifice passes only about sixty-two percent of the ideal flow, which is a usual value for a sharp-edged orifice."];
+const T=["Welcome: a hole in a tank","Part 1: the ideal speed (Bernoulli)","Part 2: contraction and Cd","Part 3: the numbers","Part 4: ideal flow and Cd","Part 5: check and conclude"];''',
+ draw=r'''const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const hd=OD/2,hc=hd*.787,S=[196,222,248,274,290],bez=(P0,C,P2,e)=>[(1-e)*(1-e)*P0[0]+2*(1-e)*e*C[0]+e*e*P2[0],(1-e)*(1-e)*P0[1]+2*(1-e)*e*C[1]+e*e*P2[1]];
+c.fillStyle=wc;c.fillRect(TX0,YSF,TX1-TX0,300-YSF);
+c.beginPath();c.moveTo(TX1,YOR-hd);c.quadraticCurveTo(XV-14,YOR-hd,XV,YOR-hc);c.lineTo(500,YOR-hc);c.lineTo(500,YOR+hc);c.lineTo(XV,YOR+hc);c.quadraticCurveTo(XV-14,YOR+hd,TX1,YOR+hd);c.closePath();c.fill();
+Ln(TX0,YSF,TX1,YSF,wl,2.5);
+c.globalAlpha=.3;S.forEach(ys=>{c.beginPath();for(let i=0;i<=30;i++){const e=i/30,p=bez([TX0+24,ys],[TX1-30,ys],[TX1,YOR+(ys-YOR)*.08],e);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.strokeStyle=wl;c.lineWidth=1;c.stroke()});c.globalAlpha=1;
+S.forEach((ys,j)=>{for(let i=0;i<3;i++){const u=(t*.12+i/3+j*.13)%1,y2=YOR+(ys-YOR)*.08,y3=YOR+(ys-YOR)*.07;let p;
+ if(u<.7){const v=u/.7;p=bez([TX0+24,ys],[TX1-30,ys],[TX1,y2],v*v)}else{const v=(u-.7)/.3;p=[TX1+v*(500-TX1),y2+(y3-y2)*v]}
+ c.fillStyle=wl;c.beginPath();c.arc(p[0],p[1],2.4,0,7);c.fill()}});
+c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(TX1,40);c.lineTo(TX1,YOR-hd);c.moveTo(TX1,YOR+hd);c.lineTo(TX1,300);c.lineTo(TX0,300);c.lineTo(TX0,40);c.stroke();
+Dm(70,YSF,YOR,ink);Tx('H = 12 m',6,(YSF+YOR)/2+4,ink,12,true);Ln(70,YSF,TX0,YSF,mute,1,true);Ln(70,YOR,TX1,YOR,mute,1,true);
+Tx('orifice, d = 10 cm',TX1+8,YOR+40,mute,12,true);Tx('jet',450,YOR-18,mute,12,true);
+if(st>=1){Dt(175,YSF,red);Tx('1  free surface, v \u2248 0',100,52,red,11,true);Dt(XV,YOR,red);Tx('2  jet, p = atm',XV+8,YOR-14,red,12,true);
+ Ln(400,YOR+30,478,YOR+30,red,3);Ln(478,YOR+30,470,YOR+26,red,3);Ln(478,YOR+30,470,YOR+34,red,3);Tx('v = \u221a(2gH)',396,YOR+48,red,12,true)}
+if(st>=2){Ln(XV,YOR-30,XV,YOR+30,red,1.5,true);Tx('vena contracta',XV-30,YOR+66,red,12,true);Tx('a',TX1+4,YOR-hd-6,ink,12,true);Tx('a_c = Cc a',XV+4,YOR-hc-18,red,12,true)}
+Tx(['','Bernoulli: surface (1) to jet (2)','the jet narrows: real flow < ideal flow','put in the numbers','Cd = actual flow / ideal flow','check: Cd \u00d7 ideal = actual'][st],24,326,ink,13,true);
+const LG=[[1,'H = v\u00b2/2g  \u21d2  v = \u221a(2gH)',ink],[2,'Q_th = a \u221a(2gH)',wire],[2,'Q = Cc Cv a \u221a(2gH) = Cd a \u221a(2gH)',good],[2,'Cd = Q / (a \u221a(2gH))',red],[3,'Q = 13.5/180 = 0.075 m\u00b3/s',ink],[3,'a = \u03c0/4 \u00d7 0.1\u00b2 = 7.854\u00d710\u207b\u00b3 m\u00b2',ink],[3,'v = \u221a(2\u00d79.81\u00d712) = 15.34 m/s',ink],[4,'Cd = 0.075 / 0.1205 = 0.622',red]];
+let k=0;LG.forEach(e=>{if(st>=e[0]){Tx(e[1],300,86+k*19,e[2],12,true);k++}});
+if(st>=4){const W2=440,bw=W2*.6223;Tx('ideal flow  Q_th = a \u221a(2gH) = 0.1205 m\u00b3/s',40,350,wire,12,true);c.globalAlpha=.5;c.fillStyle=wire;c.fillRect(40,358,W2,22);c.globalAlpha=1;c.strokeStyle=wire;c.lineWidth=2;c.strokeRect(40,358,W2,22);
+ Tx('actual flow  Q = 0.0750 m\u00b3/s',40,404,good,12,true);c.globalAlpha=.55;c.fillStyle=good;c.fillRect(40,412,bw,22);c.globalAlpha=1;c.strokeStyle=good;c.lineWidth=2;c.strokeRect(40,412,bw,22);
+ Ln(40+bw,358,40+bw,434,red,1.5,true);Tx('Cd = 0.622',40+bw+8,428,red,14,true);Tx('100%',486,374,mute,11);
+ if(st>=5)Tx('check: 0.622 \u00d7 0.1205 = 0.0750 \u2713',40,462,good,13,true)}
+''')
+
 # ================================================================ assemble
 def build(k):
     s = TPL

@@ -85,6 +85,7 @@ The solution panel must look exactly like a real exam answer script, written the
 - The answer board never grows the page: new lines appear at the bottom and older lines scroll up and out of sight (the student can still scroll the board back up).
 - Teacher's pointer: while the voice speaks, a cursor with a glowing ring and a short label moves over the figure ("this is r", "slope zero here", "it rises here"). Targets are written per lesson in tools/add_ui.py (PTRS: for each step a list of [fraction_of_step, [x, y], "label"]; helpers P2(x,y) for graphs, P3(point) for 3D). A "Teacher's pointer" tick box turns it off.
 - Implementation: assets/lesson-ui.css + assets/lesson-ui.js are added to every lesson by `python3 tools/add_ui.py` (it runs automatically at the end of tools/build_2026_lessons.py). New lessons must get a PTRS entry.
+- Owner's later rules: the pointer is ONE arrow cursor only (no circles or pulsing rings, they tire the eyes); the voice speed defaults to Slow in every lesson.
 
 ## 4e. Second subject: Basic Fluid Mechanics (id bfm)
 - Source: AMIE Basic Fluid Mechanics paper (Section A Old & New, October 2025 exam, dated 29/06/2026): 7 questions, answer any 5. Parts: Q1 abc, Q2 ab, Q3 ab, Q4 ab, Q5 ab, Q6 abc, Q7 ab (16 sub-parts, in catalog BFM_PARTS).

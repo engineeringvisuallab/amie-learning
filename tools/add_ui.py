@@ -236,6 +236,14 @@ return [
 [[0,[420+vl,yh],"speed = \u221a(2gh): deeper is faster"],[.55,[XC,yh],"dQ = speed \u00d7 width \u00d7 dh"]],
 [[0,[ifx(0),ify(0)],"start at the surface, h = 0"],[.5,[ifx(.33),ify(ig(.33))],"each strip adds a little flow"],[.9,[ifx(1),ify(0)],"end at the apex, h = H: area = Q"]],
 [[0,[XC,YAP],"actual Q = Cd \u00d7 theoretical"],[.5,[ifx(.6),440],"area = (4/15) H^(5/2)"],[.85,[330,368],"example: 25.4 litres per second"]]][st]''',
+'orifice-coefficient': r'''
+return [
+[[0,[175,YSF],"free surface: head H = 12 m"],[.3,[TX1,YOR],"the orifice: d = 10 cm"],[.6,[XV+80,YOR],"the jet leaves here"],[.85,[170,YOR],"water speeds up near the hole"]],
+[[0,[175,YSF],"point 1: free surface, v is almost 0"],[.4,[XV,YOR],"point 2: the jet, pressure = atmosphere"],[.75,[440,YOR+30],"ideal speed = \u221a(2gH)"]],
+[[0,[TX1,YOR-12],"orifice area a"],[.3,[XV,YOR-9],"vena contracta: area a_c < a"],[.6,[300,143],"Cd = actual / ideal"]],
+[[0,[300,162],"Q = 0.075 m\u00b3/s"],[.35,[300,181],"a = 7.854\u00d710\u207b\u00b3 m\u00b2"],[.7,[300,200],"v = 15.34 m/s"]],
+[[0,[300,219],"Cd = 0.075 / 0.1205"],[.4,[480,369],"ideal flow: 0.1205"],[.8,[314,423],"actual flow: 0.075"]],
+[[0,[314,423],"actual = Cd \u00d7 ideal"],[.5,[40,462],"check: 0.0750 = 0.075"],[.85,[TX1,YOR],"62% of the ideal flow passes"]]][st]''',
 }
 
 START, END = '<!--ui-start-->', '<!--ui-end-->'
