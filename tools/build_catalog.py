@@ -110,6 +110,7 @@ BFM_TOPICS = ['Fluid properties & flow types', 'Pressure & manometers', 'Hydrost
               'Pipe flow & losses', 'Dimensional analysis', 'Open channel flow', 'Compressible flow']
 BFM_LESSONS = [
  ('manometer-oil-mercury', 'U-tube manometer: oil above, mercury below', 'Pressure & manometers', [('2026', 'Q2(b)', 8)]),
+ ('triangular-notch', 'Triangular notch: add up thin strips of flow', 'Flow measurement', [('2026', 'Q6(b)', 7)]),
 ]
 data['bfm'] = dict(papers=[dict(id=a, short=b, label=c, info=d) for a, b, c, d in BFM_PAPERS], parts={str(k): v for k, v in BFM_PARTS.items()}, topics=BFM_TOPICS,
                    lessons=[dict(folder=f, title=t, topic=tp, qs=[list(q) for q in qs]) for f, t, tp, qs in BFM_LESSONS])

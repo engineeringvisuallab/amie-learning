@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Triangular (V) notch discharge formula: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 2D lesson: name six discharge measuring devices and deduce the flow rate through a triangular notch, Q = (8/15) Cd sqrt(2g) tan(theta/2) H^(5/2), by adding thin strips. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Basic Fluid Mechanics 2026 Q6(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Flow measurement &middot; AMIE 2026 Q6(b)</div>
+<h1>One height tells the flow: water through a V-shaped notch</h1>
+<div class="card rl"><b>Real life:</b> a V-shaped cut in a plate across an irrigation channel or stream. No costly meter is needed: measure only the height <b>H</b> of the water above the bottom point of the V, and the formula gives the flow in litres per second. Slice the flowing water into thin strips, find the flow of one strip, then add all the strips.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Front view of a plate with a V-shaped notch, a thin water strip, speed arrows and a graph of strip flow against depth"></canvas><div id="hint">A thin strip sweeps from the surface down to the apex. Arrows on the right show the speed, which grows with depth. The graph adds the strips up.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q6(b) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const XC=260,YS=105,YAP=255,HP=150,hs=()=>(performance.now()/1000*.2)%1;
+const ifx=h=>60+h*410,ify=v=>480-v/.4*125,ig=h=>(1-h)*Math.sqrt(h);
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(b)</div>","<u>Given:</u> a triangular (V) notch of included angle &theta;, with water head H above the apex.","<u>To find:</u> (i) names of six discharge measuring devices; (ii) an expression for the flow rate Q through the notch."],
+["<u>(i) Discharge measuring devices:</u>","1. Venturimeter &nbsp;&nbsp; 2. Orifice meter &nbsp;&nbsp; 3. Flow nozzle","4. Pitot tube &nbsp;&nbsp; 5. Rotameter &nbsp;&nbsp; 6. Notch and weir"],
+["<u>(ii) Triangular notch:</u> Let C<sub>d</sub> = coefficient of discharge. Consider a thin horizontal strip of thickness dh at a depth h below the free surface. Its width is",eq("b = 2(H &minus; h) tan(&theta;/2)",1)],
+["Velocity through the strip (Torricelli),",eq("v = &radic;(2gh)",2),"Theoretical discharge through the strip, dQ = v &times; b dh,",eq("dQ = &radic;(2gh) &middot; 2(H &minus; h) tan(&theta;/2) dh",3)],
+["Integrating (3) from h = 0 to h = H,",eq("Q<sub>th</sub> = 2&radic;(2g) tan(&theta;/2) &int;<sub>0</sub><sup>H</sup> (H &minus; h) h<sup>1/2</sup> dh",4),eq("= 2&radic;(2g) tan(&theta;/2) [ "+f("2","3")+" H h<sup>3/2</sup> &minus; "+f("2","5")+" h<sup>5/2</sup> ]<sub>0</sub><sup>H</sup>"),eq("= 2&radic;(2g) tan(&theta;/2) &middot; "+f("4","15")+" H<sup>5/2</sup>"),eq("Q<sub>th</sub> = "+f("8","15")+" &radic;(2g) tan(&theta;/2) H<sup>5/2</sup>",5)],
+["Actual discharge Q = C<sub>d</sub> Q<sub>th</sub> (jet contraction and friction),",eq("Q = "+f("8","15")+" C<sub>d</sub> &radic;(2g) tan(&theta;/2) H<sup>5/2</sup>",6),"<div class='box'><b>Ans.</b> &nbsp; Q = (8/15) C<sub>d</sub> &radic;(2g) tan(&theta;/2) H<sup>5/2</sup></div>","<u>Special case:</u> for a right-angled notch (&theta; = 90&deg;), tan 45&deg; = 1, so Q = 2.362 C<sub>d</sub> H<sup>5/2</sup> (g = 9.81 m/s&sup2;)."]];
+const N=[
+"Welcome. An engineer wants to know how much water flows in a channel. One simple way is to put a plate across the flow with a V-shaped cut, called a triangular notch, and measure only one thing: the height of the water above the bottom point of the V. We call it H. We will deduce the rule that turns that height into the flow rate. The question has two parts: name six discharge measuring devices, then deduce the notch formula.",
+"Step one. Six devices that measure discharge: the venturimeter, the orifice meter, the flow nozzle, the pitot tube, the rotameter, and the notch or weir. The first three squeeze the flow in a pipe and read a pressure difference. The pitot tube reads the speed at a point. The rotameter lifts a float in a tapered tube. The notch and the weir are for open channels, and the notch is our device.",
+"Step two. Slice the water in the notch into thin horizontal strips, like slicing a loaf. Take one strip at depth h below the free surface, with a very small thickness d h. How wide is it? The notch is a V, so it is widest at the top and zero at the apex. At depth h the strip is H minus h above the apex, and each side spreads out by tan of half the angle. So the width b equals two times H minus h, times tan theta over two.",
+"Step three. How fast does water leave through this strip? Water at depth h behaves like water that fell through the height h, so its speed is the square root of two g h. Look at the arrows on the right: deeper water is faster. The flow through the strip is speed times area, and the area is b times d h. So d Q equals root two g h, times two, H minus h, tan theta over two, d h.",
+"Step four. Every strip adds a little flow, so we add them all, from the surface where h is zero, down to the apex where h equals H. That addition is an integral. The graph shows what each strip contributes, and the shaded area is the total. Take out the constants and integrate H minus h, times h to the half. We get two thirds H h to the three halves, minus two fifths h to the five halves. At h equal to H, two thirds minus two fifths is four fifteenths, so we get four fifteenths H to the five halves. The theoretical discharge is eight fifteenths, root two g, tan theta over two, H to the five halves.",
+"Step five. Real water does not behave exactly like this, because the jet contracts and there is friction. So we multiply by the coefficient of discharge, C d. The answer: Q equals eight fifteenths C d, root two g, tan theta over two, H to the five halves. For a right-angled notch, tan forty-five degrees is one, and the formula becomes two point three six two C d H to the five halves. For example, with H equal to zero point two metres and C d zero point six, the flow is about twenty-five litres per second. Doubling H makes the flow about five point seven times larger."];
+const T=["Welcome: water over a V","Part 1: six discharge devices","Part 2: a thin strip and its width","Part 3: speed and flow of one strip","Part 4: add all the strips","Part 5: the answer"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),hf=st<4?.4:hs(),yh=YS+hf*HP,hw=(1-hf)*HP;
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+c.globalAlpha=.16;c.fillStyle=ink;c.fillRect(20,60,480,220);c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(20,60,480,220);
+c.beginPath();c.moveTo(XC-195,60);c.lineTo(XC+195,60);c.lineTo(XC,YAP);c.closePath();c.fillStyle=cd;c.fill();
+c.beginPath();c.moveTo(XC-HP,YS);c.lineTo(XC+HP,YS);c.lineTo(XC,YAP);c.closePath();c.fillStyle='rgba(70,140,210,.5)';c.fill();
+c.beginPath();c.moveTo(XC-195,60);c.lineTo(XC,YAP);c.lineTo(XC+195,60);c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+Ln(XC-HP,YS,XC+HP,YS,'rgb(70,140,210)',2.5);
+Dm(70,YS,YAP,ink);Tx('H',52,(YS+YAP)/2+4,ink,14,true);Ln(70,YS,XC-HP,YS,mute,1,true);Ln(70,YAP,XC,YAP,mute,1,true);
+c.beginPath();c.arc(XC,YAP,40,-Math.PI*.75,-Math.PI*.25);c.strokeStyle=wire;c.lineWidth=2;c.stroke();Tx('\u03b8',XC-4,YAP-46,wire,14,true);
+if(st>=2){c.globalAlpha=.65;c.fillStyle=red;c.fillRect(XC-hw,yh-4,2*hw,8);c.globalAlpha=1;c.strokeStyle=red;c.lineWidth=1.5;c.strokeRect(XC-hw,yh-4,2*hw,8);
+ if(st<4){Dm(XC-hw-16,YS,yh,red);Tx('h',XC-hw-32,(YS+yh)/2+4,red,13,true);Tx('b = 2(H \u2212 h) tan(\u03b8/2)',XC-72,yh-10,red,12,true);Tx('dh',XC+hw+6,yh+4,red,12,true)}}
+if(st>=3){Ln(420,YS,420,YAP,mute,1.5);for(let k=1;k<=6;k++){const y=YS+k/6*HP,l=70*Math.sqrt(k/6);Ln(420,y,420+l,y,wire,2);Ln(420+l,y,420+l-6,y-3,wire,2);Ln(420+l,y,420+l-6,y+3,wire,2)}
+ const lv=70*Math.sqrt(hf);Ln(420,yh,420+lv,yh,red,3.5);Dt(420+lv,yh,red);Tx('v = \u221a(2gh)',424,YS-8,wire,12,true)}
+Tx(['','','a thin strip at depth h, thickness dh','dQ = (speed) \u00d7 (width) \u00d7 dh','add up all the strips: integrate from h = 0 to H','actual Q = Cd \u00d7 theoretical Q'][st],24,322,ink,13,true);
+if(st>=4){const Y0=480,hm=st>=5?1:hf;Ln(60,350,60,Y0,mute,1.5);Ln(60,Y0,480,Y0,mute,1.5);
+ Tx('0',54,Y0+16,mute,11);Tx('H',ifx(1)-4,Y0+16,mute,12,true);Tx('depth h  \u2192',400,Y0+30,mute,12);Tx('dQ per dh  \u221d (H \u2212 h)\u221ah',66,352,ink,12,true);
+ c.beginPath();c.moveTo(ifx(0),Y0);for(let i=0;i<=80;i++){const h=hm*i/80;c.lineTo(ifx(h),ify(ig(h)))}c.lineTo(ifx(hm),Y0);c.closePath();c.globalAlpha=.35;c.fillStyle=good;c.fill();c.globalAlpha=1;
+ c.beginPath();for(let i=0;i<=120;i++){const h=i/120;i?c.lineTo(ifx(h),ify(ig(h))):c.moveTo(ifx(h),ify(ig(h)))}c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
+ if(st===4){Ln(ifx(hm),Y0,ifx(hm),ify(ig(hm)),red,2);Dt(ifx(hm),ify(ig(hm)),red)}
+ if(st>=5){Tx('area = (4/15) H^(5/2)',ifx(.45),440,ink,13,true);Tx('90\u00b0 notch, H = 0.2 m, Cd = 0.6:',290,352,mute,12);Tx('Q = 0.0254 m\u00b3/s (25.4 L/s)',290,368,good,12,true)}}
+if(st===1){c.fillStyle=cd;c.globalAlpha=.96;c.fillRect(30,50,460,250);c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(30,50,460,250);
+ Tx('Six ways to measure discharge',50,80,ink,14,true);const nm=['1   Venturimeter','2   Orifice meter','3   Flow nozzle','4   Pitot tube','5   Rotameter','6   Notch and weir (V and rectangular)'],ac=Math.floor(t*1.2)%6;
+ nm.forEach((s,i)=>Tx(s,60,112+i*30,i===ac?wire:ink,i===ac?16:15,i===ac))}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){const yh=YS+.4*HP,vl=70*Math.sqrt(.4);
+return [
+[[0,[XC,YAP],"apex of the V-notch"],[.35,[XC+HP,YS],"water surface: head H above the apex"],[.7,[XC,(YS+YAP)/2],"all the water flows through the V"]],
+[[0,[60,112],"1 Venturimeter"],[.17,[60,142],"2 Orifice meter"],[.34,[60,172],"3 Flow nozzle"],[.5,[60,202],"4 Pitot tube"],[.66,[60,232],"5 Rotameter"],[.82,[60,262],"6 Notch and weir"]],
+[[0,[XC,yh],"a thin strip at depth h"],[.45,[XC+.6*HP,yh],"width b = 2(H - h) tan(\u03b8/2)"],[.8,[XC-.6*HP-16,(YS+yh)/2],"h: depth below the surface"]],
+[[0,[420+vl,yh],"speed = \u221a(2gh): deeper is faster"],[.55,[XC,yh],"dQ = speed \u00d7 width \u00d7 dh"]],
+[[0,[ifx(0),ify(0)],"start at the surface, h = 0"],[.5,[ifx(.33),ify(ig(.33))],"each strip adds a little flow"],[.9,[ifx(1),ify(0)],"end at the apex, h = H: area = Q"]],
+[[0,[XC,YAP],"actual Q = Cd \u00d7 theoretical"],[.5,[ifx(.6),440],"area = (4/15) H^(5/2)"],[.85,[330,368],"example: 25.4 litres per second"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

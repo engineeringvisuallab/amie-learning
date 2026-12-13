@@ -1202,6 +1202,18 @@ window.AMIE = {
       8
      ]
     ]
+   },
+   {
+    "folder": "triangular-notch",
+    "title": "Triangular notch: add up thin strips of flow",
+    "topic": "Flow measurement",
+    "qs": [
+     [
+      "2026",
+      "Q6(b)",
+      7
+     ]
+    ]
    }
   ]
  }

@@ -227,6 +227,15 @@ return [
 [[0,[XR,yD],"D: open to air, 0 gauge"],[.5,[XR,ym],"down h of mercury"],[.85,[XR,yB],"C"]],
 [[0,[gxp(.25),gyp(145.7)],"left side: p_B"],[.35,[gxp(1.5),gyp(200)],"right side: p_C"],[.7,[gxp(HH),gyp(152.29)],"they meet: h = 1.141 m"]],
 [[0,[gxp(HH),gyp(152.29)],"both sides 152.3 kPa"],[.6,[292,ym],"h = 1.14 m"]]][st]''',
+'triangular-notch': r'''
+const yh=YS+.4*HP,vl=70*Math.sqrt(.4);
+return [
+[[0,[XC,YAP],"apex of the V-notch"],[.35,[XC+HP,YS],"water surface: head H above the apex"],[.7,[XC,(YS+YAP)/2],"all the water flows through the V"]],
+[[0,[60,112],"1 Venturimeter"],[.17,[60,142],"2 Orifice meter"],[.34,[60,172],"3 Flow nozzle"],[.5,[60,202],"4 Pitot tube"],[.66,[60,232],"5 Rotameter"],[.82,[60,262],"6 Notch and weir"]],
+[[0,[XC,yh],"a thin strip at depth h"],[.45,[XC+.6*HP,yh],"width b = 2(H - h) tan(\u03b8/2)"],[.8,[XC-.6*HP-16,(YS+yh)/2],"h: depth below the surface"]],
+[[0,[420+vl,yh],"speed = \u221a(2gh): deeper is faster"],[.55,[XC,yh],"dQ = speed \u00d7 width \u00d7 dh"]],
+[[0,[ifx(0),ify(0)],"start at the surface, h = 0"],[.5,[ifx(.33),ify(ig(.33))],"each strip adds a little flow"],[.9,[ifx(1),ify(0)],"end at the apex, h = H: area = Q"]],
+[[0,[XC,YAP],"actual Q = Cd \u00d7 theoretical"],[.5,[ifx(.6),440],"area = (4/15) H^(5/2)"],[.85,[330,368],"example: 25.4 litres per second"]]][st]''',
 }
 
 START, END = '<!--ui-start-->', '<!--ui-end-->'

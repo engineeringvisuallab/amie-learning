@@ -87,6 +87,60 @@ if(st>=3){const Y0=480;Ln(60,342,60,Y0,mute,1.5);Ln(60,Y0,490,Y0,mute,1.5);
   if(st>=6)Tx('\u2713 equal',ix+10,iy+42,good,12,true)}}
 ''')
 
+# ---------------------------------------------------------------- Q6(b)  (2026 paper, Section A, 7 marks)
+lesson(folder='triangular-notch', tag='AMIE 2026 Q6(b)', marks=7, topic='Flow measurement',
+ title='Triangular (V) notch discharge formula: voice lesson with BUET-pattern solution',
+ meta='Interactive 2D lesson: name six discharge measuring devices and deduce the flow rate through a triangular notch, Q = (8/15) Cd sqrt(2g) tan(theta/2) H^(5/2), by adding thin strips. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Basic Fluid Mechanics 2026 Q6(b).',
+ h1='One height tells the flow: water through a V-shaped notch',
+ real='a V-shaped cut in a plate across an irrigation channel or stream. No costly meter is needed: measure only the height <b>H</b> of the water above the bottom point of the V, and the formula gives the flow in litres per second. Slice the flowing water into thin strips, find the flow of one strip, then add all the strips.',
+ hint="A thin strip sweeps from the surface down to the apex. Arrows on the right show the speed, which grows with depth. The graph adds the strips up.",
+ aria='Front view of a plate with a V-shaped notch, a thin water strip, speed arrows and a graph of strip flow against depth',
+ card='Triangular notch: add up thin strips of flow',
+ data=r'''const XC=260,YS=105,YAP=255,HP=150,hs=()=>(performance.now()/1000*.2)%1;
+const ifx=h=>60+h*410,ify=v=>480-v/.4*125,ig=h=>(1-h)*Math.sqrt(h);
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(b)</div>","<u>Given:</u> a triangular (V) notch of included angle &theta;, with water head H above the apex.","<u>To find:</u> (i) names of six discharge measuring devices; (ii) an expression for the flow rate Q through the notch."],
+["<u>(i) Discharge measuring devices:</u>","1. Venturimeter &nbsp;&nbsp; 2. Orifice meter &nbsp;&nbsp; 3. Flow nozzle","4. Pitot tube &nbsp;&nbsp; 5. Rotameter &nbsp;&nbsp; 6. Notch and weir"],
+["<u>(ii) Triangular notch:</u> Let C<sub>d</sub> = coefficient of discharge. Consider a thin horizontal strip of thickness dh at a depth h below the free surface. Its width is",eq("b = 2(H &minus; h) tan(&theta;/2)",1)],
+["Velocity through the strip (Torricelli),",eq("v = &radic;(2gh)",2),"Theoretical discharge through the strip, dQ = v &times; b dh,",eq("dQ = &radic;(2gh) &middot; 2(H &minus; h) tan(&theta;/2) dh",3)],
+["Integrating (3) from h = 0 to h = H,",eq("Q<sub>th</sub> = 2&radic;(2g) tan(&theta;/2) &int;<sub>0</sub><sup>H</sup> (H &minus; h) h<sup>1/2</sup> dh",4),eq("= 2&radic;(2g) tan(&theta;/2) [ "+f("2","3")+" H h<sup>3/2</sup> &minus; "+f("2","5")+" h<sup>5/2</sup> ]<sub>0</sub><sup>H</sup>"),eq("= 2&radic;(2g) tan(&theta;/2) &middot; "+f("4","15")+" H<sup>5/2</sup>"),eq("Q<sub>th</sub> = "+f("8","15")+" &radic;(2g) tan(&theta;/2) H<sup>5/2</sup>",5)],
+["Actual discharge Q = C<sub>d</sub> Q<sub>th</sub> (jet contraction and friction),",eq("Q = "+f("8","15")+" C<sub>d</sub> &radic;(2g) tan(&theta;/2) H<sup>5/2</sup>",6),"<div class='box'><b>Ans.</b> &nbsp; Q = (8/15) C<sub>d</sub> &radic;(2g) tan(&theta;/2) H<sup>5/2</sup></div>","<u>Special case:</u> for a right-angled notch (&theta; = 90&deg;), tan 45&deg; = 1, so Q = 2.362 C<sub>d</sub> H<sup>5/2</sup> (g = 9.81 m/s&sup2;)."]];
+const N=[
+"Welcome. An engineer wants to know how much water flows in a channel. One simple way is to put a plate across the flow with a V-shaped cut, called a triangular notch, and measure only one thing: the height of the water above the bottom point of the V. We call it H. We will deduce the rule that turns that height into the flow rate. The question has two parts: name six discharge measuring devices, then deduce the notch formula.",
+"Step one. Six devices that measure discharge: the venturimeter, the orifice meter, the flow nozzle, the pitot tube, the rotameter, and the notch or weir. The first three squeeze the flow in a pipe and read a pressure difference. The pitot tube reads the speed at a point. The rotameter lifts a float in a tapered tube. The notch and the weir are for open channels, and the notch is our device.",
+"Step two. Slice the water in the notch into thin horizontal strips, like slicing a loaf. Take one strip at depth h below the free surface, with a very small thickness d h. How wide is it? The notch is a V, so it is widest at the top and zero at the apex. At depth h the strip is H minus h above the apex, and each side spreads out by tan of half the angle. So the width b equals two times H minus h, times tan theta over two.",
+"Step three. How fast does water leave through this strip? Water at depth h behaves like water that fell through the height h, so its speed is the square root of two g h. Look at the arrows on the right: deeper water is faster. The flow through the strip is speed times area, and the area is b times d h. So d Q equals root two g h, times two, H minus h, tan theta over two, d h.",
+"Step four. Every strip adds a little flow, so we add them all, from the surface where h is zero, down to the apex where h equals H. That addition is an integral. The graph shows what each strip contributes, and the shaded area is the total. Take out the constants and integrate H minus h, times h to the half. We get two thirds H h to the three halves, minus two fifths h to the five halves. At h equal to H, two thirds minus two fifths is four fifteenths, so we get four fifteenths H to the five halves. The theoretical discharge is eight fifteenths, root two g, tan theta over two, H to the five halves.",
+"Step five. Real water does not behave exactly like this, because the jet contracts and there is friction. So we multiply by the coefficient of discharge, C d. The answer: Q equals eight fifteenths C d, root two g, tan theta over two, H to the five halves. For a right-angled notch, tan forty-five degrees is one, and the formula becomes two point three six two C d H to the five halves. For example, with H equal to zero point two metres and C d zero point six, the flow is about twenty-five litres per second. Doubling H makes the flow about five point seven times larger."];
+const T=["Welcome: water over a V","Part 1: six discharge devices","Part 2: a thin strip and its width","Part 3: speed and flow of one strip","Part 4: add all the strips","Part 5: the answer"];''',
+ draw=r'''const t=performance.now()/1000,cd=css('--card'),hf=st<4?.4:hs(),yh=YS+hf*HP,hw=(1-hf)*HP;
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+c.globalAlpha=.16;c.fillStyle=ink;c.fillRect(20,60,480,220);c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(20,60,480,220);
+c.beginPath();c.moveTo(XC-195,60);c.lineTo(XC+195,60);c.lineTo(XC,YAP);c.closePath();c.fillStyle=cd;c.fill();
+c.beginPath();c.moveTo(XC-HP,YS);c.lineTo(XC+HP,YS);c.lineTo(XC,YAP);c.closePath();c.fillStyle='rgba(70,140,210,.5)';c.fill();
+c.beginPath();c.moveTo(XC-195,60);c.lineTo(XC,YAP);c.lineTo(XC+195,60);c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+Ln(XC-HP,YS,XC+HP,YS,'rgb(70,140,210)',2.5);
+Dm(70,YS,YAP,ink);Tx('H',52,(YS+YAP)/2+4,ink,14,true);Ln(70,YS,XC-HP,YS,mute,1,true);Ln(70,YAP,XC,YAP,mute,1,true);
+c.beginPath();c.arc(XC,YAP,40,-Math.PI*.75,-Math.PI*.25);c.strokeStyle=wire;c.lineWidth=2;c.stroke();Tx('\u03b8',XC-4,YAP-46,wire,14,true);
+if(st>=2){c.globalAlpha=.65;c.fillStyle=red;c.fillRect(XC-hw,yh-4,2*hw,8);c.globalAlpha=1;c.strokeStyle=red;c.lineWidth=1.5;c.strokeRect(XC-hw,yh-4,2*hw,8);
+ if(st<4){Dm(XC-hw-16,YS,yh,red);Tx('h',XC-hw-32,(YS+yh)/2+4,red,13,true);Tx('b = 2(H \u2212 h) tan(\u03b8/2)',XC-72,yh-10,red,12,true);Tx('dh',XC+hw+6,yh+4,red,12,true)}}
+if(st>=3){Ln(420,YS,420,YAP,mute,1.5);for(let k=1;k<=6;k++){const y=YS+k/6*HP,l=70*Math.sqrt(k/6);Ln(420,y,420+l,y,wire,2);Ln(420+l,y,420+l-6,y-3,wire,2);Ln(420+l,y,420+l-6,y+3,wire,2)}
+ const lv=70*Math.sqrt(hf);Ln(420,yh,420+lv,yh,red,3.5);Dt(420+lv,yh,red);Tx('v = \u221a(2gh)',424,YS-8,wire,12,true)}
+Tx(['','','a thin strip at depth h, thickness dh','dQ = (speed) \u00d7 (width) \u00d7 dh','add up all the strips: integrate from h = 0 to H','actual Q = Cd \u00d7 theoretical Q'][st],24,322,ink,13,true);
+if(st>=4){const Y0=480,hm=st>=5?1:hf;Ln(60,350,60,Y0,mute,1.5);Ln(60,Y0,480,Y0,mute,1.5);
+ Tx('0',54,Y0+16,mute,11);Tx('H',ifx(1)-4,Y0+16,mute,12,true);Tx('depth h  \u2192',400,Y0+30,mute,12);Tx('dQ per dh  \u221d (H \u2212 h)\u221ah',66,352,ink,12,true);
+ c.beginPath();c.moveTo(ifx(0),Y0);for(let i=0;i<=80;i++){const h=hm*i/80;c.lineTo(ifx(h),ify(ig(h)))}c.lineTo(ifx(hm),Y0);c.closePath();c.globalAlpha=.35;c.fillStyle=good;c.fill();c.globalAlpha=1;
+ c.beginPath();for(let i=0;i<=120;i++){const h=i/120;i?c.lineTo(ifx(h),ify(ig(h))):c.moveTo(ifx(h),ify(ig(h)))}c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
+ if(st===4){Ln(ifx(hm),Y0,ifx(hm),ify(ig(hm)),red,2);Dt(ifx(hm),ify(ig(hm)),red)}
+ if(st>=5){Tx('area = (4/15) H^(5/2)',ifx(.45),440,ink,13,true);Tx('90\u00b0 notch, H = 0.2 m, Cd = 0.6:',290,352,mute,12);Tx('Q = 0.0254 m\u00b3/s (25.4 L/s)',290,368,good,12,true)}}
+if(st===1){c.fillStyle=cd;c.globalAlpha=.96;c.fillRect(30,50,460,250);c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(30,50,460,250);
+ Tx('Six ways to measure discharge',50,80,ink,14,true);const nm=['1   Venturimeter','2   Orifice meter','3   Flow nozzle','4   Pitot tube','5   Rotameter','6   Notch and weir (V and rectangular)'],ac=Math.floor(t*1.2)%6;
+ nm.forEach((s,i)=>Tx(s,60,112+i*30,i===ac?wire:ink,i===ac?16:15,i===ac))}
+''')
+
 # ================================================================ assemble
 def build(k):
     s = TPL
