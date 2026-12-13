@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Vectors &middot; AMIE 2026 Q6(c)</div>
 <h1>Only part of a push turns the door: torque about a line</h1>
@@ -125,4 +126,11 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,g3(O),"P: on the hinge line"],[.3,g3(d),"Q: the line goes this way"],[.6,g3(AA),"A: the push acts here"]],
+[[0,g3(AA),"force acts at A"],[.5,g3(qa(AA,FF)),"F points along (1, 1, 1)"]],
+[[0,g3(qs(AA,.5)),"r: from P to A"]],
+[[0,g3(TAU),"torque about P = r \u00d7 F"]],
+[[0,g3(qs(d,1.5)),"the axis line PQ"],[.6,g3(NV),"n: unit direction of the axis"]],
+[[0,g3(COMP),"only this small part turns it about the line"],[.6,g3(TAU),"the rest is taken by the supports"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

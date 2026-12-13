@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Successive differentiation &middot; AMIE 2026 Q1(b)</div>
 <h1>Leibnitz's theorem: one rule that gives every derivative of e<sup>tan&#8315;&sup1;x</sup></h1>
@@ -135,4 +136,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const Y=x=>Math.exp(Math.atan(x)),Y2=x=>Y(x)*(1-2*x)/Math.pow(1+x*x,2);
+return [
+[[0,g2(-3,Y(-3)),"y = e to the angle"],[.5,g2(3,Y(3)),"it grows to the right"]],
+[[0,g2(1,Y(1)),"the curve y"],[.45,g2(1,Y(1)/2),"y1 = y / (1 + x\u00b2)"],[.8,[160,72],"this check stays true"]],
+[[0,g2(0,Y(0)),"differentiate n times"],[.6,[160,48],"Leibnitz: three terms survive"]],
+[[0,g2(.5,Y(.5)),"each derivative uses the two before"]],
+[[0,g2(1,Y(1)),"replace n by n + 1"],[.6,[160,48],"this gives y(n+2)"]],
+[[0,g2(1.5,Y2(1.5)),"y2, the second derivative"],[.6,[160,96],"n = 0 check: always 0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

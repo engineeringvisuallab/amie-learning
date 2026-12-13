@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Asymptotes &middot; AMIE 2026 Q4(c)</div>
 <h1>Where do the branches run off to? Asymptotes of a cubic curve</h1>
@@ -135,4 +136,11 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,g2(5,4),"a branch runs off to the right"],[.5,g2(-5,-4),"another runs to the left"]],
+[[0,[150,26],"keep only the highest-degree terms"]],
+[[0,g2(-4,3),"asymptote x + y + 1 = 0"],[.6,g2(4,-5),"the curve hugs it far away"]],
+[[0,[150,26],"repeated root: use the second formula"],[.6,g2(4,2.5),"two parallel lines appear"]],
+[[0,g2(5,3),"x - 2y + 1 = 0"],[.5,g2(5,2),"x - 2y - 1 = 0"]],
+[[0,g2(-4,3),"line 1"],[.35,g2(5,3),"line 2"],[.7,g2(5,2),"line 3"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

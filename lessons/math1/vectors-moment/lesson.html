@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Vectors &middot; AMIE 2026 Q6(b)</div>
 <h1>The turning effect of forces: moment of two forces about a point</h1>
@@ -123,4 +124,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const h=p=>[p[0]/2,p[1]/2,p[2]/2];
+return [
+[[0,g3(O),"P: the pivot"],[.35,g3(A),"A: force 1 acts here"],[.7,g3(B),"B: force 2 acts here"]],
+[[0,g3(h(A)),"r1: from P to A"],[.5,g3(h(B)),"r2: from P to B"]],
+[[0,g3(M1),"M1 = r1 \u00d7 F1: at right angles to both"]],
+[[0,g3(M2),"M2 = r2 \u00d7 F2"]],
+[[0,g3(qa(M1,M2)),"M2 moved to the tip of M1"],[.6,g3(M),"total moment M"]],
+[[0,g3(M),"size of M = \u221a7629 \u2248 87.35"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

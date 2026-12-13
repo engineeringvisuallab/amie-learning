@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Tangent and normal &middot; AMIE 2026 Q4(a)</div>
 <h1>Tangent and normal: the direction of travel and the direction of the axle</h1>
@@ -136,4 +137,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const Y=x=>(x-7)/((x-2)*(x-3));
+return [
+[[0,g2(2,0),"wall at x = 2"],[.3,g2(3,0),"wall at x = 3"],[.65,g2(7,0),"we need this crossing"]],
+[[0,g2(7,0),"y = 0 gives x = 7"]],
+[[0,g2(7,0),"slope y' = 1/20: very gentle"],[.6,g2(9,Y(9)),"almost flat here"]],
+[[0,g2(9,(9-7)/20),"tangent: a gentle slope"],[.6,g2(4,(4-7)/20),"touches the curve at (7, 0)"]],
+[[0,g2(7.05,-1),"normal: very steep"],[.6,g2(6.95,1),"at right angles to the tangent"]],
+[[0,g2(7,0),"two lines cross at 90\u00b0 here"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Limits &middot; AMIE 2026 Q2(c)</div>
 <h1>L&rsquo;H&ocirc;pital&rsquo;s rule: finding the height of a hole in a graph</h1>
@@ -134,4 +135,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const G=x=>1/Math.log(x-1)-1/(x-2);
+return [
+[[0,g2(1.6,G(1.6)),"left of x = 2"],[.5,g2(2.4,G(2.4)),"right of x = 2"],[.85,g2(2,.5),"a hole here"]],
+[[0,g2(2,.5),"at x = 2 both terms blow up"],[.6,[150,52],"infinity minus infinity"]],
+[[0,g2(2,.5),"0/0: differentiate top and bottom"]],
+[[0,g2(2,.5),"0/0 again: differentiate again"],[.6,g2(2,.5),"1 / (0 + 2) = 1/2"]],
+[[0,g2(1.8,G(1.8)),"from the left"],[.5,g2(2.2,G(2.2)),"from the right"],[.85,g2(2,.5),"both close in on 1/2"]],
+[[0,[150,28],"x = 2.01 gives 0.4992"],[.5,g2(2,.5),"x = 1.99 gives 0.5008"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

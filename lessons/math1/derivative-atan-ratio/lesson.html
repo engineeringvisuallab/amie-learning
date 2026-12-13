@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Differentiation &middot; AMIE 2026 Q1(c)</div>
 <h1>Slope of a curve built from layers: the chain rule in action</h1>
@@ -134,4 +135,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const F=x=>Math.atan(2*Math.cos(2*x)/(1+Math.sin(x)));
+return [
+[[0,g2(1,F(1)),"the curve f"],[.6,g2(2,F(2)),"red line: its slope"]],
+[[0,g2(0,F(0)),"f = tan\u207b\u00b9 g"],[.6,[150,26],"f' = g' / (1 + g\u00b2)"]],
+[[0,g2(1,F(1)),"g' by the quotient rule"]],
+[[0,g2(1.5,F(1.5)),"1 + g\u00b2 over a common bottom"]],
+[[0,[150,50],"the formula for f'"],[.6,g2(1,F(1)),"orange curve = f'"]],
+[[0,[150,50],"slope by formula"],[.5,[150,74],"slope by numbers: the same"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

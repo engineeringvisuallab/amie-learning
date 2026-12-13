@@ -551,3 +551,5 @@ for k in L:
 
 print(len(L), 'lessons built')
 json.dump([k['folder'] for k in L], open(os.path.join(ROOT, 'tools', 'built_2026.json'), 'w'))
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'add_ui.py')], check=True)

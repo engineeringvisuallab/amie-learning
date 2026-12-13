@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Vectors &middot; AMIE 2026 Q5(c)</div>
 <h1>A direction that stays on the roof and cuts across a rafter at a right angle</h1>
@@ -139,4 +140,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const a=[2,1,-1],b=[1,1,2],cc=[3,2,1],rr=nrm([1,0,-3]),nn=cr(a,b),k=1.2;
+return [
+[[0,g3(qs(a,k)),"rafter a"],[.3,g3(qs(b,k)),"rafter b"],[.6,g3(qs(cc,k)),"rafter c"]],
+[[0,g3(qs(a,k)),"a"],[.3,g3(qs(b,k)),"+ b"],[.6,g3(qs(cc,k)),"= c: all in one flat roof"]],
+[[0,g3(qs(a,.6)),"\u03bb a"],[.5,g3(qs(b,.9)),"+ \u03bc b: any direction on the roof"]],
+[[0,g3(qs(cc,k)),"c"],[.5,g3(qs(rr,3.2)),"our direction: across c at 90\u00b0"]],
+[[0,g3(qs(rr,3.2)),"length of i - 3k is \u221a10"],[.6,g3(qs(rr,1.6)),"divide by it: a unit vector"]],
+[[0,g3(qs(rr,3.2)),"it lies in the roof plane"],[.5,g3(qs(nrm(nn),2.6)),"roof normal: also at 90\u00b0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

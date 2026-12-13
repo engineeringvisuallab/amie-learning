@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Pedal equation &middot; AMIE 2026 Q4(b)</div>
 <h1>A ladder slides down a wall: the pedal equation of the astroid</h1>
@@ -138,4 +139,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const t=Math.PI/2*(.5+.42*Math.sin(performance.now()/1500)),px=Math.pow(Math.cos(t),3),py=Math.pow(Math.sin(t),3),p=Math.sin(t)*Math.cos(t);
+return [
+[[0,g2(Math.cos(t),0),"foot of the ladder, on the floor"],[.4,g2(0,Math.sin(t)),"top of the ladder, on the wall"],[.8,g2(px,py),"the curve it sweeps out"]],
+[[0,g2(px,py),"x = a cos\u00b3t, y = a sin\u00b3t"]],
+[[0,g2(Math.cos(t),0),"the tangent meets the floor here"],[.5,g2(0,Math.sin(t)),"and the wall here"]],
+[[0,g2(0,0),"the corner (origin)"],[.5,g2(p*Math.sin(t),p*Math.cos(t)),"p: corner to ladder, at 90\u00b0"]],
+[[0,g2(0,0),"the corner"],[.5,g2(px,py),"r: corner to the point"]],
+[[0,g2(p*Math.sin(t),p*Math.cos(t)),"p"],[.4,g2(px/2,py/2),"r"],[.8,[150,114],"r\u00b2 + 3p\u00b2 = a\u00b2"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

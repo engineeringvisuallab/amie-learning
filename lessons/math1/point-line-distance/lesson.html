@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; 3D geometry &middot; AMIE 2026 Q7(a)</div>
 <h1>How far is a drone from a cable? Distance of a point from a line</h1>
@@ -137,4 +138,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const Rl=p=>qs(qa(p,[1.5,-3,-3]),1.9),A=[-1,3,2],Pp=[-2,3,4],d=[12,3,-4],dh=qs(d,1/13),AP=[-1,0,2],s=dt(AP,dh),Ft=qa(A,qs(dh,s)),cx=cr(AP,d);
+return [
+[[0,g3(Rl(Pp)),"P: the drone"],[.4,g3(Rl(A)),"A: a point on the cable"],[.8,g3(Rl(qa(A,qs(dh,4)))),"the straight cable"]],
+[[0,g3(Rl(A)),"A"],[.4,g3(Rl(qa(A,qs(dh,3)))),"direction (12, 3, -4), length 13"],[.8,g3(Rl(Pp)),"P"]],
+[[0,g3(Rl(A)),"from A"],[.6,g3(Rl(Pp)),"to P: the slanted arrow AP"]],
+[[0,g3(qa(Rl(A),qs(cx,.25))),"AP \u00d7 d: area of the parallelogram"]],
+[[0,g3(Rl(Pp)),"P"],[.6,g3(Rl(Ft)),"foot of the perpendicular: the shortest distance"]],
+[[0,g3(Rl(Ft)),"projection gives the same"],[.6,g3(Rl(Pp)),"distance 1.62"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

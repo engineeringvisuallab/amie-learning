@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; 3D geometry &middot; AMIE 2026 Q7(c)</div>
 <h1>Two pipes, one given by two walls: shortest distance and its equations</h1>
@@ -137,4 +138,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const Rl=p=>qs(qa(p,[-.09,.33,-1.94]),2.2),P1=[0,-1,2],P2b=[0,3/13,24/13],d1=[4,3,2],d2=[1,1,1],nh=nrm([1,-2,1]),C1=qa(P1,qs(d1,1/13)),C2=qa(P2b,qs(d2,-5/39));
+return [
+[[0,g3(Rl(qa(P1,qs(d1,.5)))),"line L1: one pipe"],[.4,g3(Rl(qa(P2b,qs(d2,1.2)))),"line L2: where two walls meet"],[.8,g3(Rl(C1)),"they never touch"]],
+[[0,g3(Rl(P1)),"P1, direction (4, 3, 2)"],[.6,g3(Rl(P2b)),"P2, direction (1, 1, 1)"]],
+[[0,g3(qa(Rl(C1),qs(nh,2.4))),"n = d1 \u00d7 d2: at 90\u00b0 to both"]],
+[[0,g3(Rl(C1)),"closest point on L1"],[.5,g3(Rl(C2)),"closest point on L2: distance 1.07"]],
+[[0,g3(qa(Rl(C1),qs(nh,1.9))),"plane through L1 and n"],[.5,g3(qa(Rl(C1),qs(nh,-1.9))),"the line of shortest distance"]],
+[[0,g3(Rl(C1)),"7x - 2y - 11z + 20 = 0"],[.5,g3(Rl(C2)),"13x - 13z + 24 = 0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

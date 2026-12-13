@@ -73,6 +73,12 @@ The solution panel must look exactly like a real exam answer script, written the
 - To add a NEW SUBJECT: add it to SUBJECTS in build_catalog.py (status 'live'), add its lessons data, copy `subjects/math1/index.html` to `subjects/<id>/index.html` and change `M=A.math1` / folder paths to the new subject, put lessons in `lessons/<id>/`. Home card appears automatically.
 - Shared look: `assets/site.css` (dark blueprint theme, copper + teal accents). Lessons keep their own light/dark theme and link back to the subject page.
 
+## 4d. Lesson screen behaviour (owner's requirements)
+- The lesson page is one fixed "stage" that fills the screen: controls + caption on top, the figure on the left and the answer board on the right (stacked on phones). The figure and the board never move apart.
+- The answer board never grows the page: new lines appear at the bottom and older lines scroll up and out of sight (the student can still scroll the board back up).
+- Teacher's pointer: while the voice speaks, a cursor with a glowing ring and a short label moves over the figure ("this is r", "slope zero here", "it rises here"). Targets are written per lesson in tools/add_ui.py (PTRS: for each step a list of [fraction_of_step, [x, y], "label"]; helpers P2(x,y) for graphs, P3(point) for 3D). A "Teacher's pointer" tick box turns it off.
+- Implementation: assets/lesson-ui.css + assets/lesson-ui.js are added to every lesson by `python3 tools/add_ui.py` (it runs automatically at the end of tools/build_2026_lessons.py). New lessons must get a PTRS entry.
+
 ## 5. Owner and working rules
 - Owner has NO coding experience: do the coding, explain in simple words, give ready-to-use files.
 - Owner writes in romanized Bangla; ALWAYS reply in English.

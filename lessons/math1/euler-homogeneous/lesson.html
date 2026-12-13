@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Partial derivatives &middot; AMIE 2026 Q3(b)</div>
 <h1>Euler's theorem: what happens when you zoom everything by the same factor?</h1>
@@ -135,4 +136,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const t=1+.9*Math.sin(performance.now()/1100),pt=qs(PP,t),GX2=v=>300+v/2*200,GY2=v=>500-Math.min(v,12)/12*120;
+return [
+[[0,g3(pt),"zooming: the point moves along a ray"],[.5,g3(qs(PP,2)),"farther from the origin"],[.8,g3(qs(PP,.3)),"closer to the origin"]],
+[[0,[GX2(1),GY2(U0)],"value after zooming by t"],[.5,[GX2(1.6),GY2(U0*2.56)],"n = 2 grows fastest"],[.8,[GX2(1.6),GY2(U0*1.6)],"n = 1 grows steadily"]],
+[[0,[GX2(1.2),GY2(U0)],"n = 0: flat, u does not change"],[.6,g3(pt),"same u all along the ray"]],
+[[0,[150,50],"u = x/y + y/z + z/x"]],
+[[0,[150,50],"each term cancels: the sum is 0"]],
+[[0,[GX2(1),GY2(U0)],"slope at t = 1 is n times u"],[.6,[GX2(1.4),GY2(U0)],"flat, because n = 0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

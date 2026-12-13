@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; 3D Geometry &middot; AMIE Apr 2023 Q7(c)</div>
 <h1>How close do two pipes really get? Shortest distance between two lines</h1>
@@ -125,4 +126,11 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,g3(L1[1]),"line A: one pipe"],[.4,g3(L2[1]),"line B: the other pipe"],[.8,g3(qs(qa(C1,C2),.5)),"they never meet"]],
+[[0,g3(P1),"P1 on line A"],[.35,g3(qa(P1,qs(D1,.5))),"direction d1"],[.6,g3(P2),"P2 on line B"],[.85,g3(qa(P2,qs(D2,.5))),"direction d2"]],
+[[0,g3(qa(C1,qs(nh,2.6))),"n = d1 \u00d7 d2: at right angles to both"]],
+[[0,g3(P1),"start at P1"],[.6,g3(P2),"join to P2: a slanted arrow"]],
+[[0,g3(qa(P1,PR)),"projection of P1P2 on n"],[.6,g3(P2),"dashed: meets it at 90\u00b0"]],
+[[0,g3(qs(qa(C1,C2),.5)),"closest approach = 1/\u221a6"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

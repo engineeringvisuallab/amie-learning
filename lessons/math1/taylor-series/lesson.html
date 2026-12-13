@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Series &middot; AMIE Apr 2024 Q2(b)</div>
 <h1>Taylor series: how a calculator copies a curve with a polynomial</h1>
@@ -130,4 +131,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const GX=x=>34+(x+1)/5.5*460,GY=y=>460-(y+1.6)/3.2*330,xd=A0+1.7*Math.sin(performance.now()/1400);
+return [
+[[0,[GX(A0),GY(1)],"top of the wave, x = \u03c0/2"],[.5,[GX(xd),GY(Math.sin(xd))],"the moving dot"],[.8,[150,28],"true value vs the copy"]],
+[[0,[GX(A0),GY(1)],"first term: a flat line at 1"],[.6,[GX(0),GY(1)],"too flat away from the top"]],
+[[0,[GX(A0),GY(1)],"sin x gives 1"],[.35,[GX(A0),GY(0)],"cos x gives 0"],[.7,[GX(A0),GY(-1)],"-sin x gives -1"]],
+[[0,[GX(A0+1),GY(TP[2](1))],"fourth power added"],[.6,[GX(A0-1),GY(TP[2](-1))],"the copy hugs the curve"]],
+[[0,[GX(A0+2),GY(TP[4](2))],"more terms"],[.6,[GX(A0-2),GY(TP[4](-2))],"follows the wave farther"]],
+[[0,[GX(1.7),GY(Math.sin(1.7))],"x = 1.7"],[.5,[150,52],"gap about 0.00001"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

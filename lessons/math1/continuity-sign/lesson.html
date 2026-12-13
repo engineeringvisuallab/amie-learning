@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Continuity &middot; AMIE 2026 Q1(a)</div>
 <h1>Can you draw across a jump? Continuity and differentiability of |x|/x</h1>
@@ -136,4 +137,11 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,g2(-2,-1),"left of home: -1"],[.45,g2(2,1),"right of home: +1"],[.8,g2(0,0),"home, x = 0"]],
+[[0,g2(2,1),"x > 0: the value is 1"],[.5,g2(-2,-1),"x < 0: the value is -1"],[.85,g2(0,0),"x = 0: no value"]],
+[[0,g2(0,1),"open circle: f(0) is missing"],[.5,g2(0,-1),"missing here too"]],
+[[0,g2(-1.5,-1),"left limit = -1"],[.4,g2(1.5,1),"right limit = +1"],[.75,g2(0,0),"they disagree: a jump"]],
+[[0,g2(0,0),"no single tangent here"],[.5,g2(2,1),"flat: slope 0"],[.8,g2(-2,-1),"flat: slope 0"]],
+[[0,g2(2,1),"y = 1 for x > 0"],[.4,g2(-2,-1),"y = -1 for x < 0"],[.75,g2(0,1),"open circles at 0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

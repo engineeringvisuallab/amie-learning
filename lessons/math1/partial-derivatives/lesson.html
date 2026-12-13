@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--wire)}
 canvas{touch-action:none;cursor:grab}
 :root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
 <a href="../../../subjects/math1/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-I lessons</a>
 <div class="tag">Mathematics-I &middot; Partial derivatives &middot; AMIE Oct 2024 Q3(a) &amp; 2026 Q3(a)</div>
 <h1>Why do the three partial derivatives add up to zero?</h1>
@@ -128,4 +129,12 @@ $('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{paus
 $('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
 $('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
 if(ss)ss.getVoices();show();
-</script></body></html>
+</script><!--ui-start--><script>PTR=function(st){const lam=1.8*Math.sin(performance.now()/1100),pt=qs([1,1,1],lam);
+return [
+[[0,g3(pt),"the point slides along the diagonal"],[.5,g3(qs([1,1,1],-3)),"x, y, z all change together"],[.8,[150,72],"but u stays the same"]],
+[[0,[150,48],"r, s, t: the differences"],[.5,g3(pt),"they never change as it slides"]],
+[[0,g3(pt),"x moves: only s and t feel it"]],
+[[0,g3(pt),"y: r and t.   z: r and s"]],
+[[0,[150,96],"the terms cancel in pairs"],[.6,g3(qa(pt,GR)),"gradient of u"]],
+[[0,g3(qa(pt,qs([1,1,1],1.2))),"moving along the diagonal"],[.5,g3(qa(pt,GR)),"gradient: at 90\u00b0 to the diagonal"],[.85,[150,72],"u never changes: rate = 0"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

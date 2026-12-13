@@ -1,0 +1,27 @@
+/* Lesson stage: figure (left) and answer board (right) always fill the screen; the board scrolls its older lines up and out of sight. */
+main{max-width:1180px!important;padding-top:0!important}
+.stage{height:calc(100vh - 8px);height:calc(100dvh - 8px);display:flex;flex-direction:column;gap:6px;padding:6px 0;background:var(--bg);position:relative;z-index:5}
+.stage .head{display:flex;gap:14px;align-items:baseline;flex:none}
+.stage .head .tag{margin:0}
+.stage h1.mini{font-size:1.02rem!important;line-height:1.25;margin:0!important;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex:none}
+.stage .bar .voice{margin:0}
+.stage .bar .nav{margin:0}
+.stage .bar .dots{min-width:0;font-size:13px}
+.stage .bar button{padding:7px 14px}
+.stage #cap{flex:none;margin:0;font-size:13px;line-height:1.4;min-height:0;height:2.8em;overflow-y:auto}
+.stage .split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.stage .figure{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.stage .figure canvas{flex:1 1 auto;min-height:0;width:100%;height:100%;object-fit:contain}
+.stage .figure #hint{flex:none;margin-top:2px;font-size:12px}
+.stage .figure>.card{flex:none;margin:6px 0 0!important;padding:8px 12px}
+#solcard{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#solcard h3{flex:none}
+#sol{flex:1 1 auto;min-height:0!important;overflow-y:auto;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px);mask-image:linear-gradient(to bottom,transparent 0,#000 26px)}
+#sol .ln.hide{display:none}
+#sol .ln.in{animation:lnin .55s ease both}
+@keyframes lnin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#ptrLbl{font:13px system-ui,sans-serif;display:inline-flex;gap:5px;align-items:center;color:var(--mute)}
+@media(max-width:859px){.stage .split{grid-template-columns:1fr;grid-template-rows:minmax(0,45%) minmax(0,55%)}.stage #cap{height:2.8em}}
+@media(max-height:720px){#sol .ln{font-size:.93rem}.stage #cap{height:2.8em}}
+@media(prefers-reduced-motion:reduce){#sol{scroll-behavior:auto}}
