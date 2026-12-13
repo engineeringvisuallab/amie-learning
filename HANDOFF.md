@@ -127,4 +127,4 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 - Cover-opening and page-turn animation: `.leaf` in site.css (off for reduced motion).
 - Background (`assets/motion.js`): bridge, pipe flow, gears, circuit, beam, flask, code, maths.
 - Old unused CSS (.hero, .cell, .how) remains in site.css and can be removed later.
-- Not yet checked in a real browser.
+- v2.1: owner rated v2 home worse than the original. Restored the animated AMIE hero and wave background (plus engineering drawings), added a page-turning book (`.hbook` in index.html). Checked by Chromium screenshot.
