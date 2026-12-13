@@ -549,15 +549,5 @@ def build(k):
 for k in L:
     build(k)
 
-# index cards
-idx_path = os.path.join(ROOT, 'index.html')
-idx = open(idx_path).read()
-for k in L:
-    href = 'lessons/math1/%s/lesson.html' % k['folder']
-    if href in idx:
-        continue
-    card = '<a class="lesson" href="%s"><b>%s</b><div class="tag">%s &middot; %d marks &middot; voice lesson</div></a>\n' % (href, k['card'], k['tag'], k['marks'])
-    idx = idx.replace('<p class="tag">More lessons', card + '<p class="tag">More lessons')
-open(idx_path, 'w').write(idx)
 print(len(L), 'lessons built')
 json.dump([k['folder'] for k in L], open(os.path.join(ROOT, 'tools', 'built_2026.json'), 'w'))
