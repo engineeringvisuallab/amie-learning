@@ -83,6 +83,9 @@ const N=["A three metre cantilever is fixed at the right. At the free end there 
 "Now put x equal to zero. The end slopes by about zero point zero zero five eight radian and sags ten point four millimetres.",
 "Write the elastic curve first, then the slope and deflection with units and directions."];
 const T=["Welcome","Moment","Integrate","Boundary conditions","Slope and deflection","Answer"];
+SOL[1].push('<div><u>Free body of length x</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M60 55H200V68H60Z"/><path pathLength="1" d="M60 10V54M57 49L60 54L63 49"/><path pathLength="1" d="M52 42C25 50 25 80 52 88M52 88L42 90M52 88L46 79"/><path pathLength="1" d="M212 42C232 50 232 80 212 88M212 88L222 90M212 88L219 79"/><path pathLength="1" d="M200 30V54M197 49L200 54L203 49"/><text x="68" y="16">10 kN</text><text x="6" y="104">10 kN.m</text><text x="206" y="28">V</text><text x="234" y="68">M</text><text x="125" y="85">x</text></svg></div>');
+SOL[2].push('<div><u>BMD (kN.m)</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M40 30H280"/><path pathLength="1" d="M40 30V50L280 110V30"/><text x="16" y="55">-10</text><text x="284" y="112">-40</text><text x="36" y="22">A</text><text x="276" y="22">B</text></svg></div>');
+SOL[5].push('<div><u>Elastic curve</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M40 40H280M280 15V70"/><path pathLength="1" d="M40 90Q150 40 280 40"/><text x="12" y="104">10.38 mm down</text><text x="120" y="28">slope at A = 0.00577 rad</text><text x="36" y="32">A</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;

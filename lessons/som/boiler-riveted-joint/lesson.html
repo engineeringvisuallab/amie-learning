@@ -83,6 +83,8 @@ const N=["A boiler is joined by a butt joint with two cover plates and rivets. W
 "Each rivet is cut at two surfaces, so divide the force by two rivet areas.",
 "Write all three answers with their units."];
 const T=["Welcome","Hoop stress","Force per pitch","Cover plate","Rivet shear","Answer"];
+SOL[2].push('<div><u>One 50 mm strip</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M90 40H230V80H90Z"/><path pathLength="1" d="M90 60H30M36 56L30 60L36 64"/><path pathLength="1" d="M230 60H290M284 56L290 60L284 64"/><text x="22" y="50">F</text><text x="292" y="50">F</text><text x="130" y="30">F = 50.6 kN</text><text x="150" y="64">50</text></svg></div>');
+SOL[4].push('<div><u>Rivet in double shear</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M145 20H175V100H145Z"/><path pathLength="1" d="M175 60H250M244 56L250 60L244 64"/><path pathLength="1" d="M145 38H80M86 34L80 38L86 42"/><path pathLength="1" d="M145 82H80M86 78L80 82L86 86"/><text x="255" y="63">F</text><text x="55" y="36">F/2</text><text x="55" y="88">F/2</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;

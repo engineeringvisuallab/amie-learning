@@ -83,6 +83,8 @@ const N=["A steel spring was tested. We know the stress and the deflection, and 
 "The torque on the wire is the load times the coil radius.",
 "Keep the units in kilograms and millimetres, as the question asks."];
 const T=["Welcome","Load","Turns","Spring constant","Torque","Answer"];
+SOL[0].push('<div><u>Spring</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M130 15H190M160 25L200 35L120 50L200 65L120 80L200 95L160 105M130 112H190"/><path pathLength="1" d="M100 10V50M97 45L100 50L103 45"/><text x="84" y="30">P</text><text x="206" y="65">D = 61.95 mm</text></svg></div>');
+SOL[4].push('<div><u>Free body of cut wire</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M120 60m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"/><path pathLength="1" d="M120 60H220"/><path pathLength="1" d="M220 15V58M217 53L220 58L223 53"/><path pathLength="1" d="M120 108V62M117 67L120 62L123 67"/><path pathLength="1" d="M95 45C80 60 85 82 105 88M105 88L94 90M105 88L99 79"/><text x="228" y="28">P</text><text x="130" y="106">P</text><text x="68" y="70">T</text><text x="160" y="54">R</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;

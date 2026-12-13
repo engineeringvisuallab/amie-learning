@@ -42,3 +42,4 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step S5 (v2.8): FULL KHATA RULE added (HANDOFF 3e). Sample: teacher draws FBD, AFD, SFD, BMD in the khata for SOM Q1. Waiting for owner's OK, then Q2 to Q10.
 - Step B1 (v2.9): text book (Pytel & Singer 4th ed.) started: Problems 101, 102, 103 with khata figures; new 'Text book problems' chip. Statements in our own words and figures redrawn (the book is copyrighted: do not upload the PDF or scans to GitHub). Next: 104 onwards. Khata figures for AMIE Q2-Q10 still pending.
 - v3.0: voice slowed for all lessons (default 0.7, 'Very slow' 0.55 added). Not yet heard on a real device.
+- v3.1: khata figures added to SOM Q2-Q10. Owner said the book (PDF) questions are not wanted now; finish the image (AMIE paper) questions first.

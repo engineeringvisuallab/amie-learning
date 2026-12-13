@@ -59,7 +59,7 @@ Every lesson runs three things together: (1) the side picture explains the idea,
 - How: <svg class="khata"> with pathLength="1" on every shape; the style is in assets/lesson-ui.css. Example: Q1FIG in tools/build_som_lessons.py.
 - Before calling a lesson done, check: every part of the question answered; all asked figures and sketches present; assumptions written; formula, substitution, unit and boxed answer present; numbers re-checked.
 - Never promise "full marks". Marking depends on the examiner; the aim is a script with nothing missing.
-- STATUS: figures in khata done only for SOM Q1. Pending: SOM Q2 to Q10, then all Math-I and Fluid lessons.
+- STATUS: figures in khata done for SOM Q1 to Q10. Pending: Math-I and Fluid lessons.
 
 ## 4. Technical approach
 - Website, works on phone and laptop. Three.js for 3D, canvas/SVG for 2D, plain JS. No heavy framework needed.

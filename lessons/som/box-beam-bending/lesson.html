@@ -83,6 +83,9 @@ const N=["Four boards are glued into a hollow box, bent by twenty kilonewton met
 "B is one hundred and twenty five millimetres below. It is stretched by ten point three megapascals.",
 "Finish by drawing the two small elements with their arrows."];
 const T=["Welcome","Second moment of area","Flexure formula","Point A","Point B","Answer"];
+SOL[1].push('<div><u>Cross section (mm)</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M110 8H190V112H110ZM118 17H182V103H118Z"/><path pathLength="1" d="M80 60H220"/><text x="224" y="63">N.A.</text><text x="84" y="14">width 200</text><text x="80" y="30">300</text><text x="146" y="28">A</text><text x="146" y="101">B</text></svg></div>');
+SOL[3].push('<div><u>Stress distribution (MPa)</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M160 8V112"/><path pathLength="1" d="M110 8H160L210 112H160"/><path pathLength="1" d="M90 60H230"/><text x="70" y="14">12.41 (C)</text><text x="214" y="114">12.41 (T)</text><text x="234" y="63">N.A.</text></svg></div>');
+SOL[5].push('<div><u>Volume elements</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M60 40H100V80H60ZM220 40H260V80H220Z"/><path pathLength="1" d="M20 60H58M52 56L58 60L52 64"/><path pathLength="1" d="M140 60H102M108 56L102 60L108 64"/><path pathLength="1" d="M218 60H180M186 56L180 60L186 64"/><path pathLength="1" d="M262 60H300M294 56L300 60L294 64"/><text x="75" y="64">A</text><text x="235" y="64">B</text><text x="45" y="105">12.41 MPa (C)</text><text x="205" y="105">10.34 MPa (T)</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;

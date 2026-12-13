@@ -322,6 +322,53 @@ book(103,'p103-hanging-block','Problem 103: the largest safe weight on two bars'
  ["Welcome","Equilibrium","Bar forces","Limits","Answer"],
  r'''Ln(60,130,460,130,ink,6);Ln(90,130,270,281,wire,9);Ln(270,281,357,130,wire,5);Ln(270,281,270,350,ink,2);c.fillStyle=mute;c.fillRect(230,350+g,80,55);Tx('W',262,383+g);Tx('B  800 mm2',60,115);Tx('C  400 mm2',340,115);Tx('A',245,295);
 if(st>=2){Tx('0.508 W',110,230,good,15);Tx('0.778 W',335,215,red,15)}if(st>=4)Tx('safe W = 61.7 kN',190,460,red,17)''')
+# ---------------- khata figures for AMIE Q2 to Q10
+def G(t, body): return '<g transform="%s">%s</g>' % (t, body)
+SQ = P('M-25 -25H25V25H-25Z')
+SH = arrow(32,-20,20)+arrow(-32,20,-20)+H(20,-20,-32)+H(-20,20,32)
+def box(x,a,extra=''): return G('translate(%d 60) rotate(%s)'%(x,a), SQ+extra)
+Sx_t = H(38,68,0)+H(-38,-68,0)
+Sy_c = arrow(0,-58,-28)+arrow(0,58,28)
+ALL_C = H(65,38,0)+H(-65,-38,0)+Sy_c
+WELD = 'M20 40H130L150 90H20ZM300 40H190L170 90H300M130 40Q160 15 190 40M150 90H170'
+CUP = lambda x: P('M%d 30V100H%dV30'%(x,x+60))
+K = {
+'principal-stress': {
+ 0: FIG('Given element (MPa)', box(160,0,Sx_t+Sy_c+SH)+lbl([(232,64,'80'),(168,12,'120'),(196,35,'40')])),
+ 3: FIG('(a) Principal element', box(160,10.9,Sx_t+Sy_c)+lbl([(232,85,'87.7'),(175,12,'127.7'),(20,100,'10.9&#176; clockwise')])),
+ 4: FIG('(b) Maximum shear element', box(160,-34.1,ALL_C+SH)+lbl([(240,30,'20'),(232,105,'107.7'),(12,112,'34.1&#176; anticlockwise')]))},
+'cantilever-elastic-curve': {
+ 1: FIG('Free body of length x', P('M60 55H200V68H60Z')+arrow(60,10,54)+P('M52 42C25 50 25 80 52 88M52 88L42 90M52 88L46 79')+P('M212 42C232 50 232 80 212 88M212 88L222 90M212 88L219 79')+arrow(200,30,54)+lbl([(68,16,'10 kN'),(6,104,'10 kN.m'),(206,28,'V'),(234,68,'M'),(125,85,'x')])),
+ 2: FIG('BMD (kN.m)', P('M40 30H280')+P('M40 30V50L280 110V30')+lbl([(16,55,'-10'),(284,112,'-40'),(36,22,'A'),(276,22,'B')])),
+ 5: FIG('Elastic curve', P('M40 40H280M280 15V70')+P('M40 90Q150 40 280 40')+lbl([(12,104,'10.38 mm down'),(120,28,'slope at A = 0.00577 rad'),(36,32,'A')]))},
+'box-beam-bending': {
+ 1: FIG('Cross section (mm)', P('M110 8H190V112H110ZM118 17H182V103H118Z')+P('M80 60H220')+lbl([(224,63,'N.A.'),(84,14,'width 200'),(80,30,'300'),(146,28,'A'),(146,101,'B')])),
+ 3: FIG('Stress distribution (MPa)', P('M160 8V112')+P('M110 8H160L210 112H160')+P('M90 60H230')+lbl([(70,14,'12.41 (C)'),(214,114,'12.41 (T)'),(234,63,'N.A.')])),
+ 5: FIG('Volume elements', P('M60 40H100V80H60ZM220 40H260V80H220Z')+H(20,58,60)+H(140,102,60)+H(218,180,60)+H(262,300,60)+lbl([(75,64,'A'),(235,64,'B'),(45,105,'12.41 MPa (C)'),(205,105,'10.34 MPa (T)')]))},
+'t-beam-glue-shear': {
+ 1: FIG('Loading and SFD (kN)', P('M30 30H290M160 14H290')+''.join(arrow(x,14,29) for x in range(160,291,26))+arrow(30,58,33)+arrow(290,58,33)+P('M30 85H290')+P('M30 85V72H160L290 112V85')+lbl([(36,52,'6.5'),(258,52,'19.5'),(200,11,'6.5 kN/m'),(34,68,'+6.5'),(252,116,'-19.5')])),
+ 2: FIG('T section (mm)', P('M110 20H210V40H170V110H150V40H110Z')+P('M80 50H240')+lbl([(244,53,'N.A.'),(148,14,'150'),(214,34,'30'),(176,85,'150'),(84,85,'y = 120'),(214,44,'glue')]))},
+'column-buckling': {
+ 2: FIG('Buckled shape', P('M135 12H185M135 108H185')+P('M160 12C160 35 195 40 195 60C195 80 160 85 160 108')+arrow(120,12,40)+lbl([(104,30,'P'),(200,64,'KL = 2.5 m'),(40,64,'L = 5 m')])),
+ 1: FIG('Section (mm)', P('M100 30H220V90H100ZM112 42H208V78H112Z')+lbl([(148,22,'100'),(228,64,'50'),(130,106,'wall = 10')]))},
+'boiler-riveted-joint': {
+ 2: FIG('One 50 mm strip', P('M90 40H230V80H90Z')+H(90,30,60)+H(230,290,60)+lbl([(22,50,'F'),(292,50,'F'),(130,30,'F = 50.6 kN'),(150,64,'50')])),
+ 4: FIG('Rivet in double shear', P('M145 20H175V100H145Z')+H(175,250,60)+H(145,80,38)+H(145,80,82)+lbl([(255,63,'F'),(55,36,'F/2'),(55,88,'F/2')]))},
+'helical-spring': {
+ 0: FIG('Spring', P('M130 15H190M160 25L200 35L120 50L200 65L120 80L200 95L160 105M130 112H190')+arrow(100,10,50)+lbl([(84,30,'P'),(206,65,'D = 61.95 mm')])),
+ 4: FIG('Free body of cut wire', P('M120 60m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0')+P('M120 60H220')+arrow(220,15,58)+arrow(120,108,62)+P('M95 45C80 60 85 82 105 88M105 88L94 90M105 88L99 79')+lbl([(228,28,'P'),(130,106,'P'),(68,70,'T'),(160,54,'R')]))},
+'weld-defects': {
+ 1: FIG('Crack', P(WELD)+P('M160 30L152 50L166 66L158 84')+lbl([(195,62,'crack')])),
+ 2: FIG('Porosity and slag', P(WELD)+P('M150 50a5 5 0 1 0 1 0M170 68a4 4 0 1 0 1 0M162 42a3 3 0 1 0 1 0')+P('M140 66L152 80L146 84Z')+lbl([(180,110,'holes: porosity'),(40,110,'triangle: slag')])),
+ 3: FIG('Incomplete fusion and penetration', P(WELD)+P('M184 45L172 76')+P('M152 90L160 74L168 90')+lbl([(195,62,'no fusion'),(120,110,'root not filled')])),
+ 4: FIG('Undercut and overlap', P('M20 60H110Q122 85 130 60Q165 25 200 55Q225 70 185 60H300M20 100H300')+lbl([(95,40,'undercut'),(210,45,'overlap')]))},
+'resilience-yield-rod': {
+ 1: FIG('Stress-strain diagram', P('M60 10V100H280')+P('M60 100L200 30')+P('M200 30V100M200 30H60')+lbl([(20,34,'420'),(180,115,'0.0021'),(130,88,'Ur = 0.441'),(284,104,'strain'),(10,12,'MPa')])),
+ 4: FIG('Rod before and at yield', P('M80 35H200V85H80Z')+P('M80 40H225V80H80')+H(80,40,60)+H(225,275,60)+lbl([(280,64,'P'),(30,52,'P'),(110,28,'80 mm, d = 12'),(95,105,'80.168 mm, d = 11.992')]))},
+}
+for k in L:
+    if k['folder'] in K:
+        k['data'] += push(K[k['folder']])
 PTR={
 'p101-stepped-bar':r'''return [[[0,[125,245],"bronze"]],[[0,[30,245],"4000 lb"]],[[0,[250,245],"aluminium"]],[[0,[385,245],"force / area"]],[[0,[250,190],"answers"]]][st]''',
 'p102-truss-members':r'''return [[[0,[110,300],"AC"],[.5,[210,210],"BD"]],[[0,[60,300],"40 kN"]],[[0,[60,300],"joint A"]],[[0,[260,300],"moments about E"]],[[0,[210,430],"answers"]]][st]''',

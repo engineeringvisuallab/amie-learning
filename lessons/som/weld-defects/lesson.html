@@ -83,6 +83,10 @@ const N=["A weld joins two plates with molten metal. Several faults can occur, a
 "Undercut is a groove at the edge. Overlap is extra metal lying on the plate without joining.",
 "Also mention the other defects, the testing methods, and draw a small sketch of each."];
 const T=["Welcome","Cracks","Porosity and slag","Fusion and penetration","Undercut and overlap","Others and tests"];
+SOL[1].push('<div><u>Crack</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M20 40H130L150 90H20ZM300 40H190L170 90H300M130 40Q160 15 190 40M150 90H170"/><path pathLength="1" d="M160 30L152 50L166 66L158 84"/><text x="195" y="62">crack</text></svg></div>');
+SOL[2].push('<div><u>Porosity and slag</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M20 40H130L150 90H20ZM300 40H190L170 90H300M130 40Q160 15 190 40M150 90H170"/><path pathLength="1" d="M150 50a5 5 0 1 0 1 0M170 68a4 4 0 1 0 1 0M162 42a3 3 0 1 0 1 0"/><path pathLength="1" d="M140 66L152 80L146 84Z"/><text x="180" y="110">holes: porosity</text><text x="40" y="110">triangle: slag</text></svg></div>');
+SOL[3].push('<div><u>Incomplete fusion and penetration</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M20 40H130L150 90H20ZM300 40H190L170 90H300M130 40Q160 15 190 40M150 90H170"/><path pathLength="1" d="M184 45L172 76"/><path pathLength="1" d="M152 90L160 74L168 90"/><text x="195" y="62">no fusion</text><text x="120" y="110">root not filled</text></svg></div>');
+SOL[4].push('<div><u>Undercut and overlap</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M20 60H110Q122 85 130 60Q165 25 200 55Q225 70 185 60H300M20 100H300"/><text x="95" y="40">undercut</text><text x="210" y="45">overlap</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;

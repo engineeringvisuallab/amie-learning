@@ -83,6 +83,8 @@ const N=["A mild steel rod is pulled. We know its modulus of resilience, the ene
 "So the diameter at yield is eleven point nine nine two millimetres.",
 "Three answers: strength, elongation and diameter."];
 const T=["Welcome","Yield strength","Elongation","Lateral strain","Diameter","Answer"];
+SOL[1].push('<div><u>Stress-strain diagram</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M60 10V100H280"/><path pathLength="1" d="M60 100L200 30"/><path pathLength="1" d="M200 30V100M200 30H60"/><text x="20" y="34">420</text><text x="180" y="115">0.0021</text><text x="130" y="88">Ur = 0.441</text><text x="284" y="104">strain</text><text x="10" y="12">MPa</text></svg></div>');
+SOL[4].push('<div><u>Rod before and at yield</u><svg class="khata" viewBox="0 0 320 120"><path pathLength="1" d="M80 35H200V85H80Z"/><path pathLength="1" d="M80 40H225V80H80"/><path pathLength="1" d="M80 60H40M46 56L40 60L46 64"/><path pathLength="1" d="M225 60H275M269 56L275 60L269 64"/><text x="280" y="64">P</text><text x="30" y="52">P</text><text x="110" y="28">80 mm, d = 12</text><text x="95" y="105">80.168 mm, d = 11.992</text></svg></div>');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
 let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
