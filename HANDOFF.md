@@ -118,4 +118,4 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 - reference/exam_answer_example_wire.md (example of the full-marks answer format)
 
 - Owner's later rule: when delivering an update, give a zip with ONLY the changed or new files (same folder paths).
-- Owner's rule (v3.0): voice must be slower. Default speed is now 0.7 (options 0.55, 0.7, 0.85, 1), set in assets/lesson-ui.js for all lessons; khata drawing 3.5s.
+- Owner's rule (v3.2): 0.7 was too slow. Keep the default voice speed at 0.85 (the menu's "Slow").

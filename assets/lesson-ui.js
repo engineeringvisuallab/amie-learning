@@ -46,6 +46,6 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
    c.beginPath();c.moveTo(bx+r,by);c.arcTo(bx+tw,by,bx+tw,by+28,r);c.arcTo(bx+tw,by+28,bx,by+28,r);c.arcTo(bx,by+28,bx,by,r);c.arcTo(bx,by,bx+tw,by,r);c.closePath();
    c.fillStyle='rgba(22,12,5,.9)';c.fill();c.strokeStyle='#ffb27a';c.lineWidth=1.5;c.stroke();c.fillStyle='#fff3e8';c.fillText(cur[2],bx+10,by+19)}
   c.restore()}
- var sp0=document.getElementById('spd');if(sp0){sp0.innerHTML='<option value="0.55">Very slow</option><option value="0.7">Slow</option><option value="0.85">Medium</option><option value="1">Normal</option>';sp0.value='0.7';rate=0.7}
+ var sp0=document.getElementById('spd');if(sp0){sp0.value='0.85';rate=0.85}
  show();
 })();
