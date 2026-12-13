@@ -86,6 +86,13 @@ The solution panel must look exactly like a real exam answer script, written the
 - Teacher's pointer: while the voice speaks, a cursor with a glowing ring and a short label moves over the figure ("this is r", "slope zero here", "it rises here"). Targets are written per lesson in tools/add_ui.py (PTRS: for each step a list of [fraction_of_step, [x, y], "label"]; helpers P2(x,y) for graphs, P3(point) for 3D). A "Teacher's pointer" tick box turns it off.
 - Implementation: assets/lesson-ui.css + assets/lesson-ui.js are added to every lesson by `python3 tools/add_ui.py` (it runs automatically at the end of tools/build_2026_lessons.py). New lessons must get a PTRS entry.
 
+## 4e. Second subject: Basic Fluid Mechanics (id bfm)
+- Source: AMIE Basic Fluid Mechanics paper (Section A Old & New, October 2025 exam, dated 29/06/2026): 7 questions, answer any 5. Parts: Q1 abc, Q2 ab, Q3 ab, Q4 ab, Q5 ab, Q6 abc, Q7 ab (16 sub-parts, in catalog BFM_PARTS).
+- Files: lessons/bfm/<topic>/lesson.html (built by tools/build_fluid_lessons.py, same template and rules as Math-I), subjects/bfm/index.html, catalog data in tools/build_catalog.py (BFM_*), pointer targets in tools/add_ui.py (PTRS).
+- To add a fluid lesson: add one `lesson(...)` block to tools/build_fluid_lessons.py, add its PTRS entry in tools/add_ui.py, add a line to BFM_LESSONS in tools/build_catalog.py, then run: python3 tools/build_fluid_lessons.py && python3 tools/build_catalog.py
+- Figures are drawn with plain canvas in draw(); put shared geometry (scales, positions) in the DATA block as top-level constants so PTRS can reuse it.
+- Missing data in a question (for example mercury s = 13.6, gamma_w = 9.81 kN/m3): state the assumption in the 'Assumed' line of the answer script.
+
 ## 5. Owner and working rules
 - Owner has NO coding experience: do the coding, explain in simple words, give ready-to-use files.
 - Owner writes in romanized Bangla; ALWAYS reply in English.

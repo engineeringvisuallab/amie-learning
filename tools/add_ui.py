@@ -216,12 +216,23 @@ return [
 [[0,P3(Rl(C1)),"closest point on L1"],[.5,P3(Rl(C2)),"closest point on L2: distance 1.07"]],
 [[0,P3(qa(Rl(C1),qs(nh,1.9))),"plane through L1 and n"],[.5,P3(qa(Rl(C1),qs(nh,-1.9))),"the line of shortest distance"]],
 [[0,P3(Rl(C1)),"7x - 2y - 11z + 20 = 0"],[.5,P3(Rl(C2)),"13x - 13z + 24 = 0"]]][st]''',
+# ------------------------------------------------------------------ Basic Fluid Mechanics (lessons/bfm)
+'manometer-oil-mercury': r'''
+const mx=(XL+XR)/2,ym=(yD+yB)/2;
+return [
+[[0,[90,YA],"oil flows through the pipe"],[.3,[XL,YA],"A: we want the pressure here"],[.6,[mx,yB+28],"mercury in the U-tube"],[.85,[292,ym],"h = ? is the unknown"]],
+[[0,[376,128],"oil: 7.358 kN/m\u00b3"],[.55,[376,147],"mercury: 133.42 kN/m\u00b3"]],
+[[0,[XL,yB],"B: oil meets mercury"],[.4,[XR,yB],"C: same level"],[.8,[mx,yB],"same level, so p_B = p_C"]],
+[[0,[XL,YA],"start at A: 138 kPa"],[.4,[XL,yD],"down 0.8 m of oil"],[.75,[XL,yB],"then h more: reach B"]],
+[[0,[XR,yD],"D: open to air, 0 gauge"],[.5,[XR,ym],"down h of mercury"],[.85,[XR,yB],"C"]],
+[[0,[gxp(.25),gyp(145.7)],"left side: p_B"],[.35,[gxp(1.5),gyp(200)],"right side: p_C"],[.7,[gxp(HH),gyp(152.29)],"they meet: h = 1.141 m"]],
+[[0,[gxp(HH),gyp(152.29)],"both sides 152.3 kPa"],[.6,[292,ym],"h = 1.14 m"]]][st]''',
 }
 
 START, END = '<!--ui-start-->', '<!--ui-end-->'
 
-def patch(folder, ptr):
-    p = os.path.join(ROOT, 'lessons', 'math1', folder, 'lesson.html')
+def patch(folder, ptr, subject='math1'):
+    p = os.path.join(ROOT, 'lessons', subject, folder, 'lesson.html')
     s = open(p).read()
     s = re.sub(r'<link rel="stylesheet" href="[^"]*lesson-ui\.css">\n?', '', s)
     s = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', s, flags=re.S)
@@ -232,9 +243,10 @@ def patch(folder, ptr):
     open(p, 'w').write(s)
 
 if __name__ == '__main__':
-    base = os.path.join(ROOT, 'lessons', 'math1')
-    folders = sorted(d for d in os.listdir(base) if os.path.exists(os.path.join(base, d, 'lesson.html')))
-    for f in folders:
-        assert f in PTRS, 'no pointer targets for ' + f
-        patch(f, PTRS[f])
-    print('UI added to', len(folders), 'lessons')
+    n = 0
+    for subject in sorted(os.listdir(os.path.join(ROOT, 'lessons'))):
+        base = os.path.join(ROOT, 'lessons', subject)
+        for f in sorted(d for d in os.listdir(base) if os.path.exists(os.path.join(base, d, 'lesson.html'))):
+            assert f in PTRS, 'no pointer targets for ' + f
+            patch(f, PTRS[f], subject); n += 1
+    print('UI added to', n, 'lessons')

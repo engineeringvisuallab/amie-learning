@@ -75,8 +75,9 @@ window.AMIE = {
   },
   "bfm": {
    "name": "Basic Fluid Mechanics",
-   "status": "soon",
-   "blurb": "",
+   "status": "live",
+   "blurb": "Pressure, flow, pipes and channels, taught with motion, graphs and a voice teacher.",
+   "href": "subjects/bfm/index.html",
    "depts": [
     "Civil",
     "Mechanical",
@@ -1154,6 +1155,51 @@ window.AMIE = {
       "apr2023",
       "Q7(c)",
       7
+     ]
+    ]
+   }
+  ]
+ },
+ "bfm": {
+  "papers": [
+   {
+    "id": "2026",
+    "short": "2026",
+    "label": "2026 paper",
+    "info": "Section A (Old & New) · October 2025 exam · dated 29/06/2026"
+   }
+  ],
+  "parts": {
+   "1": "abc",
+   "2": "ab",
+   "3": "ab",
+   "4": "ab",
+   "5": "ab",
+   "6": "abc",
+   "7": "ab"
+  },
+  "topics": [
+   "Fluid properties & flow types",
+   "Pressure & manometers",
+   "Hydrostatic force on surfaces",
+   "Relative equilibrium",
+   "Jets & impulse",
+   "Flow measurement",
+   "Pipe flow & losses",
+   "Dimensional analysis",
+   "Open channel flow",
+   "Compressible flow"
+  ],
+  "lessons": [
+   {
+    "folder": "manometer-oil-mercury",
+    "title": "U-tube manometer: oil above, mercury below",
+    "topic": "Pressure & manometers",
+    "qs": [
+     [
+      "2026",
+      "Q2(b)",
+      8
      ]
     ]
    }
