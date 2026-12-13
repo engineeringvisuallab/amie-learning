@@ -5,13 +5,55 @@ and create subjects/<id>/index.html (copy subjects/math1/index.html and point it
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SUBJECTS = [
- dict(id='math1', name='Mathematics-I', status='live', href='subjects/math1/index.html', blurb='Calculus, vectors and 3D geometry, taught with motion, 3D and a voice teacher.'),
- dict(id='math2', name='Mathematics-II', status='soon', blurb='Differential equations, series and transforms.'),
- dict(id='physics', name='Physics', status='soon', blurb='Waves, optics, electricity and modern physics.'),
- dict(id='chem', name='Chemistry', status='soon', blurb='Reactions, bonding and materials.'),
- dict(id='mech', name='Engineering Mechanics', status='soon', blurb='Forces, equilibrium and motion.'),
+DRAFT = True   # preliminary: compiled from IEB exam notices and a third-party copy of the New Syllabus; NOT yet checked against the official IEB syllabus (no subject codes yet)
+S = {}          # subject id -> dict(name, status, href?)
+def add(i, name, status='soon', href=None, blurb=''):
+    S[i] = dict(name=name, status=status, blurb=blurb)
+    if href: S[i]['href'] = href
+# ---- Section A subjects
+add('math1', 'Mathematics-I', 'live', 'subjects/math1/index.html', 'Calculus, vectors and 3D geometry, taught with motion, 3D and a voice teacher.')
+for i, n in [('math2', 'Mathematics-II'), ('physics', 'Physics'), ('eng-econ', 'English and Economics'), ('chem', 'Chemistry'), ('mechanics', 'Engineering Mechanics'),
+             ('bfm', 'Basic Fluid Mechanics'), ('som', 'Strength of Materials'), ('pmm', 'Properties & Mechanics of Materials'), ('surveying', 'Surveying'),
+             ('engmat', 'Engineering Materials'), ('draw-civil', 'Engineering Drawing (Civil)'), ('draw-meec', 'Engineering Drawing (ME / EEE / Chemical)'),
+             ('thermal', 'Thermal Engineering'), ('elem-elec', 'Elementary Electrical Engineering'), ('elem-electronics', 'Elementary Electronics'),
+             ('basic-elec', 'Basic Electrical Engineering'), ('spl', 'Structured Programming Language'), ('oop', 'Object Oriented Programming Language'),
+             ('dsa', 'Data Structure and Algorithms'), ('database', 'Database'), ('dld', 'Digital Logic Design')]:
+    add(i, n)
+# ---- Section B subjects (shared ids are reused across departments)
+for i, n in [('c-struct', 'Structural Analysis'), ('c-rcc', 'Reinforced Concrete Structures'), ('c-design', 'Structural Design'), ('c-geo', 'Geotechnical and Foundation Engineering'),
+             ('c-hydro', 'Hydrology, Irrigation and Flood Management'), ('c-transport', 'Transportation and Highway Engineering'), ('c-water', 'Water Supply and Sanitation Engineering'),
+             ('c-pcm', 'Project Planning and Construction Management'), ('comp-fund', 'Computer Fundamentals'), ('c-steel', 'Design of Steel Structures'),
+             ('c-rail', 'Railway and Airport Engineering'), ('c-channel', 'Open Channel Hydraulics and River Training'), ('c-soildyn', 'Soil Dynamics and Earth Retaining Structures'),
+             ('c-waste', 'Solid and Hazardous Waste Management'), ('c-socio', 'Socio-economic Aspects of Development Projects'), ('c-prof', 'Professional Practices and Communications'),
+             ('c-geology', 'Engineering Geology and Geomorphology'),
+             ('ind-admin', 'Industrial Administration and Management'), ('m-heat', 'Heat and Mass Transfer'), ('m-design', 'Machine Design'), ('m-thermo', 'Engineering Thermodynamics'),
+             ('m-control', 'Instrumentation and Control Engineering'), ('m-mfg', 'Manufacturing Process'), ('m-power', 'Power Plant Engineering'), ('m-refrig', 'Refrigeration and Air-conditioning'),
+             ('m-auto', 'Automobile Engineering'), ('m-fluid', 'Fluid Mechanics and Machineries'), ('m-theory', 'Theory of Machines'), ('m-tools', 'Machine Tools'),
+             ('e-energy', 'Energy Conversion and Electrical Machines'), ('e-trans', 'Electric Transmission and Distribution System'), ('e-circuit', 'Electronic Circuit Analysis'),
+             ('e-network', 'Network Analysis'), ('e-measure', 'Measurement and Instrumentation'), ('e-protect', 'Power System Protection'), ('e-bio', 'Biomedical Instrumentation'),
+             ('e-analysis', 'Power System Analysis'), ('e-digital', 'Digital Electronics'), ('e-station', 'Power Station'),
+             ('ch-kinetics', 'Kinetics and Reactor Design'), ('ch-control', 'Process Control and Instrumentation')]:
+    add(i, n)
+COMMON_A = ['math1', 'math2', 'physics', 'eng-econ', 'chem', 'mechanics', 'bfm', 'som', 'pmm']
+MEEC_A = ['draw-meec', 'thermal', 'elem-elec', 'elem-electronics', 'basic-elec']
+def B(ids, t=None): return [dict(id=i, type=t) if t else dict(id=i) for i in ids]
+DEPARTMENTS = [
+ dict(id='civil', name='Civil', note='', secA=COMMON_A + ['surveying', 'engmat', 'draw-civil'],
+  secB=B(['c-struct', 'c-rcc', 'c-design', 'c-geo', 'c-hydro', 'c-transport', 'c-water', 'c-pcm', 'comp-fund'], 'Compulsory') +
+       B(['c-steel', 'c-rail', 'c-channel', 'c-soildyn', 'c-waste', 'c-socio', 'c-prof', 'c-geology'], 'Optional (choose 2)')),
+ dict(id='mech', name='Mechanical', note='Compulsory or optional status is not yet confirmed for these subjects.', secA=COMMON_A + MEEC_A,
+  secB=B(['ind-admin', 'm-heat', 'm-design', 'm-thermo', 'm-control', 'm-mfg', 'comp-fund', 'm-power', 'm-refrig', 'm-auto', 'm-fluid', 'm-theory', 'm-tools'])),
+ dict(id='eee', name='Electrical & Electronic (EEE)', note='Compulsory or optional status is not yet confirmed for these subjects.', secA=COMMON_A + MEEC_A,
+  secB=B(['ind-admin', 'e-energy', 'e-trans', 'e-circuit', 'e-network', 'e-measure', 'comp-fund', 'e-protect', 'e-bio', 'e-analysis', 'e-digital', 'e-station'])),
+ dict(id='chem', name='Chemical', note='Partial list: only some New-syllabus Section B subjects are confirmed so far.', secA=COMMON_A + MEEC_A,
+  secB=B(['ch-kinetics', 'ch-control'])),
+ dict(id='cse', name='Computer (CSE)', note='CSE has its own Section A. Its Section B list is not confirmed yet.', secA=['math1', 'math2', 'physics', 'eng-econ', 'spl', 'oop', 'dsa', 'database', 'dld'], secB=[]),
 ]
+for d in DEPARTMENTS:
+    for i in d['secA'] + [x['id'] for x in d['secB']]:
+        assert i in S, i
+for i in S:   # which departments use each subject (shown on the cards)
+    S[i]['depts'] = [d['name'] for d in DEPARTMENTS if i in d['secA'] or i in [x['id'] for x in d['secB']]]
 PAPERS = [  # newest first: id, short label, long label, details
  ('2026', '2026', '2026 paper', 'Section A (New & New_CSE) · October 2025 exam · dated 07/07/2026'),
  ('oct2024', 'Oct 2024', 'October 2024', 'Section B (New Civil) · dated 19/03/2025'),
@@ -49,7 +91,9 @@ LESSONS = [
  ('planes-skew-lines', 'Two pipes that never touch', '3D geometry', [('apr2023', 'Q7(c)', 7)]),
 ]
 data = dict(
- subjects=SUBJECTS,
+ draft=DRAFT,
+ subjects=S,
+ departments=DEPARTMENTS,
  math1=dict(
   papers=[dict(id=a, short=b, label=c, info=d) for a, b, c, d in PAPERS],
   topics=TOPICS,

@@ -73,6 +73,13 @@ The solution panel must look exactly like a real exam answer script, written the
 - To add a NEW SUBJECT: add it to SUBJECTS in build_catalog.py (status 'live'), add its lessons data, copy `subjects/math1/index.html` to `subjects/<id>/index.html` and change `M=A.math1` / folder paths to the new subject, put lessons in `lessons/<id>/`. Home card appears automatically.
 - Shared look: `assets/site.css` (dark blueprint theme, copper + teal accents). Lessons keep their own light/dark theme and link back to the subject page.
 
+## 4c2. Subject catalog on the home page (department-wise)
+- The home page asks for a DEPARTMENT first (Civil, Mechanical, EEE, Chemical, CSE), then shows Section A and Section B subjects for it. A subject shared by several departments (for example Mathematics-I, Computer Fundamentals, Industrial Administration and Management) is ONE entry reused everywhere, so one set of lessons serves all departments; cards say "also in ...".
+- Section B shows Compulsory / Optional where known (Civil: 9 compulsory + 8 optional, choose 2). Other departments say the status is not confirmed.
+- SOURCE AND STATUS: PRELIMINARY. Compiled from IEB exam notices and a third-party copy of the New Syllabus supplied by the owner (an AI-written summary, no subject codes). Not yet checked against the official IEB syllabus. Known gaps: no subject codes; Mechanical/EEE compulsory-optional status unknown; Chemical Section B only partly known (New: Kinetics and Reactor Design, Process Control and Instrumentation; the Old Chemical subjects are different and are NOT listed); CSE Section B unknown; Textile and ETE were removed because no approved AMIE Section B list was found; "Elementary Electrical Engineering" and "Basic Electrical Engineering" both appear in the source and may be a duplicate.
+- Data lives in tools/build_catalog.py (subject dictionary S, DEPARTMENTS with secA and secB). Fix it from the official syllabus, set DRAFT = False, rerun `python3 tools/build_catalog.py`. Suggested later fields: subject code, syllabus version, chapters, animation/voice/solution status.
+- To make a subject live: set status 'live', add href and its own page and lesson data (like subjects/math1).
+
 ## 4d. Lesson screen behaviour (owner's requirements)
 - The lesson page is one fixed "stage" that fills the screen: controls + caption on top, the figure on the left and the answer board on the right (stacked on phones). The figure and the board never move apart.
 - The answer board never grows the page: new lines appear at the bottom and older lines scroll up and out of sight (the student can still scroll the board back up).
