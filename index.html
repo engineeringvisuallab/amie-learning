@@ -4,61 +4,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free visual lessons for AMIE students: motion, 3D and a voice teacher, with exam-style solutions.">
 <link rel="stylesheet" href="assets/site.css">
-</head><body>
+</head><body class="home">
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
- <div class="top"><span class="logo">AMIE</span><a href="#subjects">Subjects</a></div>
- <section class="hero hero-split"><div>
-  <p class="eyebrow">The Institution of Engineers, Bangladesh</p>
-  <h1 class="amie" aria-label="AMIE"><span>A</span><span>M</span><span>I</span><span>E</span></h1>
-  <svg class="wave" viewBox="0 0 420 30" aria-hidden="true"><path d="M2 15 C 30 -5, 60 35, 90 15 S 150 -5, 180 15 S 240 35, 270 15 S 330 -5, 360 15 S 405 30, 418 15"/></svg>
-  <p class="lead">See it. Hear it. Understand it. Then write it in the exam.</p>
-  <a class="cta" href="#subjects">Choose your subject &darr;</a>
- </div>
-  <div class="hbook" aria-hidden="true"><div class="side"><strong>See why it works</strong><p>Moving pictures, a voice teacher and the full exam answer, one line at a time.</p></div><div class="side right"><figure style="animation-delay:-16s"><figcaption>Beam bending</figcaption><svg viewBox="0 0 200 170"><path d="M20 60H180M30 62l-10 18h20zM170 62l-10 18h20zM100 15v40m-7-10l7 10 7-10"/><path class="m" d="M20 100Q100 170 180 100z"/></svg><b>M = wL² / 8</b></figure><figure style="animation-delay:-12s"><figcaption>Flow in a pipe</figcaption><svg viewBox="0 0 200 170"><path d="M15 45H80L110 65H185M15 135H80L110 115H185"/><path class="f" d="M15 75H80L110 82H185M15 90H185M15 105H80L110 98H185"/></svg><b>Q = A × V</b></figure><figure style="animation-delay:-8s"><figcaption>Electric circuit</figcaption><svg viewBox="0 0 200 170"><path class="f" d="M30 50H75l8-12 12 24 12-24 12 24 8-12h43V140H30V103M30 87V50"/><path d="M15 87h30M22 103h16"/></svg><b>V = I R</b></figure><figure style="animation-delay:-4s"><figcaption>Slope of a curve</figcaption><svg viewBox="0 0 200 170"><path d="M25 25V150H185"/><path class="m" d="M25 140C70 140 80 45 120 55s45 40 60 10"/><path class="f" d="M55 140L130 30"/></svg><b>m = dy / dx</b></figure></div></div>
+ <section class="top2">
+  <div><p class="inst">The Institution of Engineers, Bangladesh</p>
+   <h1 class="amie" aria-label="AMIE"><span>A</span><span>M</span><span>I</span><span>E</span></h1>
+   <svg class="wave" viewBox="0 0 420 30" aria-hidden="true"><path d="M2 22C110-8 270 40 418 4"/></svg>
+   <p class="tagline">See it. Hear it. Understand it. <b>Then write it in the exam.</b></p>
+   <a class="go" href="#depts">Choose your subject &rsaquo;</a></div>
+  <svg class="openbook" viewBox="0 0 640 430" aria-hidden="true">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="320" cy="385" rx="310" ry="40" fill="#000" opacity=".35"/>
+<path d="M12 340L95 145 320 205 545 145 628 340 628 360 320 405 12 360Z" fill="#1c467c"/>
+<path d="M28 335Q180 310 320 378 460 310 612 335L612 348Q460 326 320 394 180 326 28 348Z" fill="#cfc3a3"/>
+<path d="M320 378Q180 310 28 335L105 135Q230 115 320 190Z" fill="#f4eedc"/>
+<path d="M320 378Q460 310 612 335L535 135Q410 115 320 190Z" fill="#fffaef"/>
+<ellipse cx="320" cy="270" rx="110" ry="150" fill="url(#glow)"/>
+<g class="ink"><g transform="translate(125 195) rotate(8)"><path d="M20 5v65h140M25 68C75 68 80 15 145 15"/></g><g transform="translate(360 215) rotate(-9) scale(1.15)"><path d="M8 25h30M8 40h30M8 55h30M45 15l12 9h55l12-9h16v50h-16l-12-9H57l-12 9zM58 40h95"/></g></g>
+<text x="405" y="325" transform="rotate(-9 405 325)">Q = Av</text>
+<g class="turn"><path d="M320 378C310 260 265 130 150 55Q300 0 455 45C380 130 335 250 320 378Z" fill="#fdf8ea" stroke="#c9bd9c" stroke-width="2"/><g class="ink" transform="translate(225 75) rotate(6) scale(1.1)"><path d="M10 45H150M10 20H150M22 20v22M46 20v22M70 20v22M94 20v22M118 20v22M140 20v22M16 45l-9 16h18zM144 45l-9 16h18z"/></g></g></svg>
  </section>
- <section id="subjects">
-  <h2>Choose your department</h2>
-  <div class="chips" id="depts" role="tablist" aria-label="Department"></div>
-  <p class="note" id="deptNote" hidden></p>
-  <h2 style="margin-top:34px">Section A</h2><div class="grid" id="gridA"></div>
-  <div id="secB"></div>
-  <p class="note" id="draftNote" hidden>This subject list is preliminary. It was collected from IEB exam notices and a published copy of the New Syllabus, and is still being checked against the official syllabus. Mathematics-I is ready now; everything else is coming soon.</p>
- </section>
+ <div class="tabs" id="depts" aria-label="Department"></div>
+ <p class="note" id="deptNote" hidden></p>
+ <div class="covers" id="live"></div>
+ <div id="soon"></div>
  <section class="how" aria-label="How the lessons work">
   <div><b>Watch</b><span>Motion graphics and rotating 3D show what the question really means.</span></div>
   <div><b>Listen</b><span>An English voice teaches step by step, in step with the picture.</span></div>
-  <div><b>Write</b><span>The solution appears line by line, exactly as you must write it in the exam.</span></div>
+  <div><b>Write</b><span>The solution appears line by line, as you write it in the exam.</span></div>
  </section>
- <footer>Free and open source. Made so that every AMIE student can truly understand, not just memorize.</footer>
+ <p class="note" id="draftNote" hidden>This subject list is preliminary and is still being checked against the official IEB syllabus.</p>
 </div>
 <script src="assets/catalog.js"></script>
+<script src="assets/shell.js"></script>
 <script src="assets/motion.js"></script>
 <script>
-(function(){
- var A=window.AMIE;
- var ICON='<svg class="ico" viewBox="0 0 64 48"><path d="M4 40V8M4 24h56"/><path class="sine" d="M4 24c8-22 14-22 22 0s14 22 22 0 8-14 12-8"/></svg>';
- var GENERIC='<svg class="ico" viewBox="0 0 64 48"><rect x="10" y="8" width="44" height="32" rx="4"/><path d="M18 18h28M18 26h20M18 34h12"/></svg>';
- function card(id,type,cur){
-  var s=A.subjects[id],live=s.status==='live',e=document.createElement(live?'a':'div');e.className='card '+(live?'live':'soon');if(live)e.href=s.href;
-  var n=live&&A[id]?A[id].lessons.length:0;
-  e.innerHTML=(live?ICON:GENERIC)+'<h3></h3><p></p><span class="badge"></span>';
-  e.querySelector('h3').textContent=s.name;
-  var others=(s.depts||[]).filter(function(d){return d!==cur});
-  e.querySelector('p').textContent=live?s.blurb:(type?type+(others.length?' \u00b7 also in '+others.join(', '):''):(others.length?'Also in '+others.join(', '):''));
-  e.querySelector('.badge').textContent=live?(n+' lessons \u00b7 open'):'Coming soon';return e}
- function grid(id,list,cur){var g=document.getElementById(id);g.innerHTML='';list.forEach(function(x){g.appendChild(card(x.id||x,x.type,cur))})}
- var cur=A.departments[0].id,h=location.hash.match(/dept=(\w+)/);if(h&&A.departments.some(function(d){return d.id===h[1]}))cur=h[1];
- var chips=document.getElementById('depts');
- function show(){chips.innerHTML='';A.departments.forEach(function(d){var c=document.createElement('button');c.className='chip';c.setAttribute('aria-pressed',d.id===cur);c.textContent=d.name;
-   c.onclick=function(){cur=d.id;show();try{history.replaceState(null,'','#dept='+cur)}catch(e){}};chips.appendChild(c)});
-  var d=A.departments.filter(function(x){return x.id===cur})[0],nt=document.getElementById('deptNote');nt.hidden=!d.note;nt.textContent=d.note;
-  grid('gridA',d.secA,d.name);
-  var sb=document.getElementById('secB');sb.innerHTML='';var hd=document.createElement('h2');hd.style.marginTop='46px';hd.textContent='Section B';sb.appendChild(hd);
-  if(!d.secB.length){var p=document.createElement('p');p.className='note';p.textContent='The Section B subject list for this department is not confirmed yet.';sb.appendChild(p)}
-  else{var gb=document.createElement('div');gb.className='grid';gb.id='gridB';sb.appendChild(gb);grid('gridB',d.secB,d.name)}}
- show();
- if(A.draft)document.getElementById('draftNote').hidden=false;
-})();
+(function(){var A=window.AMIE,
+ look={math1:['#0f4c81','<path d="M20 5v65h140M25 68C75 68 80 15 145 15"/>','∫'],bfm:['#0f766e','<path d="M8 25h30M8 40h30M8 55h30M45 15l12 9h55l12-9h16v50h-16l-12-9H57l-12 9zM58 40h95"/>','Q = Av'],som:['#8a4a22','<path d="M10 45H150M10 20H150M22 20v22M46 20v22M70 20v22M94 20v22M118 20v22M140 20v22M16 45l-9 16h18zM144 45l-9 16h18z"/>','σ = My/I']};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var cur=A.departments[0].id,h=location.hash.match(/dept=(\w+)/);if(h&&A.departments.some(function(d){return d.id===h[1]}))cur=h[1];
+function show(){var T=$('depts'),L=$('live'),S=$('soon'),d;T.innerHTML=L.innerHTML=S.innerHTML='';
+ A.departments.forEach(function(x){var b=el('button','',x.name);b.setAttribute('aria-pressed',x.id===cur);if(x.id===cur)d=x;b.onclick=function(){cur=x.id;show();history.replaceState(null,'','#dept='+cur)};T.appendChild(b)});
+ $('deptNote').hidden=!d.note;$('deptNote').textContent=d.note||'';
+ [d.secA,d.secB].forEach(function(list,n){var soon=el('ul','soonlist');list.forEach(function(x){var id=x.id||x,s=A.subjects[id];
+   if(s.status!=='live'){soon.appendChild(el('li','',s.name));return}
+   var k=look[id]||['#3b3f7a','',''],a=el('a','cover');a.href=s.href;a.style.setProperty('--hue',k[0]);
+   a.appendChild(el('h3','',s.name));a.appendChild(el('p','',A[id].lessons.length+' lessons · Open the book'));
+   var art=el('div','art');art.innerHTML='<svg viewBox="0 0 170 80">'+k[1]+'</svg><i>'+k[2]+'</i>';a.appendChild(art);L.appendChild(a)});
+  if(soon.children.length){S.appendChild(el('h2','','Section '+'AB'[n]+', coming soon'));S.appendChild(soon)}})}
+show();if(A.draft)$('draftNote').hidden=false})();
 </script>
 </body></html>

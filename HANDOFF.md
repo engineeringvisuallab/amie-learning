@@ -130,3 +130,5 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 - v2.1: owner rated v2 home worse than the original. Restored the animated AMIE hero and wave background (plus engineering drawings), added a page-turning book (`.hbook` in index.html). Checked by Chromium screenshot.
 
 - v3 (current): owner wants the ORIGINAL home layout (hero, cards, how-it-works). index.html is the original plus the `.hbook` book on the hero's right side; it does not use shell.js. Subject pages keep the open book, header and footer. The `.hero2`, `.shelf`, `.bk` notes above no longer apply.
+
+- v4 (current, 2026-12-14): owner likes the subject book pages and sent a reference picture for home. `index.html` rebuilt: header/footer from shell.js, AMIE hero, SVG open book with turning page, department tabs, live subjects as book covers (`look` map = colour, diagram, formula), coming-soon lists, how-it-works. v3 home notes no longer apply.
