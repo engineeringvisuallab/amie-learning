@@ -12,6 +12,8 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
  var stage=document.createElement('div');stage.className='stage';main.insertBefore(stage,main.firstChild);
  var head=document.createElement('div');head.className='head';if(back)head.appendChild(back);if(tag)head.appendChild(tag);stage.appendChild(head);
  if(h1){h1.classList.add('mini');stage.appendChild(h1)}
+ var home=document.createElement('a');home.href='../../../index.html';home.textContent='\u2302 AMIE Home';home.className='home';head.insertBefore(home,head.firstChild);
+ var ft=document.createElement('footer');ft.className='lfoot';ft.innerHTML='<a href="../../../index.html">\u2302 Home</a><span>AMIE Visual Learning. Free and open source.</span>';document.body.appendChild(ft);
  var bar=document.createElement('div');bar.className='bar';
  var voice=story.querySelector('.voice'),nav=story.querySelector('.nav'),cap=document.getElementById('cap');
  bar.appendChild(voice);bar.appendChild(nav);

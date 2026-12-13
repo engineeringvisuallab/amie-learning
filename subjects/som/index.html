@@ -3,72 +3,11 @@
 <title>Strength of Materials | AMIE Visual Learning</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../../assets/site.css">
-</head><body>
+</head><body data-subject="som">
 <canvas id="bg" aria-hidden="true"></canvas>
-<div class="wrap">
- <div class="top"><span class="logo">AMIE</span><a href="../../index.html">All subjects</a></div>
- <div class="crumb"><a href="../../index.html">AMIE</a> / <span>Strength of Materials</span></div>
- <header class="sub-hero">
-  <p class="eyebrow">Subject</p>
-  <h1>Strength of Materials</h1>
-  <div class="stats" id="stats"></div>
- </header>
- <div class="seg" role="tablist" aria-label="Browse by">
-  <button role="tab" id="tab-paper" aria-selected="true">By exam paper</button>
-  <button role="tab" id="tab-topic" aria-selected="false">By topic</button>
- </div>
- <section id="paperView"><div class="chips" id="chips"></div><p class="pinfo" id="pinfo"></p><div id="qgrid"></div></section>
- <section id="topicView" hidden><input class="search" id="q" type="search" placeholder="Search a topic or question (for example Q3 or vectors)" aria-label="Search lessons"><div id="tlist"></div></section>
- <footer>Pick a question to open its lesson: press Play, listen, and watch the solution being written.</footer>
-</div>
+<div class="wrap"><main class="book"></main></div>
 <script src="../../assets/catalog.js"></script>
+<script src="../../assets/shell.js" data-base="../../"></script>
+<script src="../../assets/subject.js"></script>
 <script src="../../assets/motion.js"></script>
-<script>
-(function(){
- var A=window.AMIE,M=A.som,base='../../lessons/som/';
- function rs(h){try{history.replaceState(null,'',h)}catch(e){}}
- function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
- var plabel={};M.papers.forEach(function(p){plabel[p.id]=p.short});
- var byKey={};M.lessons.forEach(function(l){l.qs.forEach(function(q){if(!byKey[q[0]+'|'+q[1]])byKey[q[0]+'|'+q[1]]={l:l,m:q[2]}})});
- var total=0;for(var q0 in M.parts)total+=M.parts[q0].length;
- function builtCount(pid){var n=0;for(var k in byKey)if(k.indexOf(pid+'|')===0)n++;return n}
- // stats
- var st=document.getElementById('stats');
- function stat(b,t){var s=el('span','stat');s.appendChild(el('b',null,b));s.appendChild(document.createTextNode(' '+t));st.appendChild(s)}
- stat(M.lessons.length,'lessons');stat(M.papers.filter(function(p){return builtCount(p.id)>0}).length,'exam papers covered');
- M.papers.forEach(function(p){if(builtCount(p.id)===total)stat('\u2713',p.label+' complete')});
- // tabs
- var tp=document.getElementById('tab-paper'),tt=document.getElementById('tab-topic'),pv=document.getElementById('paperView'),tv=document.getElementById('topicView');
- var cur=M.papers[0].id;
- function setTab(which){var paper=which==='paper';tp.setAttribute('aria-selected',paper);tt.setAttribute('aria-selected',!paper);pv.hidden=!paper;tv.hidden=paper;
-  rs(paper?'#paper='+cur:'#topic')}
- tp.onclick=function(){setTab('paper')};tt.onclick=function(){setTab('topic')};
- // paper view
- var chips=document.getElementById('chips');
- function renderChips(){chips.innerHTML='';M.papers.forEach(function(p){var b=el('button','chip');b.setAttribute('aria-pressed',p.id===cur);
-  b.appendChild(document.createTextNode(p.label));var n=builtCount(p.id);b.appendChild(el('small',null,p.id==='book'?n+' ready':n+' of '+total+' ready'));
-  b.onclick=function(){cur=p.id;renderChips();renderPaper();rs('#paper='+cur)};chips.appendChild(b)})}
- function renderPaper(){var p=M.papers.filter(function(x){return x.id===cur})[0];document.getElementById('pinfo').textContent=p.info;
-  var g=document.getElementById('qgrid');g.innerHTML='';if(cur==='book'){var r=el('div','qrow');M.lessons.forEach(function(l){if(l.qs[0][0]!=='book')return;var a=el('a','cell');a.href=base+l.folder+'/lesson.html';a.appendChild(el('span','qn',l.qs[0][1]));a.appendChild(el('span','tt',l.title));a.appendChild(el('span','go','\u25b6 Open lesson'));r.appendChild(a)});g.appendChild(r);return}
-  for(var q=1;q<=10;q++){var parts=M.parts[q].split('');var row=el('div','qrow');row.appendChild(el('div','qlabel','Question '+q));
-   parts.forEach(function(s){var key=s==='-'?'Q'+q:'Q'+q+'('+s+')',hit=byKey[cur+'|'+key],cell;
-    if(hit){cell=el('a','cell');cell.href=base+hit.l.folder+'/lesson.html';cell.appendChild(el('span','qn',key+' \u00b7 '+hit.m+' marks'));cell.appendChild(el('span','tt',hit.l.title));cell.appendChild(el('span','go','\u25b6 Open lesson'))}
-    else{cell=el('div','cell');cell.appendChild(el('span','qn',key));cell.appendChild(el('span','tt','Coming soon'))}
-    row.appendChild(cell)});g.appendChild(row)}}
- // topic view
- var qin=document.getElementById('q');
- function renderTopics(){var tl=document.getElementById('tlist');tl.innerHTML='';var f=qin.value.trim().toLowerCase(),any=false;
-  M.topics.forEach(function(tp2){var ls=M.lessons.filter(function(l){if(l.topic!==tp2)return false;if(!f)return true;
-    var hay=(l.title+' '+l.topic+' '+l.qs.map(function(q){return plabel[q[0]]+' '+q[1]}).join(' ')).toLowerCase();return hay.indexOf(f)>-1});
-   if(!ls.length)return;any=true;var sec=el('div','tsec');sec.appendChild(el('h3',null,tp2));var gr=el('div','grid');
-   ls.forEach(function(l){var a=el('a','card live');a.href=base+l.folder+'/lesson.html';a.appendChild(el('h3',null,l.title));
-    var tg=el('div','tags');l.qs.forEach(function(q){tg.appendChild(el('span','tag2',plabel[q[0]]+' '+q[1]))});a.appendChild(tg);gr.appendChild(a)});
-   sec.appendChild(gr);tl.appendChild(sec)});
-  if(!any)tl.appendChild(el('p','pinfo','No lesson matches that search yet.'))}
- qin.oninput=renderTopics;
- // start (hash can pick the tab or paper)
- var h=location.hash;if(/paper=/.test(h)){var id=h.split('paper=')[1];if(M.papers.some(function(p){return p.id===id}))cur=id}
- renderChips();renderPaper();renderTopics();if(h==='#topic')setTab('topic');
-})();
-</script>
 </body></html>

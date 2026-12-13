@@ -31,3 +31,7 @@ svg.khata{display:block;width:100%;max-width:340px;margin:4px auto;fill:none;str
 svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
 .ln.cur:not(.hide) svg.khata [pathLength]{stroke-dasharray:1;animation:khata 2.4s ease both}
 @keyframes khata{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.stage .head{font:600 14px system-ui,sans-serif;border-bottom:1px solid var(--line);padding-bottom:6px}
+.stage .head .home{color:var(--wire);text-decoration:none}
+.lfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:20px;border-top:1px solid var(--line);font:14px system-ui,sans-serif;color:var(--mute)}.lfoot a{color:inherit}

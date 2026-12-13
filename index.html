@@ -7,56 +7,28 @@
 </head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
- <div class="top"><span class="logo">AMIE</span><a href="#subjects">Subjects</a></div>
- <section class="hero">
-  <p class="eyebrow">The Institution of Engineers, Bangladesh</p>
-  <h1 class="amie" aria-label="AMIE"><span>A</span><span>M</span><span>I</span><span>E</span></h1>
-  <svg class="wave" viewBox="0 0 420 30" aria-hidden="true"><path d="M2 15 C 30 -5, 60 35, 90 15 S 150 -5, 180 15 S 240 35, 270 15 S 330 -5, 360 15 S 405 30, 418 15"/></svg>
-  <p class="lead">See it. Hear it. Understand it. Then write it in the exam.</p>
-  <a class="cta" href="#subjects">Choose your subject &darr;</a>
- </section>
- <section id="subjects">
-  <h2>Choose your department</h2>
-  <div class="chips" id="depts" role="tablist" aria-label="Department"></div>
-  <p class="note" id="deptNote" hidden></p>
-  <h2 style="margin-top:34px">Section A</h2><div class="grid" id="gridA"></div>
-  <div id="secB"></div>
-  <p class="note" id="draftNote" hidden>This subject list is preliminary. It was collected from IEB exam notices and a published copy of the New Syllabus, and is still being checked against the official syllabus. Mathematics-I is ready now; everything else is coming soon.</p>
- </section>
- <section class="how" aria-label="How the lessons work">
-  <div><b>Watch</b><span>Motion graphics and rotating 3D show what the question really means.</span></div>
-  <div><b>Listen</b><span>An English voice teaches step by step, in step with the picture.</span></div>
-  <div><b>Write</b><span>The solution appears line by line, exactly as you must write it in the exam.</span></div>
- </section>
- <footer>Free and open source. Made so that every AMIE student can truly understand, not just memorize.</footer>
+ <section class="intro"><h1>Understand your AMIE subjects, then write them in the exam</h1><p>Open a book, pick a question and watch it explained with moving pictures and a voice teacher.</p></section>
+ <div class="chips" id="depts" aria-label="Department"></div>
+ <p class="note" id="deptNote" hidden></p>
+ <div id="list"></div>
+ <p class="note" id="draftNote" hidden>This subject list is preliminary and is still being checked against the official IEB syllabus.</p>
 </div>
 <script src="assets/catalog.js"></script>
+<script src="assets/shell.js"></script>
 <script src="assets/motion.js"></script>
 <script>
-(function(){
- var A=window.AMIE;
- var ICON='<svg class="ico" viewBox="0 0 64 48"><path d="M4 40V8M4 24h56"/><path class="sine" d="M4 24c8-22 14-22 22 0s14 22 22 0 8-14 12-8"/></svg>';
- var GENERIC='<svg class="ico" viewBox="0 0 64 48"><rect x="10" y="8" width="44" height="32" rx="4"/><path d="M18 18h28M18 26h20M18 34h12"/></svg>';
- function card(id,type,cur){
-  var s=A.subjects[id],live=s.status==='live',e=document.createElement(live?'a':'div');e.className='card '+(live?'live':'soon');if(live)e.href=s.href;
-  var n=live&&A[id]?A[id].lessons.length:0;
-  e.innerHTML=(live?ICON:GENERIC)+'<h3></h3><p></p><span class="badge"></span>';
-  e.querySelector('h3').textContent=s.name;
-  var others=(s.depts||[]).filter(function(d){return d!==cur});
-  e.querySelector('p').textContent=live?s.blurb:(type?type+(others.length?' \u00b7 also in '+others.join(', '):''):(others.length?'Also in '+others.join(', '):''));
-  e.querySelector('.badge').textContent=live?(n+' lessons \u00b7 open'):'Coming soon';return e}
- function grid(id,list,cur){var g=document.getElementById(id);g.innerHTML='';list.forEach(function(x){g.appendChild(card(x.id||x,x.type,cur))})}
- var cur=A.departments[0].id,h=location.hash.match(/dept=(\w+)/);if(h&&A.departments.some(function(d){return d.id===h[1]}))cur=h[1];
- var chips=document.getElementById('depts');
- function show(){chips.innerHTML='';A.departments.forEach(function(d){var c=document.createElement('button');c.className='chip';c.setAttribute('aria-pressed',d.id===cur);c.textContent=d.name;
-   c.onclick=function(){cur=d.id;show();try{history.replaceState(null,'','#dept='+cur)}catch(e){}};chips.appendChild(c)});
-  var d=A.departments.filter(function(x){return x.id===cur})[0],nt=document.getElementById('deptNote');nt.hidden=!d.note;nt.textContent=d.note;
-  grid('gridA',d.secA,d.name);
-  var sb=document.getElementById('secB');sb.innerHTML='';var hd=document.createElement('h2');hd.style.marginTop='46px';hd.textContent='Section B';sb.appendChild(hd);
-  if(!d.secB.length){var p=document.createElement('p');p.className='note';p.textContent='The Section B subject list for this department is not confirmed yet.';sb.appendChild(p)}
-  else{var gb=document.createElement('div');gb.className='grid';gb.id='gridB';sb.appendChild(gb);grid('gridB',d.secB,d.name)}}
- show();
- if(A.draft)document.getElementById('draftNote').hidden=false;
-})();
+(function(){var A=window.AMIE,hue={math1:'#2f5d9e',bfm:'#177a78',som:'#a4532f'};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var cur=A.departments[0].id,h=location.hash.match(/dept=(\w+)/);if(h&&A.departments.some(function(d){return d.id===h[1]}))cur=h[1];
+function show(){var box=$('depts'),L=$('list'),d;box.innerHTML='';L.innerHTML='';
+ A.departments.forEach(function(x){var b=el('button','chip',x.name);b.setAttribute('aria-pressed',x.id===cur);if(x.id===cur)d=x;b.onclick=function(){cur=x.id;show();history.replaceState(null,'','#dept='+cur)};box.appendChild(b)});
+ $('deptNote').hidden=!d.note;$('deptNote').textContent=d.note||'';
+ var all=d.secA.concat(d.secB).map(function(x){return x.id||x});
+ var live=all.filter(function(i){return A.subjects[i].status==='live'});
+ if(live.length){L.appendChild(el('h2','','Ready to study'));var sh=el('div','shelf');live.forEach(function(i){var s=A.subjects[i],a=el('a','bk'),n=A[i].lessons.length;a.href=s.href;a.style.setProperty('--hue',hue[i]||'#4a4f8c');
+  var pg=el('div','pg',n+' lessons. Open the book');var cv=el('div','cv');cv.appendChild(el('h3','',s.name));cv.appendChild(el('span','',n+' lessons with voice teacher'));a.appendChild(pg);a.appendChild(cv);sh.appendChild(a)});L.appendChild(sh)}
+ [['Section A, coming soon',d.secA],['Section B, coming soon',d.secB]].forEach(function(g){var soon=g[1].map(function(x){return A.subjects[x.id||x]}).filter(function(s){return s.status!=='live'});if(!soon.length)return;L.appendChild(el('h2','',g[0]));var u=el('ul','soonlist');soon.forEach(function(s){u.appendChild(el('li','',s.name))});L.appendChild(u)})}
+show();if(A.draft)$('draftNote').hidden=false})();
 </script>
 </body></html>

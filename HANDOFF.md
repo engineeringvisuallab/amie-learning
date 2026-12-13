@@ -119,3 +119,12 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 
 - Owner's later rule: when delivering an update, give a zip with ONLY the changed or new files (same folder paths).
 - Owner's rule (v3.2): 0.7 was too slow. Keep the default voice speed at 0.85 (the menu's "Slow").
+
+## 8. Design v2 (2026-12-13)
+- Shared header/footer: `assets/shell.js` (home + subject pages; set `data-base`). Lessons get Home link + footer from `assets/lesson-ui.js`.
+- Home (`index.html`): department chips, live subjects as books whose cover opens on hover (colour in `hue` map), coming-soon lists.
+- Subject pages are an open book: one renderer `assets/subject.js`, chosen by `<body data-subject="id">`. New subject = copy a subject page, change id/title, add link in shell.js.
+- Cover-opening and page-turn animation: `.leaf` in site.css (off for reduced motion).
+- Background (`assets/motion.js`): bridge, pipe flow, gears, circuit, beam, flask, code, maths.
+- Old unused CSS (.hero, .cell, .how) remains in site.css and can be removed later.
+- Not yet checked in a real browser.
