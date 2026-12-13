@@ -60,6 +60,12 @@ The solution panel must look exactly like a real exam answer script, written the
 - Host free on GitHub Pages.
 - Bilingual idea (English + Bangla explanation) is under consideration; ask the owner.
 
+## 4b. How lessons are built (build system)
+- `tools/lesson_template.html` = the shared page (CSS, voice engine, split screen, 3D + 2D drawing helpers).
+- `tools/build_2026_lessons.py` = data for the 2026-paper lessons (solution lines SOL, narration N, step titles T, and a draw() function each). Run `python3 tools/build_2026_lessons.py` from the repo root; it rewrites lessons/math1/<folder>/lesson.html and adds cards to index.html.
+- To add a lesson: add one `lesson(...)` block to the script (or a new script for another paper/subject) and rebuild. Older lessons (wire, moment, torque, skew lines, plane, partial derivatives, Euler, Taylor) are standalone files.
+- Helpers available in draw(): 2D win/frame/clipOn/plot/pt/ln2/tx; 3D pr/arrow/dot/seg with ad/sc/cr/dt/nrm.
+
 ## 5. Owner and working rules
 - Owner has NO coding experience: do the coding, explain in simple words, give ready-to-use files.
 - Owner writes in romanized Bangla; ALWAYS reply in English.

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Taylor series of sin x about pi/2: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive lesson on Taylor's theorem: expand sin x in powers of (x - pi/2) and watch polynomials hug the sine curve as terms are added, like a calculator computing sine. Hear an English teacher and watch the BUET-style solution appear line by line. Based on AMIE Mathematics-I April 2024 Q2(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; Series &middot; AMIE Apr 2024 Q2(b)</div>
+<h1>Taylor series: how a calculator copies a curve with a polynomial</h1>
+<div class="card rl"><b>Real life:</b> a calculator cannot draw a sine wave; it only adds and multiplies. <b>Taylor's theorem</b> lets it copy the curve with a polynomial near a chosen point, using the value and derivatives there. Engineers use the same trick to simplify hard formulas near a working point.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of sin x with Taylor polynomials about pi over 2"></canvas><div id="hint">The black dot is the true sine value; the coloured dot is the polynomial's value at the same x.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2024 Q2(b) &middot; 7 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 2(b)</div>","<u>Given:</u> f(x) = sin x.","<u>To find:</u> The expansion of sin x in powers of (x &minus; &pi;/2)."],
+["<u>Solution:</u> By Taylor's theorem,",eq("f(x) = f(a) + (x&minus;a) f&prime;(a) + "+f("(x&minus;a)&sup2;","2!")+" f&Prime;(a) + "+f("(x&minus;a)&sup3;","3!")+" f&#8244;(a) + &hellip;",1),"Here a = &pi;/2. Let h = x &minus; &pi;/2."],
+["Now, f(x) = sin x &nbsp;&rArr;&nbsp; f(&pi;/2) = 1","f&prime;(x) = cos x &nbsp;&rArr;&nbsp; f&prime;(&pi;/2) = 0","f&Prime;(x) = &minus;sin x &nbsp;&rArr;&nbsp; f&Prime;(&pi;/2) = &minus;1","f&#8244;(x) = &minus;cos x &nbsp;&rArr;&nbsp; f&#8244;(&pi;/2) = 0","f<sup>iv</sup>(x) = sin x &nbsp;&rArr;&nbsp; f<sup>iv</sup>(&pi;/2) = 1, &nbsp; and so on."],
+["Putting these values in (1),",eq("sin x = 1 + h(0) + "+f("h&sup2;","2!")+"(&minus;1) + "+f("h&sup3;","3!")+"(0) + "+f("h<sup>4</sup>","4!")+"(1) + &hellip;")],
+[TH+" the required expansion is",eq("<b>sin x = 1 &minus; "+f("(x&minus;&pi;/2)&sup2;","2!")+" + "+f("(x&minus;&pi;/2)<sup>4</sup>","4!")+" &minus; "+f("(x&minus;&pi;/2)<sup>6</sup>","6!")+" + &hellip;</b>",2),"<div class='box'>(Only even powers appear, with alternating signs.)</div>"],
+["<u>Check:</u> Put x = 1.7, so h = 0.1292. Then sin 1.7 &asymp; 1 &minus; "+f("(0.1292)&sup2;","2")+" + "+f("(0.1292)<sup>4</sup>","24")+" = 1 &minus; 0.00835 + 0.00001 = 0.99167, which agrees with the true value."]];
+const N=[
+"Welcome. How does a calculator find the sine of a number? It cannot draw curves. It uses only addition and multiplication, that is, polynomials. The big idea of Taylor's theorem is this: near a chosen point, a smooth curve can be copied by a polynomial, and more terms copy it better and farther. Here the curve is sine, and the chosen point is pi over two, the top of the wave. Watch the moving dot, which compares the true value with the polynomial.",
+"Step one. Taylor's theorem builds the copy from the value and the derivatives at the chosen point a. First the value, then the slope times h, then the bend times h squared over two factorial, and so on. Here h is x minus a. With only the first term, the copy is a flat line at height one, because the top of the wave has height one.",
+"Step two. Find the derivatives of sine at pi over two. Sine gives one. Its derivative, cosine, gives zero. Next, minus sine gives minus one. Then minus cosine gives zero. Then sine gives one again. The pattern repeats: one, zero, minus one, zero, one. See the second term bending the flat line into a parabola that matches the bend of the curve at the top.",
+"Step three. Put these into the formula. The terms with a zero vanish. We keep one, minus h squared over two factorial, plus h to the fourth over four factorial. With the fourth power added, the copy hugs the curve over a wider stretch.",
+"Step four. So the expansion in powers of x minus pi over two is: sine x equals one, minus x minus pi over two all squared over two factorial, plus the fourth power over four factorial, minus the sixth power over six factorial, and so on. Only even powers appear, with alternating signs. Adding the sixth and eighth powers, the copy follows the wave almost all the way across.",
+"Step five. Check it with a number. At x equals one point seven, h is about zero point one two nine two. One, minus zero point zero zero eight three five, plus zero point zero zero zero zero one two, gives zero point nine nine one six seven, matching the true value of sine. The more terms we use, the smaller the gap, and the closer we are to the chosen point, the better the copy."];
+const T=["Welcome: how a calculator finds sine","Part 1: Taylor's idea","Part 2: derivatives at pi/2","Part 3: put them in","Part 4: the expansion","Part 5: check with a number"];
+const S=N,A0=Math.PI/2,TP=[h=>1,h=>1-h*h/2,h=>1-h*h/2+Math.pow(h,4)/24,h=>1-h*h/2+Math.pow(h,4)/24-Math.pow(h,6)/720,h=>1-h*h/2+Math.pow(h,4)/24-Math.pow(h,6)/720+Math.pow(h,8)/40320];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');
+ c.clearRect(0,0,520,520);
+ const gx=34,gy=130,gw=460,gh=330,x0=-1,x1=4.5,y0=-1.6,y1=1.6,GX=x=>gx+(x-x0)/(x1-x0)*gw,GY=y=>gy+gh-(y-y0)/(y1-y0)*gh;
+ c.lineWidth=1;c.strokeStyle=line;c.strokeRect(gx,gy,gw,gh);
+ c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke();c.fillStyle=mute;c.font='12px system-ui';
+ [[0,'0'],[Math.PI/2,'\u03c0/2'],[Math.PI,'\u03c0'],[3*Math.PI/2,'3\u03c0/2']].forEach(([x,l])=>{c.fillText(l,GX(x)-8,GY(0)+14)});[-1,1].forEach(y=>c.fillText(y,gx-14,GY(y)+4));
+ c.setLineDash([5,5]);c.strokeStyle=mute;c.beginPath();c.moveTo(GX(A0),gy);c.lineTo(GX(A0),gy+gh);c.stroke();c.setLineDash([]);
+ c.fillStyle=mute;c.fillText('a = \u03c0/2',GX(A0)+4,gy+14);
+ c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip();
+ const cols=[mute,wire,good,red,ink],deg=[0,2,4,6,8],lvl=Math.min(Math.max(st-1,0)+(st>=4?1:0),4),first=st>=1?0:-1;
+ if(st>=1)for(let k=0;k<=lvl;k++){const top=(k==lvl);c.strokeStyle=cols[k];c.lineWidth=top?4:1.6;c.setLineDash(top?[]:[6,4]);c.beginPath();for(let i=0;i<=230;i++){const x=x0+i/230*(x1-x0),y=TP[k](x-A0);i?c.lineTo(GX(x),GY(y)):c.moveTo(GX(x),GY(y))}c.stroke()}
+ c.setLineDash([]);c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=230;i++){const x=x0+i/230*(x1-x0);i?c.lineTo(GX(x),GY(Math.sin(x))):c.moveTo(GX(x),GY(Math.sin(x)))}c.stroke();
+ c.restore();
+ const xd=A0+1.7*Math.sin(performance.now()/1400),tv=TP[Math.max(lvl,0)](xd-A0),sv=Math.sin(xd);
+ c.fillStyle=ink;c.beginPath();c.arc(GX(xd),GY(sv),5,0,7);c.fill();if(st>=1){c.fillStyle=cols[lvl];c.beginPath();c.arc(GX(xd),GY(Math.max(-1.6,Math.min(1.6,tv))),5,0,7);c.fill()}
+ c.fillStyle=ink;c.font='bold 13px system-ui';c.fillText('y = sin x',GX(3.6),GY(Math.sin(3.6))-10);
+ c.font='14px ui-monospace,Menlo,monospace';c.fillText('x = '+xd.toFixed(2)+'   true sin x = '+sv.toFixed(4),14,28);
+ if(st>=1){c.fillStyle=cols[lvl];c.fillText('polynomial up to h^'+deg[lvl]+' = '+tv.toFixed(4)+'   gap = '+Math.abs(sv-tv).toFixed(4),14,52)}
+ c.fillStyle=mute;c.font='12px system-ui';c.fillText('h = x \u2212 \u03c0/2.  Each added term makes the copy hug the curve farther.',14,100)}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A unit vector in a plane and perpendicular to a given vector: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 3D lesson: find the unit vector coplanar with a=2i+j-k and b=i+j+2k and perpendicular to c=3i+2j+k (c = a + b), like a direction on a sloping roof. Hear an English teacher and watch the BUET-style solution appear. Based on AMIE Mathematics-I 2026 Q5(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style></head><body><main>
+<a href="../../../index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; All lessons</a>
+<div class="tag">Mathematics-I &middot; Vectors &middot; AMIE 2026 Q5(c)</div>
+<h1>A direction that stays on the roof and cuts across a rafter at a right angle</h1>
+<div class="card rl"><b>Real life:</b> a sloping roof. Three rafters a, b and c all lie in the flat roof. A direction that is <b>coplanar</b> with them stays on the roof; making it <b>perpendicular</b> to c makes it cut across the rafter c at a right angle.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Three vectors in a plane and a unit vector in that plane perpendicular to one of them"></canvas><div id="hint">Drag to rotate. The see-through sheet is the plane containing a, b and c. Reading used: coplanar with a and b, perpendicular to c (note c = a + b).</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q5(c) &middot; 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(c)</div>","<u>Given:</u> <b>a</b> = 2<b>i</b> + <b>j</b> &minus; <b>k</b>, &nbsp; <b>b</b> = <b>i</b> + <b>j</b> + 2<b>k</b>, &nbsp; <b>c</b> = 3<b>i</b> + 2<b>j</b> + <b>k</b>.","<u>To find:</u> a unit vector coplanar with <b>a</b> and <b>b</b> and perpendicular to <b>c</b>."],
+["<u>Solution:</u> Here",eq("<b>a</b> + <b>b</b> = (2+1)<b>i</b> + (1+1)<b>j</b> + (&minus;1+2)<b>k</b> = 3<b>i</b> + 2<b>j</b> + <b>k</b> = <b>c</b>",1),"so <b>a, b, c</b> all lie in one plane."],
+["Any vector <b>r</b> in this plane is",eq("<b>r</b> = &lambda;<b>a</b> + &mu;<b>b</b> = (2&lambda; + &mu;)<b>i</b> + (&lambda; + &mu;)<b>j</b> + (&minus;&lambda; + 2&mu;)<b>k</b>",2)],
+["<b>r</b> is perpendicular to <b>c</b>, so <b>r</b> &middot; <b>c</b> = 0:",eq("3(2&lambda; + &mu;) + 2(&lambda; + &mu;) + (&minus;&lambda; + 2&mu;) = 0"),eq("7&lambda; + 7&mu; = 0 &nbsp;"+IM+"&nbsp; &mu; = &minus;&lambda;",3),"Putting in (2): &nbsp; <b>r</b> = &lambda;(<b>a</b> &minus; <b>b</b>) = &lambda;(<b>i</b> &minus; 3<b>k</b>)"],
+["|<b>i</b> &minus; 3<b>k</b>| = &radic;(1 + 9) = &radic;10. So the unit vector is",eq("<b>&circ;r</b> = &plusmn; "+f("<b>i</b> &minus; 3<b>k</b>","&radic;10"),4),"<div class='box'><b>Ans.</b> &nbsp; &plusmn;(<b>i</b> &minus; 3<b>k</b>)/&radic;10</div>"],
+["<u>Check:</u> (i &minus; 3k) &middot; c = 3 &minus; 3 = 0 &nbsp; &#10003; &nbsp; Normal of the plane: <b>a</b> &times; <b>b</b> = 3<b>i</b> &minus; 5<b>j</b> + <b>k</b>, and (i &minus; 3k) &middot; (3i &minus; 5j + k) = 3 &minus; 3 = 0, so it lies in the plane &nbsp; &#10003;"]];
+const N=[
+"Welcome. Picture a sloping roof. Three rafters lie flat in the roof, along three directions a, b and c. We want a direction that stays on the roof, so it is coplanar with them, and also cuts across the rafter c at a right angle. Drag the picture to look from every side.",
+"Step one. Add a and b: two plus one, one plus one, minus one plus two, which is three, two, one. That is exactly c. So c is just the sum of a and b, and all three arrows lie in one flat sheet, the roof.",
+"Step two. Any direction on the roof can be built from a and b: take lambda of a plus mu of b. Written out, its three components are two lambda plus mu, lambda plus mu, and minus lambda plus two mu.",
+"Step three. We need it at right angles to c, so its dot product with c must be zero. Three times two lambda plus mu, plus two times lambda plus mu, plus minus lambda plus two mu, simplifies to seven lambda plus seven mu. Setting it to zero gives mu equals minus lambda. So the direction is a minus b, which is i minus three k.",
+"Step four. Make its length one. The length of i minus three k is root ten. So the unit vector is i minus three k over root ten, or its opposite.",
+"Step five. Check. Its dot product with c is three minus three, zero. And with the normal of the roof, a cross b, which is three, minus five, one, it is also zero, so it truly lies on the roof. The red arrow is our answer."];
+const T=["Welcome: a direction on the roof","Part 1: c is a plus b","Part 2: any direction in the plane","Part 3: perpendicular to c","Part 4: make it a unit vector","Part 5: check"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=1;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+for(let i=-6;i<=6;i+=2){let a=pr([i,-6,-5]),b=pr([i,6,-5]);c.beginPath();c.strokeStyle=line;c.lineWidth=1;c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();a=pr([-6,i,-5]);b=pr([6,i,-5]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+const a=[2,1,-1],b=[1,1,2],cc=[3,2,1],rr=nrm([1,0,-3]),nn=cr(a,b),k=1.2;
+function patchf(nv,half,col,al){const n0=nrm(nv),hp=Math.abs(n0[0])<.9?[1,0,0]:[0,1,0],u=nrm(cr(n0,hp)),v=nrm(cr(n0,u));const cs=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([x,y])=>pr(ad(sc(u,x*half),sc(v,y*half))));c.beginPath();cs.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.globalAlpha=al;c.fillStyle=col;c.fill();c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.stroke()}
+if(st>=1)patchf(nn,4.4,wire,.16);
+arrow(O,sc(a,k),wire,3.5,false,"a");arrow(O,sc(b,k),good,3.5,false,"b");arrow(O,sc(cc,k),ink,3.5,false,"c = a + b");
+if(st>=1){arrow(sc(a,k),sc(cc,k),good,1.8,true);arrow(sc(b,k),sc(cc,k),wire,1.8,true)}
+if(st>=3)arrow(O,sc(rr,3.2),red,st>=4?6:5,false,"required unit direction");
+if(st>=5)arrow(O,sc(nrm(nn),2.6),mute,2,true,"normal of the roof");
+c.font="13px ui-monospace,Menlo,monospace";c.fillStyle=ink;
+if(st>=1)c.fillText("a + b = ("+ad(a,b).join(", ")+") = c",14,26);
+if(st>=3)c.fillText("r.c = "+dt(rr,cc).toFixed(3),14,50);
+if(st>=4)c.fillText("|r| = "+Math.hypot(...rr).toFixed(3),14,74);
+if(playing&&!drag)yaw+=.004;
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script></body></html>
