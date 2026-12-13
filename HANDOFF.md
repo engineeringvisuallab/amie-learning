@@ -53,6 +53,14 @@ Every lesson screen has two sides working together:
 ## 3d. ANSWER SCRIPT STYLE (owner's rule)
 The solution panel must look exactly like a real exam answer script, written the way it must be written in the exam: heading "Ans. to the Q. No. X(y)", Given, To find, "Solution:", "Let ...", "&there4; ...", equations centred on their own line with equation numbers (1), (2), (3) at the right and later referred to ("from (2) and (4)"), stacked fractions, "Differentiating (5) w.r.t. x", "For maximum or minimum", boxed "Ans." at the end. Ruled-paper look with a red margin line. Never use bullet-point style.
 
+## 3e. FULL KHATA RULE (owner's requirement, ALL SUBJECTS, all future lessons)
+Every lesson runs three things together: (1) the side picture explains the idea, (2) the teacher writes AND DRAWS in the khata (answer script), (3) the English voice speaks in step with both.
+- The khata must be complete enough to copy straight into the exam: every required figure (given figure, free body diagram, AFD/SFD/BMD, rotated stress elements, cross-section with neutral axis, stress elements, defect sketches, graphs) is drawn INSIDE the answer script, stroke by stroke, with labels, values and units. A figure shown only on the side picture does not count.
+- How: <svg class="khata"> with pathLength="1" on every shape; the style is in assets/lesson-ui.css. Example: Q1FIG in tools/build_som_lessons.py.
+- Before calling a lesson done, check: every part of the question answered; all asked figures and sketches present; assumptions written; formula, substitution, unit and boxed answer present; numbers re-checked.
+- Never promise "full marks". Marking depends on the examiner; the aim is a script with nothing missing.
+- STATUS: figures in khata done only for SOM Q1. Pending: SOM Q2 to Q10, then all Math-I and Fluid lessons.
+
 ## 4. Technical approach
 - Website, works on phone and laptop. Three.js for 3D, canvas/SVG for 2D, plain JS. No heavy framework needed.
 - One folder per lesson: lessons/<subject>/<topic>/lesson.html plus exam_answer.md.

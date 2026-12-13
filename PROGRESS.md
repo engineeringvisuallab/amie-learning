@@ -39,3 +39,4 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step S2 (v2.5): SOM Q3 cantilever-elastic-curve, Q4 box-beam-bending, Q5 t-beam-glue-shear. Stubbed-browser check only. Q4 assumes A = top outer face, B = inner face of bottom board; owner to confirm. Next: Q6, Q7, Q8.
 - Step S3 (v2.6): SOM Q6 column-buckling (E = 200 GPa assumed), Q7 boiler-riveted-joint (0.75 m taken as radius), Q8 helical-spring (total shear = torsion + direct). Stubbed-browser check only. Next: Q9, Q10.
 - Step S4 (v2.7): SOM Q9 weld-defects, Q10 resilience-yield-rod (E = 200 GPa assumed). Oct 2024 paper complete (Q1-Q10). Stubbed-browser check only; owner to check on a real screen.
+- Step S5 (v2.8): FULL KHATA RULE added (HANDOFF 3e). Sample: teacher draws FBD, AFD, SFD, BMD in the khata for SOM Q1. Waiting for owner's OK, then Q2 to Q10.

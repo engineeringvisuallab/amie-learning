@@ -253,6 +253,23 @@ const T=["Welcome","Yield strength","Elongation","Lateral strain","Diameter","An
  draw=r'''const s=(1-Math.cos(performance.now()/700))/2,h=260+s*30,w=50-s*10;c.fillStyle=wire;c.fillRect(110-w/2,100,w,h);Ar(110,100,110,45,red,4);Ar(110,100+h,110,155+h,red,4);Tx('P',122,60,red,16);Tx('d = 12 mm',60,490);
 Ln(260,360,490,360,ink,2);Ln(260,360,260,120,ink,2);Tx('stress',265,115);Tx('strain',440,382);Ln(260,360,420,170,good,3);c.globalAlpha=.25;c.fillStyle=good;c.beginPath();c.moveTo(260,360);c.lineTo(420,170);c.lineTo(420,360);c.fill();c.globalAlpha=1;
 c.fillStyle=red;c.beginPath();c.arc(260+160*s,360-190*s,6,0,7);c.fill();Tx('Ur = 0.441',335,330);if(st>=1)Tx('420 MPa',430,170,red,15);if(st>=2)Tx('elongation = 0.168 mm',260,420,good,15);if(st>=4)Tx('diameter = 11.992 mm',260,450,red,15)'''))
+# ---------------- khata figures (drawn by the teacher inside the answer script)
+def P(d): return '<path pathLength="1" d="%s"/>' % d
+def Tt(x,y,s): return '<text x="%s" y="%s">%s</text>' % (x,y,s)
+def FIG(title, body): return '<div><u>%s</u><svg class="khata" viewBox="0 0 320 120">%s</svg></div>' % (title, body)
+def arrow(x,y0,y1):
+    k = 5 if y1>y0 else -5
+    return P('M%d %dV%dM%d %dL%d %dL%d %d' % (x,y0,y1,x-3,y1-k,x,y1,x+3,y1-k))
+BM = ' '.join('L%.0f %.1f' % (20+x/10*46, 50-1.2*(3*x-x*x/10)) for x in range(41))
+Q1FIG = {
+ 1: FIG('Free body diagram', P('M20 60H296')+''.join(arrow(20+i*23,35,59) for i in range(9))+P('M20 35H204')+arrow(296,20,59)+arrow(20,100,62)+arrow(204,100,62)+Tt(85,30,'20 kN/m')+Tt(268,15,'20 kN')+Tt(27,98,'30 kN')+Tt(211,98,'70 kN')+Tt(12,56,'A')+Tt(208,56,'B')+Tt(300,56,'C')+Tt(100,115,'4 m')+Tt(240,115,'2 m')),
+ 2: FIG('AFD (kN)', P('M20 60H296')+Tt(130,52,'N = 0')+Tt(17,76,'A')+Tt(201,76,'B')+Tt(293,76,'C')),
+ 3: FIG('SFD (kN)', P('M20 55H296')+P('M20 55V31L204 95V39H296V55')+Tt(24,28,'+30')+Tt(208,105,'-50')+Tt(240,34,'+20')+Tt(72,70,'x = 1.5 m')),
+ 4: FIG('BMD (kN.m)', P('M20 50H296')+P('M20 50 '+BM+' L296 50')+Tt(65,18,'+22.5')+Tt(210,108,'-40')+Tt(150,44,'x = 3 m')),
+}
+for k in L:
+    if k['folder']=='beam-overhang-sfd-bmd':
+        k['data'] += ''.join('\nSOL[%d].push(%r);' % (i,v) for i,v in Q1FIG.items())
 PTR={
 'beam-overhang-sfd-bmd':r'''return [[[0,[X(0),97],"A: hinge"],[.5,[X(4),97],"B: roller"]],[[0,[X(0),125],"R_A = 30 kN"],[.6,[X(4),125],"R_B = 70 kN"]],[[0,[260,170],"N = 0"]],[[0,[X(0),214],"+30"],[.4,[X(4),310],"-50"],[.75,[X(5),226],"+20"]],[[0,[X(1.5),364],"max +22.5"],[.5,[X(4),464],"-40 at B"],[.85,[X(6),400],"zero at C"]],[[0,[X(4),464],"largest moment"]]][st]''',
 'principal-stress':r'''return [[[0,[260,210],"the element"]],[[0,[260,430],"average = -20"]],[[0,[350,210],"principal faces"]],[[0,[260,400],"-10.9 deg"],[.6,[260,480],"shear = 0"]],[[0,[260,400],"34.1 deg"],[.5,[260,480],"maximum shear"]],[[0,[260,210],"sketch both"]]][st]''',

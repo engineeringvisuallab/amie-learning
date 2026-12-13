@@ -25,3 +25,9 @@ main{max-width:1180px!important;padding-top:0!important}
 @media(max-width:859px){.stage .split{grid-template-columns:1fr;grid-template-rows:minmax(0,45%) minmax(0,55%)}.stage #cap{height:2.8em}}
 @media(max-height:720px){#sol .ln{font-size:.93rem}.stage #cap{height:2.8em}}
 @media(prefers-reduced-motion:reduce){#sol{scroll-behavior:auto}}
+
+/* khata figures: the teacher draws them stroke by stroke (put pathLength="1" on every shape) */
+svg.khata{display:block;width:100%;max-width:340px;margin:4px auto;fill:none;stroke:currentColor;stroke-width:1.6}
+svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
+.ln.cur:not(.hide) svg.khata [pathLength]{stroke-dasharray:1;animation:khata 2.4s ease both}
+@keyframes khata{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
