@@ -135,12 +135,135 @@ if(st>=1){Ar(60,150,60,108,good,3);Tx('6.5',68,148,good);Ar(460,150,460,108,good
 c.fillStyle=wire;c.fillRect(160,240,200,40);c.fillRect(240,280,40,200);const s=(performance.now()/300)%6;Ln(240,280,280,280,red,5);Tx('glue',288,297,red);
 if(st>=2){Ln(130,320,390,320,mute,1);Tx('N.A. 120 mm above bottom',20,340,mute)}
 if(st>=4){Ar(225-s,268,285-s,268,red,3);Ar(295+s,292,235+s,292,red,3);Tx('4.88 MPa',300,370,red,18)}'''))
+# ---------------- Q6
+L.append(dict(folder='column-buckling', q='Q6', h1='Why a thin column suddenly bends sideways',
+ title='Allowable load of a fixed-ended hollow column against buckling',
+ real='a steel post under a roof or a mezzanine floor. It can bend sideways long before the steel is crushed.',
+ hint='Left: the fixed-fixed column (bending exaggerated). Right: the hollow section.',
+ data=r'''const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6</div>","<u>Given:</u> L = 5 m, both ends fixed; section 100&times;50 mm, wall 10 mm; f<sub>y</sub> = 345 MPa; F.S. = 2.","<u>Assumed:</u> E = 200 GPa."],
+["<u>Solution:</u>",eq("A = 100(50) &minus; 80(30) = 2600 mm&sup2;",1),eq("I<sub>min</sub> = "+f("100(50)&sup3; &minus; 80(30)&sup3;","12")+" = 861667 mm<sup>4</sup>",2)],
+["For both ends fixed, K = 0.5:",eq("KL = 0.5 &times; 5000 = 2500 mm",3)],
+["<u>Euler's formula:</u>",eq("P<sub>cr</sub> = "+f("&pi;&sup2;EI","(KL)&sup2;")+" = "+f("&pi;&sup2;(200000)(861667)","2500&sup2;")+" = 272.1 kN",4)],
+["<u>Check:</u>",eq("&sigma;<sub>cr</sub> = "+f("272140","2600")+" = 104.7 MPa &lt; 345 MPa"),"So elastic buckling governs and Euler's formula is valid.",eq("P<sub>allow</sub> = "+f("272.1","2")+" = 136.1 kN")],
+["<div class='box'><b>Ans.</b> Allowable axial load = 136 kN.</div>"]];
+const N=["A five metre hollow steel column is fixed at both ends. We need the safe load against buckling.",
+"Find the area and the smaller second moment of area. A column bends about its weakest axis.",
+"Fixed ends hold the column firmly, so the effective length is only half, two and a half metres.",
+"Euler's formula gives a critical load of two hundred and seventy two kilonewtons.",
+"The stress then is far below yield, so Euler is valid. Divide by the factor of safety, two.",
+"The column can safely carry one hundred and thirty six kilonewtons."];
+const T=["Welcome","Section","Effective length","Critical load","Check","Answer"];''',
+ draw=r'''const b=st>=3?30*Math.sin(performance.now()/600):6;c.fillStyle=mute;c.fillRect(80,80,120,16);c.fillRect(80,416,120,16);
+c.strokeStyle=wire;c.lineWidth=14;c.beginPath();for(let i=0;i<=60;i++){const u=i/60;c.lineTo(140+b*(1-Math.cos(2*Math.PI*u))/2,96+320*u)}c.stroke();Ar(140,25,140,78,red,4);Tx('P',150,45,red,16);Tx('L = 5 m',20,260);
+c.fillStyle=wire;c.fillRect(300,200,160,80);c.clearRect(316,216,128,48);Tx('100 mm',355,305);Tx('50',465,245);
+if(st>=2)Tx('KL = 2.5 m',300,340,good,15);if(st>=3)Tx('Pcr = 272.1 kN',300,370,red,15);if(st>=4)Tx('P allow = 136.1 kN',300,400,good,16)'''))
+# ---------------- Q7
+L.append(dict(folder='boiler-riveted-joint', q='Q7', h1='A boiler seam: plates and rivets sharing the pull',
+ title='Hoop stress and rivet shear in a boiler butt joint',
+ real='a boiler or pressure tank. Steam tries to tear it open along its length, and the riveted seam must hold.',
+ hint='One 50 mm strip of the joint. The boiler plate pulls; two cover plates and one rivet in double shear hold.',
+ data=r'''const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 7</div>","<u>Given:</u> t = 8 mm; two 8 mm cover plates; rivet d = 10 mm, pitch 50 mm; p = 1.35 MPa.","<u>Assumed from Fig. 7:</u> 0.75 m is the radius r."],
+["<u>(a) Plate away from the seam:</u>",eq("&sigma;<sub>1</sub> = "+f("pr","t")+" = "+f("1.35 &times; 750","8")+" = 126.56 MPa",1)],
+["Force carried by one 50 mm pitch:",eq("F = 126.56 &times; 50 &times; 8 = 50625 N",2)],
+["<u>(b) Cover plate along a-a.</u> Two cover plates share F. Net width = 50 &minus; 10 = 40 mm.",eq("&sigma; = "+f("50625 / 2","40 &times; 8")+" = 79.1 MPa",3)],
+["<u>(c) Rivet shear.</u> Each rivet is in double shear.",eq("&tau; = "+f("50625","2 &times; "+f("&pi;","4")+"(10)&sup2;")+" = 322.3 MPa",4)],
+["<div class='box'><b>Ans.</b> (a) 126.6 MPa; (b) 79.1 MPa; (c) 322 MPa.</div>"]];
+const N=["A boiler is joined by a butt joint with two cover plates and rivets. We need three stresses.",
+"Away from the seam, the hoop stress is pressure times radius over thickness.",
+"Look at just one strip, fifty millimetres long. It carries about fifty point six kilonewtons.",
+"Two cover plates share this force. The rivet hole leaves only forty millimetres of width.",
+"Each rivet is cut at two surfaces, so divide the force by two rivet areas.",
+"Write all three answers with their units."];
+const T=["Welcome","Hoop stress","Force per pitch","Cover plate","Rivet shear","Answer"];''',
+ draw=r'''const g=4*Math.sin(performance.now()/300);c.fillStyle=wire;c.fillRect(30,230,226,40);c.fillRect(264,230,226,40);c.globalAlpha=.55;c.fillRect(120,188,280,40);c.fillRect(120,272,280,40);c.globalAlpha=1;
+[200,320].forEach(x=>{c.fillStyle=ink;c.fillRect(x-9,180,18,140)});Ar(70,250,10-g,250,red,4);Ar(450,250,510+g,250,red,4);Tx('boiler plate 8 mm',30,360);Tx('cover plates 8 mm',190,170);Tx('rivet 10 mm (one per 50 mm)',150,345,mute);
+if(st>=1)Tx('(a) hoop stress = 126.6 MPa',140,400,red,15);if(st>=2)Tx('F = 50.6 kN',210,120,red,15);if(st>=3)Tx('(b) cover plate = 79.1 MPa',140,430,good,15);
+if(st>=4){Ln(175,229,225,229,red,4);Ln(175,271,225,271,red,4);Tx('(c) rivet shear = 322 MPa',140,460,red,15)}'''))
+# ---------------- Q8
+L.append(dict(folder='helical-spring', q='Q8', h1='A spring is a twisted rod wound into a coil',
+ title='Number of turns, spring constant and torque of a helical spring',
+ real='vehicle suspension springs and valve springs. Pushing the spring actually twists its wire.',
+ hint='The spring compresses and returns.',
+ data=r'''const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 8</div>","<u>Given:</u> d = 22.3 mm; D = 61.95 mm, R = 30.975 mm; &tau; = 15.5 kg/mm&sup2;; &delta; = 27 mm; G = 77 GPa = 7849 kg/mm&sup2;.","<u>Assumed:</u> total shear = torsional + direct shear."],
+["<u>Solution:</u>",eq("&tau; = "+f("16PR","&pi;d&sup3;")+" (1 + "+f("d","4R")+")",1),eq("15.5 = P (0.014226)(1.1800)"),eq(TH+" P = 923.4 kg",2)],
+["<u>(a) Number of turns:</u>",eq("&delta; = "+f("64PR&sup3;n","Gd<sup>4</sup>"),3),eq("n = "+f("27 &times; 7849 &times; 22.3<sup>4</sup>","64 &times; 923.4 &times; 30.975&sup3;")+" = 29.8 &asymp; 30")],
+["<u>(b) Spring constant:</u>",eq("k = "+f("P","&delta;")+" = "+f("923.4","27")+" = 34.2 kg/mm (= 335.5 N/mm)",4)],
+["<u>(c) Maximum torque:</u>",eq("T = PR = 923.4 &times; 30.975 = 28602 kg&middot;mm",5)],
+["<div class='box'><b>Ans.</b> n &asymp; 30 turns; k = 34.2 kg/mm; T = 28600 kg&middot;mm.</div>"]];
+const N=["A steel spring was tested. We know the stress and the deflection, and need the turns, stiffness and torque.",
+"The wire feels twisting stress and also direct shear. Together they equal fifteen point five, which gives a load of about nine hundred and twenty three kilograms.",
+"Put this load into the deflection formula. The spring needs about thirty turns.",
+"The spring constant is load per unit deflection.",
+"The torque on the wire is the load times the coil radius.",
+"Keep the units in kilograms and millimetres, as the question asks."];
+const T=["Welcome","Load","Turns","Spring constant","Torque","Answer"];''',
+ draw=r'''const s=(1-Math.cos(performance.now()/600))/2,top=100+s*50;c.strokeStyle=wire;c.lineWidth=9;c.beginPath();for(let i=0;i<=600;i++){const u=i/600;c.lineTo(180+80*Math.sin(u*16*Math.PI),top+(420-top)*u)}c.stroke();
+c.fillStyle=mute;c.fillRect(80,422,200,14);c.fillRect(100,top-16,160,12);Ar(180,35,180,top-20,red,4);Tx('P',192,55,red,16);Tx('D = 61.95 mm',125,465);
+if(st>=1)Tx('P = 923.4 kg',320,180,red,16);if(st>=2)Tx('n = 30 turns',320,220,ink,16);if(st>=3)Tx('k = 34.2 kg/mm',320,260,good,16);if(st>=4)Tx('T = 28602 kg.mm',320,300,red,16)'''))
+# ---------------- Q9
+L.append(dict(folder='weld-defects', q='Q9', h1='What can go wrong inside a weld',
+ title='Various possible defects in welds',
+ real='steel bridges, roof trusses and boilers. A hidden weld fault can start a crack and fail the joint.',
+ hint='A cross section of a butt weld. Each step shows one group of defects.',
+ data=r'''const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 9</div>","A weld defect is an imperfection that reduces the strength or service life of a welded joint. Common defects are described below."],
+["<u>1. Cracks:</u> the most serious defect. They occur in the weld or heat affected zone due to fast cooling, hydrogen or restraint. Remedy: preheating, slow cooling, low-hydrogen electrodes."],
+["<u>2. Porosity:</u> gas holes trapped in the metal, caused by damp electrodes, dirty surfaces or poor shielding.","<u>3. Slag inclusion:</u> flux trapped between passes. Remedy: clean each pass thoroughly."],
+["<u>4. Incomplete fusion:</u> weld metal does not bond with the parent metal, due to low heat or wrong electrode angle.","<u>5. Incomplete penetration:</u> the root is not filled, due to low current, high speed or narrow root gap."],
+["<u>6. Undercut:</u> a groove melted at the weld toe, due to high current or long arc.","<u>7. Overlap:</u> weld metal rolls over the plate without fusing, due to slow travel."],
+["<u>8. Others:</u> underfill, burn-through, spatter and distortion.","<u>Detection:</u> visual, dye penetrant, magnetic particle, ultrasonic and radiographic tests.","<div class='box'>Correct current, speed, clean surfaces and dry electrodes prevent most defects.</div>"]];
+const N=["A weld joins two plates with molten metal. Several faults can occur, and each one has a cause and a cure.",
+"Cracks are the most dangerous, because they can grow under load.",
+"Porosity means trapped gas bubbles. Slag inclusion means trapped flux.",
+"Incomplete fusion is a missing bond at the side. Incomplete penetration is an unfilled root.",
+"Undercut is a groove at the edge. Overlap is extra metal lying on the plate without joining.",
+"Also mention the other defects, the testing methods, and draw a small sketch of each."];
+const T=["Welcome","Cracks","Porosity and slag","Fusion and penetration","Undercut and overlap","Others and tests"];''',
+ draw=r'''const blink=.6+.4*Math.sin(performance.now()/250);
+const poly=(p,col)=>{c.fillStyle=col;c.beginPath();p.forEach(q=>c.lineTo(q[0],q[1]));c.closePath();c.fill()};
+poly([[30,220],[190,220],[245,330],[30,330]],mute);poly([[490,220],[330,220],[275,330],[490,330]],mute);
+poly([[190,220],[220,195],[260,188],[300,195],[330,220],[275,330],[245,330]],wire);Tx('parent plate',60,355,mute);Tx('weld metal',225,170);
+c.globalAlpha=blink;if(st==1){Ln(260,200,252,235,red,4);Ln(252,235,268,260,red,4);Tx('crack',300,160,red,16)}
+if(st==2){[[240,230],[275,245],[255,275],[285,215]].forEach(([x,y])=>{c.fillStyle=ink;c.beginPath();c.arc(x,y,6,0,7);c.fill()});poly([[225,265],[245,285],[238,292]],red);Tx('porosity',300,160,red,16);Tx('slag',130,300,red,16)}
+if(st==3){Ln(330,220,303,274,red,6);poly([[245,330],[275,330],[260,300]],red);Tx('lack of fusion',340,200,red,15);Tx('lack of penetration',190,385,red,15)}
+if(st==4){poly([[180,220],[195,220],[194,240]],red);poly([[330,220],[370,212],[365,220]],red);Tx('undercut',110,200,red,16);Tx('overlap',370,200,red,16)}
+c.globalAlpha=1;if(st==5)Tx('Tests: visual, dye, magnetic, ultrasonic, X-ray',60,430,good,14)'''))
+# ---------------- Q10
+L.append(dict(folder='resilience-yield-rod', q='Q10', h1='Stretch a steel rod up to yield',
+ title='Yield strength, elongation and diameter from modulus of resilience',
+ real='a tie rod or a reinforcing bar. Up to yield it springs back fully; resilience is the energy it can store that way.',
+ hint='Left: the rod stretches and gets thinner (exaggerated). Right: the elastic stress-strain line.',
+ data=r'''const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 10</div>","<u>Given:</u> d = 12 mm; U<sub>r</sub> = 0.441 N&middot;mm/mm&sup3;; gauge length = 80 mm; &nu; = 0.3.","<u>Assumed:</u> E = 200 GPa."],
+["<u>Yield strength:</u>",eq("U<sub>r</sub> = "+f("&sigma;<sub>y</sub>&sup2;","2E"),1),eq("&sigma;<sub>y</sub> = &radic;(2 &times; 200000 &times; 0.441) = 420 MPa")],
+["<u>Elongation:</u>",eq("&epsilon; = "+f("&sigma;<sub>y</sub>","E")+" = 0.0021",2),eq("&delta; = &epsilon;L = 0.0021 &times; 80 = 0.168 mm")],
+["<u>Lateral strain:</u>",eq("&epsilon;' = &nu;&epsilon; = 0.3 &times; 0.0021 = 0.00063",3)],
+["<u>Diameter at yield:</u>",eq("&Delta;d = 0.00063 &times; 12 = 0.00756 mm"),eq("d' = 12 &minus; 0.00756 = 11.992 mm")],
+["<div class='box'><b>Ans.</b> &sigma;<sub>y</sub> = 420 MPa; &delta; = 0.168 mm; d' = 11.992 mm.</div>"]];
+const N=["A mild steel rod is pulled. We know its modulus of resilience, the energy stored per unit volume up to yield.",
+"That energy is the triangle under the stress strain line. It gives a yield strength of four hundred and twenty megapascals.",
+"The strain is stress over modulus. On eighty millimetres the rod grows by zero point one six eight millimetres.",
+"As it gets longer it gets thinner. Poisson's ratio gives the sideways strain.",
+"So the diameter at yield is eleven point nine nine two millimetres.",
+"Three answers: strength, elongation and diameter."];
+const T=["Welcome","Yield strength","Elongation","Lateral strain","Diameter","Answer"];''',
+ draw=r'''const s=(1-Math.cos(performance.now()/700))/2,h=260+s*30,w=50-s*10;c.fillStyle=wire;c.fillRect(110-w/2,100,w,h);Ar(110,100,110,45,red,4);Ar(110,100+h,110,155+h,red,4);Tx('P',122,60,red,16);Tx('d = 12 mm',60,490);
+Ln(260,360,490,360,ink,2);Ln(260,360,260,120,ink,2);Tx('stress',265,115);Tx('strain',440,382);Ln(260,360,420,170,good,3);c.globalAlpha=.25;c.fillStyle=good;c.beginPath();c.moveTo(260,360);c.lineTo(420,170);c.lineTo(420,360);c.fill();c.globalAlpha=1;
+c.fillStyle=red;c.beginPath();c.arc(260+160*s,360-190*s,6,0,7);c.fill();Tx('Ur = 0.441',335,330);if(st>=1)Tx('420 MPa',430,170,red,15);if(st>=2)Tx('elongation = 0.168 mm',260,420,good,15);if(st>=4)Tx('diameter = 11.992 mm',260,450,red,15)'''))
 PTR={
 'beam-overhang-sfd-bmd':r'''return [[[0,[X(0),97],"A: hinge"],[.5,[X(4),97],"B: roller"]],[[0,[X(0),125],"R_A = 30 kN"],[.6,[X(4),125],"R_B = 70 kN"]],[[0,[260,170],"N = 0"]],[[0,[X(0),214],"+30"],[.4,[X(4),310],"-50"],[.75,[X(5),226],"+20"]],[[0,[X(1.5),364],"max +22.5"],[.5,[X(4),464],"-40 at B"],[.85,[X(6),400],"zero at C"]],[[0,[X(4),464],"largest moment"]]][st]''',
 'principal-stress':r'''return [[[0,[260,210],"the element"]],[[0,[260,430],"average = -20"]],[[0,[350,210],"principal faces"]],[[0,[260,400],"-10.9 deg"],[.6,[260,480],"shear = 0"]],[[0,[260,400],"34.1 deg"],[.5,[260,480],"maximum shear"]],[[0,[260,210],"sketch both"]]][st]''',
 'cantilever-elastic-curve':r'''return [[[0,[80,200],"free end A"]],[[0,[260,440],"moment is negative"]],[[0,[260,200],"elastic curve"]],[[0,[440,200],"fixed: no slope, no sag"]],[[0,[80,295],"10.38 mm down"]],[[0,[260,340],"answer"]]][st]''',
 'box-beam-bending':r'''return [[[0,[140,110],"A"],[.6,[140,330],"B"]],[[0,[140,230],"rectangle minus hole"]],[[0,[370,170],"stress grows with y"]],[[0,[320,110],"top: compression"]],[[0,[411,330],"bottom: tension"]],[[0,[140,450],"element A"],[.5,[350,450],"element B"]]][st]''',
-'t-beam-glue-shear':r'''return [[[0,[260,280],"glue seam"]],[[0,[460,125],"V max = 19.5 kN"]],[[0,[260,320],"neutral axis"]],[[0,[260,380],"web"],[.5,[200,260],"flange"]],[[0,[200,260],"area for Q"],[.6,[260,280],"4.88 MPa"]],[[0,[260,280],"answer"]]][st]'''}
+'t-beam-glue-shear':r'''return [[[0,[260,280],"glue seam"]],[[0,[460,125],"V max = 19.5 kN"]],[[0,[260,320],"neutral axis"]],[[0,[260,380],"web"],[.5,[200,260],"flange"]],[[0,[200,260],"area for Q"],[.6,[260,280],"4.88 MPa"]],[[0,[260,280],"answer"]]][st]''',
+'column-buckling':r'''return [[[0,[140,96],"fixed end"]],[[0,[380,240],"weak axis"]],[[0,[140,256],"KL = L/2"]],[[0,[370,370],"Euler load"]],[[0,[390,400],"divide by 2"]],[[0,[390,400],"136 kN"]]][st]''',
+'boiler-riveted-joint':r'''return [[[0,[200,250],"rivet"]],[[0,[60,250],"plate pulls"]],[[0,[480,250],"one 50 mm strip"]],[[0,[260,208],"cover plate"]],[[0,[200,229],"shear face 1"],[.5,[200,271],"shear face 2"]],[[0,[260,430],"answers"]]][st]''',
+'helical-spring':r'''return [[[0,[180,260],"the coil"]],[[0,[370,180],"load"]],[[0,[370,220],"turns"]],[[0,[370,260],"stiffness"]],[[0,[370,300],"torque"]],[[0,[180,260],"answer"]]][st]''',
+'weld-defects':r'''return [[[0,[260,230],"butt weld"]],[[0,[260,240],"crack"]],[[0,[270,250],"gas holes"],[.5,[236,282],"slag"]],[[0,[316,250],"no bond"],[.5,[260,320],"root not filled"]],[[0,[192,228],"undercut"],[.5,[355,214],"overlap"]],[[0,[260,230],"sketch these"]]][st]''',
+'resilience-yield-rod':r'''return [[[0,[110,230],"the rod"]],[[0,[420,170],"yield point"]],[[0,[110,380],"gets longer"]],[[0,[110,230],"gets thinner"]],[[0,[110,230],"11.992 mm"]],[[0,[420,170],"answers"]]][st]'''}
 # register pointer targets permanently in add_ui.py
 p=os.path.join(ROOT,'tools','add_ui.py'); s=open(p).read()
 import re

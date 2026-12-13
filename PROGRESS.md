@@ -37,3 +37,5 @@ Open question for owner: English only, or English + Bangla explanations?
 
 - Step S1 (v2.4): Strength of Materials started (id som). Lessons from the AMIE Oct 2024 paper: Q1 beam-overhang-sfd-bmd, Q2 principal-stress (built by tools/build_som_lessons.py). Checked in a stubbed browser only; owner should check on a real screen. Next: Q3 to Q10, one by one.
 - Step S2 (v2.5): SOM Q3 cantilever-elastic-curve, Q4 box-beam-bending, Q5 t-beam-glue-shear. Stubbed-browser check only. Q4 assumes A = top outer face, B = inner face of bottom board; owner to confirm. Next: Q6, Q7, Q8.
+- Step S3 (v2.6): SOM Q6 column-buckling (E = 200 GPa assumed), Q7 boiler-riveted-joint (0.75 m taken as radius), Q8 helical-spring (total shear = torsion + direct). Stubbed-browser check only. Next: Q9, Q10.
+- Step S4 (v2.7): SOM Q9 weld-defects, Q10 resilience-yield-rod (E = 200 GPa assumed). Oct 2024 paper complete (Q1-Q10). Stubbed-browser check only; owner to check on a real screen.

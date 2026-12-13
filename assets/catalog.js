@@ -1256,7 +1256,12 @@ window.AMIE = {
    "Beam diagrams",
    "Stress transformation",
    "Deflection",
-   "Stresses in beams"
+   "Stresses in beams",
+   "Columns",
+   "Joints and pressure vessels",
+   "Springs",
+   "Welding",
+   "Material properties"
   ],
   "lessons": [
    {
@@ -1315,6 +1320,66 @@ window.AMIE = {
      [
       "2024",
       "Q5",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "column-buckling",
+    "title": "Fixed column: allowable load against buckling",
+    "topic": "Columns",
+    "qs": [
+     [
+      "2024",
+      "Q6",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "boiler-riveted-joint",
+    "title": "Boiler joint: hoop stress and rivet shear",
+    "topic": "Joints and pressure vessels",
+    "qs": [
+     [
+      "2024",
+      "Q7",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "helical-spring",
+    "title": "Helical spring: turns, stiffness and torque",
+    "topic": "Springs",
+    "qs": [
+     [
+      "2024",
+      "Q8",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "weld-defects",
+    "title": "Defects in welds",
+    "topic": "Welding",
+    "qs": [
+     [
+      "2024",
+      "Q9",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "resilience-yield-rod",
+    "title": "Steel rod: yield strength, elongation, diameter",
+    "topic": "Material properties",
+    "qs": [
+     [
+      "2024",
+      "Q10",
       12.5
      ]
     ]
