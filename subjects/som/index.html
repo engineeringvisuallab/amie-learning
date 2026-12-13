@@ -46,10 +46,10 @@
  // paper view
  var chips=document.getElementById('chips');
  function renderChips(){chips.innerHTML='';M.papers.forEach(function(p){var b=el('button','chip');b.setAttribute('aria-pressed',p.id===cur);
-  b.appendChild(document.createTextNode(p.label));var n=builtCount(p.id);b.appendChild(el('small',null,n+' of '+total+' ready'));
+  b.appendChild(document.createTextNode(p.label));var n=builtCount(p.id);b.appendChild(el('small',null,p.id==='book'?n+' ready':n+' of '+total+' ready'));
   b.onclick=function(){cur=p.id;renderChips();renderPaper();rs('#paper='+cur)};chips.appendChild(b)})}
  function renderPaper(){var p=M.papers.filter(function(x){return x.id===cur})[0];document.getElementById('pinfo').textContent=p.info;
-  var g=document.getElementById('qgrid');g.innerHTML='';
+  var g=document.getElementById('qgrid');g.innerHTML='';if(cur==='book'){var r=el('div','qrow');M.lessons.forEach(function(l){if(l.qs[0][0]!=='book')return;var a=el('a','cell');a.href=base+l.folder+'/lesson.html';a.appendChild(el('span','qn',l.qs[0][1]));a.appendChild(el('span','tt',l.title));a.appendChild(el('span','go','\u25b6 Open lesson'));r.appendChild(a)});g.appendChild(r);return}
   for(var q=1;q<=10;q++){var parts=M.parts[q].split('');var row=el('div','qrow');row.appendChild(el('div','qlabel','Question '+q));
    parts.forEach(function(s){var key=s==='-'?'Q'+q:'Q'+q+'('+s+')',hit=byKey[cur+'|'+key],cell;
     if(hit){cell=el('a','cell');cell.href=base+hit.l.folder+'/lesson.html';cell.appendChild(el('span','qn',key+' \u00b7 '+hit.m+' marks'));cell.appendChild(el('span','tt',hit.l.title));cell.appendChild(el('span','go','\u25b6 Open lesson'))}

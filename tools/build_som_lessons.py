@@ -270,7 +270,62 @@ Q1FIG = {
 for k in L:
     if k['folder']=='beam-overhang-sfd-bmd':
         k['data'] += ''.join('\nSOL[%d].push(%r);' % (i,v) for i,v in Q1FIG.items())
+# ---------------- Text-book problems (Pytel & Singer, 4th ed.), statements in our own words, figures redrawn
+def lbl(items): return ''.join(Tt(*i) for i in items)
+def bar(): return P('M50 48H110V72H50ZM110 40H200V80H110ZM200 44H280V76H200Z')
+def H(x0,x1,y):
+    k = 6 if x1>x0 else -6
+    return P('M%d %dH%dM%d %dL%d %dL%d %d' % (x0,y,x1,x1-k,y-4,x1,y,x1-k,y+4))
+def push(figs): return ''.join('\nSOL[%d].push(%r);' % (i,v) for i,v in figs.items())
+CV = "const pl=(p,col,w)=>{for(let i=1;i<p.length;i++)Ln(p[i-1][0],p[i-1][1],p[i][0],p[i][1],col,w)};const g=3*Math.sin(performance.now()/300);\n"
+def book(n, folder, title, hint, sol, figs, N, T, draw):
+    L.append(dict(folder=folder, q='P%d' % n, tag='Pytel &amp; Singer, Problem %d' % n, h1=title, title=title, real='a tie, strut or truss member in a bridge or roof. The stress tells whether the part is safe.', hint=hint,
+        data='const SOL=%r;\nconst N=%r;\nconst T=%r;' % (sol, N, T) + push(figs), draw=CV+draw))
+B='<div class="box"><b>Ans.</b> %s</div>'
+EQ=lambda t:'<div class="eq">%s</div>' % t
+book(101,'p101-stepped-bar','Problem 101: a bar made of three metals','Each part of the bar carries a different force.',
+ [["<div class='ttl'>Ans. to Problem 101</div>","<u>Given:</u> bronze 1.2 in&sup2;, aluminium 1.8 in&sup2;, steel 1.6 in&sup2;. Axial loads: 4000 lb left at the left end, 9000 lb and 2000 lb right at the two joints, 7000 lb left at the right end."],
+  ["<u>Solution:</u> cut each part and balance the left piece.",EQ("P<sub>br</sub> = 4000 lb (T)")],
+  [EQ("P<sub>al</sub> = 9000 &minus; 4000 = 5000 lb (C)"),EQ("P<sub>st</sub> = 7000 lb (C)")],
+  [EQ("&sigma;<sub>br</sub> = 4000/1.2 = 3330 psi (T)"),EQ("&sigma;<sub>al</sub> = 5000/1.8 = 2780 psi (C)"),EQ("&sigma;<sub>st</sub> = 7000/1.6 = 4375 psi (C)")],
+  [B % "3330 psi tension, 2780 psi compression, 4375 psi compression."]],
+ {0:FIG('Loading (lb)',bar()+H(50,10,60)+H(110,145,60)+H(200,235,60)+H(315,280,60)+lbl([(8,45,'4000'),(115,35,'9000'),(205,35,'2000'),(283,45,'7000'),(65,95,'Br'),(145,95,'Al'),(232,95,'St')])),
+  1:FIG('Free body: bronze',P('M80 48H180V72H80Z')+H(80,35,60)+H(180,230,60)+lbl([(35,45,'4000'),(190,45,'P br')])),
+  2:FIG('Free body: aluminium cut',P('M60 48H120V72H60ZM120 40H180V80H120Z')+H(60,20,60)+H(120,160,60)+H(245,185,60)+lbl([(20,45,'4000'),(125,35,'9000'),(195,45,'P al')]))},
+ ["A bar has bronze, aluminium and steel parts with loads along its axis. We need the stress in each.","Cut through the bronze. It must pull with four thousand pounds, so it is in tension.","The aluminium pushes with five thousand pounds and the steel with seven thousand.","Divide each force by its own area.","Always say tension or compression."],
+ ["Welcome","Bronze force","Other forces","Stresses","Answer"],
+ r'''c.fillStyle=wire;c.fillRect(70,225,110,40);c.fillRect(180,210,140,70);c.fillRect(320,218,130,54);Tx('bronze',95,310);Tx('aluminium',215,310);Tx('steel',365,310);
+Ar(70,245,15-g,245,red,4);Ar(180,245,230+g,245,red,4);Ar(320,245,360+g,245,red,4);Ar(505,245,452+g,245,red,4);if(st>=3){Tx('3330 T',95,190,good,15);Tx('2780 C',220,190,red,15);Tx('4375 C',360,190,red,15)}''')
+TR = P('M30 90H290M30 90L95 40H225L290 90M95 40V90M160 40V90M225 40V90M95 40L160 90L225 40')
+book(102,'p102-truss-members','Problem 102: stress in two truss members','Find one force at a joint and one by a section cut.',
+ [["<div class='ttl'>Ans. to Problem 102</div>","<u>Given:</u> span 4 &times; 4 = 16 m, height 3 m; 30 kN down at C, 70 kN down at G; each member 900 mm&sup2;. <u>To find:</u> stress in AC and BD."],
+  ["<u>Reactions:</u> &Sigma;M<sub>H</sub> = 0:",EQ("A<sub>y</sub>(16) = 30(12) + 70(4) &rArr; A<sub>y</sub> = 40 kN, H<sub>y</sub> = 60 kN")],
+  ["<u>Joint A:</u>",EQ("40 + (3/5)AB = 0 &rArr; AB = &minus;66.7 kN"),EQ("AC = &minus;(4/5)AB = 53.3 kN (T)")],
+  ["<u>Section through BD, BE, CE</u>, &Sigma;M<sub>E</sub> = 0:",EQ("&minus;40(8) + 30(4) &minus; BD(3) = 0 &rArr; BD = &minus;66.7 kN (C)")],
+  [EQ("&sigma;<sub>AC</sub> = 53300/900 = 59.3 MPa (T)"),EQ("&sigma;<sub>BD</sub> = 66700/900 = 74.1 MPa (C)"),B % "AC: 59.3 MPa tension; BD: 74.1 MPa compression."]],
+ {0:FIG('Truss',TR+arrow(95,90,112)+arrow(225,90,112)+lbl([(18,100,'A'),(88,35,'B'),(100,102,'C'),(153,35,'D'),(163,102,'E'),(220,35,'F'),(232,102,'G'),(295,100,'H'),(62,115,'30 kN'),(235,115,'70 kN')])),
+  2:FIG('Free body: joint A',H(90,190,80)+P('M90 80L154 32M154 32L142 34M154 32L150 43')+arrow(90,118,82)+lbl([(160,30,'AB'),(195,84,'AC'),(97,115,'40 kN')])),
+  3:FIG('Free body: left of section',P('M40 90H105L105 40L40 90')+H(105,185,40)+H(105,185,90)+P('M105 40L150 74')+arrow(40,118,93)+arrow(105,90,115)+lbl([(190,44,'BD'),(152,72,'BE'),(190,94,'CE'),(46,115,'40'),(112,115,'30')]))},
+ ["We need the stresses in members A C and B D of this truss.","Take moments about H. The left support carries forty kilonewtons.","At joint A, balance the vertical and then the horizontal forces.","Cut through three members and take moments about E. Only B D remains.","Divide each force by nine hundred square millimetres."],
+ ["Welcome","Reactions","Joint A","Section cut","Stresses"],
+ r'''const X=i=>60+i*100;pl([[X(0),300],[X(4),300],[X(3),210],[X(1),210],[X(0),300]],wire,6);[1,2,3].forEach(i=>Ln(X(i),210,X(i),300,wire,5));pl([[X(1),210],[X(2),300],[X(3),210]],wire,5);
+Ar(X(1),305,X(1),360+g,red,4);Ar(X(3),305,X(3),360+g,red,4);Tx('30 kN',X(1)-20,385);Tx('70 kN',X(3)-20,385);'ABDFH'.split('').forEach((s,i)=>Tx(s,[50,150,252,352,468][i],[320,200,200,200,320][i]));if(st>=2)Ln(X(0),300,X(1),300,good,8);if(st>=3){Ln(X(1),210,X(2),210,red,8);Ln(215,180,235,340,mute,2)}if(st>=4){Tx('AC 59.3 MPa (T)',80,430,good,15);Tx('BD 74.1 MPa (C)',300,430,red,15)}''')
+book(103,'p103-hanging-block','Problem 103: the largest safe weight on two bars','The weaker bar decides the safe load.',
+ [["<div class='ttl'>Ans. to Problem 103</div>","<u>Given:</u> AB: 800 mm&sup2;, 110 MPa, at 40&deg; to horizontal; AC: 400 mm&sup2;, 120 MPa, at 60&deg;. <u>To find:</u> safe W."],
+  ["<u>Joint A:</u>",EQ("P<sub>AC</sub> cos60&deg; = P<sub>AB</sub> cos40&deg;"),EQ("P<sub>AC</sub> sin60&deg; + P<sub>AB</sub> sin40&deg; = W")],
+  [EQ("P<sub>AB</sub> = 0.508W, P<sub>AC</sub> = 0.778W")],
+  [EQ("AB: 0.508W = 110 &times; 800 &rArr; W = 173 kN"),EQ("AC: 0.778W = 120 &times; 400 &rArr; W = 61.7 kN")],
+  ["The smaller value governs.",B % "Maximum safe W = 61.7 kN (AC controls)."]],
+ {0:FIG('Arrangement',P('M50 15H270M60 15L150 80L210 15M150 80V92M130 92H170V115H130Z')+lbl([(48,12,'B'),(215,30,'C'),(135,72,'A'),(145,108,'W'),(105,78,'40&#176;'),(175,78,'60&#176;')])),
+  1:FIG('Free body: joint A',P('M160 75L95 22M95 22L99 34M95 22L108 24M160 75L200 14M200 14L188 21M200 14L199 28')+arrow(160,75,115)+P('M90 75H230')+lbl([(70,22,'P AB'),(206,18,'P AC'),(168,112,'W'),(115,70,'40&#176;'),(182,70,'60&#176;')]))},
+ ["A block hangs from two bars. We want the heaviest block that is safe.","Balance joint A horizontally and vertically.","Solving gives each bar force as a part of W.","Find the weight each bar allows.","Choose the smaller one, sixty one point seven kilonewtons."],
+ ["Welcome","Equilibrium","Bar forces","Limits","Answer"],
+ r'''Ln(60,130,460,130,ink,6);Ln(90,130,270,281,wire,9);Ln(270,281,357,130,wire,5);Ln(270,281,270,350,ink,2);c.fillStyle=mute;c.fillRect(230,350+g,80,55);Tx('W',262,383+g);Tx('B  800 mm2',60,115);Tx('C  400 mm2',340,115);Tx('A',245,295);
+if(st>=2){Tx('0.508 W',110,230,good,15);Tx('0.778 W',335,215,red,15)}if(st>=4)Tx('safe W = 61.7 kN',190,460,red,17)''')
 PTR={
+'p101-stepped-bar':r'''return [[[0,[125,245],"bronze"]],[[0,[30,245],"4000 lb"]],[[0,[250,245],"aluminium"]],[[0,[385,245],"force / area"]],[[0,[250,190],"answers"]]][st]''',
+'p102-truss-members':r'''return [[[0,[110,300],"AC"],[.5,[210,210],"BD"]],[[0,[60,300],"40 kN"]],[[0,[60,300],"joint A"]],[[0,[260,300],"moments about E"]],[[0,[210,430],"answers"]]][st]''',
+'p103-hanging-block':r'''return [[[0,[270,378],"block W"]],[[0,[270,281],"joint A"]],[[0,[180,205],"AB"],[.5,[315,205],"AC"]],[[0,[315,205],"AC controls"]],[[0,[270,460],"answer"]]][st]''',
 'beam-overhang-sfd-bmd':r'''return [[[0,[X(0),97],"A: hinge"],[.5,[X(4),97],"B: roller"]],[[0,[X(0),125],"R_A = 30 kN"],[.6,[X(4),125],"R_B = 70 kN"]],[[0,[260,170],"N = 0"]],[[0,[X(0),214],"+30"],[.4,[X(4),310],"-50"],[.75,[X(5),226],"+20"]],[[0,[X(1.5),364],"max +22.5"],[.5,[X(4),464],"-40 at B"],[.85,[X(6),400],"zero at C"]],[[0,[X(4),464],"largest moment"]]][st]''',
 'principal-stress':r'''return [[[0,[260,210],"the element"]],[[0,[260,430],"average = -20"]],[[0,[350,210],"principal faces"]],[[0,[260,400],"-10.9 deg"],[.6,[260,480],"shear = 0"]],[[0,[260,400],"34.1 deg"],[.5,[260,480],"maximum shear"]],[[0,[260,210],"sketch both"]]][st]''',
 'cantilever-elastic-curve':r'''return [[[0,[80,200],"free end A"]],[[0,[260,440],"moment is negative"]],[[0,[260,200],"elastic curve"]],[[0,[440,200],"fixed: no slope, no sag"]],[[0,[80,295],"10.38 mm down"]],[[0,[260,340],"answer"]]][st]''',
@@ -289,8 +344,8 @@ s=re.sub(r"# SOM-PTRS\nPTRS\.update\(.*\n",'',s)
 s=s.replace("START, END = '<!--ui-start-->'", block+"START, END = '<!--ui-start-->'",1); open(p,'w').write(s)
 for k in L:
     h=TPL.replace('../../../subjects/math1/index.html','../../../subjects/som/index.html').replace('&larr; Mathematics-I lessons','&larr; Strength of Materials lessons')
-    tag='AMIE Oct 2024 '+k['q']
-    for a,b in dict(TITLE=k['title'],META=k['title']+'. '+tag,TAGMARKS=tag+' &middot; 12.5 marks',TOPLINE='Strength of Materials &middot; '+tag,H1=k['h1'],REAL=k['real'],HINT=k['hint'],ARIA=k['title'],DATA=k['data'],DRAW='function draw(){'+HEAD+k['draw']+'}\n').items():
+    tag=k.get('tag') or 'AMIE Oct 2024 '+k['q']
+    for a,b in dict(TITLE=k['title'],META=k['title']+'. '+tag,TAGMARKS=tag+('' if k.get('tag') else ' &middot; 12.5 marks'),TOPLINE='Strength of Materials &middot; '+tag,H1=k['h1'],REAL=k['real'],HINT=k['hint'],ARIA=k['title'],DATA=k['data'],DRAW='function draw(){'+HEAD+k['draw']+'}\n').items():
         h=h.replace('{{%s}}'%a,b)
     assert '{{' not in h
     d=os.path.join(ROOT,'lessons','som',k['folder']); os.makedirs(d,exist_ok=True); open(os.path.join(d,'lesson.html'),'w').write(h)

@@ -40,3 +40,5 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step S3 (v2.6): SOM Q6 column-buckling (E = 200 GPa assumed), Q7 boiler-riveted-joint (0.75 m taken as radius), Q8 helical-spring (total shear = torsion + direct). Stubbed-browser check only. Next: Q9, Q10.
 - Step S4 (v2.7): SOM Q9 weld-defects, Q10 resilience-yield-rod (E = 200 GPa assumed). Oct 2024 paper complete (Q1-Q10). Stubbed-browser check only; owner to check on a real screen.
 - Step S5 (v2.8): FULL KHATA RULE added (HANDOFF 3e). Sample: teacher draws FBD, AFD, SFD, BMD in the khata for SOM Q1. Waiting for owner's OK, then Q2 to Q10.
+- Step B1 (v2.9): text book (Pytel & Singer 4th ed.) started: Problems 101, 102, 103 with khata figures; new 'Text book problems' chip. Statements in our own words and figures redrawn (the book is copyrighted: do not upload the PDF or scans to GitHub). Next: 104 onwards. Khata figures for AMIE Q2-Q10 still pending.
+- v3.0: voice slowed for all lessons (default 0.7, 'Very slow' 0.55 added). Not yet heard on a real device.

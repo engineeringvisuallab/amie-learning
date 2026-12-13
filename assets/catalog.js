@@ -1238,6 +1238,12 @@ window.AMIE = {
     "short": "Oct 2024",
     "label": "Oct 2024 paper",
     "info": "Section A (Old & New) · dated 16/03/2025 · answer any 8 of 10"
+   },
+   {
+    "id": "book",
+    "short": "Book",
+    "label": "Text book problems",
+    "info": "Pytel and Singer, Strength of Materials, 4th edition"
    }
   ],
   "parts": {
@@ -1261,7 +1267,8 @@ window.AMIE = {
    "Joints and pressure vessels",
    "Springs",
    "Welding",
-   "Material properties"
+   "Material properties",
+   "Simple stress"
   ],
   "lessons": [
    {
@@ -1381,6 +1388,42 @@ window.AMIE = {
       "2024",
       "Q10",
       12.5
+     ]
+    ]
+   },
+   {
+    "folder": "p101-stepped-bar",
+    "title": "Bar of three metals",
+    "topic": "Simple stress",
+    "qs": [
+     [
+      "book",
+      "P101",
+      0
+     ]
+    ]
+   },
+   {
+    "folder": "p102-truss-members",
+    "title": "Truss member stresses",
+    "topic": "Simple stress",
+    "qs": [
+     [
+      "book",
+      "P102",
+      0
+     ]
+    ]
+   },
+   {
+    "folder": "p103-hanging-block",
+    "title": "Safe weight on two bars",
+    "topic": "Simple stress",
+    "qs": [
+     [
+      "book",
+      "P103",
+      0
      ]
     ]
    }

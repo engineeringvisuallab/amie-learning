@@ -29,5 +29,5 @@ main{max-width:1180px!important;padding-top:0!important}
 /* khata figures: the teacher draws them stroke by stroke (put pathLength="1" on every shape) */
 svg.khata{display:block;width:100%;max-width:340px;margin:4px auto;fill:none;stroke:currentColor;stroke-width:1.6}
 svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
-.ln.cur:not(.hide) svg.khata [pathLength]{stroke-dasharray:1;animation:khata 2.4s ease both}
+.ln.cur:not(.hide) svg.khata [pathLength]{stroke-dasharray:1;animation:khata 3.5s ease both}
 @keyframes khata{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
