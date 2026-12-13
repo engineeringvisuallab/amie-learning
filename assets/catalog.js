@@ -87,14 +87,15 @@ window.AMIE = {
   },
   "som": {
    "name": "Strength of Materials",
-   "status": "soon",
+   "status": "live",
    "blurb": "",
    "depts": [
     "Civil",
     "Mechanical",
     "Electrical & Electronic (EEE)",
     "Chemical"
-   ]
+   ],
+   "href": "subjects/som/index.html"
   },
   "pmm": {
    "name": "Properties & Mechanics of Materials",
@@ -1225,6 +1226,58 @@ window.AMIE = {
       "2026",
       "Q5(a)",
       8
+     ]
+    ]
+   }
+  ]
+ },
+ "som": {
+  "papers": [
+   {
+    "id": "2024",
+    "short": "Oct 2024",
+    "label": "Oct 2024 paper",
+    "info": "Section A (Old & New) · dated 16/03/2025 · answer any 8 of 10"
+   }
+  ],
+  "parts": {
+   "1": "-",
+   "2": "-",
+   "3": "-",
+   "4": "-",
+   "5": "-",
+   "6": "-",
+   "7": "-",
+   "8": "-",
+   "9": "-",
+   "10": "-"
+  },
+  "topics": [
+   "Beam diagrams",
+   "Stress transformation"
+  ],
+  "lessons": [
+   {
+    "folder": "beam-overhang-sfd-bmd",
+    "title": "Overhanging beam: AFD, SFD and BMD",
+    "topic": "Beam diagrams",
+    "qs": [
+     [
+      "2024",
+      "Q1",
+      12.5
+     ]
+    ]
+   },
+   {
+    "folder": "principal-stress",
+    "title": "Principal stresses and maximum shear",
+    "topic": "Stress transformation",
+    "qs": [
+     [
+      "2024",
+      "Q2",
+      12.5
      ]
     ]
    }

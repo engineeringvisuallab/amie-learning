@@ -246,6 +246,8 @@ return [
 [[0,[314,423],"actual = Cd \u00d7 ideal"],[.5,[40,462],"check: 0.0750 = 0.075"],[.85,[TX1,YOR],"62% of the ideal flow passes"]]][st]''',
 }
 
+# SOM-PTRS
+PTRS.update({'beam-overhang-sfd-bmd': 'return [[[0,[X(0),97],"A: hinge"],[.5,[X(4),97],"B: roller"]],[[0,[X(0),125],"R_A = 30 kN"],[.6,[X(4),125],"R_B = 70 kN"]],[[0,[260,170],"N = 0"]],[[0,[X(0),214],"+30"],[.4,[X(4),310],"-50"],[.75,[X(5),226],"+20"]],[[0,[X(1.5),364],"max +22.5"],[.5,[X(4),464],"-40 at B"],[.85,[X(6),400],"zero at C"]],[[0,[X(4),464],"largest moment"]]][st]', 'principal-stress': 'return [[[0,[260,210],"the element"]],[[0,[260,430],"average = -20"]],[[0,[350,210],"principal faces"]],[[0,[260,400],"-10.9 deg"],[.6,[260,480],"shear = 0"]],[[0,[260,400],"34.1 deg"],[.5,[260,480],"maximum shear"]],[[0,[260,210],"sketch both"]]][st]'})
 START, END = '<!--ui-start-->', '<!--ui-end-->'
 
 def patch(folder, ptr, subject='math1'):

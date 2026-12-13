@@ -34,3 +34,5 @@ Next (in order):
 - Step 6: Remaining topic families one by one (section 2 of HANDOFF.md), each with lesson + exam answer.
 - Step 7: GitHub publishing guide for the owner.
 Open question for owner: English only, or English + Bangla explanations?
+
+- Step S1 (v2.4): Strength of Materials started (id som). Lessons from the AMIE Oct 2024 paper: Q1 beam-overhang-sfd-bmd, Q2 principal-stress (built by tools/build_som_lessons.py). Checked in a stubbed browser only; owner should check on a real screen. Next: Q3 to Q10, one by one.
