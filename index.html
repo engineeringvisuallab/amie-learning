@@ -27,8 +27,7 @@
  </section>
  <div class="tabs" id="depts" aria-label="Department"></div>
  <p class="note" id="deptNote" hidden></p>
- <div class="covers" id="live"></div>
- <div id="soon"></div>
+ <div id="books"></div>
  <section class="how" aria-label="How the lessons work">
   <div><b>Watch</b><span>Motion graphics and rotating 3D show what the question really means.</span></div>
   <div><b>Listen</b><span>An English voice teaches step by step, in step with the picture.</span></div>
@@ -42,18 +41,20 @@
 <script>
 (function(){var A=window.AMIE,
  look={math1:['#0f4c81','<path d="M20 5v65h140M25 68C75 68 80 15 145 15"/>','∫'],bfm:['#0f766e','<path d="M8 25h30M8 40h30M8 55h30M45 15l12 9h55l12-9h16v50h-16l-12-9H57l-12 9zM58 40h95"/>','Q = Av'],som:['#8a4a22','<path d="M10 45H150M10 20H150M22 20v22M46 20v22M70 20v22M94 20v22M118 20v22M140 20v22M16 45l-9 16h18zM144 45l-9 16h18z"/>','σ = My/I']};
+var tint=['#4b4a86','#7a3355','#3f5f3a','#6b5a24','#2f5668'];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 var cur=A.departments[0].id,h=location.hash.match(/dept=(\w+)/);if(h&&A.departments.some(function(d){return d.id===h[1]}))cur=h[1];
-function show(){var T=$('depts'),L=$('live'),S=$('soon'),d;T.innerHTML=L.innerHTML=S.innerHTML='';
+function show(){var T=$('depts'),S=$('books'),d;T.innerHTML=S.innerHTML='';
  A.departments.forEach(function(x){var b=el('button','',x.name);b.setAttribute('aria-pressed',x.id===cur);if(x.id===cur)d=x;b.onclick=function(){cur=x.id;show();history.replaceState(null,'','#dept='+cur)};T.appendChild(b)});
  $('deptNote').hidden=!d.note;$('deptNote').textContent=d.note||'';
- [d.secA,d.secB].forEach(function(list,n){var soon=el('ul','soonlist');list.forEach(function(x){var id=x.id||x,s=A.subjects[id];
-   if(s.status!=='live'){soon.appendChild(el('li','',s.name));return}
-   var k=look[id]||['#3b3f7a','',''],a=el('a','cover');a.href=s.href;a.style.setProperty('--hue',k[0]);
-   a.appendChild(el('h3','',s.name));a.appendChild(el('p','',A[id].lessons.length+' lessons · Open the book'));
-   var art=el('div','art');art.innerHTML='<svg viewBox="0 0 170 80">'+k[1]+'</svg><i>'+k[2]+'</i>';a.appendChild(art);L.appendChild(a)});
-  if(soon.children.length){S.appendChild(el('h2','','Section '+'AB'[n]+', coming soon'));S.appendChild(soon)}})}
+ [d.secA,d.secB].forEach(function(list,n){if(!list.length)return;S.appendChild(el('h2','','Section '+'AB'[n]));var row=el('div','covers');S.appendChild(row);
+  list.forEach(function(x,i){var id=x.id||x,s=A.subjects[id],on=s.status==='live',k=look[id]||[tint[i%tint.length],'',''];
+   var a=el(on?'a':'div','tome'+(on?'':' wait'));if(on)a.href=s.href;else a.tabIndex=0;a.style.setProperty('--hue',k[0]);
+   var pg=el('div','inside');pg.appendChild(el('strong','',s.name));pg.appendChild(el('span','',on?A[id].lessons.length+' lessons':'Lessons are being written'));pg.appendChild(el('em','',on?'Open the book \u203a':'Coming soon'));
+   var lid=el('div','lid');lid.appendChild(el('h3','',s.name));lid.appendChild(el('p','',on?A[id].lessons.length+' lessons':'Coming soon'));
+   if(k[1]){var art=el('div','art');art.innerHTML='<svg viewBox="0 0 170 80">'+k[1]+'</svg><i>'+k[2]+'</i>';lid.appendChild(art)}
+   a.appendChild(pg);a.appendChild(lid);row.appendChild(a)})})}
 show();if(A.draft)$('draftNote').hidden=false})();
 </script>
 </body></html>

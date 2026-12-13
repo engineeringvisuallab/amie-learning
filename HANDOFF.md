@@ -132,3 +132,4 @@ Copy this structure: new folder lessons/<subject>/..., keep sections 1, 3, 5 unc
 - v3 (current): owner wants the ORIGINAL home layout (hero, cards, how-it-works). index.html is the original plus the `.hbook` book on the hero's right side; it does not use shell.js. Subject pages keep the open book, header and footer. The `.hero2`, `.shelf`, `.bk` notes above no longer apply.
 
 - v4 (current, 2026-12-14): owner likes the subject book pages and sent a reference picture for home. `index.html` rebuilt: header/footer from shell.js, AMIE hero, SVG open book with turning page, department tabs, live subjects as book covers (`look` map = colour, diagram, formula), coming-soon lists, how-it-works. v3 home notes no longer apply.
+- v5: every subject on home (live and coming soon) is a book `.tome` whose `.lid` opens on hover/focus. Class renamed from `.cover`, which clashed with `.leaf.cover` on subject pages. The v4 coming-soon lists are gone.
