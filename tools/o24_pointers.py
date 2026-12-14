@@ -94,4 +94,74 @@ return [
 [[0,P2(3.4,3.4),"asymptote y = x  (c = 0)"]],
 [[0,P2(-2.3,3.3),"y = \u2212x + 1  (c = 1)"],[.5,P2(2.3,-3.3),"y = \u2212x \u2212 1  (c = \u22121)"],[.85,[300,108],"2c\u00b2 \u2212 2 = 0"]],
 [[0,P2(3.4,3.4),"y = x"],[.35,P2(3.4,-2.4),"x + y = 1"],[.7,P2(2.3,-3.3),"x + y = \u22121"]]][st]''',
+
+'o24-altitudes-concurrent': r'''
+const t=performance.now()/2000,A=[1.8*Math.sin(t),4],B=[-3,0],C=[4,0],dd=(u,v)=>u[0]*v[0]+u[1]*v[1],sb=(u,v)=>[u[0]-v[0],u[1]-v[1]],CB=sb(C,B),CA=sb(C,A),d1=dd(CB,A),d2=dd(CA,B),dt=CB[0]*CA[1]-CB[1]*CA[0],H=[(d1*CA[1]-CB[1]*d2)/dt,(CB[0]*d2-CA[0]*d1)/dt],md=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2],mA=md(A,H),mB=md(B,H);
+return [
+[[0,P2(A[0],A[1]),"vertex A"],[.3,P2(-3,0),"vertex B"],[.6,P2(4,0),"vertex C"]],
+[[0,P2(H[0],H[1]),"O: where the lines from A and B meet"]],
+[[0,P2(mA[0],mA[1]),"OA is perpendicular to BC"]],
+[[0,P2(mB[0],mB[1]),"OB is perpendicular to CA"]],
+[[0,P2(4,0),"the line from C"],[.6,P2(H[0],H[1]),"passes through O"]]][st]''',
+
+'o24-plane-unit-normal': r'''
+const a=[4,3,-1],b=[2,-6,-3],n=[3/7,-2/7,6/7];
+return [
+[[0,P3(a),"a"],[.4,P3(b),"b"],[.8,P3(O),"both start at one point"]],
+[[0,P3(ad(a,b)),"a and b span a flat plane"],[.6,[300,108],"a \u00d7 b = (\u221215, 10, \u221230)"]],
+[[0,P3(sc(n,5)),"n: straight out of the plane, length 1"]],
+[[0,P3(a),"a"],[.4,P3(b),"b"],[.8,[300,108],"cos\u03b8 = \u22121/\u221a26: \u03b8 \u2248 101.3\u00b0"]],
+[[0,P3(sc(n,5)),"\u00b1(3i \u2212 2j + 6k)/7"],[.6,P3(ad(a,b)),"angle \u2248 101.3\u00b0"]]][st]''',
+
+'o24-tetrahedron-volume': r'''
+const A=[2,-1,-3],B=[4,1,3],C=[3,2,-1],D=[1,4,2];
+return [
+[[0,P3(A),"corner A"],[.4,P3(B),"B"],[.6,P3(C),"C"],[.8,P3(D),"D"]],
+[[0,P3(ad(A,sc(ad(B,sc(A,-1)),.5))),"AB = (2, 2, 6)"],[.35,P3(ad(A,sc(ad(C,sc(A,-1)),.5))),"AC = (1, 3, 2)"],[.7,P3(ad(A,sc(ad(D,sc(A,-1)),.5))),"AD = (\u22121, 5, 5)"]],
+[[0,P3(C),"AC \u00d7 AD is at 90\u00b0 to both"],[.5,[300,108],"= (5, \u22127, 8)"]],
+[[0,P3(B),"AB \u00b7 (AC \u00d7 AD) = 44"]],
+[[0,P3([2.5,1.5,.25]),"the tetrahedron: V = 44/6 = 22/3"]]][st]''',
+
+'o24-moment-three-forces': r'''
+const B=[1,-2,0],A=[0,1,2],F1=[1,2,-3],F2=[2,3,4],F3=[-1,-1,1],F=[2,4,2],M=[-2,6,-10],h=(u,v,k)=>[u[0]+v[0]*k,u[1]+v[1]*k,u[2]+v[2]*k];
+return [
+[[0,P3(B),"B: the point we turn about"],[.3,P3(A),"A: all three forces act here"],[.6,P3(h(A,F2,1)),"three forces"]],
+[[0,P3(h(A,F,1)),"F = F1 + F2 + F3 = (2, 4, 2)"]],
+[[0,P3(h(B,[-1,3,2],.5)),"r: from B to A"]],
+[[0,P3(h(B,M,.5)),"M = r \u00d7 F, at 90\u00b0 to r and F"]],
+[[0,P3(h(B,M,.5)),"size \u221a140 \u2248 11.83"]]][st]''',
+
+'o24-work-force-path': r'''
+const P=[3,2,-1],Q=[2,-1,4],F=[4,-3,2],d=[-1,-3,5],h=(u,v,k)=>[u[0]+v[0]*k,u[1]+v[1]*k,u[2]+v[2]*k];
+return [
+[[0,P3(P),"start P"],[.4,P3(Q),"end Q"],[.8,P3(h(P,F,1)),"the force F"]],
+[[0,P3(h(P,d,.5)),"d = Q \u2212 P = (\u22121, \u22123, 5)"]],
+[[0,P3(h(P,d,3/7)),"only this part of F does work"],[.6,[300,108],"F \u00b7 d = \u22124 + 9 + 10"]],
+[[0,P3(h(P,d,3/7)),"work done = 15"]]][st]''',
+
+'o24-direction-cosines-right-angle': r'''
+const d1=[1,-2,-2],d2=[2,-1,2];
+return [
+[[0,P3(O),"two lines through O"],[.5,[300,108],"2l + 2m \u2212 n = 0  and  mn + nl + lm = 0"]],
+[[0,[300,108],"n = 2l + 2m, put in the second rule"]],
+[[0,[300,108],"(2l + m)(l + 2m) = 0"]],
+[[0,P3(sc(d1,1.6)),"case 1: 1 : \u22122 : \u22122"],[.55,P3(sc(d2,1.6)),"case 2: 2 : \u22121 : 2"]],
+[[0,P3(sc(nrm(d1),1.2)),"first line"],[.4,P3(sc(nrm(d2),1.2)),"second line"],[.75,P3(ad(sc(nrm(d1),1.2),sc(nrm(d2),1.2))),"cos\u03b8 = 0: 90\u00b0"]]][st]''',
+
+'o24-line-parallel-to-planes-intersection': r'''
+const n1=[3,2,-1],n2=[1,-2,-2],d=[-6,5,-8],P=[1,2,4],h=(u,v,k)=>[u[0]+v[0]*k,u[1]+v[1]*k,u[2]+v[2]*k];
+return [
+[[0,[300,108],"two planes meet along a ridge"],[.6,P3(P),"the point (1, 2, 4)"]],
+[[0,P3(sc(n1,.9)),"normal of plane (1)"],[.5,P3(sc(n2,.9)),"normal of plane (2)"]],
+[[0,P3(sc(d,.35)),"d = n1 \u00d7 n2: 90\u00b0 to both normals"],[.6,[300,108],"d = (\u22126, 5, \u22128)"]],
+[[0,P3(P),"the line passes through here"],[.5,P3(h(P,d,.3)),"parallel to d"],[.85,P3(h(P,d,-.3)),"direction ratios \u22126, 5, \u22128"]]][st]''',
+
+'o24-plane-through-line-parallel-line': r'''
+const P1=[1,-3,-1],d1=[3,4,2],d2=[2,-3,5],N=[26,-11,-17],h=(u,v,k)=>[u[0]+v[0]*k,u[1]+v[1]*k,u[2]+v[2]*k];
+return [
+[[0,P3(P1),"the first line passes through P"],[.45,P3(h(P1,d1,1.2)),"direction d1"],[.8,P3(sc(d2,.8)),"second line: direction d2"]],
+[[0,P3(h(P1,d1,.6)),"d1 lies in the plane"],[.5,P3(sc(d2,.8)),"d2 is parallel to the plane"]],
+[[0,P3(h(P1,N,.1)),"N = d1 \u00d7 d2: 90\u00b0 to both"],[.6,[300,108],"N = (26, \u221211, \u221217)"]],
+[[0,P3(P1),"the plane passes through P"],[.5,P3(h(P1,[1,3,0],1)),"26x \u2212 11y \u2212 17z \u2212 109 = 0"]],
+[[0,P3(h(P1,N,.1)),"N \u00b7 d1 = 0 and N \u00b7 d2 = 0"]]][st]''',
 }

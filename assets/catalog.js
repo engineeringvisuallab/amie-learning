@@ -1096,6 +1096,11 @@ window.AMIE = {
       "oct2024",
       "Q4(a)",
       7
+     ],
+     [
+      "apr2024",
+      "Q4(a)",
+      7
      ]
     ]
    },
@@ -1119,6 +1124,162 @@ window.AMIE = {
      [
       "oct2024",
       "Q4(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-altitudes-concurrent",
+    "title": "Altitudes of a triangle meet at one point",
+    "topic": "Vectors",
+    "qs": [
+     [
+      "oct2024",
+      "Q5(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-plane-unit-normal",
+    "title": "Unit normal to a plane and the angle between two vectors",
+    "topic": "Vectors",
+    "qs": [
+     [
+      "oct2024",
+      "Q5(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-tetrahedron-volume",
+    "title": "Volume of a tetrahedron by the triple product",
+    "topic": "Vectors",
+    "qs": [
+     [
+      "oct2024",
+      "Q6(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-moment-three-forces",
+    "title": "Moment of three forces about a point",
+    "topic": "Vectors",
+    "qs": [
+     [
+      "oct2024",
+      "Q6(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-work-force-path",
+    "title": "Work done by a force along a straight path",
+    "topic": "Vectors",
+    "qs": [
+     [
+      "oct2024",
+      "Q6(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "o24-direction-cosines-right-angle",
+    "title": "Two lines at right angles from two direction-cosine rules",
+    "topic": "3D geometry",
+    "qs": [
+     [
+      "oct2024",
+      "Q7(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-line-parallel-to-planes-intersection",
+    "title": "Line parallel to the ridge of two planes",
+    "topic": "3D geometry",
+    "qs": [
+     [
+      "oct2024",
+      "Q7(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "o24-plane-through-line-parallel-line",
+    "title": "Plane through one line, parallel to another",
+    "topic": "3D geometry",
+    "qs": [
+     [
+      "oct2024",
+      "Q7(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "a24-continuity-three-pieces",
+    "title": "Continuity and differentiability of a three-piece function at x = 2",
+    "topic": "Continuity & differentiability",
+    "qs": [
+     [
+      "apr2024",
+      "Q1(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "a24-leibnitz-sin-arcsin",
+    "title": "Leibnitz's theorem for sin(m sin⁻¹x)",
+    "topic": "Successive differentiation",
+    "qs": [
+     [
+      "apr2024",
+      "Q1(b)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "a24-cycloid-derivative",
+    "title": "Slope of a cycloid: dy/dx from parametric equations",
+    "topic": "Differentiation",
+    "qs": [
+     [
+      "apr2024",
+      "Q1(c)",
+      6
+     ]
+    ]
+   },
+   {
+    "folder": "a24-cauchy-mvt",
+    "title": "Cauchy's mean value theorem: two changes at once",
+    "topic": "Mean value theorems",
+    "qs": [
+     [
+      "apr2024",
+      "Q2(a)",
+      7
+     ]
+    ]
+   },
+   {
+    "folder": "a24-limit-power-infinity",
+    "title": "Limit of (x + e^x)^(2/x) at infinity",
+    "topic": "Limits",
+    "qs": [
+     [
+      "apr2024",
+      "Q2(c)",
       6
      ]
     ]
