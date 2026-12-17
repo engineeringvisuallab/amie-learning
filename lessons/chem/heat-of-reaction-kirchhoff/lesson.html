@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Heat of reaction: Qp and Qv, Kirchhoff equation, and the methane numerical (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on thermochemistry: heat of reaction, the relation delta H = delta U + delta n RT between constant pressure and constant volume, the Kirchhoff equation for the variation of heat of reaction with temperature, and the numerical for methane with delta H = -17.89 kcal giving delta U = -17.30 kcal. Based on AMIE Chemistry Apr 2024 Q5.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Thermochemistry &middot; AMIE Apr 2024 Q5(a), Q5(b), Q5(c)</div>
+<h1>Heat of reaction at constant pressure and at constant volume, and how it changes with temperature</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q5(a) &middot; 6 marks</span><div>What is heat of reaction? How is the heat of reaction at constant volume related to the heat of reaction at constant pressure?</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q5(b) &middot; 9 marks</span><div>Deduce an expression for the variation of heat of reaction with temperature.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q5(c) &middot; 5 marks</span><div>The heat of formation of methane at 298 K at constant pressure is &minus;17.89 kcal. Calculate the heat of formation at constant volume.</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> A <b>bomb calorimeter</b> measures the heat of burning a fuel at constant <b>volume</b>, but a boiler or an engine burns it at constant <b>pressure</b>. The two heats differ slightly because gas is made or used up and pushes the piston. The Kirchhoff equation then moves the answer to another temperature.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A cylinder with a piston showing hydrogen gas turning into methane, then a graph of heat of reaction against temperature"></canvas><div id="hint">Left: a cylinder with a movable piston at constant pressure. When gas molecules are used up, the piston is pushed down and work is done on the system. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2024 Q5(a), Q5(b), Q5(c) &middot; 6 + 9 + 5 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(a), 5(b) and 5(c) (Apr 2024)</div>","<u>Given (c):</u> C(s) + 2H<sub>2</sub>(g) &rarr; CH<sub>4</sub>(g); &Delta;H = &minus;17.89 kcal at 298 K (constant pressure); R = 1.987 cal K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.","<u>To find:</u> heat of reaction; relation between q<sub>p</sub> and q<sub>v</sub>; the variation with temperature; &Delta;U for methane."],
+["<u>(a) Heat of reaction:</u> the heat absorbed or evolved when the number of moles of the reactants shown in the balanced equation react completely, at a given temperature. At constant pressure it equals the enthalpy change, q<sub>p</sub> = &Delta;H; at constant volume it equals the internal energy change, q<sub>v</sub> = &Delta;U.","<u>Relation:</u> &Delta;H = &Delta;U + P&Delta;V. For ideal gases at constant pressure, P&Delta;V = &Delta;nRT,",eq("&Delta;H = &Delta;U + &Delta;nRT &nbsp;&rarr;&nbsp; q<sub>p</sub> = q<sub>v</sub> + &Delta;nRT",1),"where &Delta;n = (moles of gaseous products) &minus; (moles of gaseous reactants). If &Delta;n = 0, q<sub>p</sub> = q<sub>v</sub>; for solids and liquids P&Delta;V is negligible."],
+["<u>(c) Numerical:</u> in C(s) + 2H<sub>2</sub>(g) &rarr; CH<sub>4</sub>(g), only gases count (carbon is a solid):",eq("&Delta;n = 1 &minus; 2 = &minus;1",2),"From (1), &Delta;U = &Delta;H &minus; &Delta;nRT:",eq("&Delta;U = &minus;17.89 &minus; (&minus;1)(1.987 &times; 10<sup>&minus;3</sup>)(298) = &minus;17.89 + 0.592",3)],
+["<div class='box'><b>Ans.</b> &nbsp; &Delta;U = &minus;17.30 kcal (heat of formation at constant volume)</div>","<u>Check on the sign:</u> gas moles decrease (&Delta;n &lt; 0), so the surroundings do work on the system at constant pressure, and the heat released at constant pressure (&minus;17.89) is larger than at constant volume (&minus;17.30) &nbsp;&#10003;"],
+["<u>(b) Kirchhoff&rsquo;s equation:</u> &Delta;H = H<sub>products</sub> &minus; H<sub>reactants</sub>. Differentiating with respect to T at constant pressure, and using (&part;H/&part;T)<sub>P</sub> = C<sub>p</sub>,",eq("&part;&Delta;H"+"/&part;T = C<sub>p</sub>(products) &minus; C<sub>p</sub>(reactants) = &Delta;C<sub>p</sub>",4),"<div class='box'>(&part;&Delta;H/&part;T)<sub>P</sub> = &Delta;C<sub>p</sub></div>"],
+["Integrating between T<sub>1</sub> and T<sub>2</sub> (&Delta;C<sub>p</sub> taken as constant),",eq("&Delta;H<sub>2</sub> &minus; &Delta;H<sub>1</sub> = &Delta;C<sub>p</sub> (T<sub>2</sub> &minus; T<sub>1</sub>)",5),"<div class='box'>&Delta;H<sub>2</sub> = &Delta;H<sub>1</sub> + &Delta;C<sub>p</sub>(T<sub>2</sub> &minus; T<sub>1</sub>)</div>","At constant volume, in the same way, &Delta;U<sub>2</sub> &minus; &Delta;U<sub>1</sub> = &Delta;C<sub>v</sub>(T<sub>2</sub> &minus; T<sub>1</sub>). This is Kirchhoff&rsquo;s equation: the heat of reaction changes with temperature by the difference of the heat capacities of products and reactants."],
+["<u>Summary:</u> &Delta;n = &minus;1, &Delta;nRT = &minus;0.592 kcal, so &Delta;U = &minus;17.89 + 0.592 = &minus;17.30 kcal. Kirchhoff: slope of &Delta;H against T is &Delta;C<sub>p</sub> &nbsp;&#10003;",TH+" &Delta;U = &minus;17.30 kcal."]];
+const N=[
+"Welcome. When a reaction happens, heat goes in or comes out. That heat is called the heat of reaction. But there is a catch. The heat you measure depends on how you do the experiment. In a rigid steel bomb, the volume is fixed. In an open flask, or a cylinder with a piston, the pressure is fixed, and the volume can change. Look at the cylinder. We will form methane from carbon and hydrogen.",
+"Step one. Heat of reaction is the heat absorbed or given out when the moles in the balanced equation react completely. At constant pressure, it is the change in enthalpy, delta H, also called q p. At constant volume, it is the change in internal energy, delta U, also called q v. Now relate them. Enthalpy is U plus P V, so delta H equals delta U plus P delta V. For an ideal gas, P delta V equals delta n R T. So delta H equals delta U plus delta n R T.",
+"Step two. What is delta n? Count only gases, products minus reactants. In our reaction, carbon is a solid, so it does not count. Two moles of hydrogen go in, and one mole of methane comes out. So delta n is one minus two, minus one. Look at the piston: fewer gas molecules, so the piston is pushed down by the atmosphere. The surroundings do work on the system. Remember: delta n is minus one, not minus two.",
+"Step three. The numerical. We want delta U. From the relation, delta U equals delta H minus delta n R T. Delta H is minus seventeen point eight nine kilocalories. Delta n R T is minus one, times one point nine eight seven times ten to the minus three, times two hundred and ninety eight, which is minus zero point five nine two. Careful with the signs: minus, minus, makes plus. Delta U is minus seventeen point eight nine plus zero point five nine two, which is minus seventeen point three oh kilocalories.",
+"Step four. How does the heat of reaction change with temperature? Delta H is the enthalpy of the products minus the enthalpy of the reactants. Differentiate with respect to temperature at constant pressure. The rate of change of enthalpy with temperature is the heat capacity C p. So the rate of change of delta H with temperature equals C p of products minus C p of reactants, which we call delta C p. This is Kirchhoff's equation.",
+"Step five. Integrate between two temperatures, T one and T two, treating delta C p as constant. Delta H two minus delta H one equals delta C p times T two minus T one. On the graph, delta H against temperature is a straight line, and its slope is delta C p. If the products have larger heat capacity, the line rises. At constant volume, the same argument gives delta U with delta C v.",
+"Step six. A summary. At constant pressure, methane's heat of formation is minus seventeen point eight nine. At constant volume it is minus seventeen point three oh, less negative, because the gas used up lets the surroundings help. Exam tip: say clearly that only gaseous species count in delta n, and write the sign of delta n before you substitute. For Kirchhoff, write the derivation in three lines: differentiate, name delta C p, integrate."];
+const T=["Welcome: heat depends on the experiment","Part 1: q_p, q_v and their relation","Part 2: what is delta n?","Part 3: methane numerical","Part 4: Kirchhoff, differentiate","Part 5: integrate and graph","Part 6: summary"];
+const HX=T0=>60+T0*430,HY=v=>420-v*220;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+if(st<=3||st==6){
+ const pis=st==1?150:st==2?150+90*(.5+.5*Math.sin(t*.9)):st>=3?240:150;
+ c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(40,70);c.lineTo(40,340);c.lineTo(200,340);c.lineTo(200,70);c.stroke();
+ c.fillStyle=mute;c.fillRect(42,pis,156,12);Ln(120,pis,120,pis-40,mute,4);Tx('piston',130,pis-18,mute,12,true);
+ for(let i=0;i<4;i++){Ln(70+i*40,pis-70+0*i,70+i*40,pis-36,red,2);}Tx('constant pressure',46,pis-78+0,red,12,true);
+ c.fillStyle='#555';c.fillRect(54,326,54,14);Tx('C(s)',60,322,ink,11,true);
+ const gy=(pis+12+338)/2;
+ if(st<=2||st==0){[[0,0],[1,1]].forEach((q,i)=>{const x=120+i*50+10*Math.sin(t+i*3),y=gy-6+8*Math.cos(t*1.2+i);Dt(x,y,'#9aa3ad',7);Dt(x+13,y,'#9aa3ad',7);Ln(x,y,x+13,y,ink,2)});Tx('2 H\u2082 (gas)',130,gy+34,mute,12,true)}
+ if(st>=3||st==2&&((t*.9)%6.28)>3.14){}
+ if(st>=3){const x=140+10*Math.sin(t),y=gy-2+6*Math.cos(t*1.2);Dt(x,y,ink,9);[[-10,-8],[10,-8],[-10,8],[10,8]].forEach(q=>Dt(x+q[0],y+q[1],'#9aa3ad',5));Tx('CH\u2084 (gas)',116,gy+30,mute,12,true)}
+ if(st==2){const pr2=(pis-150)/90;Tx('2 mol gas  \u2192  1 mol gas',236,100,ink,15,true);Tx('\u0394n = 1 \u2212 2 = \u22121',236,130,red,18,true);Tx('only gases are counted',236,158,mute,13);Tx('piston moves down:',236,196,wire,13,true);Tx('surroundings do work on the system',236,216,wire,13,true)}
+ if(st==1){Tx('q_p = \u0394H     (constant pressure)',236,100,ink,14,true);Tx('q_v = \u0394U     (constant volume)',236,126,ink,14,true);Tx('\u0394H = \u0394U + P\u0394V',236,170,red,17,true);Tx('P\u0394V = \u0394nRT',236,198,red,17,true);Tx('\u0394H = \u0394U + \u0394nRT',236,232,red,18,true)}
+ if(st==3){Tx('\u0394U = \u0394H \u2212 \u0394nRT',236,100,ink,16,true);Tx('\u0394nRT = \u22121 \u00d7 0.001987 \u00d7 298',236,128,wire,13,true);Tx('= \u22120.592 kcal',236,150,wire,14,true);Tx('\u0394U = \u221217.89 + 0.592',236,186,ink,15,true);Tx('\u0394U = \u221217.30 kcal',236,218,red,20,true)}
+ if(st==6||st==0){if(st==6){const bh=v=>Math.abs(v)*7;Tx('constant P: \u0394H = \u221217.89',236,100,wire,13,true);Bx(236,110,bh(17.89),22,wire,.5);Tx('constant V: \u0394U = \u221217.30',236,168,red,13,true);Bx(236,178,bh(17.30),22,red,.5);Tx('difference = 0.59 kcal = |\u0394n|RT',236,230,ink,13,true)}
+  if(st==0){Tx('same reaction,',236,100,ink,15,true);Tx('two ways to measure the heat',236,124,ink,15,true);Tx('rigid bomb: volume fixed',236,168,wire,13,true);Tx('piston: pressure fixed',236,190,red,13,true)}}
+}else{
+ Ln(60,80,60,430,mute,1.5);Ln(60,430,490,430,mute,1.5);Tx('T',478,448,mute,13,true);Tx('\u0394H',24,76,mute,14,true);
+ c.strokeStyle=wire;c.lineWidth=3.5;c.beginPath();c.moveTo(HX(0.05),HY(.15));c.lineTo(HX(.95),HY(.85));c.stroke();
+ Tx('slope = \u0394C_p',HX(.5)-20,HY(.5)-24,red,16,true);
+ if(st>=5){[[.2,'T\u2081'],[.75,'T\u2082']].forEach(q=>{const y=.15+(q[0]-.05)/.9*.7;Dt(HX(q[0]),HY(y),red,6);Ln(HX(q[0]),HY(y),HX(q[0]),430,red,1.2,true);Tx(q[1],HX(q[0])-6,448,red,13,true)});
+  Tx('\u0394H\u2082 \u2212 \u0394H\u2081 = \u0394C_p (T\u2082 \u2212 T\u2081)',90,110,ink,16,true)}
+ if(st==4)Tx('(\u2202\u0394H/\u2202T)_P = C_p(products) \u2212 C_p(reactants) = \u0394C_p',70,110,ink,14,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[120,200],"a cylinder with a piston"],[.5,[340,124],"two ways to measure"]],
+[[0,[320,100],"q p = delta H"],[.4,[320,126],"q v = delta U"],[.8,[320,232],"delta H = delta U + delta n R T"]],
+[[0,[100,250],"2 H2 gas molecules"],[.4,[120,170],"piston moves down"],[.8,[320,160],"delta n = -1"]],
+[[0,[320,100],"delta U = delta H - delta n R T"],[.5,[320,150],"minus times minus = plus"],[.8,[320,218],"-17.30 kcal"]],
+[[0,[250,110],"differentiate"],[.6,[280,260],"slope is delta C p"]],
+[[0,[HX(.2),HY(.15+.15/.9*.7)],"T1"],[.4,[HX(.75),HY(.15+.7/.9*.7)],"T2"],[.8,[250,110],"delta C p times the interval"]],
+[[0,[320,120],"constant pressure: -17.89"],[.5,[320,188],"constant volume: -17.30"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

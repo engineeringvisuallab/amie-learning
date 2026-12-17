@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cell potential: dG = -nFE, dH and dS, the Nernst equation for zinc, and feasibility (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on electrochemistry: relation of free energy to cell potential, enthalpy and entropy from the temperature coefficient, the Nernst equation for a zinc half-cell in 0.01 M ZnSO4 (0.822 V), and the feasibility of 2Ag + Zn2+ giving 2Ag+ + Zn (E cell = -1.56 V). Based on AMIE Chemistry Oct 2024 Q5(c), Apr 2024 Q4 and Apr 2022 Q4.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Electrochemistry &middot; AMIE Oct 2024 Q5(c); Apr 2024 Q4(b), Q4(c); Apr 2022 Q4(b), Q4(d)</div>
+<h1>Cell potential: the voltage of a battery tells you how much work a reaction can do</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q5(c) &middot; 5 marks</span><div>What is the potential of a half-cell consisting of zinc electrode in 0.01 M ZnSO<sub>4</sub> solution at 25&deg;C? (Given: E&deg;<sub>Zn|Zn2+</sub> = 0.763 V)</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q4(b) &middot; 9 marks</span><div>How is the free energy obtainable from a cell reaction related to the cell potential? Utilize the relation to evaluate enthalpy and entropy changes of a chemical reaction occurring in the cell.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q4(c) &middot; 5 marks</span><div>What is the potential of a half cell consisting of zinc electrode in 0.01 M ZnSO<sub>4</sub> at 25&deg;C? (Given that E&deg;<sub>Zn|Zn2+</sub> = 0.763 V).</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q4(b) &middot; 6 marks</span><div>Establish a relation between electrical energy and chemical energy available from a cell reaction.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q4(d) &middot; 4 marks</span><div>Predict whether the reaction: 2Ag(s) + Zn<sup>2+</sup>(aq) &rarr; 2Ag<sup>+</sup>(aq) + Zn(s) is feasible or not. (given: E&deg;<sub>Ag|Ag+</sub> = 0.80 V and E&deg;<sub>Zn|Zn2+</sub> = 0.76 V).<br><em>Scan note: the ion is printed as &lsquo;2n++&rsquo;; read as Zn<sup>2+</sup>.</em></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> A <b>battery</b> turns a chemical reaction into electric work. Its voltage tells an engineer <b>how much energy each mole of reaction can deliver</b> (dG = -nFE), and whether a proposed reaction will go on its own or needs a power supply. Corrosion and electroplating are decided by the same numbers.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A zinc half-cell joined to a hydrogen reference electrode by a salt bridge with a voltmeter, a graph of E against log concentration, and a potential ladder"></canvas><div id="hint">Left: zinc half-cell. Right: the hydrogen reference. The voltmeter reads the cell potential. Follow the teacher's pointer: the formulas, then the graph of E against concentration.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q5(c); Apr 2024 Q4(b), Q4(c); Apr 2022 Q4(b), Q4(d) &middot; 5 marks (Oct 2024); 9 + 5 marks (Apr 2024); 6 + 4 marks (Apr 2022)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(c) (Oct 2024); 4(b), 4(c) (Apr 2024); 4(b), 4(d) (Apr 2022)</div>","<u>Given:</u> (i) E&deg;<sub>Zn|Zn2+</sub> = 0.763 V (oxidation), [Zn<sup>2+</sup>] = 0.01 M, 25&deg;C; (ii) E&deg;<sub>Ag+|Ag</sub> = +0.80 V, E&deg;<sub>Zn2+|Zn</sub> = &minus;0.76 V.","<u>To find:</u> relation of &Delta;G, &Delta;H, &Delta;S with E; potential of the zinc half-cell; feasibility of 2Ag + Zn<sup>2+</sup> &rarr; 2Ag<sup>+</sup> + Zn."],
+["<u>Electrical energy and chemical energy:</u> in a reversible cell in which n moles of electrons flow, the charge is nF coulombs (F = 96500 C). Electrical work = charge &times; EMF = nFE. The maximum net work obtainable is equal to the decrease of free energy,",eq("&minus;&Delta;G = nFE &nbsp;&rarr;&nbsp; &Delta;G = &minus;nFE",1),"and in the standard state &Delta;G&deg; = &minus;nFE&deg;. If E is positive, &Delta;G is negative and the reaction is spontaneous."],
+["<u>&Delta;S and &Delta;H:</u> from Gibbs&ndash;Helmholtz, &Delta;G = &Delta;H + T("+"&part;&Delta;G/&part;T)<sub>P</sub>, and from (1), (&part;&Delta;G/&part;T)<sub>P</sub> = &minus;nF(&part;E/&part;T)<sub>P</sub>. Since &Delta;S = &minus;(&part;&Delta;G/&part;T)<sub>P</sub>,",eq("&Delta;S = nF "+f("&part;E","&part;T")+"<sub>P</sub>",2),eq("&Delta;H = &Delta;G + T&Delta;S = &minus;nFE + nFT "+f("&part;E","&part;T")+"<sub>P</sub>",3),"(&part;E/&part;T)<sub>P</sub> is the temperature coefficient of the EMF."],
+["<u>Nernst equation:</u> for the half-cell Zn &rarr; Zn<sup>2+</sup> + 2e<sup>&minus;</sup> (n = 2), at 25&deg;C, 2.303RT/F = 0.0591 V:",eq("E = E&deg; &minus; "+f("0.0591","n")+" log [Zn<sup>2+</sup>]",4)],
+["<u>Numerical (zinc half-cell):</u> [Zn<sup>2+</sup>] = 0.01 M. From (4),",eq("E = 0.763 &minus; "+f("0.0591","2")+" log (0.01) = 0.763 &minus; 0.02955 &times; (&minus;2)",5),"<div class='box'><b>Ans.</b> &nbsp; E = 0.763 + 0.0591 = <b>+0.822 V</b> (oxidation potential)</div>","As a reduction potential, E<sub>red</sub> = &minus;0.822 V."],
+["<u>Feasibility (Q4(d)):</u> the reaction is 2Ag + Zn<sup>2+</sup> &rarr; 2Ag<sup>+</sup> + Zn. Zn<sup>2+</sup> is reduced (cathode), Ag is oxidised (anode).",eq("E&deg;<sub>cell</sub> = E&deg;<sub>cathode</sub> &minus; E&deg;<sub>anode</sub> = (&minus;0.76) &minus; (+0.80) = &minus;1.56 V",6),eq("&Delta;G&deg; = &minus;nFE&deg; = &minus;2 &times; 96500 &times; (&minus;1.56) = +3.01 &times; 10<sup>5</sup> J",7),"<div class='box'>E&deg;<sub>cell</sub> negative, &Delta;G&deg; positive: the reaction is <b>NOT feasible</b>.</div>"],
+["<u>Check:</u> the reverse reaction Zn + 2Ag<sup>+</sup> &rarr; Zn<sup>2+</sup> + 2Ag has E&deg; = +1.56 V and &Delta;G&deg; = &minus;3.01 &times; 10<sup>5</sup> J, so it is spontaneous. A more dilute Zn<sup>2+</sup> raises the zinc oxidation potential (0.822 V for 0.01 M against 0.763 V for 1 M) &nbsp;&#10003;"]];
+const N=[
+"Welcome. A battery is a chemical reaction that you can use to do electric work. The voltage of the battery tells us how much work each mole of reaction can deliver. Look at the picture: a zinc rod in zinc sulphate on the left, a hydrogen reference electrode on the right, a salt bridge joining them, and a voltmeter. Electrons leave the zinc and flow through the wire. Today we connect voltage to energy, find the potential of the zinc half cell, and decide whether a reaction can happen.",
+"Step one. The relation between electrical energy and chemical energy. When n moles of electrons flow, the charge is n times F coulombs, where F is ninety six thousand five hundred. Work is charge times voltage, so the electrical work is n F E. The most useful work any reaction can give is the fall in free energy. So minus delta G equals n F E. Remember the sign: a positive voltage means a negative delta G, and the reaction goes by itself.",
+"Step two. Now enthalpy and entropy. Entropy is minus the change of delta G with temperature. Because delta G is minus n F E, delta S becomes n F times the temperature coefficient of the voltage, that is the change of E with T at constant pressure. Then delta H equals delta G plus T delta S, which is minus n F E plus n F T times that same coefficient. So measuring voltage at two temperatures gives all three: delta G, delta S and delta H.",
+"Step three. The Nernst equation tells us how the voltage changes with concentration. For zinc going to zinc ions, two electrons are involved, so n is two. At twenty five degrees, the constant is point zero five nine one volts. The formula: E equals E zero, minus point zero five nine one over n, times log of the zinc ion concentration. Look at the graph. When the zinc ion concentration falls, the oxidation potential rises. Zinc finds it easier to dissolve when there are few zinc ions around.",
+"Step four. Put in the numbers. The concentration is point zero one, and log of point zero one is minus two. So E is point seven six three, minus point zero two nine five five times minus two, which is point seven six three plus point zero five nine one. The answer: point eight two two volts, as an oxidation potential. If your book asks for the reduction potential, write minus point eight two two. Mention both in the exam to be safe.",
+"Step five. Feasibility. In the reaction, zinc ions are reduced and silver is oxidised. The cell potential is the cathode value minus the anode value: minus point seven six, minus plus point eight oh, which is minus one point five six volts. A negative voltage means a positive delta G, plus three point oh one times ten to the five joules. On the ladder, silver sits high and zinc low. Electrons will not climb up from silver to zinc ions. So this reaction is not feasible. The opposite reaction, zinc pushing silver ions out of solution, is feasible.",
+"Step six. Check. The reverse reaction has a voltage of plus one point five six, and a negative delta G. That is why zinc displaces silver and not the other way round. And the Nernst result matches the graph: at point zero one molar, the potential is point eight two two, above the standard value of point seven six three. Exam tip: always write the sign of delta G, and always state your convention for E zero."];
+const T=["Welcome: a battery in a beaker","Part 1: dG = -nFE","Part 2: entropy and enthalpy","Part 3: the Nernst equation","Part 4: zinc half-cell numerical","Part 5: is the reaction feasible?","Part 6: check"];
+const FEX=lc=>60+(lc+4)/4*430,FEY=e=>480-(e-.74)/.16*180;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+// cell picture
+const bk=(x,lab,col,w)=>{c.strokeStyle=ink;c.lineWidth=3.5;c.lineJoin='round';c.beginPath();c.moveTo(x,120);c.lineTo(x,210);c.lineTo(x+w,210);c.lineTo(x+w,120);c.stroke();c.globalAlpha=.25;c.fillStyle=col;c.fillRect(x+2,140,w-4,68);c.globalAlpha=1;Tx(lab,x,232,col,12,true)};
+bk(30,'Zn | Zn\u00b2\u207a (0.01 M)',wire,130);bk(250,'H\u207a(1 M) | H\u2082 , Pt (SHE)',good,130);
+c.fillStyle=mute;c.fillRect(80,92,16,112);Tx('Zn',78,86,mute,12,true);c.fillStyle=ink;c.fillRect(320,100,10,104);Tx('Pt',316,94,ink,12,true);
+c.strokeStyle=mute;c.lineWidth=7;c.beginPath();c.moveTo(118,150);c.lineTo(118,118);c.lineTo(282,118);c.lineTo(282,150);c.stroke();Tx('salt bridge',160,112,mute,11);
+Ln(88,92,88,60,ink,2);Ln(88,60,200,60,ink,2);Ln(325,100,325,60,ink,2);Ln(325,60,262,60,ink,2);
+c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(200,40,62,40);c.fillStyle=cd;c.fillRect(201,41,60,38);Tx(st>=4?'0.822 V':'? V',210,65,st>=4?red:mute,13,true);
+for(let i=0;i<6;i++){const u=(t*.4+i/6)%1,x=88+(200-88)*u;Dt(x,60,'#f2c230',3.5)}
+Tx('e\u207b',100,52,'#b78a00',12,true);
+if(st==0||st>=1&&st<=2){Tx('\u0394G = \u2212nFE',24,282,red,20,true)}
+if(st==1){Tx('work = charge \u00d7 voltage = nF \u00d7 E',24,314,ink,14,true);Tx('F = 96500 C per mole of electrons',24,338,mute,13,true);Tx('E positive  \u2192  \u0394G negative  \u2192  spontaneous',24,362,good,14,true)}
+if(st==2){Tx('\u0394S = nF (\u2202E/\u2202T)',24,314,wire,16,true);Tx('\u0394H = \u2212nFE + nFT (\u2202E/\u2202T)',24,344,wire,16,true);Tx('measure E at two temperatures \u2192 \u0394G, \u0394S, \u0394H',24,376,mute,13,true)}
+if(st==3||st==4){const X0=60,Y0=480;Ln(X0,300,X0,Y0,mute,1.5);Ln(X0,Y0,490,Y0,mute,1.5);
+ [-4,-3,-2,-1,0].forEach(l=>{Ln(FEX(l),Y0,FEX(l),Y0+4,mute,1);Tx(String(l),FEX(l)-6,Y0+17,mute,11)});[.75,.80,.85,.90].forEach(e=>{Ln(X0-4,FEY(e),X0,FEY(e),mute,1);Tx(e.toFixed(2),20,FEY(e)+4,mute,11)});
+ Tx('log [Zn\u00b2\u207a]',420,Y0+34,mute,12);Tx('E (V)',4,292,mute,12);
+ c.strokeStyle=wire;c.lineWidth=3.5;c.beginPath();for(let i=0;i<=40;i++){const l=-4+4*i/40,e=.763-.02955*l;i?c.lineTo(FEX(l),FEY(e)):c.moveTo(FEX(l),FEY(e))}c.stroke();
+ Dt(FEX(0),FEY(.763),mute,5);Tx('1 M: 0.763 V',FEX(0)-96,FEY(.763)-10,mute,12,true);
+ if(st==4){Dt(FEX(-2),FEY(.822),red,7);Tx('0.01 M: 0.822 V',FEX(-2)+10,FEY(.822)-12,red,14,true);Ln(FEX(-2),FEY(.822),FEX(-2),Y0,red,1.3,true)}
+ else{Tx('E = E\u00b0 \u2212 (0.0591/n) log [Zn\u00b2\u207a]',100,326,ink,14,true)}}
+if(st>=5){const LX=300,LY=e=>380-e*72,lv=[[-.76,'Zn\u00b2\u207a/Zn  \u22120.76 V',wire],[0,'H\u207a/H\u2082  0.00 V',mute],[.8,'Ag\u207a/Ag  +0.80 V',good]];
+ Tx('potential ladder (reduction potentials)',24,286,mute,12,true);Ln(LX,LY(-1),LX,LY(1),mute,1.5);
+ lv.forEach(l=>{Ln(LX-30,LY(l[0]),LX+30,LY(l[0]),l[2],4);Tx(l[1],LX+40,LY(l[0])+4,l[2],13,true)});
+ Tx('Ag\u207a is high: it wants electrons',24,LY(.8)+4,good,12,true);Tx('Zn\u00b2\u207a is low: it does not',24,LY(-.76)+4,wire,12,true);
+ const up=(t*.5)%1;c.strokeStyle=red;c.lineWidth=3;c.setLineDash([5,4]);c.beginPath();c.moveTo(LX-60,LY(.8));c.lineTo(LX-60,LY(-.76));c.stroke();c.setLineDash([]);
+ Tx('Ag \u2192 Zn\u00b2\u207a: uphill, NOT feasible',150,480,red,13,true);Tx('E\u00b0cell = \u22121.56 V ,  \u0394G\u00b0 = +3.01\u00d710\u2075 J',150,500,ink,12,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[88,150],"zinc: electrons leave"],[.4,[230,60],"voltmeter"],[.8,[320,160],"hydrogen reference"]],
+[[0,[24,314],"work = nF x E"],[.6,[24,282],"dG = -nFE"]],
+[[0,[24,314],"dS from temperature coefficient"],[.6,[24,344],"dH = dG + T dS"]],
+[[0,[100,326],"Nernst equation"],[.6,[FEX(-2),FEY(.822)],"less Zn2+: higher potential"]],
+[[0,[FEX(-2),FEY(.822)],"0.822 V"],[.6,[100,60],"0.763 + 0.0591"]],
+[[0,[330,322],"Ag is high on the ladder"],[.5,[330,435],"Zn is low"],[.8,[150,480],"uphill: not feasible"]],
+[[0,[150,480],"E cell = -1.56 V"],[.6,[150,500],"dG is positive"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kp of PCl5 dissociation: deduce the expression and the effect of pressure (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: PCl5 splits into PCl3 and Cl2 in a closed flask. Deduce Kp = alpha squared P over (1 minus alpha squared), and see why more pressure pushes the equilibrium back to PCl5. Hear an English teacher while the exam answer is written. Based on AMIE Chemistry Oct 2024 Q1(b) and Apr 2022 Q2(b), Q2(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Chemical equilibrium &middot; AMIE Oct 2024 Q1(b); Apr 2022 Q2(b), Q2(c)</div>
+<h1>PCl₅ ⇌ PCl₃ + Cl₂: Kp in terms of pressure, and what pressure does</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q1(b) &middot; 9 marks</span><div>PCl<sub>5</sub> dissociates in accordance with the reaction: PCl<sub>5</sub>(g) &#8652; PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). Deduce an expression for the equilibrium constant in term of pressure for the process.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q2(b) &middot; 6 marks</span><div>PCl<sub>5</sub> decomposes in accordance with the following reaction. PCl<sub>5</sub>(g) &#8652; PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). Deduce an expression for the equilibrium constant in terms of pressure for the reaction.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q2(c) &middot; 4 marks</span><div>Explain the effect of pressure on equilibrium for the reaction.</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>PCl₅</b> is used in factories to put chlorine into other compounds (for example to make acid chlorides). Heated in a closed vessel it splits into PCl₃ and Cl₂, but the pieces also join back. A chemical engineer must know <b>how much PCl₅ survives</b> at a given pressure, and Kp is the number that tells it.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Flask with PCl5, PCl3 and Cl2 molecules, a bar table of moles, and a graph of degree of dissociation against pressure"></canvas><div id="hint">Watch the flask: molecules split and re-join. Follow the teacher's pointer: the flask, the table of moles, then the graph of how much splits at each pressure.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q1(b); Apr 2022 Q2(b), Q2(c) &middot; 9 marks (Oct 2024 Q1(b)); 6 + 4 marks (Apr 2022 Q2(b), Q2(c))</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(b), 2(b) and 2(c)</div>","<u>Given:</u> PCl<sub>5</sub>(g) &#8652; PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g)","<u>To deduce:</u> K<sub>p</sub> in terms of the total pressure P and the degree of dissociation &alpha;; and the effect of pressure on the equilibrium."],
+["<u>Solution:</u> By the law of mass action, in terms of partial pressures,",eq("K<sub>p</sub> = "+f("p<sub>PCl3</sub> &middot; p<sub>Cl2</sub>","p<sub>PCl5</sub>"),1)],
+["Let 1 mole of PCl<sub>5</sub> be taken, &alpha; = degree of dissociation, P = total pressure at equilibrium.","At equilibrium: &nbsp; PCl<sub>5</sub> = 1 &minus; &alpha;, &nbsp; PCl<sub>3</sub> = &alpha;, &nbsp; Cl<sub>2</sub> = &alpha;",eq("total moles = (1 &minus; &alpha;) + &alpha; + &alpha; = 1 + &alpha;",2)],
+["Partial pressure = mole fraction &times; total pressure. From (2),",eq("p<sub>PCl5</sub> = "+f("1 &minus; &alpha;","1 + &alpha;")+" P",3),eq("p<sub>PCl3</sub> = p<sub>Cl2</sub> = "+f("&alpha;","1 + &alpha;")+" P",4)],
+["Putting (3) and (4) in (1),",eq("K<sub>p</sub> = "+f("[&alpha;/(1 + &alpha;)]&sup2; P&sup2;","[(1 &minus; &alpha;)/(1 + &alpha;)] P")+" = "+f("&alpha;&sup2; P","(1 + &alpha;)(1 &minus; &alpha;)")),"<div class='box'>K<sub>p</sub> = "+f("&alpha;&sup2; P","1 &minus; &alpha;&sup2;")+"</div>"],
+["<u>Effect of pressure:</u> K<sub>p</sub> depends only on temperature, so it is constant. For small &alpha;, 1 &minus; &alpha;&sup2; &asymp; 1, so",eq("&alpha; &asymp; &radic;(K<sub>p</sub>/P)",5),"As P increases, &alpha; decreases. <div class='box'>Increase of pressure shifts the equilibrium to the LEFT (towards PCl<sub>5</sub>: 1 mole), since the forward reaction increases the number of moles (&Delta;n = +1). This is Le Chatelier&rsquo;s principle.</div>"],
+["<u>Illustration:</u> if &alpha; = 0.5 at P = 1 atm, K<sub>p</sub> = "+f("0.25 &times; 1","0.75")+" = 0.333 atm. At P = 4 atm, &alpha;&sup2; = "+f("K<sub>p</sub>","K<sub>p</sub> + P")+" = "+f("0.333","4.333")+" = 0.0769, so &alpha; = 0.277.",TH+" &alpha; falls from 0.50 to 0.28 when the pressure rises four times &nbsp;&#10003;"]];
+const N=[
+"Welcome. Imagine a closed flask holding PCl five. When heated, each PCl five molecule can split into a PCl three molecule and a chlorine molecule. But the pieces also bump into each other and join back. Splitting and joining go on together, and the flask settles into a balance called equilibrium. The question asks us to deduce an expression for the equilibrium constant in terms of pressure, called K p, and to explain what pressure does. Watch the flask: you can see molecules splitting and joining at the same time.",
+"Step one. Write K p. The law of mass action says: products on the top, reactants at the bottom, each as a partial pressure. So K p equals the partial pressure of PCl three, times the partial pressure of chlorine, divided by the partial pressure of PCl five. Here is a way to remember it: K p is the score of a tug of war. A big K p means the products are winning.",
+"Step two. Now we need these pressures, so we count moles. Take exactly one mole of PCl five at the start, and let alpha be the fraction that splits. That is called the degree of dissociation. So one minus alpha moles of PCl five are left, and alpha moles each of PCl three and chlorine are made. The total number of moles is one plus alpha. Look at the bars: PCl five shrinks, the two products grow, and the total grows, because one molecule became two.",
+"Step three. Partial pressure of a gas is its mole fraction times the total pressure P. Mole fraction means its moles divided by the total moles. So PCl five has one minus alpha over one plus alpha, times P. Each product has alpha over one plus alpha, times P. These two fractions are the heart of the whole derivation.",
+"Step four. Put them into K p. The top is alpha over one plus alpha, all squared, times P squared. The bottom is one minus alpha over one plus alpha, times P. One plus alpha cancels once, and one P cancels. One plus alpha times one minus alpha is one minus alpha squared. So K p equals alpha squared P, over one minus alpha squared. This is the result the examiner wants, boxed.",
+"Step five. Now the effect of pressure. K p changes only with temperature, so here it stays fixed. If alpha is small, one minus alpha squared is nearly one, so alpha is about the square root of K p over P. A bigger P means a smaller alpha. Look at the graph: the curve falls as pressure rises. In words, more pressure pushes the balance to the side with fewer moles. The left side has one mole, the right side has two. So the equilibrium shifts to the left. This is Le Chatelier's principle.",
+"Step six. Check with numbers. Suppose half dissociates at one atmosphere. Then K p is zero point two five over zero point seven five, which is zero point three three three atmospheres. Now raise the pressure to four atmospheres. Alpha squared equals K p over K p plus P, which is zero point zero seven six nine, so alpha is zero point two seven seven. Only about three in ten molecules split now, instead of five. Exam tip: always write that K p depends only on temperature, and always state delta n, because that is where the marks are."];
+const KK=1/3,alf=P=>Math.sqrt(KK/(KK+P)),GX0=64,GX1=490,GY0=486,GY1=290,PX=P=>GX0+P/5*(GX1-GX0),PY=a=>GY0-a*(GY0-GY1);
+const T=["Welcome: a flask of PCl5","Part 1: write Kp","Part 2: count the moles","Part 3: partial pressures","Part 4: put them in Kp","Part 5: the effect of pressure","Part 6: check with numbers"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const nS=st<=1?0:(st==6?3:5);
+// flask
+c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(24,50);c.lineTo(24,240);c.lineTo(244,240);c.lineTo(244,50);c.stroke();
+Tx('closed flask, fixed temperature',26,36,mute,12,true);
+for(let i=0;i<10;i++){const bx=44+((i*83)%170),by=70+((i*57)%125),x=bx+11*Math.sin(t*.9+i*1.7),y=by+11*Math.cos(t*1.1+i*2.3);
+ if(i<10-nS){Dt(x,y,wire,9);c.fillStyle=cd;c.font='bold 9px system-ui';c.fillText('P',x-3,y+3)}
+ else{Dt(x-8,y,good,6);Dt(x+9,y+7,red,5);Dt(x+19,y+7,red,5);Ln(x+9,y+7,x+19,y+7,red,2)}}
+if(st>=1){Tx('PCl\u2085',150,258,wire,12,true);Tx('PCl\u2083',24,258,good,12,true);Tx('Cl\u2082',90,258,red,12,true)}
+// legend (right of flask)
+const LG=[[1,'Kp = pPCl3 \u00b7 pCl2 / pPCl5',ink],[2,'moles: 1\u2212\u03b1 , \u03b1 , \u03b1',wire],[2,'total = 1 + \u03b1',wire],[3,'p = (moles / total) \u00d7 P',good],[4,'Kp = \u03b1\u00b2P / (1 \u2212 \u03b1\u00b2)',red],[5,'P up \u2192 \u03b1 down',ink],[5,'shifts LEFT (\u0394n = +1)',red],[6,'\u03b1 = 0.50 at 1 atm',ink],[6,'\u03b1 = 0.28 at 4 atm',ink]];
+let k=0;LG.forEach(e=>{if(st>=e[0]){Tx(e[1],268,70+k*21,e[2],13,true);k++}});
+// moles bars (steps 2-4)
+if(st>=2&&st<=4){const a=.5,rows=[['PCl\u2085  (1 \u2212 \u03b1)',1-a,wire],['PCl\u2083  (\u03b1)',a,good],['Cl\u2082  (\u03b1)',a,red],['total  (1 + \u03b1)',1+a,ink]];
+ Tx('moles at equilibrium, for \u03b1 = 0.5 (start: 1 mol PCl\u2085)',24,300,mute,12,true);
+ rows.forEach((r,i)=>{Tx(r[0],24,332+i*44,r[2],12,true);Bx(150,318+i*44,r[1]*230,22,r[2],.5)});
+ if(st>=3){Tx('mole fraction x total P  =  partial pressure',24,508,good,12,true)}}
+// graph alpha vs P (steps 5-6)
+if(st>=5){const X0=GX0,X1=GX1,Y0=GY0,Y1=GY1,gX=PX,gY=PY;
+ Ln(X0,Y1-10,X0,Y0,mute,1.5);Ln(X0,Y0,X1,Y0,mute,1.5);
+ [0,1,2,3,4,5].forEach(P=>{Ln(gX(P),Y0,gX(P),Y0+4,mute,1);Tx(String(P),gX(P)-4,Y0+17,mute,11)});[0,.5,1].forEach(a=>{Ln(X0-4,gY(a),X0,gY(a),mute,1);Tx(String(a),28,gY(a)+4,mute,11)});
+ Tx('P (atm)',452,Y0+32,mute,12);Tx('degree of dissociation \u03b1',10,Y1-16,mute,12);
+ c.strokeStyle=wire;c.lineWidth=3.5;c.beginPath();for(let i=0;i<=100;i++){const P=.02+4.98*i/100;i?c.lineTo(gX(P),gY(alf(P))):c.moveTo(gX(P),gY(alf(P)))}c.stroke();
+ const pp=1+3*(.5+.5*Math.sin(t*.8));Dt(gX(pp),gY(alf(pp)),red,6);Tx('\u03b1 = '+alf(pp).toFixed(2)+'  at  P = '+pp.toFixed(1)+' atm',gX(2.2),gY(.9),red,12,true);
+ if(st>=6){Dt(gX(1),gY(.5),good,6);Tx('1 atm: 0.50',gX(1)+8,gY(.5)-8,good,12,true);Dt(gX(4),gY(alf(4)),good,6);Tx('4 atm: 0.28',gX(4)-30,gY(alf(4))-12,good,12,true)}}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[134,140],"a flask of PCl5"],[.6,[200,120],"it splits and re-joins"]],
+[[0,[268,70],"Kp: products over reactants"]],
+[[0,[150,200],"1 \u2212 \u03b1 left"],[.5,[24,332],"table of moles"],[.8,[150,452],"total = 1 + \u03b1"]],
+[[0,[268,133],"p = mole fraction \u00d7 P"],[.6,[200,300],"each fraction counts"]],
+[[0,[268,154],"put them in Kp"],[.7,[268,154],"cancel (1 + \u03b1) and one P"]],
+[[0,[310,380],"the curve falls"],[.5,[420,420],"more P, less \u03b1"],[.8,[268,196],"shifts LEFT"]],
+[[0,[PX(1),PY(.5)],"1 atm: 0.50"],[.5,[PX(4),PY(alf(4))],"4 atm: 0.28"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

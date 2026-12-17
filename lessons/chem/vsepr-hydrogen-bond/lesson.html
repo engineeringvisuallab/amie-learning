@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>VSEPR shapes of CH4, NH3, H2O and PCl5, and why water is a liquid but H2S is a gas (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 3D lesson (drag to rotate): shapes of CH4, NH3, H2O and PCl5 by the valence shell electron pair repulsion theory with Lewis structures and bond angles, then hydrogen bonding and why H2O is a liquid while H2S is a gas at room temperature. Based on AMIE Chemistry Oct 2024 Q6(a), (b), Apr 2024 Q6(c) and Apr 2022 Q6(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Atomic structure &amp; bonding &middot; AMIE Oct 2024 Q6(a), Q6(b); Apr 2024 Q6(c); Apr 2022 Q6(c)</div>
+<h1>Shapes of molecules (VSEPR) and the hydrogen bond</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q6(a) &middot; 6 marks</span><div>Describe the shape of the following molecules based on the &lsquo;valence shell electron pair repulsion&rsquo; (VSEPR) theory. (i) NH<sub>3</sub> (ii) H<sub>2</sub>O and (iii) CH<sub>4</sub></div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q6(b) &middot; 9 marks</span><div>What is hydrogen bond? H<sub>2</sub>O is a liquid, but H<sub>2</sub>S is a gas at room temperature &mdash; explain.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q6(c) &middot; 5 marks</span><div>Show the Lewis structure and predict the geometry of H<sub>2</sub>O and NH<sub>3</sub>.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q6(c) &middot; 4 marks</span><div>Draw the Lewis structures and predict the geometry of NH<sub>3</sub> and PCl<sub>5</sub>.</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> A water molecule is <b>bent</b>, not straight, and that bend is the reason water is a good solvent, why ice floats, and why <b>oceans do not boil away at room temperature</b>. The same few rules (electron pairs push each other apart) predict the shape of every small molecule.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Rotating three dimensional models of CH4, NH3, H2O and PCl5 with lone pairs, then water molecules joined by hydrogen bonds compared with H2S"></canvas><div id="hint">Drag the molecule to turn it. Grey balls are hydrogen, the dark ball is the central atom, red clouds are lone pairs. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q6(a), Q6(b); Apr 2024 Q6(c); Apr 2022 Q6(c) &middot; 6 + 9 marks (Oct 2024); 5 marks (Apr 2024); 4 marks (Apr 2022)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(a), 6(b) (Oct 2024); 6(c) (Apr 2024); 6(c) (Apr 2022)</div>","<u>VSEPR theory (postulates):</u> (1) the shape of a molecule depends on the number of electron pairs (bond pairs and lone pairs) in the valence shell of the central atom; (2) these pairs repel one another and arrange themselves as far apart as possible, to minimise repulsion; (3) the repulsion order is lone pair&ndash;lone pair &gt; lone pair&ndash;bond pair &gt; bond pair&ndash;bond pair, so lone pairs squeeze the bond angles."],
+["<b>(i) CH<sub>4</sub>:</b> C has 4 valence electrons, forming 4 C&ndash;H bonds; 4 bond pairs, 0 lone pair. Lewis structure: H&ndash;C(&ndash;H)(&ndash;H)&ndash;H.","The four pairs go to the corners of a tetrahedron: <b>tetrahedral</b>, H&ndash;C&ndash;H = <b>109.5&deg;</b>."],
+["<b>(ii) NH<sub>3</sub>:</b> N has 5 valence electrons; 3 N&ndash;H bonds and 1 lone pair (4 pairs, tetrahedral arrangement). Lewis structure: H&ndash;N(&ndash;H)&ndash;H with a lone pair on N.","The lone pair pushes the three bonds closer: <b>trigonal pyramidal</b>, H&ndash;N&ndash;H = <b>107&deg;</b>."],
+["<b>(iii) H<sub>2</sub>O:</b> O has 6 valence electrons; 2 O&ndash;H bonds and 2 lone pairs (4 pairs, tetrahedral arrangement). Lewis structure: H&ndash;O&ndash;H with two lone pairs on O.","Two lone pairs squeeze the bond pairs more: <b>bent (V-shaped)</b>, H&ndash;O&ndash;H = <b>104.5&deg;</b>."],
+["<b>PCl<sub>5</sub> (Apr 2022 6(c)):</b> P has 5 valence electrons; 5 P&ndash;Cl bonds, no lone pair. Five pairs are farthest apart in a <b>trigonal bipyramid</b>: three equatorial Cl at 120&deg; and two axial Cl at 90&deg; to the equatorial plane (axial bonds are longer).","So NH<sub>3</sub> is trigonal pyramidal and PCl<sub>5</sub> is trigonal bipyramidal."],
+["<u>(b) Hydrogen bond:</u> the weak electrostatic attraction between a hydrogen atom covalently bonded to a highly electronegative atom (F, O or N) and the lone pair of another electronegative atom of a neighbouring molecule; written O&ndash;H&middot;&middot;&middot;O.","In H<sub>2</sub>O, O is very electronegative (3.5) and small, so the O&ndash;H bond is strongly polar: H is &delta;+ and O is &delta;&minus;. Each H<sub>2</sub>O molecule can form up to four H-bonds, joining the molecules into a network."],
+["<u>H<sub>2</sub>O is a liquid but H<sub>2</sub>S is a gas:</u> to boil water, the H-bonds must be broken, which takes extra energy, so the boiling point is high (100&deg;C) and water is a liquid at room temperature.","S is less electronegative (2.5) and larger, so S&ndash;H is only slightly polar and the S lone pair is spread out: <b>no H-bond</b>. Only weak van der Waals forces act between H<sub>2</sub>S molecules, so its boiling point is low (&minus;60&deg;C) and it is a gas at room temperature."]];
+const N=[
+"Welcome. How do we know the shape of a molecule? Valence shell electron pair repulsion theory, VSEPR for short, says something simple. Electron pairs around a central atom are all negative, so they push each other apart, and settle as far from each other as they can. Lone pairs, which are not shared, take more room than bonding pairs. Drag the model to turn it. We begin with methane.",
+"Step one. Methane, C H four. Carbon has four valence electrons, and makes four bonds to hydrogen. Four bonding pairs, no lone pair. The farthest apart four pairs can get is the corners of a tetrahedron. The angle between bonds is one hundred and nine point five degrees. Write: tetrahedral, one oh nine point five.",
+"Step two. Ammonia, N H three. Nitrogen has five valence electrons. Three make bonds, and one pair is left over, a lone pair, shown as the red cloud. Four pairs again point to the corners of a tetrahedron, but the lone pair is invisible in the shape. The three hydrogens form a pyramid. The lone pair pushes them closer, so the angle is one hundred and seven degrees. Write: trigonal pyramidal.",
+"Step three. Water, H two O. Oxygen has six valence electrons. Two make bonds, and two pairs are lone pairs. Again four pairs, tetrahedral, but only two atoms are visible. The two lone pairs squeeze the bonding pairs even more, so the angle is one hundred and four point five degrees. The shape is bent, or V shaped. Compare the three angles: one oh nine, one oh seven, one oh four point five. Each lone pair takes away about two and a half degrees.",
+"Step four. Phosphorus pentachloride, P Cl five. Phosphorus has five valence electrons, making five bonds, no lone pair. Five pairs are farthest apart in a trigonal bipyramid. Three chlorines sit in a flat triangle, the equatorial ones, at one hundred and twenty degrees. Two sit above and below, the axial ones, at ninety degrees. In the exam, draw the Lewis structure and then this shape.",
+"Step five. The hydrogen bond. Look at the water molecules. Oxygen is small and very electronegative, so it pulls the bonding electrons, and hydrogen becomes slightly positive. That positive hydrogen is attracted to the lone pair on the oxygen of its neighbour. The dotted line is the hydrogen bond. It is weak compared with a normal bond, but one molecule can make up to four, so together they form a network. On the right, H two S: sulphur is larger, less electronegative, and makes no hydrogen bonds.",
+"Step six. The question: H two O is a liquid, but H two S is a gas. Why? To boil water, we must break the hydrogen bonds, and that takes extra energy, so water boils at one hundred degrees. H two S has only weak van der Waals forces, so it boils at minus sixty degrees, far below room temperature. Look at the two bars. Exam tip: use these three words: electronegativity, hydrogen bond, boiling point. And name the type of force in each case."];
+const T=["Welcome: electron pairs push apart","Part 1: CH4, tetrahedral","Part 2: NH3, pyramidal","Part 3: H2O, bent","Part 4: PCl5, trigonal bipyramidal","Part 5: the hydrogen bond","Part 6: H2O liquid, H2S gas"];
+const SC=p=>p.map(v=>v*1.6);
+const A3=(r,k)=>[r*Math.cos(k*2.0944),r*Math.sin(k*2.0944)];
+const MOLS=[
+ {c:'C',h:[[1.27,1.27,1.27],[1.27,-1.27,-1.27],[-1.27,1.27,-1.27],[-1.27,-1.27,1.27]],lp:[],lig:'H',ang:'109.5\u00b0',name:'CH\u2084  tetrahedral'},
+ {c:'N',h:[0,1,2].map(k=>[...A3(2.04,k),-.82]),lp:[[0,0,1.7]],lig:'H',ang:'107\u00b0',name:'NH\u2083  trigonal pyramidal'},
+ {c:'O',h:[[1.74,0,-1.35],[-1.74,0,-1.35]],lp:[[0,1.4,1.1],[0,-1.4,1.1]],lig:'H',ang:'104.5\u00b0',name:'H\u2082O  bent'},
+ {c:'P',h:[[0,0,2.6],[0,0,-2.6],...[0,1,2].map(k=>[...A3(2.6,k),0])],lp:[],lig:'Cl',ang:'90\u00b0 and 120\u00b0',name:'PCl\u2085  trigonal bipyramidal'}];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+if(!drag)yaw+=.006;
+if(st<=4){const m=MOLS[Math.max(0,st-1)],ms=st==0?MOLS[0]:m,col=m.lig=='Cl'?good:'#9aa3ad';
+ const ct=pr([0,0,0]);
+ ms.h.forEach(h=>{seg([0,0,0],SC(h),ink,3.5)});
+ const items=[];ms.h.forEach(h=>items.push({p:SC(h),k:'h'}));ms.lp.forEach(h=>items.push({p:SC(h),k:'l'}));
+ items.sort((a,b)=>pr(b.p)[1]*0+(b.p[0]*Math.sin(yaw)+b.p[1]*Math.cos(yaw))-(a.p[0]*Math.sin(yaw)+a.p[1]*Math.cos(yaw)));
+ items.forEach(it=>{const q=pr(it.p);if(it.k=='h'){Dt(q[0],q[1],col,ms.lig=='Cl'?14:9);if(ms.lig=='Cl'){c.fillStyle=cd;c.font='bold 11px system-ui';c.fillText('Cl',q[0]-7,q[1]+4)}}else{c.globalAlpha=.35;Dt(q[0],q[1],red,17);c.globalAlpha=1;Tx('lp',q[0]-7,q[1]+4,red,12,true)}});
+ Dt(ct[0],ct[1],ink,15);c.fillStyle=cd;c.font='bold 13px system-ui';c.fillText(ms.c,ct[0]-5,ct[1]+5);
+ Tx(st==0?'4 pairs: tetrahedron':ms.name,24,50,ink,18,true);if(st>=1)Tx('bond angle '+ms.ang,24,76,red,15,true);
+ if(st>=1&&st<=3){Tx('bond pairs: '+ms.h.length+'   lone pairs: '+ms.lp.length,24,470,mute,14,true)}
+ if(st==4)Tx('bond pairs: 5   lone pairs: 0',24,470,mute,14,true);
+ if(st==2)Tx('lone pair pushes the H atoms closer',24,494,red,13,true);if(st==3)Tx('2 lone pairs squeeze even more',24,494,red,13,true)}
+else{const wm=(x,y,ph)=>{Dt(x,y,red,13);Tx('O',x-5,y+5,cd,13,true);const a=[[-22,-16],[22,-16]];a.forEach(q=>{Ln(x,y,x+q[0],y+q[1],ink,2.5);Dt(x+q[0],y+q[1],'#9aa3ad',7)})};
+ const W=[[70,120],[190,150],[120,230]];W.forEach(w=>wm(w[0],w[1]));
+ const hb=(x1,y1,x2,y2)=>{c.strokeStyle='#2a5db0';c.lineWidth=2.5;c.setLineDash([4,4]);c.lineDashOffset=-t*10;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);c.lineDashOffset=0};
+ hb(92,104,182,148);hb(168,134,122,218);hb(98,224,78,134);
+ Tx('H\u2082O: O\u2013H\u00b7\u00b7\u00b7O hydrogen bonds',30,300,'#2a5db0',13,true);Tx('network: molecules stick together',30,320,mute,12);
+ const sm=(x,y,j)=>{const xx=x+12*Math.sin(t*1.3+j),yy=y+10*Math.cos(t*1.1+j*2);Dt(xx,yy,'#d4a017',13);Tx('S',xx-4,yy+5,cd,12,true);[[-20,-14],[20,-14]].forEach(q=>{Ln(xx,yy,xx+q[0],yy+q[1],ink,2);Dt(xx+q[0],yy+q[1],'#9aa3ad',6)})};
+ sm(330,120,0);sm(450,150,2);sm(390,240,4);Tx('H\u2082S: no H-bond, free to fly apart',280,300,'#d4a017',13,true);Tx('only weak van der Waals forces',280,320,mute,12);
+ Tx('S is larger, less electronegative',280,340,mute,12);
+ if(st==6){Tx('boiling point (bar length counted from \u2212100\u00b0C)',30,372,ink,13,true);Bx(30,386,260,26,'#2a5db0',.5);Tx('H\u2082O  100\u00b0C: liquid at 25\u00b0C',300,404,ink,13,true);Bx(30,426,52,26,red,.5);Tx('H\u2082S  \u221260\u00b0C: gas at 25\u00b0C',94,444,ink,13,true);Tx('room temperature (25\u00b0C) is above \u221260\u00b0C and below 100\u00b0C',30,482,mute,12,true)}}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,pr(SC([1.27,1.27,1.27])),"electron pairs push apart"],[.6,pr([0,0,0]),"central atom"]],
+[[0,pr([0,0,0]),"4 bond pairs, 0 lone pair"],[.6,[110,76],"109.5 degrees"]],
+[[0,pr(SC([0,0,1.7])),"lone pair"],[.5,pr(SC([2.04,0,-.82])),"3 N-H bonds"],[.8,[110,76],"107 degrees"]],
+[[0,pr(SC([0,1.4,1.1])),"lone pair"],[.4,pr(SC([0,-1.4,1.1])),"lone pair"],[.7,pr(SC([1.74,0,-1.35])),"2 O-H bonds"],[.9,[110,76],"104.5 degrees"]],
+[[0,pr(SC([0,0,2.6])),"axial Cl"],[.4,pr(SC([2.6,0,0])),"equatorial Cl"],[.8,[110,76],"90 and 120 degrees"]],
+[[0,[140,130],"delta-plus hydrogen"],[.4,[137,140],"hydrogen bond"],[.8,[390,160],"H2S: no H-bond"]],
+[[0,[160,399],"water: boils at 100"],[.5,[56,439],"H2S: boils at -60"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

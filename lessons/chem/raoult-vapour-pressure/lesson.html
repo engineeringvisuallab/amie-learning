@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lowering of vapour pressure: Raoult law, molar mass, and the 5% urea numerical (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: why a non-volatile solute lowers the vapour pressure of a solvent, the definitions of lowering and relative lowering, Raoult law, the derivation of the molar mass relation, and the numerical for a 5 percent urea solution at 298 K with vapour pressure of water 23.75 mm Hg. Based on AMIE Chemistry Oct 2024 Q3 and Apr 2022 Q3.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Solutions &middot; AMIE Oct 2024 Q3(b), Q3(c); Apr 2022 Q3(a), Q3(b), Q3(c)</div>
+<h1>Why salty water evaporates less: lowering of vapour pressure and the molar mass of the solute</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q3(b) &middot; 9 marks</span><div>Explain the terms: &lsquo;lowering of vapor pressure&rsquo; and &lsquo;relative lowering of vapor pressure&rsquo;. Derive a relation between the relative lowering of vapor pressure and the molar mass of the solute.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q3(c) &middot; 5 marks</span><div>At 298 K, the vapor pressure of water is 23.75 mm of Hg. Calculate the vapor pressure at the same temperature for 5% aqueous solution of urea.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q3(a) &middot; 6 marks</span><div>Explain why vapor pressure of liquid lowers due to the addition of a non-volatile solute in it.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q3(b) &middot; 6 marks</span><div>State and explain Raoult&rsquo;s law of lowering of vapor pressure.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q3(c) &middot; 4 marks</span><div>How can you determine the molar mass of a solute from the measuring of lowering of vapor pressure?</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> Why does <b>salt water</b> dry slower than fresh water, and why does <b>antifreeze</b> keep a car engine from boiling over? A dissolved solute that cannot evaporate <b>takes up room at the surface</b>, so fewer solvent molecules escape and the vapour pressure falls. The size of this fall lets a chemist <b>weigh a molecule</b> without seeing it.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Two beakers, pure solvent and solution, with escaping molecules and bars showing vapour pressure, then mole bars of urea and water"></canvas><div id="hint">Left beaker: pure water. Right beaker: water with urea. Follow the teacher's pointer: the surface, the two pressure bars, then the mole fractions.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q3(b), Q3(c); Apr 2022 Q3(a), Q3(b), Q3(c) &middot; 9 + 5 marks (Oct 2024); 6 + 6 + 4 marks (Apr 2022)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(b), 3(c) (Oct 2024) and 3(a), (b), (c) (Apr 2022)</div>","<u>Why vapour pressure is lowered:</u> in a solution of a non-volatile solute, solute particles occupy part of the surface. Fewer solvent molecules can escape, so the vapour pressure of the solution (P) is less than that of the pure solvent (P&deg;).","<u>Lowering of vapour pressure</u> = P&deg; &minus; P. &nbsp; <u>Relative lowering</u> = "+f("P&deg; &minus; P","P&deg;")+"."],
+["<u>Raoult&rsquo;s law:</u> the relative lowering of vapour pressure of a solution containing a non-volatile solute is equal to the mole fraction of the solute.",eq(f("P&deg; &minus; P","P&deg;")+" = x<sub>2</sub> = "+f("n<sub>2</sub>","n<sub>1</sub> + n<sub>2</sub>"),1)],
+["<u>Derivation:</u> the vapour pressure is due to the solvent only, so P = P&deg;x<sub>1</sub>. Since x<sub>1</sub> + x<sub>2</sub> = 1,",eq("P&deg; &minus; P = P&deg;(1 &minus; x<sub>1</sub>) = P&deg;x<sub>2</sub>",2),"which gives (1)."],
+["<u>Relation with molar mass:</u> let w g of solute (molar mass m) be dissolved in W g of solvent (molar mass M<sub>1</sub>). Then n<sub>2</sub> = w/m, n<sub>1</sub> = W/M<sub>1</sub>.",eq(f("P&deg; &minus; P","P&deg;")+" = "+f("w/m","w/m + W/M<sub>1</sub>"),3),"For a dilute solution, n<sub>2</sub> is very small compared with n<sub>1</sub>, so n<sub>1</sub> + n<sub>2</sub> &asymp; n<sub>1</sub>:",eq(f("P&deg; &minus; P","P&deg;")+" = "+f("w M<sub>1</sub>","m W"),4)],
+["From (4),","<div class='box'>m = "+f("w &middot; M<sub>1</sub> &middot; P&deg;","W (P&deg; &minus; P)")+"</div>","So the molar mass of the solute can be found by measuring the lowering of vapour pressure."],
+["<u>(c) Numerical:</u> P&deg; = 23.75 mm Hg at 298 K; 5% urea solution. Take 100 g of solution: urea = 5 g (M = 60), water = 95 g (M = 18).",eq("n<sub>urea</sub> = "+f("5","60")+" = 0.0833 mol, &nbsp; n<sub>water</sub> = "+f("95","18")+" = 5.278 mol",5),eq("x<sub>water</sub> = "+f("5.278","5.278 + 0.0833")+" = 0.9845",6)],
+["By Raoult&rsquo;s law, P = P&deg;x<sub>1</sub>:",eq("P = 23.75 &times; 0.9845 = 23.38 mm Hg",7),"<div class='box'><b>Ans.</b> &nbsp; Vapour pressure of the solution = 23.38 mm Hg</div>"],
+["<u>Check:</u> x<sub>urea</sub> = 0.0833/5.361 = 0.01554; lowering = 23.75 &times; 0.01554 = 0.369 mm Hg; 23.75 &minus; 0.369 = 23.38 &nbsp;&#10003;",TH+" 5% urea lowers the vapour pressure of water by only about 1.6%."]];
+const N=[
+"Welcome. Water in an open beaker slowly evaporates, because water molecules keep escaping from the surface into the air. The pressure of this vapour, in a closed space, is the vapour pressure. Now dissolve something that cannot evaporate, like urea or salt. Does the water evaporate more, or less? Look at the two beakers. On the left is pure water. On the right is water with urea. See which one has more molecules escaping.",
+"Step one. The reason is simple. In the solution, some of the surface is taken by solute molecules, shown in red. They do not leave. So fewer water molecules escape, and the vapour pressure is lower. The drop, P zero minus P, is called the lowering of vapour pressure. The drop divided by P zero is the relative lowering. Raoult's law says: the relative lowering equals the mole fraction of the solute, not of the solvent. Remember this twist.",
+"Step two. The proof is two lines. The vapour comes only from the solvent, so P equals P zero times the solvent mole fraction x one. Now x one plus x two equals one, so P zero minus P is P zero times one minus x one, which is P zero times x two. Divide by P zero and you get Raoult's law.",
+"Step three. Now connect it to the molar mass. Dissolve w grams of solute, with molar mass m, in W grams of solvent, with molar mass M one. The moles are w over m, and W over M one. Put into the mole fraction. If the solution is dilute, the solute moles are tiny compared with the solvent moles, so we drop them from the bottom. The relative lowering becomes w M one over m W.",
+"Step four. Rearrange to get m. Molar mass equals w times M one times P zero, divided by W times P zero minus P. All the quantities on the right can be measured: weights, and the two pressures. So by measuring a pressure drop, we have weighed a molecule. That is the answer to the question on how to find molar mass from the lowering of vapour pressure.",
+"Step five. Now the numerical. Five percent urea means five grams urea in a hundred grams of solution, so ninety five grams of water. Urea is sixty grams per mole, so zero point zero eight three three moles. Water is eighteen, so five point two seven eight moles. Look at the bars: urea is a tiny sliver. The mole fraction of water is five point two seven eight over five point three six one, which is zero point nine eight four five.",
+"Step six. Raoult's law for the solvent: P equals P zero times x one. Twenty three point seven five times zero point nine eight four five is twenty three point three eight millimetres of mercury. Look at the two pressure bars. They are nearly equal. The drop is small, but it is real, and it is the thing we measure.",
+"Step seven. Check using the solute side. The mole fraction of urea is zero point zero one five five four. Multiply by twenty three point seven five to get the lowering, zero point three six nine. Subtract from twenty three point seven five, and we get twenty three point three eight again. Exam tip: write Raoult's law with the words mole fraction of the solute for the relative lowering, and of the solvent for P itself. Mixing them up is the commonest loss of marks."];
+const T=["Welcome: two beakers","Part 1: why it drops; definitions; Raoult","Part 2: the proof","Part 3: link to molar mass","Part 4: the formula for m","Part 5: moles and mole fraction","Part 6: vapour pressure","Part 7: check"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const beaker=(x,w,sol)=>{c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(x,60);c.lineTo(x,200);c.lineTo(x+w,200);c.lineTo(x+w,60);c.stroke();c.fillStyle='rgba(70,140,210,.35)';c.fillRect(x+2,110,w-4,88);Ln(x+2,110,x+w-2,110,'rgb(70,140,210)',2.5);
+ const n=sol?4:9;for(let i=0;i<n;i++){const u=(t*.5+i/n)%1,xx=x+14+((i*29+(sol?8:0))%(w-28)),yy=104-u*40;c.globalAlpha=1-u;Dt(xx,yy,'rgb(70,140,210)',3.5);c.globalAlpha=1}
+ if(sol){for(let i=0;i<5;i++){Dt(x+16+i*((w-32)/4),110+(i%2)*3,red,6)}for(let i=0;i<3;i++){Dt(x+30+i*28+8*Math.sin(t+i),150+((i*17)%30),red,5)}}};
+beaker(30,150,false);beaker(250,150,true);Tx('pure water',60,222,'rgb(70,140,210)',13,true);Tx('water + urea (non-volatile)',226,222,red,13,true);
+Tx('molecules escaping:  many',30,246,mute,12,true);Tx('fewer: solute blocks the surface',230,246,red,12,true);
+if(st>=1&&st<=4){Tx('vapour pressure (mm Hg, axis starts at 20):',30,278,mute,12,true);
+ const a=[['P\u00b0 = 23.75',23.75,'rgb(70,140,210)'],['P = 23.38',23.38,red]];a.forEach((r,i)=>{Bx(60,296+i*52,(r[1]-20)/4.5*300,30,r[2],.45);Tx(r[0],68,316+i*52,ink,13,true)});
+ Tx('lowering = P\u00b0 \u2212 P = 0.37',290,392,good,13,true)}
+if(st>=1&&st<=4){const LG=[[1,'relative lowering = (P\u00b0\u2212P)/P\u00b0 = x\u2082 (solute!)',ink],[2,'P = P\u00b0x\u2081 ; P\u00b0\u2212P = P\u00b0x\u2082',wire],[3,'(P\u00b0\u2212P)/P\u00b0 \u2248 wM\u2081/(mW)  (dilute)',wire],[4,'m = w M\u2081 P\u00b0 / [W(P\u00b0\u2212P)]',red]];let k=0;LG.forEach(e=>{if(st>=e[0]){Tx(e[1],30,430+k*22,e[2],13,true);k++}})}
+if(st>=5){Tx('5 g urea (60) and 95 g water (18), in 100 g solution',30,278,mute,12,true);
+ Tx('urea  0.0833 mol',30,312,red,13,true);Bx(190,298,.0833/5.361*290,22,red,.6);
+ Tx('water  5.278 mol',30,352,'rgb(70,140,210)',13,true);Bx(190,338,5.278/5.361*290,22,'rgb(70,140,210)',.5);
+ Tx('x(water) = 5.278 / 5.361 = 0.9845',30,392,ink,14,true);
+ if(st>=6)Tx('P = 23.75 \u00d7 0.9845 = 23.38 mm Hg',30,430,red,16,true);
+ if(st>=7)Tx('check: 23.75 \u2212 23.75\u00d70.01554 = 23.38  \u2713',30,462,good,14,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[105,150],"pure water: many escape"],[.6,[325,150],"with urea: fewer escape"]],
+[[0,[325,112],"solute blocks the surface"],[.5,[180,340],"P is lower than P0"],[.8,[30,430],"relative lowering = x2"]],
+[[0,[30,452],"P = P0 x1"],[.7,[30,452],"P0 - P = P0 x2"]],
+[[0,[30,474],"moles = w/m and W/M1"],[.7,[30,474],"dilute: drop n2 below"]],
+[[0,[30,496],"m = w M1 P0 / W(P0-P)"]],
+[[0,[200,309],"urea: a tiny sliver"],[.5,[300,349],"water: almost all"],[.8,[200,392],"x(water) = 0.9845"]],
+[[0,[200,430],"P = 23.38 mm Hg"],[.6,[200,340],"almost equal bars"]],
+[[0,[200,462],"same answer: 23.38"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

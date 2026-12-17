@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bohr atom model: radius of the Bohr orbit of hydrogen, energy levels and limitations (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on the Bohr model: postulates, derivation of the radius of the nth Bohr orbit r = n squared h squared over 4 pi squared m e squared giving 0.529 angstrom for n = 1, the energy levels E = -13.6 over n squared eV, and the limitations of the model. Based on AMIE Chemistry Apr 2024 Q6(b), Oct 2024 Q7(v) and Apr 2022 Q7(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Atomic structure &amp; bonding &middot; AMIE Apr 2024 Q6(b); Oct 2024 Q7(e); Apr 2022 Q7(b)</div>
+<h1>Bohr orbit of hydrogen: why the radius grows as n squared</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q6(b) &middot; 9 marks</span><div>Derive an expression for the radius of Bohr orbit of hydrogen atom.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q7(e) &middot; 5 marks</span><div>Short note (write any four of the five): (v) Bohr atom model</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q7(b) &middot; 5 marks</span><div>Write short notes on the following (any four): (b) Bohr&rsquo;s atom model</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> The <b>colours of a neon sign</b> or a hydrogen lamp come from electrons jumping between Bohr orbits. Bohr was the first to explain why atoms give out light only at certain colours. His simple rule, that the angular momentum is a whole-number multiple of h/2&pi;, fixes the size of each orbit.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Concentric Bohr orbits of hydrogen with a moving electron and radius labels, and an energy level diagram"></canvas><div id="hint">The electron circles the nucleus. Press through the steps to see orbits 1, 2 and 3. Their sizes grow as 1, 4 and 9. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2024 Q6(b); Oct 2024 Q7(e); Apr 2022 Q7(b) &middot; 9 marks (Apr 2024); 5 marks (Oct 2024); 5 marks (Apr 2022)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(b) (Apr 2024); 7(v) (Oct 2024); 7(b) (Apr 2022)</div>","<u>Bohr&rsquo;s postulates:</u> (1) an electron revolves round the nucleus in certain fixed circular orbits (stationary states) without radiating energy; (2) only those orbits are allowed in which the angular momentum is a whole number multiple of h/2&pi;: mvr = nh/2&pi;; (3) energy is absorbed or emitted only when the electron jumps from one orbit to another: &Delta;E = E<sub>2</sub> &minus; E<sub>1</sub> = h&nu;."],
+["<u>(b) Radius of the orbit:</u> an electron (mass m, charge e) moves with speed v in an orbit of radius r round a nucleus of charge +e (hydrogen, Z = 1). The electrostatic attraction provides the centripetal force:",eq(f("mv&sup2;","r")+" = "+f("e&sup2;","r&sup2;"),1),"(in CGS units; in SI replace e&sup2; by e&sup2;/4&pi;&epsilon;<sub>0</sub>)."],
+["<u>Quantum condition</u> (postulate 2):",eq("mvr = "+f("nh","2&pi;")+" &nbsp;&rarr;&nbsp; v = "+f("nh","2&pi;mr"),2),"Putting v from (2) in (1),",eq(f("m","r")+" &middot; "+f("n&sup2;h&sup2;","4&pi;&sup2;m&sup2;r&sup2;")+" = "+f("e&sup2;","r&sup2;"),3)],
+["Simplifying, "+f("n&sup2;h&sup2;","4&pi;&sup2;m r&sup3;")+" = "+f("e&sup2;","r&sup2;")+", hence",eq("r = "+f("n&sup2;h&sup2;","4&pi;&sup2;me&sup2;"),4),"<div class='box'>r<sub>n</sub> = "+f("n&sup2;h&sup2;","4&pi;&sup2;me&sup2;")+" &nbsp;&nbsp; (SI: "+f("n&sup2;h&sup2;&epsilon;<sub>0</sub>","&pi;me&sup2;")+")</div>"],
+["<u>Putting the values</u> (h = 6.626 &times; 10<sup>&minus;34</sup> J s, m = 9.11 &times; 10<sup>&minus;31</sup> kg, e = 1.602 &times; 10<sup>&minus;19</sup> C): for n = 1,",eq("r<sub>1</sub> = 0.529 &Aring; = 5.29 &times; 10<sup>&minus;11</sup> m (Bohr radius)",5),"<div class='box'>r<sub>n</sub> = 0.529 n&sup2; &Aring; &nbsp;: &nbsp; r<sub>1</sub> = 0.529, r<sub>2</sub> = 2.116, r<sub>3</sub> = 4.76 &Aring;</div>","The radius is proportional to n&sup2;."],
+["<u>Energy and spectrum (for the short note):</u> E<sub>n</sub> = &minus;13.6/n&sup2; eV (&minus;2.18 &times; 10<sup>&minus;18</sup>/n&sup2; J). On a jump from n<sub>2</sub> to n<sub>1</sub>, "+f("1","&lambda;")+" = R<sub>H</sub>("+f("1","n<sub>1</sub>&sup2;")+" &minus; "+f("1","n<sub>2</sub>&sup2;")+"), R<sub>H</sub> = 1.097 &times; 10<sup>7</sup> m<sup>&minus;1</sup>.","<b>Success:</b> explains the line spectrum of hydrogen and the stability of the atom."],
+["<b>Limitations:</b> (1) it fails for atoms with more than one electron; (2) it cannot explain the fine structure of spectral lines or the Zeeman and Stark effects; (3) it treats the electron as a particle in a definite orbit, against Heisenberg&rsquo;s uncertainty principle and the wave nature of the electron; (4) it does not explain why angular momentum is quantised.",TH+" r<sub>n</sub> = 0.529 n&sup2; &Aring;."]];
+const N=[
+"Welcome. In nineteen thirteen, Niels Bohr pictured the hydrogen atom like a tiny solar system. A single electron circles a proton, but not in just any orbit. Only certain orbits are allowed. The question asks us to deduce the radius of those orbits. Look at the first orbit, the closest to the nucleus. The little ball is the electron.",
+"Step one. Bohr's three postulates. First, the electron moves in fixed circular orbits and does not radiate energy there. Second, an orbit is allowed only if the angular momentum, m v r, is a whole number n times h over two pi. This is the quantum condition. Third, the electron absorbs or emits light only when it jumps between orbits, and the energy of the light is h nu.",
+"Step two. Balance the forces. The electron stays in its circle because the electric attraction toward the nucleus is exactly the centripetal force needed. So m v squared over r equals e squared over r squared. This is equation one. Keep it in mind: it ties speed and radius together.",
+"Step three. Bring in the quantum condition. From m v r equals n h over two pi, the speed is n h over two pi m r. Put this speed into equation one. The v squared gives n squared h squared, over four pi squared m squared r squared. Multiply by m over r. Now every r is on the bottom of the left side, and the right side has e squared over r squared.",
+"Step four. Solve for r. Cancel one r from both sides. We get n squared h squared over four pi squared m r, equals e squared. Rearrange: r equals n squared h squared, over four pi squared m e squared. That is the answer to box. In S I units, e squared becomes e squared over four pi epsilon zero, so epsilon zero appears on top.",
+"Step five. Put in numbers. For n equals one, the radius is point five two nine angstrom. This is the Bohr radius. Because r depends on n squared, the second orbit is four times bigger, two point one one six angstrom, and the third is nine times bigger. Look at the three circles: one, four, nine. The gaps grow quickly.",
+"Step six. For the short note, we add the energy. E n equals minus thirteen point six over n squared electron volts. When the electron falls from one orbit to a lower one, it gives out light. The Rydberg formula gives its wavelength. That explains the line spectrum of hydrogen, which was the big success of the theory.",
+"Step seven. Limitations. The model fails for atoms with more than one electron. It cannot explain the fine structure of spectral lines, or the Zeeman and Stark effects. And it pictures the electron as a particle on a track, which contradicts the uncertainty principle. Exam tip: in the short note, give the postulates, then the radius and energy, then the success and limitations. In the nine mark question, the derivation is what counts: force balance, quantum condition, substitution."];
+const T=["Welcome: the hydrogen atom","Part 1: Bohr's postulates","Part 2: balance of forces","Part 3: quantum condition","Part 4: solve for r","Part 5: radius for n = 1, 2, 3","Part 6: energy and spectrum","Part 7: limitations"];
+const BCX=150,BCY=270,BR=n=>14*n*n;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const nOrb=st<=1?1:st>=5?3:1,n=st>=5?3:1;
+[1,2,3].forEach(k=>{if(k<=nOrb||st>=5){c.strokeStyle=k==1?wire:mute;c.lineWidth=k==1?3:1.5;c.setLineDash(k==1?[]:[5,4]);c.beginPath();c.arc(BCX,BCY,BR(k),0,7);c.stroke();c.setLineDash([])}});
+Dt(BCX,BCY,red,8);Tx('+',BCX-4,BCY+4,cd,12,true);
+const orb=st>=5?[1,2,3]:[1];orb.forEach(k=>{const ang=t*(1.8/k);Dt(BCX+BR(k)*Math.cos(ang),BCY+BR(k)*Math.sin(ang),'#2a5db0',k==1?6:5)});
+Tx('proton',BCX-18,BCY+26,red,11,true);
+if(st>=1&&st<=4){Tx('r',BCX+BR(1)/2-4,BCY-6,ink,13,true);Ln(BCX,BCY,BCX+BR(1),BCY,ink,1.5);Tx('n = 1',BCX+BR(1)+4,BCY+16,wire,12,true)}
+if(st==2){Ln(BCX,BCY,BCX+BR(1)*Math.cos(t*1.8),BCY+BR(1)*Math.sin(t*1.8),good,2.5);Tx('force = e\u00b2/r\u00b2  towards the nucleus',290,80,good,13,true);Tx('m v\u00b2 / r = e\u00b2 / r\u00b2',290,108,ink,16,true)}
+if(st==1){Tx('1  fixed orbits, no radiation',290,80,ink,13,true);Tx('2  m v r = n h / 2\u03c0',290,106,red,15,true);Tx('3  jump: \u0394E = h\u03bd',290,132,wire,14,true)}
+if(st==3){Tx('m v r = n h / 2\u03c0',290,80,red,16,true);Tx('v = n h / (2\u03c0 m r)',290,108,ink,16,true);Tx('put v in  m v\u00b2/r = e\u00b2/r\u00b2',290,136,mute,13,true)}
+if(st==4){Tx('n\u00b2h\u00b2 / (4\u03c0\u00b2 m r\u00b3) = e\u00b2 / r\u00b2',290,80,ink,14,true);Tx('r = n\u00b2 h\u00b2 / (4\u03c0\u00b2 m e\u00b2)',290,112,red,17,true)}
+if(st>=5){[1,2,3].forEach(k=>{const y=70+k*28;Tx('n = '+k+':  r = '+(0.529*k*k).toFixed(3)+' \u00c5',290,y,k==1?wire:ink,14,true)});Tx('r \u221d n\u00b2  (1 : 4 : 9)',290,176,red,16,true)}
+if(st>=6){const ex=330,ey=n0=>400-(-13.6/(n0*n0)+13.6)/13.6*120,levels=[1,2,3,4];Tx('energy levels  E = \u221213.6/n\u00b2 eV',290,262,mute,12,true);
+ [1,2,3,4].forEach(k=>{const y=300+ (1-(-13.6/(k*k)+13.6)/13.6)*0;});
+ const Y=e=>470-(e+13.6)/13.6*170;[[1,-13.6],[2,-3.4],[3,-1.51],[4,-.85]].forEach(l=>{Ln(300,Y(l[1]),420,Y(l[1]),wire,3);Tx('n='+l[0]+'  '+l[1]+' eV',428,Y(l[1])+4,ink,11,true)});
+ const f=(t*.5)%1,y0=Y(-1.51),y1=Y(-13.6);c.strokeStyle=red;c.lineWidth=3;c.beginPath();c.moveTo(340,y0);c.lineTo(340,y0+(y1-y0)*Math.min(1,f*1.2));c.stroke();Tx('jump down: light h\u03bd',345,(y0+y1)/2,red,12,true)}
+if(st==7){Tx('fails for many-electron atoms',290,460,red,12,true);Tx('no fine structure, Zeeman, Stark',290,478,red,12,true);Tx('breaks the uncertainty principle',290,496,red,12,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[BCX,BCY],"proton"],[.5,[BCX+BR(1),BCY],"electron in orbit 1"]],
+[[0,[310,80],"fixed orbits"],[.4,[310,106],"quantum condition"],[.8,[310,132],"light from jumps"]],
+[[0,[BCX+BR(1),BCY],"attraction = centripetal force"],[.7,[330,108],"equation 1"]],
+[[0,[330,80],"quantum condition"],[.5,[330,108],"speed v"],[.8,[330,136],"put v in equation 1"]],
+[[0,[330,80],"cancel one r"],[.6,[330,112],"r = n2 h2 / 4 pi2 m e2"]],
+[[0,[BCX+BR(1),BCY],"n = 1: 0.529 A"],[.4,[BCX+BR(2),BCY],"n = 2: 4 times"],[.7,[BCX+BR(3),BCY],"n = 3: 9 times"],[.9,[330,200],"r goes as n squared"]],
+[[0,[330,262],"energy levels"],[.5,[340,420],"a jump emits light"]],
+[[0,[330,460],"many-electron atoms"],[.5,[330,478],"fine structure"],[.8,[330,496],"uncertainty principle"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

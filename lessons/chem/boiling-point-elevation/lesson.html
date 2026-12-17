@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Elevation of boiling point: why it rises, the expression with molality, and the molar mass numerical (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: why a non-volatile solute raises the boiling point of a liquid, derivation of the elevation of boiling point delta Tb = Kb m, and the numerical for 12.5 g of solute in 170 g of water with delta Tb 0.63 K giving molar mass 60.7 g per mole. Based on AMIE Chemistry Apr 2024 Q3.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Solutions &middot; AMIE Apr 2024 Q3(a), Q3(b), Q3(c)</div>
+<h1>Why salty water boils hotter: elevation of boiling point and molar mass</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q3(a) &middot; 6 marks</span><div>Explain why the boiling point of a pure liquid increases due to the addition of non-volatile solute in it.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q3(b) &middot; 9 marks</span><div>Derive an expression for the elevation of boiling point of a solution with its molality.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2024 Q3(c) &middot; 5 marks</span><div>A solution of a certain non-volatile solute weighing 12.5 g in 170 g of water gave a boiling point elevation of 0.63 K. Calculate the molar mass of the substance (K<sub>b</sub> = 0.52 K kg mol<sup>&minus;1</sup>).</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> Adding <b>salt to pasta water</b> or <b>antifreeze to a car radiator</b> makes the liquid boil at a higher temperature. A liquid boils when its vapour pressure reaches the outside pressure. A solute lowers the vapour pressure, so the liquid has to be <b>hotter</b> before it can boil. The size of the rise lets a chemist find the molar mass of the solute.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of vapour pressure against temperature for pure solvent and solution with the atmospheric pressure line and the boiling point elevation"></canvas><div id="hint">Two curves: vapour pressure of the pure solvent and of the solution. The dashed line is the outside pressure. Follow the teacher's pointer to see where each curve meets it. The gap is the elevation of boiling point (shown larger than real, to be visible).</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2024 Q3(a), Q3(b), Q3(c) &middot; 6 + 9 + 5 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(a), 3(b) and 3(c)</div>","<u>Given (c):</u> w = 12.5 g solute, W = 170 g water, &Delta;T<sub>b</sub> = 0.63 K, K<sub>b</sub> = 0.52 K kg mol<sup>&minus;1</sup>.","<u>To find:</u> why the boiling point rises; the expression for &Delta;T<sub>b</sub>; the molar mass."],
+["<u>(a) Why the boiling point rises:</u> a liquid boils when its vapour pressure becomes equal to the external (atmospheric) pressure. A non-volatile solute lowers the vapour pressure of the solvent at every temperature (Raoult&rsquo;s law). At the normal boiling point of the pure solvent the solution&rsquo;s vapour pressure is therefore still below 760 mm Hg, so the solution must be heated further until its vapour pressure reaches 760 mm Hg. Hence the boiling point of the solution is higher: &Delta;T<sub>b</sub> = T<sub>b</sub> &minus; T<sub>b</sub>&deg; &gt; 0."],
+["<u>(b) Derivation:</u> let P&deg; = vapour pressure of the pure solvent and P = that of the solution at T<sub>b</sub>&deg;. Over the small range, the two vapour-pressure curves are nearly parallel straight lines, so the elevation is proportional to the lowering:",eq("&Delta;T<sub>b</sub> &prop; (P&deg; &minus; P)",1),"By Raoult&rsquo;s law (P&deg; &minus; P)/P&deg; = x<sub>2</sub>, and P&deg; is constant (it equals the atmospheric pressure), so",eq("&Delta;T<sub>b</sub> = K x<sub>2</sub> &approx; K "+f("n<sub>2</sub>","n<sub>1</sub>")+" = K "+f("w M<sub>1</sub>","m W"),2)],
+["Molality m&prime; = "+f("1000 w","m W")+", so "+f("w","m W")+" = "+f("m&prime;","1000")+". Therefore",eq("&Delta;T<sub>b</sub> = "+f("K M<sub>1</sub>","1000")+" m&prime; = K<sub>b</sub> m&prime;",3),"<div class='box'>&Delta;T<sub>b</sub> = K<sub>b</sub> &times; molality</div>","K<sub>b</sub> (molal elevation constant) = &Delta;T<sub>b</sub> for a 1 molal solution = "+f("R T<sub>b</sub>&sup2; M<sub>1</sub>","1000 &Delta;H<sub>vap</sub>")+" (from the Clausius&ndash;Clapeyron equation); for water K<sub>b</sub> = 0.52 K kg mol<sup>&minus;1</sup>."],
+["<u>(c) Numerical:</u> molality = "+f("w &times; 1000","M &times; W")+", so from (3),",eq("M = "+f("K<sub>b</sub> &times; w &times; 1000","&Delta;T<sub>b</sub> &times; W")+" = "+f("0.52 &times; 12.5 &times; 1000","0.63 &times; 170")+" = "+f("6500","107.1"),4),"<div class='box'><b>Ans.</b> &nbsp; M = 60.7 g mol<sup>&minus;1</sup></div>"],
+["<u>Check:</u> molality = &Delta;T<sub>b</sub>/K<sub>b</sub> = 0.63/0.52 = 1.2115 mol kg<sup>&minus;1</sup>; moles in 0.170 kg water = 1.2115 &times; 0.170 = 0.2060 mol; molar mass = 12.5/0.2060 = 60.7 g mol<sup>&minus;1</sup> &nbsp;&#10003; (close to urea, 60).",TH+" M = 60.7 g mol<sup>&minus;1</sup>."]];
+const N=[
+"Welcome. A liquid boils when its vapour pressure reaches the pressure of the air above it. For water at sea level, that is seven hundred and sixty millimetres of mercury, at one hundred degrees. Look at the graph. The blue curve is the vapour pressure of pure water, rising with temperature. It meets the dashed line at one hundred degrees. That is the boiling point. Now dissolve a solute that does not evaporate, and watch the red curve.",
+"Step one. Why does the boiling point rise? A non-volatile solute lowers the vapour pressure at every temperature, so the red curve sits below the blue curve. At one hundred degrees, the solution's vapour pressure is less than seven hundred and sixty, so it does not boil. We must heat it a little more, until its vapour pressure also reaches the dashed line. That extra heat is the elevation of boiling point, delta T b. In this picture it is exaggerated, so that you can see it.",
+"Step two. Now the derivation. Near the boiling point, the two curves are almost parallel straight lines. So the shift in temperature is proportional to the drop in vapour pressure. By Raoult's law, the drop, divided by P zero, equals the mole fraction of the solute. P zero is fixed, so delta T b is proportional to x two. For a dilute solution, x two is about n two over n one, which is w M one over m W.",
+"Step three. Now bring in molality. Molality is one thousand w over m W. So w over m W equals molality over one thousand. Put this in, and delta T b equals K, times M one, over one thousand, times molality. Combine the constants into one, K b. So delta T b equals K b times molality. K b is the rise for a one molal solution. For water it is zero point five two. This is the boxed result.",
+"Step four. The numerical. Rearrange the formula to get the molar mass. M equals K b times w times one thousand, over delta T b times W. The numbers: zero point five two, times twelve point five, times one thousand, is six thousand five hundred. The bottom is zero point six three times one hundred and seventy, which is one hundred and seven point one. Six thousand five hundred over one hundred and seven point one is sixty point seven grams per mole.",
+"Step five. Check by working forward. The molality is zero point six three over zero point five two, which is one point two one one five. In point one seven kilograms of water, that is point two oh six moles. Twelve point five grams divided by point two oh six moles is sixty point seven again. This is close to urea, sixty. Exam tip: write K b with its unit, and use the mass of the solvent in grams, or in kilograms, but never mix them up. One thousand is there to convert grams to kilograms."];
+const T=["Welcome: where a liquid boils","Part 1: why the boiling point rises","Part 2: derive delta Tb","Part 3: delta Tb = Kb m","Part 4: molar mass","Part 5: check"];
+const IXp=T0=>60+(T0-60)/50*430,IYp=Pr=>470-Pr*.34,PvP=T0=>760*Math.exp(.036*(T0-100)),PvS=T0=>.93*PvP(T0);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+Ln(60,60,60,470,mute,1.5);Ln(60,470,490,470,mute,1.5);
+[60,70,80,90,100,110].forEach(x=>{Ln(IXp(x),470,IXp(x),474,mute,1);Tx(String(x),IXp(x)-8,488,mute,11)});[0,250,500,750,1000].forEach(y=>{Ln(56,IYp(y),60,IYp(y),mute,1);Tx(String(y),18,IYp(y)+4,mute,11)});
+Tx('temperature (\u00b0C)',380,506,mute,12);Tx('vapour pressure (mm Hg)',8,50,mute,12);
+const cv=(f,col,lab,lx)=>{c.strokeStyle=col;c.lineWidth=3.5;c.beginPath();for(let i=0;i<=50;i++){const T0=60+50*i/50;i?c.lineTo(IXp(T0),IYp(f(T0))):c.moveTo(IXp(T0),IYp(f(T0)))}c.stroke();Tx(lab,lx,IYp(f(60+(lx-60)/430*50))-8,col,13,true)};
+cv(PvP,'rgb(70,140,210)','pure solvent',330);
+if(st>=1)cv(PvS,red,'solution',250);
+Ln(60,IYp(760),490,IYp(760),ink,1.5,true);Tx('external pressure 760 mm Hg',70,IYp(760)-8,ink,12,true);
+Ln(IXp(100),IYp(760),IXp(100),470,'rgb(70,140,210)',1.3,true);Dt(IXp(100),IYp(760),'rgb(70,140,210)',6);Tx('100\u00b0C',IXp(100)-14,458,'rgb(70,140,210)',12,true);
+if(st>=1){const Ts=100+Math.log(1/.93)/.036;Ln(IXp(Ts),IYp(760),IXp(Ts),470,red,1.3,true);Dt(IXp(Ts),IYp(760),red,6);Tx('T_b',IXp(Ts)-8,458,red,12,true);
+ c.strokeStyle=good;c.lineWidth=3;c.beginPath();c.moveTo(IXp(100),IYp(760)+22);c.lineTo(IXp(Ts),IYp(760)+22);c.stroke();Tx('\u0394T_b (drawn bigger than real)',IXp(100)-10,IYp(760)+42,good,13,true)}
+if(st==2)Tx('\u0394T_b \u221d (P\u00b0 \u2212 P) \u221d x\u2082',100,120,ink,16,true);
+if(st==3){Tx('\u0394T_b = K_b \u00d7 molality',100,100,red,18,true);Tx('K_b (water) = 0.52 K kg mol\u207b\u00b9',100,124,mute,13,true)}
+if(st>=4){Tx('M = K_b w 1000 / (\u0394T_b W)',100,100,ink,16,true);Tx('= 0.52 \u00d7 12.5 \u00d7 1000 / (0.63 \u00d7 170)',100,126,wire,14,true);Tx('= 60.7 g/mol',100,152,red,18,true)}
+if(st==5)Tx('check: molality 1.2115, 0.206 mol, M = 12.5/0.206 = 60.7',100,178,good,13,true)
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[IXp(100),IYp(760)],"pure solvent boils at 100"],[.6,[200,IYp(760)],"external pressure"]],
+[[0,[IXp(95),IYp(PvS(95))],"solution: lower curve"],[.5,[IXp(101),IYp(760)],"needs more heat"],[.8,[IXp(101),IYp(760)+22],"delta Tb"]],
+[[0,[IXp(101),IYp(760)+22],"curves nearly parallel"],[.6,[100,120],"proportional to x2"]],
+[[0,[100,100],"delta Tb = Kb m"],[.6,[100,124],"Kb for water"]],
+[[0,[100,100],"rearrange for M"],[.5,[100,126],"substitute"],[.8,[100,152],"60.7 g/mol"]],
+[[0,[100,178],"work it forward"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

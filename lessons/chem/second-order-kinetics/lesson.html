@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Second order reaction: rate constant, half-life, and the 25% to 75% numerical (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on second order kinetics: definitions of rate, half-life and activation energy, derivation of k = x/[t a (a - x)], proof that half-life is inversely proportional to initial concentration, and the numerical where 25 percent completion takes 600 s so 75 percent takes 5400 s. Based on AMIE Chemistry Oct 2024 Q2.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Chemical kinetics &middot; AMIE Oct 2024 Q2(a), Q2(b), Q2(c)</div>
+<h1>Second order reaction: why a crowded reaction finishes its first half faster</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q2(a) &middot; 6 marks</span><div>Define the terms: (i) rate of reaction, (ii) half life, and (iii) activation energy.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q2(b) &middot; 9 marks</span><div>Derive an expression for the rate constant of a second order reaction. Show that the half life of such a reaction is inversely proportional to the initial concentration of the reactant.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q2(c) &middot; 5 marks</span><div>A second order reaction in which the initial concentrations of both the reactants are the same is 25% complete in 600 s. How long will it take for the reaction to go to 75% completion?</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> When two molecules must <b>meet</b> to react (like two people needing to find each other in a crowd), the reaction is second order. A <b>crowded</b> mixture reacts fast at first, then slows down sharply as it thins out. That is why chemists say the half-life <b>depends on how much you start with</b>.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of percent of reactant left against time for a second order reaction with two different starting concentrations"></canvas><div id="hint">Solid curve: start with a. Dashed curve: start with 2a. The crowded one halves faster. Follow the teacher's pointer to the half-life points and the two numerical points.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q2(a), Q2(b), Q2(c) &middot; 6 + 9 + 5 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 2(a), 2(b) and 2(c)</div>","<u>Given (c):</u> second order reaction, both reactants at the same initial concentration a; 25% complete in 600 s.","<u>To find:</u> the rate constant expression, the half-life, and the time for 75% completion."],
+["<u>(a) Definitions:</u>","<b>Rate of reaction</b> = change of concentration of a reactant (or product) per unit time, &minus;d[R]/dt = +d[P]/dt.","<b>Half-life (t&frac12;)</b> = time in which the concentration of the reactant falls to half of its initial value.","<b>Activation energy (E<sub>a</sub>)</b> = the minimum extra energy the reactant molecules must have (above the average) to react; k = A e<sup>&minus;E<sub>a</sub>/RT</sup>."],
+["<u>(b) Derivation:</u> A + B &rarr; products, with [A] = [B] = a at the start; x reacts in time t. Then",eq(f("dx","dt")+" = k(a &minus; x)&sup2;",1),"Separating variables and integrating,",eq("&int; "+f("dx","(a &minus; x)&sup2;")+" = k &int; dt &nbsp;&rarr;&nbsp; "+f("1","a &minus; x")+" = kt + C",2),"At t = 0, x = 0, so C = 1/a. Therefore "+f("1","a &minus; x")+" &minus; "+f("1","a")+" = kt."],
+[eq("kt = "+f("x","a(a &minus; x)"),3),"<div class='box'>k = "+f("1","t")+" &middot; "+f("x","a(a &minus; x)")+"</div>","<u>Half-life:</u> at t = t&frac12;, x = a/2, so a &minus; x = a/2. Putting in (3),",eq("k t&frac12; = "+f("a/2","a &middot; a/2")+" = "+f("1","a")+" &nbsp;&rarr;&nbsp; t&frac12; = "+f("1","k a"),4),"<div class='box'>t&frac12; &prop; "+f("1","a")+"</div> The half-life is <b>inversely proportional to the initial concentration</b>."],
+["<u>(c) Numerical:</u> x = 0.25a at t = 600 s. From (3),",eq("k = "+f("1","600")+" &middot; "+f("0.25a","a &times; 0.75a")+" = "+f("1","600")+" &times; "+f("1","3a")+" = "+f("1","1800 a"),5),"So k a = 1/1800 s<sup>&minus;1</sup> = 5.56 &times; 10<sup>&minus;4</sup> s<sup>&minus;1</sup>."],
+["For 75% completion, x = 0.75a. From (3),",eq("t = "+f("1","k")+" &middot; "+f("0.75a","a &times; 0.25a")+" = "+f("1","k a")+" &times; 3 = 1800 &times; 3",6),"<div class='box'><b>Ans.</b> &nbsp; t = 5400 s = 90 min</div>"],
+["<u>Check:</u> from (4), t&frac12; = 1/(ka) = 1800 s: 50% is left after 1800 s. The next half-life is twice as long (3600 s), so 25% is left after 1800 + 3600 = 5400 s &nbsp;&#10003;",TH+" each half-life of a second order reaction is twice the previous one."]];
+const N=[
+"Welcome. In a first order reaction, each molecule reacts on its own. In a second order reaction, two molecules must meet, like two people finding each other in a crowd. So a crowded mixture reacts fast, and a thin mixture reacts slowly. Look at the two curves. The solid one starts with concentration a. The dashed one starts with twice as much, and it falls faster. This single idea explains the whole question.",
+"Step one. The definitions. Rate of reaction is how fast concentration changes, per unit time. Half life is the time for the concentration to fall to half its starting value. Activation energy is the minimum extra energy the molecules need before a collision can react. It sits in the Arrhenius equation, k equals A times e to the minus E a over R T. Three clear sentences earn the six marks.",
+"Step two. The derivation. Let both reactants start at concentration a, and let x be used up after time t. Each needs to meet the other, so the rate is k times a minus x, squared. Separate the variables and integrate. The integral of one over a minus x squared is one over a minus x. At the start, x is zero, which fixes the constant as one over a.",
+"Step three. Subtract: one over a minus x, minus one over a, equals k t. Put the left side over a common denominator, and it becomes x over a times a minus x. So k equals one over t, times x over a times a minus x. For the half life, put x equal to a over two. The right side simplifies to one over a, so t half equals one over k a. Now a is in the bottom, so the half life is inversely proportional to the starting concentration. Double a, and the half life halves, exactly as the dashed curve showed.",
+"Step four. The numerical. The reaction is twenty five percent complete in six hundred seconds, so x is zero point two five a. Put into the formula, the a's combine: k equals one over six hundred, times zero point two five over zero point seven five a. That is one over eighteen hundred a. So k a is one over eighteen hundred per second. Keep k a together. We never need a on its own.",
+"Step five. For seventy five percent, x is zero point seven five a. Then x over a minus x is three, divided by a. So t equals three over k a, which is three times eighteen hundred, which is five thousand four hundred seconds, or ninety minutes. On the graph, the curve passes through seventy five percent left at six hundred seconds, and twenty five percent left at five thousand four hundred.",
+"Step six. A quick check. Half life is one over k a, which is eighteen hundred seconds. After one half life, fifty percent is left. The next half life is twice as long, thirty six hundred seconds. So twenty five percent is left at eighteen hundred plus thirty six hundred, which is fifty four hundred. It matches. Exam tip: if the question says both concentrations are the same, say so, and use a minus x squared. And remember: for second order, the half life changes as the reaction proceeds."];
+const T=["Welcome: a crowded reaction","Part 1: definitions","Part 2: derive k","Part 3: k and half-life","Part 4: numerical, 25% in 600 s","Part 5: time for 75%","Part 6: check with half-lives"];
+const KA=1/1800,SX0=60,SX1=490,SY0=440,SY1=80,SXP=tt=>SX0+tt/6000*(SX1-SX0),SYP=v=>SY0-v/100*(SY0-SY1);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const X0=SX0,X1=SX1,Y0=SY0,Y1=SY1;
+Ln(X0,Y1-10,X0,Y0,mute,1.5);Ln(X0,Y0,X1,Y0,mute,1.5);
+for(let i=0;i<=6000;i+=1000){Ln(SXP(i),Y0,SXP(i),Y0+4,mute,1);Tx(String(i),SXP(i)-12,Y0+17,mute,11)}
+[0,25,50,75,100].forEach(v=>{Ln(X0-4,SYP(v),X0,SYP(v),mute,1);Tx(String(v),24,SYP(v)+4,mute,11)});
+Tx('time (s)',420,Y0+36,mute,12);Tx('amount left (%)',8,Y1-26,mute,12);
+const cur=(f,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();for(let i=0;i<=120;i++){const u=6000*i/120,v=100/(1+f*KA*u);i?c.lineTo(SXP(u),SYP(v)):c.moveTo(SXP(u),SYP(v))}c.stroke();c.setLineDash([])};
+cur(1,wire,3.5,false);
+if(st==0||st==3){cur(2,red,3,true);Tx('start a',SXP(2200),SYP(100/(1+2200*KA))-10,wire,12,true);Tx('start 2a (crowded): halves faster',SXP(1700),SYP(100/(1+2*1700*KA))+26,red,12,true)}
+if(st==3){const h1=1800,h2=900;Dt(SXP(h1),SYP(50),wire,6);Tx('t\u00bd = 1/(ka) = 1800 s',SXP(h1)+10,SYP(50)-8,wire,12,true);Dt(SXP(h2),SYP(50),red,6);Tx('900 s',SXP(h2)-48,SYP(50)-8,red,12,true);Tx('t\u00bd \u221d 1/a',100,120,ink,16,true)}
+if(st==4||st==5||st==6){const a=[600,75],b=[5400,25];if(st>=4){Ln(X0,SYP(75),SXP(600),SYP(75),red,1.3,true);Ln(SXP(600),SYP(75),SXP(600),Y0,red,1.3,true);Dt(SXP(600),SYP(75),red,6);Tx('600 s: 75% left (25% done)',SXP(600)+8,SYP(75)-10,red,12,true);Tx('k a = 1/1800 s\u207b\u00b9',100,100,ink,14,true)}
+ if(st>=5){Ln(X0,SYP(25),SXP(5400),SYP(25),good,1.3,true);Ln(SXP(5400),SYP(25),SXP(5400),Y0,good,1.3,true);Dt(SXP(5400),SYP(25),good,6);Tx('5400 s: 25% left (75% done)',SXP(5400)-170,SYP(25)-12,good,12,true);Tx('t = 3 / (k a) = 5400 s',100,122,good,15,true)}
+ if(st>=6){[1800,5400].forEach((u,i)=>{Dt(SXP(u),SYP(100/(1+u*KA)),ink,5)});Tx('50% at 1800 s, 25% at 5400 s',210,330,ink,12,true);Tx('next half-life = 3600 s (twice as long)',210,348,mute,12,true)}}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[SXP(1800),SYP(50)],"start with a: slower"],[.6,[SXP(900),SYP(50)],"start with 2a: faster"]],
+[[0,[100,200],"rate"],[.5,[100,250],"half-life"],[.8,[100,300],"activation energy"]],
+[[0,[150,200],"rate = k (a - x) squared"],[.7,[250,300],"integrate"]],
+[[0,[200,200],"k = x / [t a (a - x)]"],[.6,[SXP(1800),SYP(50)],"t half = 1/(ka)"],[.9,[SXP(900),SYP(50)],"double a: half the time"]],
+[[0,[SXP(600),SYP(75)],"25% done in 600 s"],[.6,[100,100],"k a = 1/1800"]],
+[[0,[SXP(5400),SYP(25)],"75% done at 5400 s"],[.6,[100,122],"3 / (k a)"]],
+[[0,[SXP(1800),SYP(50)],"50% at 1800 s"],[.6,[SXP(5400),SYP(25)],"25% at 5400 s"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Buffer solution: how it resists pH change, the Henderson equation, and the formic acid numerical (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on buffer solutions: what a buffer is, how it neutralises small additions of strong acid or base, derivation of the Henderson equation pH = pKa + log salt/acid, and the numerical for 0.025 M formic acid with 0.01 M sodium formate giving pH 3.35. Based on AMIE Chemistry Apr 2022 Q5(b), (c), (d) and Oct 2024 Q7(iii).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/chem/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Chemistry lessons</a>
+<div class="tag">Chemistry &middot; Acids, bases &amp; buffers &middot; AMIE Apr 2022 Q5(b), Q5(c), Q5(d); Oct 2024 Q7(c)</div>
+<h1>Buffer solution: a chemical shock absorber for pH</h1>
+<!--examq--><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q5(b) &middot; 6 marks</span><div>Explain how a buffer solution resists the change in pH due to the additions of small quantities of strong acids and bases.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q5(c) &middot; 4 marks</span><div>Derive Henderson equation for the determination of pH of a buffer solution.</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Apr 2022 Q5(d) &middot; 4 marks</span><div>Calculate the pH of a buffer solution that contains 0.025 M formic acid and 0.01 M in sodium formate. (given: Ka for formic acid = 1.80 &times; 10<sup>&minus;4</sup>).</div></div><div class="card examq" style="margin:12px 0;line-height:2"><span class="tag">Question &middot; AMIE Oct 2024 Q7(c) &middot; 5 marks</span><div>Short note (write any four of the five): (iii) Buffer solution</div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Your blood</b> stays at pH 7.4 even after a sour drink or a hard run, because of buffers (carbonic acid and bicarbonate). Fermentation tanks, shampoos, and medicines also need a <b>steady pH</b>. A buffer is simply a weak acid and its partner base, ready to soak up any extra H&#8314; or OH&#8315;.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A beaker with weak acid and anion particles and a pH meter, then a graph of pH against log salt over acid"></canvas><div id="hint">Copper circles are the weak acid HA, teal circles are the partner A minus. Watch what happens to them when a red H+ or a blue OH- is added, and how little the pH changes.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2022 Q5(b), Q5(c), Q5(d); Oct 2024 Q7(c) &middot; 6 + 4 + 4 marks (Apr 2022); 5 marks (Oct 2024)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(b), 5(c), 5(d) (Apr 2022) and 7(iii) (Oct 2024)</div>","<u>Given (d):</u> [HCOOH] = 0.025 M, [HCOONa] = 0.01 M, K<sub>a</sub> = 1.80 &times; 10<sup>&minus;4</sup>.","<u>To find:</u> how a buffer works, the Henderson equation, and the pH."],
+["<u>Buffer solution:</u> a solution whose pH stays almost constant when a small amount of a strong acid or a strong base is added.","<b>Acidic buffer:</b> weak acid + its salt with a strong base, e.g. CH<sub>3</sub>COOH + CH<sub>3</sub>COONa. <b>Basic buffer:</b> weak base + its salt with a strong acid, e.g. NH<sub>4</sub>OH + NH<sub>4</sub>Cl.","<u>Working (acid buffer):</u> HA &#8652; H<sup>+</sup> + A<sup>&minus;</sup>. The salt is fully ionised and gives a large reserve of A<sup>&minus;</sup>; the weak acid HA is mostly un-ionised."],
+["<u>On adding a small amount of strong acid (H<sup>+</sup>):</u> the extra H<sup>+</sup> combines with the A<sup>&minus;</sup> of the salt,",eq("H<sup>+</sup> + A<sup>&minus;</sup> &rarr; HA",1),"HA is a weak acid and stays mostly un-ionised, so [H<sup>+</sup>] hardly rises and the pH hardly changes."],
+["<u>On adding a small amount of strong base (OH<sup>&minus;</sup>):</u> OH<sup>&minus;</sup> removes H<sup>+</sup> as water, and more HA ionises to replace it,",eq("OH<sup>&minus;</sup> + HA &rarr; A<sup>&minus;</sup> + H<sub>2</sub>O",2),"The ratio [A<sup>&minus;</sup>]/[HA] changes only a little, so the pH is almost unchanged."],
+["<u>(c) Henderson equation:</u> for HA &#8652; H<sup>+</sup> + A<sup>&minus;</sup>,",eq("K<sub>a</sub> = "+f("[H<sup>+</sup>][A<sup>&minus;</sup>]","[HA]")+" &nbsp;&rarr;&nbsp; [H<sup>+</sup>] = K<sub>a</sub> "+f("[HA]","[A<sup>&minus;</sup>]"),3),"Taking &minus;log on both sides,",eq("pH = pK<sub>a</sub> + log "+f("[salt]","[acid]"),4),"<div class='box'>pH = pK<sub>a</sub> + log "+f("[salt]","[acid]")+"</div> (for a basic buffer, pOH = pK<sub>b</sub> + log [salt]/[base])."],
+["<u>(d) Numerical:</u> pK<sub>a</sub> = &minus;log(1.80 &times; 10<sup>&minus;4</sup>) = 3.745. From (4),",eq("pH = 3.745 + log "+f("0.01","0.025")+" = 3.745 + log 0.4 = 3.745 &minus; 0.398",5),"<div class='box'><b>Ans.</b> &nbsp; pH = 3.35</div>"],
+["<u>Check:</u> the salt is less than the acid, so pH is below pK<sub>a</sub> (3.745), and 3.35 is. When [salt] = [acid], pH = pK<sub>a</sub>. A buffer works best within pK<sub>a</sub> &plusmn; 1 &nbsp;&#10003;",TH+" pH of the formic acid / formate buffer = 3.35."]];
+const N=[
+"Welcome. Blood stays at about pH seven point four even after a sour drink. Why? Because it is a buffer. A buffer solution resists a change in pH when small amounts of strong acid or base are added. In the picture, the copper circles are a weak acid, H A. The teal circles are its partner, A minus, which comes from the salt. Together they make a shock absorber for pH.",
+"Step one. What is in a buffer? An acid buffer has a weak acid and its salt with a strong base, for example acetic acid and sodium acetate. A basic buffer has a weak base and its salt, for example ammonium hydroxide and ammonium chloride. The weak acid is mostly un-ionised, so it holds a reserve of acid. The salt is fully ionised, so it holds a reserve of A minus. Two reserves, one for each danger.",
+"Step two. Add a little strong acid. Look: a red H plus arrives. It finds a teal A minus and joins it, making copper H A. H A is a weak acid, so the hydrogen ion is trapped and hardly any is free. The pH moves only a little, from three point three five to three point one eight, in this illustration. Pure water would have jumped by several pH units.",
+"Step three. Add a little strong base. A blue O H minus arrives. It takes a hydrogen from the weak acid, making water, and the acid turns into A minus. So we lose a little H A and gain a little A minus. The pH moves slightly up, to about three point four nine, and not far. Notice the pattern: the buffer uses up the intruder and changes its own ratio just a little.",
+"Step four. The Henderson equation. Start from the acid constant: K a equals H plus times A minus, over H A. Rearrange to get H plus equals K a times acid over salt. Take minus log on both sides. Minus log of H plus is pH. Minus log of K a is p K a. And minus log of acid over salt is plus log of salt over acid. So pH equals p K a plus log of salt over acid. Look at the graph: it is a straight line with slope one.",
+"Step five. The numerical. K a of formic acid is one point eight times ten to the minus four, so p K a is three point seven four five. The salt is zero point zero one, and the acid is zero point zero two five, so the ratio is zero point four. Log of zero point four is minus zero point three nine eight. So the pH is three point seven four five minus zero point three nine eight, which is three point three five. On the graph, that is the red point, to the left of the line where the ratio is one.",
+"Step six. Check. The salt is less than the acid, so the pH should be below p K a. And it is: three point three five is below three point seven four five. If the salt and the acid were equal, the pH would be exactly p K a. Exam tip: write the Henderson equation first, with salt on top, then say which is the acid and which is the salt. A buffer works best when the ratio is between one tenth and ten, that is, within one pH unit of p K a."];
+const T=["Welcome: a shock absorber for pH","Part 1: what is in a buffer","Part 2: add a little acid","Part 3: add a little base","Part 4: Henderson equation","Part 5: the numerical","Part 6: check"];
+const BX=lr=>60+(lr+1)/2*430,BY=ph=>480-(ph-2.7)/2.1*180;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const nHA=st==2?11:st==3?9:10,nA=st==2?3:st==3?5:4,ph=st==2?3.18:st==3?3.49:3.35;
+c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(30,70);c.lineTo(30,250);c.lineTo(250,250);c.lineTo(250,70);c.stroke();
+c.globalAlpha=.2;c.fillStyle='rgb(70,140,210)';c.fillRect(32,100,216,148);c.globalAlpha=1;Ln(32,100,248,100,'rgb(70,140,210)',2.5);
+for(let i=0;i<nHA;i++){const x=56+((i*47)%170)+8*Math.sin(t*.9+i*1.7),y=122+((i*61)%105)+8*Math.cos(t*1.1+i*2.3);Dt(x,y,wire,9);c.fillStyle=cd;c.font='bold 8px system-ui';c.fillText('HA',x-6,y+3)}
+for(let i=0;i<nA;i++){const x=66+((i*83+30)%160)+8*Math.sin(t+i*2.1),y=130+((i*53+17)%95)+8*Math.cos(t*1.2+i);Dt(x,y,good,7)}
+Tx('HA = weak acid',30,274,wire,12,true);Tx('A\u207b = from the salt',140,274,good,12,true);
+if(st==2){const u=(t*.6)%1;Dt(80+u*40,70+u*60,red,6);Tx('H\u207a added',90,62,red,13,true)}
+if(st==3){const u=(t*.6)%1;Dt(180-u*30,70+u*60,'#2a5db0',6);Tx('OH\u207b added',150,62,'#2a5db0',13,true)}
+// pH meter
+c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(300,110,170,100);c.fillStyle=cd;c.fillRect(301,111,168,98);Tx('pH meter',340,132,mute,12,true);Tx(ph.toFixed(2),330,185,st==2||st==3?red:ink,38,true);
+Tx(st==2||st==3?'illustration: 1 unit of strong':'buffer: [salt]/[acid] = 0.4',300,236,mute,11,true);if(st==2||st==3)Tx('acid/base; pure water jumps ~5 pH',300,252,mute,11,true);
+if(st>=4){const Y0=480;Ln(60,300,60,Y0,mute,1.5);Ln(60,Y0,490,Y0,mute,1.5);
+ [-1,-.5,0,.5,1].forEach(l=>{Ln(BX(l),Y0,BX(l),Y0+4,mute,1);Tx(String(l),BX(l)-8,Y0+17,mute,11)});[3,3.5,4,4.5].forEach(p=>{Ln(56,BY(p),60,BY(p),mute,1);Tx(String(p),22,BY(p)+4,mute,11)});
+ Tx('log ([salt]/[acid])',390,Y0+34,mute,12);Tx('pH',28,294,mute,12);
+ c.strokeStyle=wire;c.lineWidth=3.5;c.beginPath();c.moveTo(BX(-1),BY(3.745-1));c.lineTo(BX(1),BY(3.745+1));c.stroke();
+ Dt(BX(0),BY(3.745),mute,5);Tx('pH = pKa when salt = acid (3.745)',BX(0)-20,BY(3.745)+22,mute,12,true);
+ if(st>=5){Dt(BX(Math.log10(.4)),BY(3.35),red,7);Tx('0.4 \u2192 pH 3.35',BX(-.9),BY(3.35)-14,red,14,true);Ln(BX(Math.log10(.4)),BY(3.35),BX(Math.log10(.4)),Y0,red,1.3,true)}
+ if(st==4)Tx('pH = pKa + log [salt]/[acid]',230,320,ink,15,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[100,180],"weak acid HA"],[.5,[190,170],"partner A minus"],[.8,[385,160],"pH meter"]],
+[[0,[100,274],"weak acid: acid reserve"],[.6,[190,274],"salt: base reserve"]],
+[[0,[110,100],"H plus arrives"],[.5,[150,170],"joins A minus"],[.8,[385,140],"pH moves a little"]],
+[[0,[180,100],"OH minus arrives"],[.5,[150,170],"HA gives up H"],[.8,[385,140],"pH moves a little"]],
+[[0,[230,320],"Henderson equation"],[.6,[BX(0),BY(3.745)],"pH = pKa when equal"]],
+[[0,[BX(Math.log10(.4)),BY(3.35)],"ratio 0.4"],[.7,[BX(Math.log10(.4)),BY(3.35)],"pH = 3.35"]],
+[[0,[BX(Math.log10(.4)),BY(3.35)],"below pKa"],[.6,[BX(0),BY(3.745)],"equal = pKa"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
