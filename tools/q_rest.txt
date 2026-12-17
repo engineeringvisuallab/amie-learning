@@ -1,0 +1,110 @@
+@oct2023
+1a|7|Given f(x) = x² − x + a if x ≤ 0; bx + 2 if x > 0. Find all the values of the constants a and b for which f(x) is differentiable.
+1b|7|State Leibnitz’s theorem. If y = x cos(ln x), compute the value of x²y_{n+2} + (2n − 1)xy_{n+1} + (n² − 2n + 2)y_{n}.
+1c|6|Find the derivative of f(x) = tan^{−1}[cos x / (1 + sin x)].
+2a|7|Verify Rolle’s theorem for f(x) = x³ − 7x² + 26x − 5 in the interval [−1, 1].
+2b|7|Expand the polynomial 2x³ − 7x² − x − 1 in power of (x − 2) by Taylor’s theorem.
+2c|6|Evaluate: lim_{x→0} (x ln(sin x)).
+3a|7|If u = f(y − z, z − x, x − y), show that ∂u/∂x + ∂u/∂y + ∂u/∂z = 0.
+3b|7|State Euler’s theorem for homogeneous functions. If u = tan^{−1}[(x³ + y³)/(x + y)], show that x ∂u/∂x + y ∂u/∂y = sin 2u.
+3c|6|Find the equations of tangent and normal to the curve y(x − 2)(x − 3) − x + 7 = 0 at the point where it cuts the axis of x.
+4a|7|Find the maximum and minimum values of f(x) = x³ − 3x² + x − 2. Also, discuss the concavity and find the point of inflection.
+4b|7|Find the points on the parabola y² = 8x at which the radius of curvature is 125/16.
+4c|6|Find all the asymptotes of the curve x³ − 2x²y + xy² − x² − xy + 2 = 0.
+5a|7|The vectors of the three vertices A, B and C of a triangle ABC are −i + 2j + 2k, −2i + j + k and 3i − j − 2k. Discuss the nature of the triangle.
+5b|7|If the vectors i + j + k and a²i − 2aj + k are perpendicular, find the value of a.
+5c|6|Find the area of the parallelogram whose diagonals are 2i + 3j − 3k and 2i − 3j + 3k.
+6a|7|Find the equation of the plane which passes through (1, 4, −2) and is perpendicular to the line of intersection of the planes 2x + y + z = 7 and 3x − y + z = 12.
+6b|7|A rigid body is spinning with an angular velocity of 4 radians per second about an axis parallel to 3j − k passing through the point i + 3j − k. Find the velocity of the particle at the point 4i − 2j + k.
+6c|6|A force F = 4i − j + 3k is applied at the point P(3, 1, 2). The moment of this force about the point A(t, 1, 2t) is 6i + 9j − 5k, find the value of t.
+7a|7|Show that the equation 2x² − 6y² − 12z² + 18yz + 2xz + xy = 0 represents a pair of planes and find the angle between them.
+7b|7|Find the equation of the line which passes through the point (1, 2, 4) and is parallel to the line 3x + 2y − z − 4 = 0 = x − 2y − 2z − 5.
+7c|6|Find the equation of the plane through the line (x − 1)/3 = (y + 6)/4 = (z + 1)/2 and parallel to the line (x − 2)/2 = (y − 1)/(−3) = (z − 4)/5.
+@apr2023
+1a|6|Discuss the continuity and differentiability of f(x) = x² + 1 (x > 1); x + 1 (x ≤ 1) at x = 1. Sketch the graph of f(x).
+1b|7|If y^{1/m} + y^{−1/m} = 2x, then evaluate (y_{n})_{0}.
+1c|7|Find the first 3 terms of the Taylor series for the function sin πx centered at a = 0.5. Use your answer to find an approximate value of sin(π/2 + π/10).
+2a|6|Find the asymptotes of 2x(y − 5)² = 3(y − 2)(x − 1)².
+2b|7|Evaluate: lim_{x→∞} [cos(2/x)]^{x²}.
+2c|7|If V = f(r) and r² = x² + y² + z², show that ∂²V/∂x² + ∂²V/∂y² + ∂²V/∂z² = d²V/dr² + (2/r) dV/dr.
+3a|6|Show that for the curve rθ = a, the polar subtangent is constant and for the curve r = aθ, the polar subnormal is constant.
+3b|7|Find the radius of curvature at the point ‘θ’ on the cycloid x = 2(θ + sin θ), y = 2(1 − cos θ).
+3c|7|State Euler’s theorem. Verify Euler’s theorem for the function u = x(x³ − y³)/(x³ + y³). ⚠
+4a|6|Use implicit differentiation to find the equation of the tangent line to the curve (four-cusped hypocycloid) x^{2/3} + y^{2/3} = 4 at (−1, 3√3).
+4b|7|The daily profit, P, of an oil refinery is given by P = 8x − 0.02x², where x is the number of barrels of oil refined. How many barrels will give maximum profit and what is the maximum profit?
+4c|7|Draw the graph of f(x) = ½x² (x ≤ 0); −x² (x > 0), and identify the limits as x → ±∞, as well as locations of all relative extrema, inflection points, and asymptotes (as appropriate).
+5a|6|Prove vectorially that the diagonals of a parallelogram bisect each other.
+5b|7|Determine whether the set of vectors a = (2, −1, 1), b = (1, 3, −2), c = (−2, 1, −3), d = (3, 2, 5) is linearly dependent or not. If possible, find a relation among them.
+5c|7|Prove the law of cosines c² = a² + b² − 2ab cos θ by using the algebraic laws for the dot product and its geometric interpretation.
+6a|6|Find (vectorially) the shortest distance of P(1, −2, −1) from the line passing through the points A(2, 4, 1), B(−1, 0, 1).
+6b|7|A small plane wishes to fly due north at 200 mph (as seen from the ground), in a wind blowing from the northwest at 50 mph. Tell with what vector velocity in the air it should travel (give the i, j components).
+6c|7|Show that the acceleration a of a particle which travels along a space curve with velocity v is given by a = (dv/dt) T + (v²/ρ) N.
+7a|6|Prove that three numbers l, m, n are the direction cosines of a vector in space if and only if they satisfy l² + m² + n² = 1.
+7b|7|Find the equation of the plane containing the points (1, 2, 3), (3, 2, 1) and (−1, 0, 2).
+7c|7|Find the shortest distance between the lines (x − 1)/2 = (y − 2)/3 = (z − 3)/4 and (x − 2)/3 = (y − 4)/4 = (z − 5)/5.
+@oct2022
+1a|6|If f(x) = −½x² (x ≤ 0); x² sin(1/x) (x > 0), determine whether f′(0) exists or not.
+1b|7|Expand (sin^{−1}x)² in a series of ascending power of x.
+1c|7|The marginal cost of commodities being the rate of change in cost for the output, if f(x) = ax (x + b)/(x + c) + d, (b > c), be the total cost of an output x, show that the marginal cost falls continuously as the output increases.
+2a|6|Determine the asymptotes of x³ + x²y − xy² − y³ + 2xy + 2y² − 3x + y = 0.
+2b|7|If y = x^{n−1} log x, then find y_{n}.
+2c|7|Evaluate lim_{x→0} (tan x tan^{−1}x − x²)/x^{6}.
+3a|6|Find the condition that the conics ax² + by² = 1 and a_{1}x² + b_{1}y² = 1 shall cut orthogonally.
+3b|7|Find the radius of curvature at the origin of the conic y − x = x² + 2xy + y².
+3c|7|If u = φ(H_{n}), where H_{n} is a homogeneous function of nth degree in x, y, z, show that x ∂u/∂x + y ∂u/∂y + z ∂u/∂z = n F(u)/F′(u), where F(u) = H_{n}.
+4a|6|Find the evolute of the parabola y² = 4ax.
+4b|7|A cylindrical tin can, closed at both ends, of given capacity 64 cubic inches, has to be constructed. Show that amount of the tin required will be a minimum when the height is equal to the diameter.
+4c|7|Find the envelope of the straight lines x/a + y/b = 1, where a and b are variable parameters, connected by the relation a + b = c, c a nonzero constant.
+5a|6|Show vectorially that the perpendicular bisectors of the sides of a triangle are concurrent.
+5b|7|If u, v and w are linearly independent vectors then test whether u + v − 2w, u − v − w, u + w are linearly dependent or independent.
+5c|7|Prove vectorially that sin(α + β) = sin α cos β + cos α sin β.
+6a|6|Prove that [b×c  c×a  a×b] = [a b c]².
+6b|7|Find the equation of the straight line passing through a point whose position vector is b and which is perpendicular to r = a + βc.
+6c|7|Find vectorially the acceleration of a body spinning with constant angular velocity.
+7a|6|Find conditions for which two lines whose direction cosines are connected by the relations al − bm + cn = 0 and ul² + vm² + wn² = 0 are perpendicular and parallel. ⚠
+7b|7|Find the locus of the point such that the sum of the squares of its distance from the plane x + y + z = 0, x − z = 0 and x − 2y + z = 0 is 9.
+7c|7|Find the distance of the point −i − 5j − 10k from the point of intersection of the line (x − 2)/2 = (y + 1)/4 = (z − 2)/12 and the plane x − y + z = 6.
+@apr2022
+1a|6|Verify that the hypothesis of the Mean-Value Theorem for f(x) = x − 1/x is satisfied on the interval [3, 4], and find all values of c in the interval that satisfy the conclusion of the theorem.
+1b|7|A man 6 ft tall is walking at the rate of 3 ft/s toward a streetlight 18 ft high. (i) At what rate is his shadow length changing? (ii) How fast is the tip of his shadow moving?
+1c|7|Expand f(x) = sin(m sin^{−1}x) in power of x with at least 4 non-zero terms.
+2a|6|Find the asymptotes of 2x(y − 5)² = 3(y − 2)(x − 1)².
+2b|7|Evaluate: lim_{x→π/2⁻} (tan x)^{π/2 − x}.
+2c|7|If y = f(x + ct) + φ(x − ct), show that ∂²y/∂t² = c² ∂²y/∂x², where c is a constant.
+3a|6|Show that for the curve rθ = a, the polar subtangent is constant and for the curve r = aθ, the polar subnormal is constant.
+3b|7|Find the radius of curvature at the point ‘θ’ on the cycloid x = 2(θ + sin θ), y = 2(1 − cos θ).
+3c|7|State Euler’s theorem. If u = sin^{−1}{(x + y)/(√x + √y)}, then determine the value of x ∂u/∂x + y ∂u/∂y.
+4a|6|Use implicit differentiation to find the slope of the tangent line to the curve (four-cusped hypocycloid) x^{2/3} + y^{2/3} = 4 at (−1, 3√3).
+4b|7|Find the dimensions of the rectangle of maximum area that can be inscribed inside the ellipse (x/4)² + (y/3)² = 1.
+4c|7|Draw the graph of f(x) = ½x² (x ≤ 0); −x² (x > 0), and identify the limits as x → ±∞, as well as locations of all relative extrema, inflection points, and asymptotes (as appropriate).
+5a|6|Prove vectorially that lines joining the middle points of the sides of a quadrilateral taken in order is a parallelogram.
+5b|7|Determine whether the terminal points of the vectors a = 2j + 2k, b = i − j + 2k, c = −i + 3j, d = −i + 7j + 4k with initial points at the origin are (i) collinear, (ii) coplanar, (iii) both, (iv) none.
+5c|7|Prove vectorially that sin(α − β) = sin α cos β − cos α sin β.
+6a|6|Find (vectorially) the shortest distance of P(1, −2, −1) from the plane passing through the points A(2, 4, 1), B(−1, 0, 1) and C(−1, 4, 2).
+6b|7|If a, b, c be unit vectors with b not parallel to c such that a × (b × c) = ½b, find the angles α and β which a makes with b and c respectively.
+6c|7|Show that the acceleration a of a particle which travels along a space curve with velocity v is given by a = (dv/dt) T + (v²/ρ) N.
+7a|6|Find the direction cosines of the line which is perpendicular to the lines with direction cosines proportional to (1, −2, −2), (0, 2, 1).
+7b|7|Find the equation of the plane which is parallel to the plane 2x − 3y − 6z = 14 and distance 5 units from the origin.
+7c|7|Find the shortest distance between the lines x + 1 = 2y = −12z and x = y + 2 = 6z − 6.
+@nov2021
+1a|6|Differentiate tan^{−1}[2x/(1 − x²)] with respect to sin^{−1}[2x/(1 + x²)].
+1b|7|State Mean-Value theorem. Test whether the Mean value theorem is true for f(x) = 3 + 2x − x² on (0, 1).
+1c|7|Using Taylor’s theorem show that e^{x} sin x = x + x² + x³/3 − (x^{4}/6) e^{c} sin c, where 0 < c < x.
+2a|6|If y = a cos(ln x) + b sin(ln x), then find x²y_{n+2} + (2n + 1)xy_{n+1} + (n² + 1)y_{n}.
+2b|7|State L’Hospital rule for indeterminate form. Evaluate lim_{x→2} [1/(x − 2) − 1/ln(x − 1)].
+2c|7|If u = ln(x³ + y³ + z³ − 3xyz), prove that (∂/∂x + ∂/∂y + ∂/∂z)² u = −9/(x + y + z)². ⚠
+3a|6|If the straight line x cos α + y sin α = p touches the curve x^{m}/a^{m} + y^{m}/b^{m} = 1, then find (a cos α)^{m/(m−1)} + (b sin α)^{m/(m−1)}.
+3b|7|Find the radius of curvature at (0, 2) of the ellipse x²/9 + y²/4 = 1.
+3c|7|If u = tan^{−1}[(x² + y²)/(x + y)], show that x ∂u/∂x + y ∂u/∂y = ½ sin 2u.
+4a|6|Show that the asymptotes of the curve (x² − y²)² = 2(x² + y²) form a square.
+4b|7|Locate the minimum value of f(x) = 4e^{2x} + 9e^{−2x}.
+4c|7|Find the angle between the two curves r² sin 2θ = a² and r² cos 2θ = b².
+5a|7|If A = 3i − j + 2k, B = 2i + j − k and C = i − 2j + 2k, then find A × (B × C).
+5b|7|Find the scalar λ so that the vectors i − λj + k, 3i + 2j − 3k, 2i − j + k are coplanar.
+5c|7|Show that [l m n][a b c] = det of the matrix with rows (l·a, l·b, l·c), (m·a, m·b, m·c), (n·a, n·b, n·c).
+6a|7|Show that the set of vectors in R^{4} {(2, 1, −1, 1), (3, −2, 4, 5), (−1, 3, 2, 6), (4, 2, 5, 12)} is linearly dependent.
+6b|7|Find a set of reciprocal vectors with respect to a = (1, −1, −2), b = (2, 3, −1) and c = (−1, 2, 2).
+6c|6|Find the length and equation of shortest distance between the lines (x − 1)/2 = (y − 2)/3 = (z − 4)/4 and (x − 2)/3 = (y − 3)/4 = (z − 4)/5. ⚠
+7a|7|Find the equation of the plane passing through the line of intersection of the planes 2x − y = 0 and 2z − y = 0 and perpendicular to the plane 4x + 5y − 3z + 7 = 0.
+7b|6|Determine the direction cosines of the line passing through the two points (−2, 4, −5) and (1, 2, 3).
+7c|7|Convert into polar co-ordinates: 7y/(x² + y² − 8x) = 9 + y².

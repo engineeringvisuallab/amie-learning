@@ -14,6 +14,6 @@ function render(){rp.innerHTML='';toc.innerHTML='';
  var p=M.papers.filter(function(x){return x.id===cur})[0];rp.appendChild(el('h2',null,p.label));rp.appendChild(el('em',null,p.info));
  if(cur==='book'){M.lessons.forEach(function(l){if(l.qs[0][0]==='book')row(l.qs[0][1],l.title,'Open',l)});return}
  var nums=M.parts?Object.keys(M.parts):['1','2','3','4','5','6','7'];
- nums.forEach(function(n){var parts=(M.parts?M.parts[n]:'abc').split('');if(parts.length>1)rp.appendChild(el('h4',null,'Question '+n));parts.forEach(function(s){var key=s==='-'?'Q'+n:'Q'+n+'('+s+')',hit=by[cur+'|'+key];row(key,hit?hit.l.title:'Coming soon',hit?hit.m+' marks':'',hit&&hit.l)})})}
+ nums.forEach(function(n){var parts=(M.parts?M.parts[n]:'abc').split('');if(parts.length>1)rp.appendChild(el('h4',null,'Question '+n));parts.forEach(function(s){var key=s==='-'?'Q'+n:'Q'+n+'('+s+')',hit=by[cur+'|'+key];var x=((window.AMIEQ||{})[id]||{})[cur],qq=x&&x[key];if(!hit&&qq){var d=el('div','card');d.style.lineHeight='2';d.innerHTML='<b>'+key+' &middot; '+qq[0]+' marks</b><div>'+qq[1]+'</div>'+(qq[2]?'<details><summary>Show solution</summary><ol><li>'+qq[2].join('</li><li>')+'</li></ol></details>':'<em>Solution coming soon</em>');rp.appendChild(d);return}row(key,hit?hit.l.title:'Coming soon',hit?hit.m+' marks':'',hit&&hit.l)})})}
 function leaf(c){var old=book.querySelector('.leaf');if(old)old.remove();var d=el('div','leaf '+c);d.onanimationend=function(){d.remove()};book.appendChild(d)}
 q.oninput=render;render();leaf('cover')})();
