@@ -10,7 +10,7 @@
 3c|6|Find the equations of tangent and normal to the curve y(x − 2)(x − 3) − x + 7 = 0 at the point where it cuts the axis of x.
 4a|7|Find the maximum and minimum values of f(x) = x³ − 3x² + x − 2. Also, discuss the concavity and find the point of inflection.
 4b|7|Find the points on the parabola y² = 8x at which the radius of curvature is 125/16.
-4c|6|Find all the asymptotes of the curve x³ − 2x²y + xy² − x² − xy + 2 = 0.
+4c|6|Find all the asymptotes of the curve x³ − 2x²y + xy² + x² − xy + 2 = 0. ⚠
 5a|7|The vectors of the three vertices A, B and C of a triangle ABC are −i + 2j + 2k, −2i + j + k and 3i − j − 2k. Discuss the nature of the triangle.
 5b|7|If the vectors i + j + k and a²i − 2aj + k are perpendicular, find the value of a.
 5c|6|Find the area of the parallelogram whose diagonals are 2i + 3j − 3k and 2i − 3j + 3k.

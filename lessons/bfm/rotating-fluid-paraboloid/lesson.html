@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Free surface of a rotating liquid is a paraboloid: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 2D lesson: a liquid in a container rotating about a vertical axis at constant angular velocity; derive that surfaces of equal pressure are paraboloids, z = w^2 r^2 / 2g. Based on AMIE Basic Fluid Mechanics 2026 Q3(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Relative equilibrium &middot; AMIE 2026 Q3(a)</div>
+<h1>Spin a glass of water: why the surface bends into a bowl</h1>
+<div class="card rl"><b>Real life:</b> a <b>centrifuge</b>, a spinning liquid-mirror telescope, or the whirl of tea stirred in a cup. When a liquid turns with its container, it climbs the wall and dips at the centre. The shape is exactly a parabola, which is how astronomers make a perfect mirror from spinning mercury.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Cross-section of a spinning cylinder of liquid with a parabolic free surface, rotating dots and the slope at a point"></canvas><div id="hint">The container spins faster and slower. The dots turn with the liquid. The red arrow is the slope of the surface at the moving point.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q3(a) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const RC=.2,H0=.3,G=9.81,KX=800,XC=260,YB=420;
+const OM=()=>3+5.5*(.5+.5*Math.sin(performance.now()/1000*.5-1.2));
+const z0f=w=>H0-w*w*RC*RC/(4*G),zf=(w,r)=>z0f(w)+w*w*r*r/(2*G);
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(a)</div>","<u>To show:</u> when a liquid in a container is rotated about a vertical axis with constant angular velocity &omega;, the free surface (a surface of equal pressure) is a paraboloid of revolution.","<u>Condition:</u> relative equilibrium: the liquid turns with the container as one rigid body, so there is no shear and the pressure acts normal to every surface."],
+["<u>Solution:</u> Take the axis of rotation as z (upward) and consider a fluid particle of mass dm at radius r. It is in equilibrium under pressure, weight and the inward acceleration a<sub>r</sub> = &omega;&sup2; r (centripetal). Take a small element of area dA and length dr in the radial direction and dz in the vertical direction.","Radial direction (the pressure difference gives the centripetal force):",eq(f("&part;p","&part;r")+" = &rho; &omega;&sup2; r",1),"Vertical direction (no acceleration):",eq(f("&part;p","&part;z")+" = &minus;&rho; g",2)],
+["The total change of pressure for small movements dr and dz is",eq("dp = "+f("&part;p","&part;r")+" dr + "+f("&part;p","&part;z")+" dz = &rho; &omega;&sup2; r dr &minus; &rho; g dz",3)],
+["On a surface of constant pressure (such as the free surface), dp = 0. From (3),",eq("&rho; &omega;&sup2; r dr = &rho; g dz",4),eq(f("dz","dr")+" = "+f("&omega;&sup2; r","g"),5),"The slope of the surface is proportional to r, so it is steeper far from the axis."],
+["Integrating (4) from the vertex (r = 0, z = z<sub>0</sub>) to any point (r, z),",eq("&int; dz = "+f("&omega;&sup2;","g")+" &int; r dr",6),eq("z &minus; z<sub>0</sub> = "+f("&omega;&sup2; r&sup2;","2g"),7)],
+["Equation (7) is of the form z &minus; z<sub>0</sub> = K r&sup2;, the equation of a <b>parabola</b>. Rotated about the z-axis it gives a <b>paraboloid of revolution</b>. Every other surface of equal pressure, p = constant in (3), is the same paraboloid, shifted vertically.","<div class='box'><b>Hence proved:</b> the free surface is a paraboloid, z = z<sub>0</sub> + &omega;&sup2; r&sup2;/2g.</div>",TH+" the height of the liquid at the wall above the vertex is h = &omega;&sup2; R&sup2;/2g."]];
+const N=[
+"Welcome. Spin a glass of water, and the surface forms a bowl: low in the centre and high at the wall. We must show that this surface is exactly a paraboloid. Watch the animation: the container speeds up and slows down, and the dots move with the liquid. The liquid turns with the container as one body, which is called relative equilibrium.",
+"Step one. Look at one small piece of liquid at radius r. As it moves in a circle, it must be pulled towards the axis with the acceleration omega squared r. What pulls it in? The pressure on the outer side is higher than the pressure on the inner side. So, in the sideways direction, the pressure grows with r: the change of p with r equals rho omega squared r. In the up and down direction, nothing accelerates, so the change of p with z is minus rho g, just as in still water.",
+"Step two. Combine both directions. If we move a small distance dr outward and dz upward, the change in pressure is the sum of the two effects: rho omega squared r d r, minus rho g d z. This one equation describes the pressure everywhere in the spinning liquid.",
+"Step three. The free surface touches the air, where the pressure is the same everywhere. So along the surface, dp is zero. Put dp equal to zero, and rho cancels. We get omega squared r d r equals g d z, which means d z over d r equals omega squared r over g. This is the slope of the surface. The red arrow shows it: the slope is zero at the centre and gets steeper as r grows.",
+"Step four. Integrate. Start at the lowest point, the vertex, at r equal to zero. The integral of d z is z minus z zero. The integral of r d r is r squared over two. So z minus z zero equals omega squared r squared over two g.",
+"Step five. This has the form z equals a constant times r squared: it is the equation of a parabola. Turning a parabola about its vertical axis gives a paraboloid of revolution. This proves the statement. The same works for every surface of constant pressure, only the height changes. At the wall, the liquid stands higher than the vertex by omega squared R squared over two g."];
+const T=["Welcome: spinning water","Part 1: forces on a particle","Part 2: the pressure change dp","Part 3: constant pressure: dp = 0","Part 4: integrate","Part 5: a paraboloid"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dh=(y,x0,x1,col)=>{Ln(x0,y,x1,y,col,2);Ln(x0,y-5,x0,y+5,col,2);Ln(x1,y-5,x1,y+5,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const Ar=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||2.5);const a=Math.atan2(y1-y0,x1-x0),h=9;c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill()};
+const Poly=(pts,fill,stroke,w)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w||2;c.stroke()}};
+const Cap=s=>Tx(s,24,508,ink,13,true);
+const w=OM(),RP=RC*KX;
+Poly([[XC-RP,YB-340],[XC-RP,YB],[XC+RP,YB],[XC+RP,YB-340]],null,ink,4);
+c.beginPath();c.moveTo(XC-RP,YB);for(let i=-40;i<=40;i++){const r=RC*i/40;c.lineTo(XC+r*KX,YB-zf(w,Math.abs(r))*KX)}c.lineTo(XC+RP,YB);c.closePath();c.fillStyle=wc;c.fill();
+c.beginPath();for(let i=-40;i<=40;i++){const r=RC*i/40;const X=XC+r*KX,Y=YB-zf(w,Math.abs(r))*KX;i>-40?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=wl;c.lineWidth=3.5;c.stroke();
+Ln(XC,YB-250,XC,YB+8,mute,1.2,true);Tx('axis',XC+4,YB-252,mute,11);
+for(let i=0;i<14;i++){const r=RC*((i*37)%100)/100*.95,a=t*w*.25+i*2.1,x=XC+r*KX*Math.cos(a),yy=YB-(.04+((i*53)%60)/100*zf(w,r))*KX*.9;c.fillStyle=ink;c.beginPath();c.arc(x,Math.max(YB-zf(w,r)*KX+10,yy),2.5,0,7);c.fill()}
+Tx('\u03c9 = '+w.toFixed(1)+' rad/s',24,40,ink,14,true);Ar(XC+RP+24,YB-60,XC+RP+24,YB-110,mute,2);Tx('spin',XC+RP+10,YB-46,mute,11);
+const rp=RC*(.55+.35*Math.sin(t*.7)),X1=XC+rp*KX,Y1=YB-zf(w,rp)*KX,sl=w*w*rp/G;
+if(st>=1){Ar(X1+0,Y1+46,X1,Y1+8,red,3);Tx('p',X1-6,Y1+62,red,12,true);Ar(X1-40,Y1+30,X1-6,Y1+30,good,2.5);Tx('\u03c9\u00b2r',X1-70,Y1+34,good,11,true);Ar(X1,Y1-4,X1,Y1-4+0.01,ink,1);}
+if(st>=3){const L=70,d=Math.hypot(1,sl);Ar(X1-L/d,Y1+L*sl/d,X1+L/d,Y1-L*sl/d,red,3);Dt(X1,Y1,red);Tx('dz/dr = \u03c9\u00b2r/g = '+sl.toFixed(2),X1-60,Y1-18,red,12,true)}
+if(st>=4){Dm(XC+RP+50,YB-z0f(w)*KX,YB-zf(w,RC)*KX,good);Tx('h = \u03c9\u00b2R\u00b2/2g = '+(w*w*RC*RC/(2*G)*100).toFixed(1)+' cm',XC+RP-120,YB-zf(w,RC)*KX-14,good,12,true);Dt(XC,YB-z0f(w)*KX,good);Tx('vertex z0',XC+8,YB-z0f(w)*KX+16,good,11,true)}
+Cap(['','dp/dr = \u03c1\u03c9\u00b2r,  dp/dz = \u2212\u03c1g','dp = \u03c1\u03c9\u00b2r dr \u2212 \u03c1g dz','free surface: dp = 0 \u2192 dz/dr = \u03c9\u00b2r/g','z \u2212 z0 = \u03c9\u00b2r\u00b2/2g','z = K r\u00b2: a paraboloid'][st]);
+if(st>=5)Tx('z \u2212 z0 = \u03c9\u00b2 r\u00b2 / 2g',24,70,red,16,true);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){const w=OM(),RP=RC*KX,rp=RC*(.55+.35*Math.sin(performance.now()/1000*.7)),X1=XC+rp*KX,Y1=YB-zf(w,rp)*KX;
+return [
+[[0,[XC,YB-120],"liquid turns with the container"],[.4,[XC,YB-z0f(w)*KX],"low in the middle"],[.75,[XC+RP,YB-zf(w,RC)*KX],"high at the wall"]],
+[[0,[X1,Y1+30],"a particle at radius r"],[.45,[X1-30,Y1+30],"pulled inward: \u03c9\u00b2r"],[.8,[X1,Y1+50],"pressure grows with r"]],
+[[0,[X1,Y1+30],"sideways change of p"],[.5,[X1,Y1+50],"upward change of p"]],
+[[0,[X1,Y1],"on the surface the pressure is constant"],[.6,[X1+30,Y1-30],"the slope depends on r"]],
+[[0,[XC,YB-z0f(w)*KX],"start at the vertex"],[.6,[XC+RP,YB-zf(w,RC)*KX],"integrate out to the wall"]],
+[[0,[XC,YB-z0f(w)*KX],"z = K r\u00b2"],[.6,[XC+RP/2,YB-zf(w,RC/2)*KX],"a parabola, spun: a paraboloid"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

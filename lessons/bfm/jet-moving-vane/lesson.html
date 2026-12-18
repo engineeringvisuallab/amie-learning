@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jet striking a moving curved vane: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 2D lesson: a 25 mm jet at 24 m/s and 45 degrees strikes a curved vane moving at 12 m/s. Draw the velocity triangles, find the inlet angle, the force on the vane and the efficiency (outlet angle 15 degrees, 5 per cent loss of relative velocity). Based on AMIE Basic Fluid Mechanics 2026 Q4(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Jets &amp; impulse &middot; AMIE 2026 Q4(b)</div>
+<h1>A jet pushes a moving vane: how much of its energy is used?</h1>
+<div class="card rl"><b>Real life:</b> a <b>Pelton wheel</b> or a water-wheel turbine. A jet hits the curved buckets, which move away. Water speed measured by the bucket (the <i>relative</i> velocity) is smaller than the jet speed, and the vane turns the water around so that it gives up almost all of its sideways momentum.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A curved vane moving to the right with a jet hitting it at 45 degrees, with inlet and outlet velocity triangles drawn to scale"></canvas><div id="hint">Two velocity triangles are drawn to scale: at inlet (left) and outlet (right). Black is the vane speed, blue the jet, green the relative velocity.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q4(b) &middot; 12 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const V1=24,AL=45,U=12,DJ=.025,LOSS=.05,PHI=15,RHO=1000;
+const A=Math.PI/4*DJ*DJ,MD=RHO*A*V1,AR=AL*Math.PI/180,VW1=V1*Math.cos(AR),VF1=V1*Math.sin(AR);
+const VR1=Math.hypot(VW1-U,VF1),THV=Math.atan2(VF1,VW1-U)*180/Math.PI,VR2=(1-LOSS)*VR1,PR=PHI*Math.PI/180;
+const VW2=VR2*Math.cos(PR)-U,VF2=VR2*Math.sin(PR),FX=MD*(VW1+VW2),PW=FX*U,KE=.5*MD*V1*V1,ETA=PW/KE;
+const n=(x,d)=>x.toFixed(d);
+const S=6,O1=[50,420],O2=[300,420];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 4(b)</div>","<u>Given:</u> jet diameter d = 25 mm; jet speed v<sub>1</sub> = "+V1+" m/s at &alpha; = "+AL+"&deg; to the horizontal; vane speed u = "+U+" m/s (horizontal); vane angle at outlet &phi; = "+PHI+"&deg;; loss of relative velocity = 5%.","<u>Assumed:</u> water is used by a series of vanes, so the whole jet discharge works (mass rate = &rho; a v<sub>1</sub>); the outlet relative velocity leaves backwards at &phi; to the direction of motion; &rho; = 1000 kg/m&sup3;.","<u>To find:</u> (i) inlet angle &theta; of the vane; (ii) force on the vane in the direction of motion; (iii) efficiency."],
+["<u>Inlet velocity triangle.</u> Components of the jet velocity,",eq("v<sub>w1</sub> = v<sub>1</sub> cos 45&deg; = "+n(VW1,2)+" m/s,   v<sub>f1</sub> = v<sub>1</sub> sin 45&deg; = "+n(VF1,2)+" m/s",1),"Relative velocity of the jet with respect to the vane,",eq("v<sub>r1</sub> = &radic;[(v<sub>w1</sub> &minus; u)&sup2; + v<sub>f1</sub>&sup2;] = &radic;["+n(VW1-U,2)+"&sup2; + "+n(VF1,2)+"&sup2;] = "+n(VR1,2)+" m/s",2)],
+["<u>(i) Inlet angle of the vane</u> (the vane must be tangent to v<sub>r1</sub> so that the jet enters without shock):",eq("tan&theta; = "+f("v<sub>f1</sub>","v<sub>w1</sub> &minus; u")+" = "+f(n(VF1,2),n(VW1-U,2))+" = "+n(VF1/(VW1-U),3),3),eq("&theta; = "+n(THV,1)+"&deg;",4),"<div class='box'><b>Ans. (i)</b> &nbsp; &theta; &asymp; "+n(THV,1)+"&deg;</div>"],
+["<u>Outlet velocity triangle.</u> With 5% loss of relative velocity,",eq("v<sub>r2</sub> = 0.95 v<sub>r1</sub> = 0.95 &times; "+n(VR1,2)+" = "+n(VR2,2)+" m/s",5),"Absolute velocity along the motion at outlet (the relative velocity leaves backwards at 15&deg;),",eq("v<sub>w2</sub> = v<sub>r2</sub> cos 15&deg; &minus; u = "+n(VR2*Math.cos(PR),2)+" &minus; "+U+" = "+n(VW2,2)+" m/s (backwards)",6)],
+["<u>(ii) Force on the vane</u> in the direction of motion, from the momentum equation. Mass rate,",eq("&#7745; = &rho; a v<sub>1</sub> = 1000 &times; "+n(A*1e4,3)+" &times; 10<sup>&minus;4</sup> &times; 24 = "+n(MD,2)+" kg/s",7),eq("F<sub>x</sub> = &#7745; (v<sub>w1</sub> + v<sub>w2</sub>) = "+n(MD,2)+" &times; ("+n(VW1,2)+" + "+n(VW2,2)+") = "+n(FX,1)+" N",8),"<div class='box'><b>Ans. (ii)</b> &nbsp; F<sub>x</sub> &asymp; "+n(FX,0)+" N</div>"],
+["<u>(iii) Efficiency</u> = work done on the vane per second / kinetic energy of the jet per second:",eq("Work = F<sub>x</sub> u = "+n(FX,1)+" &times; 12 = "+n(PW,0)+" W",9),eq("KE = &frac12; &#7745; v<sub>1</sub>&sup2; = &frac12; &times; "+n(MD,2)+" &times; 24&sup2; = "+n(KE,0)+" W",10),eq("&eta; = "+f(n(PW,0),n(KE,0))+" = "+n(ETA,3)+"",11),"<div class='box'><b>Ans. (iii)</b> &nbsp; &eta; &asymp; "+n(ETA*100,1)+"%</div>"],
+["<u>Check:</u> &eta; = 2u(v<sub>w1</sub> + v<sub>w2</sub>)/v<sub>1</sub>&sup2; = 2 &times; 12 &times; "+n(VW1+VW2,2)+"/576 = "+n(ETA,3)+" &nbsp;&#10003;. "+TH+" the vane must have an inlet angle of about "+n(THV,0)+"&deg;, takes a force of about "+n(FX,0)+" N and uses about "+n(ETA*100,0)+"% of the jet energy."]];
+const N=[
+"Welcome. A jet of water, twenty-five millimetres wide, travels at twenty-four metres per second at forty-five degrees. It hits a curved vane that moves away at twelve metres per second. We must find the angle at which the vane should receive the water, the force on the vane, and the efficiency. The key tool is the velocity triangle: it keeps track of the water speed as seen from the ground and as seen from the moving vane.",
+"Step one. Break the jet velocity into two parts. The horizontal part, in the direction of the vane's motion, is twenty-four cosine forty-five, which is "+n(VW1,2)+" metres per second. The vertical part is the same, "+n(VF1,2)+". The vane is running away at twelve, so the water approaches it at only "+n(VW1,2)+" minus twelve, which is "+n(VW1-U,2)+" horizontally. Together with the vertical part, the relative speed is "+n(VR1,2)+" metres per second. This is the green side of the inlet triangle.",
+"Step two. Part one of the question: the inlet angle of the vane. For the water to glide onto the vane without shock, the vane must point along the relative velocity. The tangent of the angle is the vertical part, "+n(VF1,2)+", over the horizontal relative part, "+n(VW1-U,2)+". This gives an angle of "+n(THV,1)+" degrees.",
+"Step three. Now the outlet. The water slides over the curved vane, losing five percent of its relative speed to friction, so the relative speed becomes zero point nine five times "+n(VR1,2)+", which is "+n(VR2,2)+" metres per second. The vane turns it backwards at fifteen degrees. Its horizontal part, backwards, is "+n(VR2,2)+" cosine fifteen, which is "+n(VR2*Math.cos(PR),2)+", and the vane itself moves forward at twelve, so, seen from the ground, the water goes backwards at "+n(VW2,2)+" metres per second.",
+"Step four. The force on the vane comes from the change in the water's horizontal momentum. The mass of water per second is one thousand, times the jet area, times twenty-four, which is "+n(MD,2)+" kilograms per second. The water arrives with "+n(VW1,2)+" forward and leaves with "+n(VW2,2)+" backwards, a total change of "+n(VW1+VW2,2)+" metres per second. So the force is "+n(MD,2)+" times "+n(VW1+VW2,2)+", which is "+n(FX,0)+" newtons.",
+"Step five. Efficiency is the useful power divided by the power in the jet. The force, "+n(FX,0)+" newtons, moves at twelve metres per second, so the work is "+n(PW,0)+" watts. The kinetic energy of the jet in one second is half the mass rate times twenty-four squared, which is "+n(KE,0)+" watts. The ratio is "+n(ETA,3)+", or "+n(ETA*100,1)+" percent.",
+"Step six. Check with the short formula: two u times the sum of the two horizontal speeds, over v one squared, gives the same "+n(ETA,3)+". So the vane inlet angle is about "+n(THV,0)+" degrees, the force is about "+n(FX,0)+" newtons, and the efficiency is about "+n(ETA*100,0)+" percent."];
+const T=["Welcome: a jet and a moving vane","Part 1: the inlet triangle","Part 2: the inlet angle of the vane","Part 3: the outlet triangle","Part 4: force from momentum","Part 5: efficiency","Part 6: check and conclude"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dh=(y,x0,x1,col)=>{Ln(x0,y,x1,y,col,2);Ln(x0,y-5,x0,y+5,col,2);Ln(x1,y-5,x1,y+5,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const Ar=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||2.5);const a=Math.atan2(y1-y0,x1-x0),h=9;c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill()};
+const Poly=(pts,fill,stroke,w)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w||2;c.stroke()}};
+const Cap=s=>Tx(s,24,508,ink,13,true);
+const vx=250+30*Math.sin(t*1.2);
+c.strokeStyle=ink;c.lineWidth=7;c.beginPath();c.moveTo(vx-30,150);c.quadraticCurveTo(vx+70,140,vx+30,60);c.stroke();Tx('vane',vx+38,110,ink,12,true);Ar(vx-20,180,vx+30,180,ink,3);Tx('u = 12 m/s',vx-30,200,ink,12,true);
+Ar(70,210,vx-28,150,wl,4);Tx('jet 24 m/s',60,232,wl,12,true);Tx('45\u00b0',90,204,mute,12,true);
+Tx('d = 25 mm',70,248,mute,11);
+const tri=(O,pts)=>{pts.forEach(p=>Ar(O[0]+p[0]*S,O[1]-p[1]*S,O[0]+p[2]*S,O[1]-p[3]*S,p[4],p[5]||3))};
+if(st>=1){tri(O1,[[0,0,U,0,ink],[0,0,VW1,VF1,wl],[U,0,VW1,VF1,good]]);Tx('u = 12',O1[0]+U*S/2-16,O1[1]+18,ink,12,true);Tx('v1 = 24',O1[0]+20,O1[1]-VF1*S/2-14,wl,12,true);Tx('v_r1 = '+n(VR1,2),O1[0]+U*S+20,O1[1]-VF1*S/2+30,good,12,true);Dm(O1[0]-12,O1[1],O1[1]-VF1*S,mute);Tx('v_f1 = '+n(VF1,2),O1[0]-48,O1[1]+34,mute,11);Tx('v_w1 = '+n(VW1,2),O1[0]+VW1*S-30,O1[1]+34,mute,11);Tx('inlet',O1[0],O1[1]+54,ink,12,true)}
+if(st>=2){c.beginPath();c.arc(O1[0]+U*S,O1[1],26,-Math.PI,-Math.PI+THV*Math.PI/180*0+0);c.strokeStyle=red;c.lineWidth=2.5;c.beginPath();c.arc(O1[0]+U*S,O1[1],28,-THV*Math.PI/180,0);c.stroke();Tx('\u03b8 = '+n(THV,1)+'\u00b0',O1[0]+U*S+30,O1[1]-6,red,13,true)}
+if(st>=3){tri(O2,[[0,0,U,0,ink],[U,0,U-VR2*Math.cos(PR),VR2*Math.sin(PR),good],[0,0,U-VR2*Math.cos(PR),VR2*Math.sin(PR),wl]]);Tx('v_r2 = '+n(VR2,2),O2[0]-40,O2[1]-VR2*Math.sin(PR)*S-40,good,12,true);Tx('v2 (backwards) '+n(VW2,2),O2[0]-80,O2[1]+34,wl,12,true);Tx('15\u00b0',O2[0]+U*S-60,O2[1]-14,red,12,true);Tx('outlet',O2[0],O2[1]+54,ink,12,true)}
+if(st>=4)Tx('F_x = '+n(MD,2)+' \u00d7 ('+n(VW1,2)+' + '+n(VW2,2)+') = '+n(FX,0)+' N',190,300,red,14,true);
+if(st>=5)Tx('\u03b7 = '+n(PW,0)+' / '+n(KE,0)+' = '+n(ETA*100,1)+'%',190,324,good,14,true);
+Cap(['','inlet triangle: u, v1, v_r1','tan\u03b8 = v_f1 / (v_w1 \u2212 u)','outlet triangle: v_r2 = 0.95 v_r1','force = mass rate \u00d7 change of velocity','efficiency = work / jet energy','check: \u03b7 = 2u(v_w1+v_w2)/v1\u00b2'][st]);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[70,210],"the jet, 24 m/s at 45\u00b0"],[.45,[270,100],"the curved vane"],[.8,[270,180],"moving away at 12 m/s"]],
+[[0,[O1[0]+VW1*S/2,O1[1]-VF1*S/2],"v1 = 24 m/s"],[.35,[O1[0]+U*S/2,O1[1]],"u = 12 m/s"],[.7,[O1[0]+(U+VW1)*S/2,O1[1]-VF1*S/2],"v_r1: speed seen from the vane"]],
+[[0,[O1[0]+U*S,O1[1]],"angle between u and v_r1"],[.6,[O1[0]+U*S+40,O1[1]-6],"\u03b8 = "+n(THV,1)+"\u00b0"]],
+[[0,[O2[0]+U*S,O2[1]],"relative velocity leaves backwards"],[.5,[O2[0]+(U-VR2*Math.cos(PR)/2)*S,O2[1]-VR2*Math.sin(PR)*S/2],"v_r2 = 0.95 v_r1"],[.85,[O2[0]-20,O2[1]-VR2*Math.sin(PR)*S],"absolute speed at outlet"]],
+[[0,[O1[0]+VW1*S/2,O1[1]-VF1*S/2],"momentum in"],[.5,[O2[0]-20,O2[1]-VR2*Math.sin(PR)*S],"momentum out"],[.85,[190,300],"F_x = "+n(FX,0)+" N"]],
+[[0,[190,300],"force \u00d7 speed = work"],[.6,[190,324],"\u03b7 = "+n(ETA*100,1)+"%"]],
+[[0,[190,324],"\u03b8 = "+n(THV,0)+"\u00b0, F = "+n(FX,0)+" N, \u03b7 = "+n(ETA*100,0)+"%"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

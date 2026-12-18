@@ -79,6 +79,15 @@ for line in open(R+'/tools/q_rest.txt',encoding='utf-8').read().splitlines():
     t=re.sub(r'\^\{(.*?)\}',r'<sup>\1</sup>',t); t=re.sub(r'_\{(.*?)\}',r'<sub>\1</sub>',t)
     Q[P][f'Q{k[0]}({k[1]})']=(int(m),t.replace('⚠','<br><em>⚠ Scan unclear: check against the hard copy.</em>'))
 Q['2026']['Q3(a)']=(7,Q['2026']['Q3(a)'][1]+"<br><em>With p = y &minus; x, q = z &minus; x, r = x &minus; y: u<sub>x</sub> = &minus;f<sub>p</sub> &minus; f<sub>q</sub> + f<sub>r</sub>, u<sub>y</sub> = f<sub>p</sub> &minus; f<sub>r</sub>, u<sub>z</sub> = f<sub>q</sub>; the sum is 0.</em>")
+# ---- keep catalog.js in step (build_catalog.py regenerates it): Apr 2022 tab + repeat-question links
+_c=open(R+'/assets/catalog.js',encoding='utf-8').read(); _i=_c.index('{'); _j=_c.rindex('}')+1; _A=json.loads(_c[_i:_j]); _M=_A['math1']
+if not any(x['id']=='apr2022' for x in _M['papers']):
+    _k=[x['id'] for x in _M['papers']].index('nov2021')
+    _M['papers'].insert(_k,{'id':'apr2022','short':'Apr 2022','label':'April 2022','info':'Section A (New) \u00b7 dated 23/05/2022'})
+for _p,_k,_np,_nk,_mk in [('oct2024','Q1(b)','oct2023','Q1(b)',7),('oct2024','Q2(c)','oct2023','Q2(c)',6),('oct2024','Q3(b)','oct2023','Q3(b)',7),('2026','Q4(a)','oct2023','Q3(c)',6),('oct2024','Q3(c)','oct2023','Q4(a)',7),('oct2024','Q7(b)','oct2023','Q7(b)',7),('oct2024','Q7(c)','oct2023','Q7(c)',6),('oct2024','Q4(a)','oct2022','Q3(a)',6)]:
+    _l=[l for l in _M['lessons'] if any(x[0]==_p and x[1]==_k for x in l['qs'])][0]
+    if not any(x[0]==_np and x[1]==_nk for x in _l['qs']): _l['qs'].append([_np,_nk,_mk])
+open(R+'/assets/catalog.js','w',encoding='utf-8').write(_c[:_i]+json.dumps(_A,ensure_ascii=False)+_c[_j:])
 s=open(R+'/assets/catalog.js',encoding='utf-8').read()
 L=json.loads(s[s.index('{'):s.rindex('}')+1])['math1']['lessons']
 n=0

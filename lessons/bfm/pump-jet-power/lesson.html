@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Power of a pump feeding a free jet: voice lesson with BUET-pattern solution</title>
+<meta name="claude:search" content="Interactive 2D lesson: a pump takes water from a pressurised tank (35 kPa gauge) and throws a free jet from a 75 mm nozzle at 45 degrees, rising 6 m. Find the jet speed from projectile motion, then the pump head and power by Bernoulli, efficiency 70 per cent. Based on AMIE Basic Fluid Mechanics 2026 Q2(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Pressure &amp; manometers &middot; AMIE 2026 Q2(a)</div>
+<h1>How much power must the pump have to throw the jet 6 m high?</h1>
+<div class="card rl"><b>Real life:</b> a pump in a fountain or a fire-fighting monitor. Engineers know how high they want the water to go; from that they find how fast the water must leave the nozzle, and then how much energy the pump must add every second.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Pressurised tank, pump, 45 degree pipe and a free water jet rising 6 metres, with a bar chart of energy heads"></canvas><div id="hint">Follow the jet: its highest point tells the speed. The bars at the bottom show where the energy of the jet comes from: the tank pressure and the pump.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q2(a) &middot; 12 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const PT=35000,ZT=1.5,DN=0.075,HJ=6,AN=45,ETA=0.7,G=9.81,GW=9810;
+const VY=Math.sqrt(2*G*HJ),V=VY/Math.sin(AN*Math.PI/180),AN2=Math.PI/4*DN*DN,Q=AN2*V,HK=V*V/(2*G),HPR=PT/GW,HP=HK-HPR,PW=GW*Q*HP,PIN=PW/ETA;
+const n=(x,d)=>x.toFixed(d);
+const SKL=16,PY=300,xN=225,yN=PY-ZT*SKL,xA=xN+VY*VY/G*SKL,yA=yN-HJ*SKL,BX=60,BW=400;
+const jx=s=>xN+V*Math.cos(AN*Math.PI/180)*s*SKL,jy=s=>yN-(VY*s-G*s*s/2)*SKL;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 2(a)</div>","<u>Given:</u> tank surface pressure p<sub>1</sub> = 35 kPa (gauge); tank water level "+ZT+" m above the pump axis; nozzle diameter d = 75 mm; the jet leaves at 45&deg; and its highest point is "+HJ+" m above the nozzle; pump efficiency &eta; = 70%.","<u>Assumed:</u> frictionless flow (no pipe loss); large tank, v<sub>1</sub> &asymp; 0; the nozzle exit is "+ZT+" m above the pump axis (the 45&deg; pipe rises 1.50 m), so z<sub>1</sub> = z<sub>2</sub>; &gamma; = 9810 N/m&sup3;; g = 9.81 m/s&sup2;.","<u>To find:</u> the power required by the pump."],
+["<u>Jet speed.</u> At the highest point the vertical speed is zero, so from the nozzle exit",eq("v<sub>y</sub>&sup2; = 2gH = 2 &times; 9.81 &times; "+HJ+" &nbsp;"+IM+"&nbsp; v<sub>y</sub> = "+n(VY,3)+" m/s",1),eq("v = "+f("v<sub>y</sub>","sin 45&deg;")+" = "+f(n(VY,3),"0.7071")+" = "+n(V,2)+" m/s",2)],
+["Discharge through the nozzle,",eq("a = "+f("&pi;","4")+"(0.075)&sup2; = "+n(AN2*1e3,3)+" &times; 10<sup>&minus;3</sup> m&sup2;",3),eq("Q = a v = "+n(AN2*1e3,3)+" &times; 10<sup>&minus;3</sup> &times; "+n(V,2)+" = "+n(Q,4)+" m&sup3;/s",4)],
+["<u>Energy equation</u> from the tank surface (1) to the nozzle exit (2), with the pump head H<sub>p</sub> added (datum through the pump axis):",eq(f("p<sub>1</sub>","&gamma;")+" + "+f("v<sub>1</sub>&sup2;","2g")+" + z<sub>1</sub> + H<sub>p</sub> = "+f("p<sub>2</sub>","&gamma;")+" + "+f("v<sub>2</sub>&sup2;","2g")+" + z<sub>2</sub>",5),"Here v<sub>1</sub> = 0, p<sub>2</sub> = 0 (jet in air), z<sub>1</sub> = z<sub>2</sub>, v<sub>2</sub> = v. So",eq("H<sub>p</sub> = "+f("v&sup2;","2g")+" &minus; "+f("p<sub>1</sub>","&gamma;"),6)],
+["Putting the numbers,",eq("H<sub>p</sub> = "+f(n(V,2)+"&sup2;","2 &times; 9.81")+" &minus; "+f("35000","9810")+" = "+n(HK,2)+" &minus; "+n(HPR,2)+" = "+n(HP,2)+" m",7)],
+["Power given to the water, then the power the motor must supply,",eq("P<sub>w</sub> = &gamma; Q H<sub>p</sub> = 9810 &times; "+n(Q,4)+" &times; "+n(HP,2)+" = "+n(PW,0)+" W",8),eq("P = "+f("P<sub>w</sub>","&eta;")+" = "+f(n(PW,0),"0.70")+" = "+n(PIN,0)+" W",9),"<div class='box'><b>Ans.</b> &nbsp; P &asymp; "+n(PIN/1000,1)+" kW</div>"],
+["<u>Check:</u> the tank pressure already gives "+n(HPR,2)+" m of the "+n(HK,2)+" m needed, so the pump adds "+n(HP,2)+" m. "+TH+" a pump of about "+n(PIN/1000,1)+" kW input is required."]];
+const N=[
+"Welcome. A closed tank holds water under a pressure of thirty-five kilopascals. A pump pulls water from the tank and pushes it through a pipe that rises at forty-five degrees to a nozzle, seventy-five millimetres wide. The jet that comes out climbs six metres above the nozzle. How much power must the pump have, if it is seventy percent efficient? We work backwards: from the height of the jet to its speed, then to the energy the water needs.",
+"Step one. The highest point of the jet is where it stops rising, so the upward speed there is zero. A stone thrown up with upward speed v y reaches a height H where v y squared equals two g H. With H equal to six metres, v y is "+n(VY,2)+" metres per second. But the jet leaves at forty-five degrees, so the upward part is only the speed times sine forty-five. Dividing, the speed of the jet at the nozzle is "+n(V,2)+" metres per second.",
+"Step two. Flow rate is area times speed. The nozzle area is pi by four times zero point zero seven five squared, about four point four two times ten to the minus three square metres. Multiply by "+n(V,2)+" metres per second: the discharge is zero point zero six eight cubic metres per second, that is, sixty-eight litres every second.",
+"Step three. Now the energy. Write Bernoulli's equation from the tank surface, point one, to the nozzle exit, point two, and add the energy that the pump gives, called H p. At the surface the water is almost still. At the nozzle the pressure is atmospheric, so the gauge pressure is zero. The tank surface and the nozzle are at the same height above the pump, so the height terms cancel. What remains: H p equals v squared over two g, minus p one over gamma. The pump supplies the energy that the tank pressure does not.",
+"Step four. Put in the numbers. The speed head is "+n(V,2)+" squared over nineteen point six two, which is "+n(HK,2)+" metres. The tank pressure is worth thirty-five thousand over nine thousand eight hundred ten, which is "+n(HPR,2)+" metres of water. So the pump must add "+n(HP,2)+" metres. Look at the bars: the long bar is the jet's energy, and the pump fills what the tank pressure leaves.",
+"Step five. Power equals weight flow times head: gamma times Q times H p. That is nine thousand eight hundred ten times zero point zero six seven eight times "+n(HP,2)+", which is "+n(PW,0)+" watts delivered to the water. The pump is seventy percent efficient, so the input power is "+n(PW,0)+" divided by zero point seven: about "+n(PIN,0)+" watts, which is "+n(PIN/1000,1)+" kilowatts.",
+"Step six. Check. The jet needs "+n(HK,2)+" metres of head. The tank pressure gives "+n(HPR,2)+" metres, and the pump adds the remaining "+n(HP,2)+" metres. So the power required is about "+n(PIN/1000,1)+" kilowatts."];
+const T=["Welcome: a pump and a jet","Part 1: jet speed from its height","Part 2: the flow rate","Part 3: the energy equation","Part 4: the pump head","Part 5: the power","Part 6: check and conclude"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dh=(y,x0,x1,col)=>{Ln(x0,y,x1,y,col,2);Ln(x0,y-5,x0,y+5,col,2);Ln(x1,y-5,x1,y+5,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const Ar=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||2.5);const a=Math.atan2(y1-y0,x1-x0),h=9;c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill()};
+const Poly=(pts,fill,stroke,w)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w||2;c.stroke()}};
+const Cap=s=>Tx(s,24,508,ink,13,true);
+c.fillStyle=wc;c.fillRect(20,yN-6,100,PY+30-(yN-6));c.strokeStyle=ink;c.lineWidth=4;c.beginPath();c.moveTo(20,yN-50);c.lineTo(20,PY+30);c.lineTo(120,PY+30);c.lineTo(120,yN-50);c.stroke();
+Ln(20,yN-6,120,yN-6,wl,2.5);for(let i=0;i<4;i++)Ar(34+i*24,yN-48,34+i*24,yN-12,red,2);Tx('35 kPa gauge',30,yN-56,red,12,true);
+Dm(106,yN-6,PY,mute);Tx('1.5 m',62,(yN+PY)/2+4,ink,12,true);
+const px=[[140,PY],[188,PY],[232,PY],[xN,yN]];c.lineJoin='round';
+const pip=()=>{c.beginPath();c.moveTo(120,PY);c.lineTo(xN-ZT*SKL,PY);c.lineTo(xN,yN)};pip();c.strokeStyle=ink;c.lineWidth=16;c.stroke();pip();c.strokeStyle=wc;c.lineWidth=11;c.stroke();
+c.beginPath();c.arc(160,PY,17,0,7);c.fillStyle=cd;c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();Tx('P',156,PY+4,ink,13,true);Tx('pump',142,PY+38,mute,12,true);
+Tx('D = 150 mm',100,PY+56,mute,11);Tx('D = 75 mm',xN-46,PY+22,mute,11);
+const jmax=st>=1?VY/G*2.1:0;c.beginPath();for(let i=0;i<=60;i++){const s=jmax*i/60,X=jx(s),Y=jy(s);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=wl;c.lineWidth=5;c.stroke();
+if(st>=1){Dt(xA,yA,red);Tx('highest point: v_y = 0',xA-70,yA-12,red,12,true);Dm(xA+30,yA,yN,red);Tx('6 m',xA+36,(yA+yN)/2,red,13,true);Ln(xN,yN,xA+30,yN,mute,1,true);
+ Ar(xN,yN,xN+34*Math.cos(Math.PI/4),yN-34*Math.sin(Math.PI/4),good,3);Tx('v = '+n(V,2)+' m/s',xN+44,yN-34,good,12,true);Tx('45\u00b0',xN+38,yN-4,mute,11)}
+if(st>=2)Tx('Q = a v = '+n(Q,4)+' m\u00b3/s',280,yN+50,wl,13,true);
+Cap(['','at the top the vertical speed is zero','Q = a \u00d7 v','Bernoulli with the pump added: tank \u2192 nozzle','how much head must the pump add?','P = \u03b3 Q Hp / \u03b7','the tank gives part, the pump gives the rest'][st]);
+if(st>=3){const y0=400,W2=BW/HK,hh=24;Tx('heads in metres of water',BX,y0-16,mute,12);
+ c.fillStyle=good;c.globalAlpha=.7;c.fillRect(BX,y0,HK*W2,hh);c.globalAlpha=1;Tx('jet: v\u00b2/2g = '+n(HK,2)+' m',BX+6,y0+16,ink,12,true);
+ if(st>=4){c.fillStyle=red;c.globalAlpha=.6;c.fillRect(BX,y0+34,HPR*W2,hh);c.fillStyle=wl;c.fillRect(BX+HPR*W2,y0+34,HP*W2,hh);c.globalAlpha=1;
+  Tx('tank '+n(HPR,2),BX+4,y0+50,ink,12,true);Tx('pump adds '+n(HP,2)+' m',BX+HPR*W2+8,y0+50,ink,12,true)}
+ if(st>=5)Tx('P_water = '+n(PW,0)+' W;  input = '+n(PIN,0)+' W',BX,y0+88,red,14,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[70,yN+30],"water in the tank under 35 kPa"],[.4,[160,PY],"the pump"],[.75,[xA,yA],"the jet climbs 6 m"]],
+[[0,[xA,yA],"top: vertical speed = 0"],[.45,[xN+20,yN-14],"v_y is only part of the speed"],[.8,[xN+60,yN-24],"v = "+n(V,2)+" m/s"]],
+[[0,[xN,yN],"the nozzle: d = 75 mm"],[.6,[330,yN+50],"Q = "+n(Q,4)+" m\u00b3/s"]],
+[[0,[70,yN-6],"point 1: tank surface, v = 0"],[.45,[xN,yN],"point 2: nozzle, p = 0"],[.85,[160,PY],"the pump adds head Hp"]],
+[[0,[BX+150,412],"jet energy: "+n(HK,2)+" m"],[.45,[BX+HPR*BW/HK/2,446],"from the tank pressure"],[.8,[BX+HPR*BW/HK+HP*BW/HK/2,446],"the pump adds this"]],
+[[0,[BX+100,488],"power to the water"],[.7,[BX+260,488],"divide by 0.70"]],
+[[0,[BX+150,412],"jet needs "+n(HK,2)+" m"],[.5,[BX+HPR*BW/HK+HP*BW/HK/2,446],"pump: "+n(HP,2)+" m"],[.85,[160,PY],"about 8.0 kW input"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

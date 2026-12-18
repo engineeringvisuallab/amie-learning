@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ideal fluid, steady, uniform and turbulent flow: voice lesson with BUET-pattern answer</title>
+<meta name="claude:search" content="Interactive 2D lesson: four animated panels define and explain an ideal fluid, steady flow, uniform flow and turbulent flow with examples. Based on AMIE Basic Fluid Mechanics 2026 Q1(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Fluid properties &amp; flow types &middot; AMIE 2026 Q1(b)</div>
+<h1>Four words every fluid mechanics answer uses</h1>
+<div class="card rl"><b>Real life:</b> every pipe, river and pump. Before any calculation, the engineer decides: is the fluid ideal or real, is the flow steady or changing, uniform or changing along the way, smooth or turbulent. Each choice makes the mathematics simpler or harder.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Four panels showing velocity profiles of ideal and real fluid, steady and unsteady velocity records, uniform and non-uniform pipes, and laminar and turbulent paths"></canvas><div id="hint">Four panels: each one shows the idea with a small animation. The panel being explained is bright.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE 2026 Q1(b) &middot; 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const PW=250,PH=215,PO=[[10,30],[262,30],[10,270],[262,270]];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(b)</div>","<u>To define and explain:</u> (i) ideal fluid, (ii) steady flow, (iii) uniform flow, (iv) turbulent flow."],
+["<u>(i) Ideal fluid:</u> a fluid which has <b>no viscosity</b> and is <b>incompressible</b>. There is no shear stress and no friction between layers or at the wall, so the velocity across a pipe is the same everywhere (flat profile). It is an imaginary fluid used to simplify theory (for example in Bernoulli's equation). Real fluids such as water are viscous: the velocity is zero at the wall (no-slip condition)."],
+["<u>(ii) Steady flow:</u> the flow in which the fluid properties (velocity, pressure, density) at a point <b>do not change with time</b>.",eq(f("&part;v","&part;t")+" = 0,  "+f("&part;p","&part;t")+" = 0,  "+f("&part;&rho;","&part;t")+" = 0",1),"Example: water flowing from a tank at constant head. If they change with time, the flow is <b>unsteady</b> (a pump starting up, a tide)."],
+["<u>(iii) Uniform flow:</u> the flow in which the velocity is the <b>same at every point at a given instant</b>, that is, it does not change with distance along the flow.",eq(f("&part;v","&part;s")+" = 0",2),"Example: steady flow in a pipe of constant diameter. If the velocity changes along the flow, it is <b>non-uniform</b> (flow through a converging nozzle)."],
+["<u>(iv) Turbulent flow:</u> the flow in which the fluid particles move in an <b>irregular, zig-zag path</b>, with continual mixing and eddies, instead of in smooth layers. In a pipe this happens when the Reynolds number is large:",eq("Re = "+f("&rho; v D","&mu;")+" &gt; 4000",3),"In contrast, laminar flow (Re &lt; 2000) moves in smooth parallel layers. Example: water from a fully opened tap, flow in rivers and in water mains."],
+["<u>Combined:</u> A flow may belong to more than one class, for example the flow in a pipe of constant diameter at constant discharge is steady and uniform, and usually turbulent.","<div class='box'><b>Summary:</b> ideal = no viscosity; steady = no change with time; uniform = no change with place; turbulent = irregular mixing motion.</div>"]];
+const N=[
+"Welcome. Four words appear again and again in fluid mechanics: ideal fluid, steady flow, uniform flow, and turbulent flow. Each panel on the left shows one of them. We will define each word, explain it in simple language, and give an example, exactly as you should write it in the exam.",
+"Number one, ideal fluid. An ideal fluid has no viscosity, and cannot be compressed. With no viscosity there is no friction, so the water slides over the wall of the pipe, and all the water moves at the same speed, the flat line in the top-left panel. A real fluid sticks to the wall, so the speed is zero at the wall and largest at the middle, a curved profile. The ideal fluid does not exist, but it makes theory much simpler.",
+"Number two, steady flow. Choose one point in the flow, and watch the speed there as time passes. In steady flow, the record is flat: the speed, the pressure, and the density at that point do not change with time. In unsteady flow, the record moves up and down. Water running out of a tank kept at constant level is steady; the tide in a river is unsteady.",
+"Number three, uniform flow. Now freeze time, and compare the speed at different places along the flow. In uniform flow, the speed is the same everywhere, as in a pipe of constant diameter. In a converging pipe, the arrows get longer as the pipe narrows: this is non-uniform flow. Steady and uniform are different things: one is about time, the other is about position.",
+"Number four, turbulent flow. In smooth, or laminar, flow the water moves in neat parallel layers. In turbulent flow, the particles move in an irregular zig-zag way, mixing and making eddies. In a pipe, this occurs when the Reynolds number, rho v D over mu, is bigger than about four thousand. The water from a fully open tap, and the flow in a river, are turbulent.",
+"To sum up. Ideal means no viscosity. Steady means no change with time. Uniform means no change with place. Turbulent means irregular mixing motion. One flow can be several of these at once: water in a long pipe of constant diameter at constant discharge is steady and uniform, and at usual speeds, turbulent."];
+const T=["Welcome: four definitions","(i) Ideal fluid","(ii) Steady flow","(iii) Uniform flow","(iv) Turbulent flow","Summary"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card'),wc='rgba(70,140,210,.5)',wl='rgb(70,140,210)';
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dm=(x,y0,y1,col)=>{Ln(x,y0,x,y1,col,2);Ln(x-5,y0,x+5,y0,col,2);Ln(x-5,y1,x+5,y1,col,2)};
+const Dh=(y,x0,x1,col)=>{Ln(x0,y,x1,y,col,2);Ln(x0,y-5,x0,y+5,col,2);Ln(x1,y-5,x1,y+5,col,2)};
+const Dt=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,7);c.fill()};
+const Ar=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||2.5);const a=Math.atan2(y1-y0,x1-x0),h=9;c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.4),y1-h*Math.sin(a-.4));c.lineTo(x1-h*Math.cos(a+.4),y1-h*Math.sin(a+.4));c.closePath();c.fill()};
+const Poly=(pts,fill,stroke,w)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=w||2;c.stroke()}};
+const Cap=s=>Tx(s,24,508,ink,13,true);
+const pan=(i,ox,oy)=>{const on=st===0||st===5||st===i+1;c.save();c.globalAlpha=on?1:.28;c.translate(ox,oy);
+ c.strokeStyle=on&&st>0&&st<5?red:line;c.lineWidth=on&&st>0&&st<5?3:1.5;c.strokeRect(0,0,PW,PH);Tx(['(i) Ideal fluid','(ii) Steady flow','(iii) Uniform flow','(iv) Turbulent flow'][i],10,20,ink,13,true);
+ if(i===0){const y0=60,y1=150,xm=40;Ln(xm,y0,230,y0,ink,4);Ln(xm,y1,230,y1,ink,4);Tx('ideal',xm,y0-10,good,11,true);
+  for(let k=0;k<=4;k++){const y=y0+8+k*(y1-y0-16)/4;Ar(xm,y,xm+50+8*Math.sin(t*2),y,good,2)}
+  Tx('real: sticks to the wall',120,y0-10,wl,11,true);const xr=140;for(let k=0;k<=4;k++){const y=y0+8+k*(y1-y0-16)/4,u=(y-y0)/(y1-y0),L=60*4*u*(1-u);Ar(xr,y,xr+4+L,y,wl,2)}
+  Tx('no viscosity: flat profile',20,176,good,11,true);Tx('viscous: zero at the wall',20,194,wl,11,true);}
+ if(i===1){const gx=24,gy=60,gw=210,gh=100;Ln(gx,gy+gh,gx+gw,gy+gh,mute,1.5);Ln(gx,gy,gx,gy+gh,mute,1.5);Tx('speed at a point',gx+4,gy-8,mute,11);Tx('time \u2192',gx+gw-48,gy+gh+14,mute,11);
+  const ph=t*40;c.beginPath();for(let x=0;x<=gw;x+=3)c.lineTo(gx+x,gy+gh*.35);c.strokeStyle=good;c.lineWidth=3;c.stroke();Tx('steady: flat',gx+8,gy+gh*.35-8,good,11,true);
+  c.beginPath();for(let x=0;x<=gw;x+=3){const y=gy+gh*.75+14*Math.sin((x+ph)/18);x?c.lineTo(gx+x,y):c.moveTo(gx+x,y)}c.strokeStyle=wl;c.lineWidth=3;c.stroke();Tx('unsteady: changes',gx+8,gy+gh*.75+36,wl,11,true);Tx('\u2202v/\u2202t = 0',gx+110,gy+gh*.35-8,good,11,true)}
+ if(i===2){const xa=20,xb=230;Poly([[xa,50],[xb,50],[xb,90],[xa,90]],null,ink,3);for(let k=0;k<4;k++)Ar(xa+20+k*50,70,xa+60+k*50,70,good,2.5);Tx('uniform: same speed everywhere',xa,44,good,11,true);
+  Poly([[xa,115],[xb,130],[xb,170],[xa,185]],null,ink,3);
+  for(let k=0;k<4;k++){const x=xa+20+k*46,L=10+k*12;Ar(x,150,x+L,150,wl,2.5)}
+  Tx('non-uniform: speeds up as it narrows',xa,108,wl,11,true);}
+ if(i===3){Tx('laminar',16,60,good,11,true);for(let k=0;k<4;k++){const y=70+k*14;Ln(16,y,236,y,good,2)}
+  Tx('turbulent',16,142,red,11,true);for(let k=0;k<5;k++){c.beginPath();for(let x=0;x<=220;x+=4){const y=162+k*10+7*Math.sin(x/9+t*5+k*1.7)+4*Math.sin(x/4+t*7+k);x?c.lineTo(16+x,y):c.moveTo(16,y)}c.strokeStyle=red;c.lineWidth=1.8;c.stroke()}
+  Tx('Re < 2000',160,60,good,11,true);Tx('Re > 4000',160,142,red,11,true)}
+ c.restore()};
+PO.forEach((p,i)=>pan(i,p[0],p[1]));
+Cap(['','ideal fluid: no viscosity, flat profile','steady flow: no change with time','uniform flow: no change with place','turbulent flow: irregular mixing, Re > 4000','ideal \u00b7 steady \u00b7 uniform \u00b7 turbulent'][st]);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){const q=i=>[PO[i][0],PO[i][1]];
+return [
+[[0,[PO[0][0]+120,PO[0][1]+100],"ideal or real?"],[.3,[PO[1][0]+120,PO[1][1]+100],"steady or unsteady?"],[.55,[PO[2][0]+120,PO[2][1]+100],"uniform or not?"],[.8,[PO[3][0]+120,PO[3][1]+100],"smooth or turbulent?"]],
+[[0,[PO[0][0]+60,PO[0][1]+60],"ideal: all layers equally fast"],[.5,[PO[0][0]+170,PO[0][1]+105],"real: fastest in the middle"],[.85,[PO[0][0]+150,PO[0][1]+150],"zero speed at the wall"]],
+[[0,[PO[1][0]+100,PO[1][1]+95],"steady: the record is flat"],[.55,[PO[1][0]+100,PO[1][1]+135],"unsteady: it changes with time"]],
+[[0,[PO[2][0]+100,PO[2][1]+70],"same speed everywhere"],[.5,[PO[2][0]+60,PO[2][1]+150],"narrow end: slow"],[.85,[PO[2][0]+200,PO[2][1]+150],"narrower: faster"]],
+[[0,[PO[3][0]+120,PO[3][1]+90],"smooth layers"],[.5,[PO[3][0]+120,PO[3][1]+175],"irregular zig-zag paths"]],
+[[0,[PO[0][0]+120,PO[0][1]+100],"ideal"],[.25,[PO[1][0]+120,PO[1][1]+100],"steady"],[.5,[PO[2][0]+120,PO[2][1]+100],"uniform"],[.75,[PO[3][0]+120,PO[3][1]+100],"turbulent"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
