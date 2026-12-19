@@ -77,3 +77,5 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step H1 (v5.4): header = Department / Section A-B / Subject dropdowns instead of one link per subject (owner request). Files: assets/shell.js, assets/site.css. Lessons keep their own breadcrumb. Next: Materials Oct 2024 Q1(b).
 
 - v6.0 (2026-12-19): Formula, Abbreviation and Units sheets, batch 1 (7 live subjects) done. Next: Civil coming-soon subjects, then Mechanical, EEE, Chemical, CSE.
+- v6.1 (2026-12-19): sheets batch 2: Civil part 1 (6 subjects). 13 of 63 sheets ready. Next: remaining 16 Civil subjects, then Mechanical, EEE, Chemical, CSE.
+- v6.2 (2026-12-19): subject book left page reordered (search, then Formulas entry, then papers); the 'Choose a paper' line removed. File: assets/subject.js.
