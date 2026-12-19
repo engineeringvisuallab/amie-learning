@@ -39,17 +39,17 @@ svg.khata text{fill:#111;stroke:none;font:10px sans-serif}
 .ln i{font-style:normal;font-weight:bold}
 @media print{
  body{background:#fff}#bar{display:none}#doc{margin:0;width:auto}
- @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
+ @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A amader website ata apnakr porasonar help korar jonno. ai jonno kew coaching kora bondho korben na. ba apnar niyomito porasona komaben na. ata apnar porasona k r o baranor jonno jeno help kore ai jonno banano hoyece.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
 }
 </style></head><body>
 <div id="bar"><span id="st">Preparing\u2026</span><button id="pr" disabled>Print / Save as PDF</button><a id="bk" href="index.html">Back</a></div>
 <div id="doc"></div>
-<script src="assets/catalog.js"></script><script src="assets/questions.js"></script><script src="assets/questions_chem.js"></script><script src="assets/questions_math2.js"></script><script src="assets/exam_figures.js"></script>
+<script src="assets/catalog.js"></script><script src="assets/questions.js"></script><script src="assets/questions_chem.js"></script><script src="assets/questions_math2.js"></script><script src="assets/questions_physics.js"></script><script src="assets/exam_figures.js"></script>
 <script>
 /* Builds the year-wise question + solution document in the browser (nothing is stored on the site).
    URL: pdf.html?sub=math1&paper=2026 . Solutions are read from the lesson pages (SOL), figures from assets/exam_figures.js. */
 (function(){
-var MARK='AMIE Learning with Ayatullah',TIP='To score good marks in the exam, you must practise a lot, at least 5 times.',DEV='https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani';
+var MARK='AMIE Learning with Ayatullah',TIP='To score good marks in the exam, you must practise a lot, at least 5 times.',NOTE='amader website ata apnakr porasonar help korar jonno. ai jonno kew coaching kora bondho korben na. ba apnar niyomito porasona komaben na. ata apnar porasona k r o baranor jonno jeno help kore ai jonno banano hoyece.',DEV='https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani';
 var qs=new URLSearchParams(location.search),sub=qs.get('sub'),paper=qs.get('paper'),st=document.getElementById('st'),pr=document.getElementById('pr'),doc=document.getElementById('doc');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function strip(s){return s.replace(/<[^>]+>/g,'')}
@@ -82,7 +82,7 @@ async function run(){
   else if(q&&q[2]&&q[2].length){b+='<div class="ans"><div class="ttl">Ans. to the Q. No. '+k.slice(1)+'</div><ol class="ol">'+q[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="pend">Short outline only. The full exam-style solution with figure is not yet written for this question.</div>'}
   else b+='<div class="pend">Solution not yet written.</div>';
   body.push(b+'</section>')});
- doc.innerHTML='<div class="cover"><h1>AMIE '+esc(S.name)+'</h1><h2>'+esc(P.label)+': questions with solutions</h2><p>Every solution is written the way it should be written in the exam answer script, with the figures drawn as in the script.</p><p><b>'+nfull+'</b> of '+rows.length+' questions have a full solution in this file.</p><p><b>'+TIP+'</b></p><p><i>'+MARK+'</i><br>Developed by <b>AYATULLAH</b><br><span style="font-size:9pt">'+DEV+'</span></p></div><div class="toc"><h2>Contents</h2><table>'+rows.join('')+'</table></div>'+body.join('');
+ doc.innerHTML='<div class="cover"><h1>AMIE '+esc(S.name)+'</h1><h2>'+esc(P.label)+': questions with solutions</h2><p>Every solution is written the way it should be written in the exam answer script, with the figures drawn as in the script.</p><p><b>'+nfull+'</b> of '+rows.length+' questions have a full solution in this file.</p><p><b>'+TIP+'</b></p><p>'+NOTE+'</p><p><i>'+MARK+'</i><br>Developed by <b>AYATULLAH</b><br><span style="font-size:9pt">'+DEV+'</span></p></div><div class="toc"><h2>Contents</h2><table>'+rows.join('')+'</table></div>'+body.join('');
  setTimeout(function(){watermark();st.textContent='Ready: choose "Save as PDF" in the print window ('+nfull+' full solutions).';pr.disabled=false;if(!qs.has('noprint'))setTimeout(function(){window.print()},500)},400)}
 /* two small 45-degree marks per page-height, at positions that differ from page to page */
 function watermark(){doc.querySelectorAll('.wm').forEach(function(x){x.remove()});
