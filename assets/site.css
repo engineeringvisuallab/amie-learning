@@ -168,3 +168,6 @@ a.qa:hover,a.qa:focus-visible{background:#eee5cd}.qa b{color:#8a4a2f}.qa em{font
 
 /* Math-II: question shown exactly as printed in the exam paper */
 .rp .exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1;color:#1b1b1b;background:#fffdf6}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em;color:#1b1b1b}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap;color:#1b1b1b}.exq em{display:block;margin-top:6px;font:13px system-ui,sans-serif}.rp h4{font-family:'Times New Roman',Times,serif;font-size:16px;color:#23304a}
+
+/* header dropdowns: Department / Section / Subject */
+.site-head .in{flex-wrap:wrap;gap:8px}.site-head nav.pick{align-items:center;gap:8px;overflow:visible;flex-wrap:wrap}.site-head nav.pick select{font:600 13px system-ui,sans-serif;background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:230px;cursor:pointer}.site-head nav.pick select:focus{outline:2px solid var(--copper)}.site-head nav.pick select option{color:#111;background:#fff}

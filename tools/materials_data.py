@@ -27,7 +27,9 @@ PAPERS = [
 TOPICS = ['Cement, lime and hydration', 'Aggregates and gradation', 'Concrete: workability and strength',
           'Concrete mix design (ACI)', 'Corrosion and ferrocement', 'Timber', 'Bricks and kilns',
           'Plastics, rubber, paint and glass', 'Bituminous and other materials']
-LESSONS = []   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- extended as lessons are built
+LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- extended as lessons are built
+ ('corrosion-reinforcement', 'Corrosion: causes, factors and how steel rusts inside concrete', 'Corrosion and ferrocement', [('oct2024', 'Q1(a)', 10)]),
+]
 
 CONFIRM = [
  'Apr 2023 pages are a phone scan with a watermark: Q1(a) "cement", Q2(b) "thermoplastics and thermo-setting plastics", Q3(a) "common defects in painting", Q6(a) "15 in x 15 in column" and "ACI 211.1 Method" were partly hidden and are read from context',
