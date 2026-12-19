@@ -5,7 +5,7 @@ var book=document.querySelector('.book'),lp=el('div','lp'),rp=el('div','rp'),toc
 lp.appendChild(el('h1',null,S.name));lp.appendChild(el('p',null,M.lessons.length+' lessons. Choose a paper, then a question.'));lp.appendChild(toc);lp.appendChild(q);
 q.type='search';q.placeholder='Search a topic or question';q.setAttribute('aria-label','Search lessons');
 var short={},by={};M.papers.forEach(function(p){short[p.id]=p.short});M.lessons.forEach(function(l){l.qs.forEach(function(x){by[x[0]+'|'+x[1]]={l:l,m:x[2]}})});
-var EX=(id==='math2'||id==='physics');var h=location.hash,cur=M.papers[0].id;if(h==='#topic')cur='topic';var m=h.match(/paper=(\w+)/);if(m&&short[m[1]])cur=m[1];
+var EX=(id==='math2'||id==='physics'||id==='engmat');var h=location.hash,cur=M.papers[0].id;if(h==='#topic')cur='topic';var m=h.match(/paper=(\w+)/);if(m&&short[m[1]])cur=m[1];
 function row(no,title,note,l){var a=el(l?'a':'div','qa'+(l?'':' off'));if(l)a.href=base+l.folder+'/lesson.html';a.appendChild(el('b',null,no));a.appendChild(el('span',null,title));a.appendChild(el('em',null,note));rp.appendChild(a)}
 function render(){rp.innerHTML='';toc.innerHTML='';
  M.papers.concat([{id:'topic',label:'All topics'}]).forEach(function(p){var b=el('button');b.appendChild(el('span',null,p.label));b.setAttribute('aria-pressed',p.id===cur);b.onclick=function(){if(cur===p.id&&!q.value)return;cur=p.id;q.value='';history.replaceState(null,'',p.id==='topic'?'#topic':'#paper='+p.id);render();leaf('')};toc.appendChild(b)});

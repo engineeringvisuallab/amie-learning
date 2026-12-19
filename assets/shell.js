@@ -1,6 +1,6 @@
 /* Shared header + footer for home and subject pages. */
 (function(){var b=document.currentScript.getAttribute('data-base')||'',w=document.querySelector('.wrap');
-var L=[['index.html','Home'],['subjects/math1/index.html','Mathematics-I'],['subjects/math2/index.html','Mathematics-II'],['subjects/bfm/index.html','Fluid Mechanics'],['subjects/som/index.html','Strength of Materials'],['subjects/chem/index.html','Chemistry'],['subjects/physics/index.html','Physics']];
+var L=[['index.html','Home'],['subjects/math1/index.html','Mathematics-I'],['subjects/math2/index.html','Mathematics-II'],['subjects/bfm/index.html','Fluid Mechanics'],['subjects/som/index.html','Strength of Materials'],['subjects/chem/index.html','Chemistry'],['subjects/physics/index.html','Physics'],['subjects/engmat/index.html','Engineering Materials']];
 var here=location.pathname,h=document.createElement('header');h.className='site-head';
 h.innerHTML='<div class="in"><a class="logo" href="'+b+'index.html">AMIE<small>Visual Learning</small></a><nav>'+L.map(function(l){var on=here.indexOf(l[0])>-1&&l[1]!=='Home';return '<a href="'+b+l[0]+'"'+(on?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'</nav></div>';
 var f=document.createElement('footer');f.className='site-foot';
