@@ -13,7 +13,7 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
  var head=document.createElement('div');head.className='head';if(back)head.appendChild(back);if(tag)head.appendChild(tag);stage.appendChild(head);
  if(h1){h1.classList.add('mini');stage.appendChild(h1)}
  var home=document.createElement('a');home.href='../../../index.html';home.textContent='\u2302 AMIE Home';home.className='home';head.insertBefore(home,head.firstChild);
- var ft=document.createElement('footer');ft.className='lfoot';ft.innerHTML='<a href="../../../index.html">\u2302 Home</a><span>AMIE Visual Learning. Free and open source.</span>';document.body.appendChild(ft);
+ var ft=document.createElement('footer');ft.className='lfoot';ft.innerHTML='<div class="tip">To score good marks in the exam, you must practise a lot, at least 5 times.</div><a href="../../../index.html">\u2302 Home</a><span>AMIE Visual Learning. Free and open source. &middot; Developed by <a href="https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani" target="_blank" rel="noopener">AYATULLAH</a></span>';document.body.appendChild(ft);
  var bar=document.createElement('div');bar.className='bar';
  var voice=story.querySelector('.voice'),nav=story.querySelector('.nav'),cap=document.getElementById('cap');
  bar.appendChild(voice);bar.appendChild(nav);
@@ -50,4 +50,44 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
   c.restore()}
  var sp0=document.getElementById('spd');if(sp0){sp0.value='0.85';rate=0.85}
  show();
+})();
+
+/* Breadcrumb dropdowns: subject > year (or All topics) > question, plus the year-wise PDF download. */
+(function(){
+ var tag=document.querySelector('.stage .head .tag');if(!tag)return;
+ var m=location.pathname.match(/\/lessons\/([^\/]+)\/([^\/]+)\//);if(!m)return;
+ var sub=m[1],folder=m[2],root=location.href.split('/lessons/')[0]+'/';
+ function load(src,cb){var s=document.createElement('script');s.src=root+src;s.onload=function(){cb(0)};s.onerror=function(){cb(1)};document.head.appendChild(s)}
+ load('assets/catalog.js',function(e){if(e||!window.AMIE)return;load('assets/questions.js',function(){window.AMIEQ=window.AMIEQ||{};load('assets/questions_chem.js',function(){try{build()}catch(x){window.__crumbErr=x}})})});
+ function build(){
+  var A=window.AMIE,M=A[sub],S=A.subjects[sub],Q=(window.AMIEQ||{})[sub]||{};if(!M)return;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var me=M.lessons.filter(function(l){return l.folder===folder})[0],qp=new URLSearchParams(location.search);
+  var paper=qp.get('paper')||(me&&me.qs[0][0]),qkey=qp.get('q')||'';
+  if(!M.papers.some(function(p){return p.id===paper}))paper=M.papers[0].id;
+  if(!qkey&&me){me.qs.forEach(function(x){if(!qkey&&x[0]===paper)qkey=x[1]})}
+  function lessonFor(pid,k){var r=null;M.lessons.forEach(function(l){l.qs.forEach(function(x){if(!r&&x[0]===pid&&x[1]===k)r=l})});return r}
+  function keys(pid){var P=M.papers.filter(function(p){return p.id===pid})[0],cfg=(P&&P.parts)||M.parts,out=[];
+   if(cfg&&pid!=='book'){Object.keys(cfg).forEach(function(n){cfg[n].split('').forEach(function(s){out.push(s==='-'?'Q'+n:'Q'+n+'('+s+')')})})}else out=Object.keys(Q[pid]||{});
+   M.lessons.forEach(function(l){l.qs.forEach(function(x){if(x[0]===pid&&out.indexOf(x[1])<0)out.push(x[1])})});
+   return out.filter(function(k){return lessonFor(pid,k)||(Q[pid]&&Q[pid][k])})}
+  function go(l,pid,k){location.href='../'+l.folder+'/lesson.html?paper='+encodeURIComponent(pid)+'&q='+encodeURIComponent(k)}
+  var box=el('span','crumb'),sel1=el('select'),sel2=el('select'),pdf=el('a','pdfbtn','\u2B07 PDF');
+  sel1.setAttribute('aria-label','Year or all topics');sel2.setAttribute('aria-label','Question');
+  M.papers.forEach(function(p){var o=el('option',null,p.label);o.value=p.id;sel1.appendChild(o)});
+  var ot=el('option',null,'All topics');ot.value='__topic';sel1.appendChild(ot);
+  sel1.value=paper;
+  function fill(){sel2.innerHTML='';var v=sel1.value;
+   if(v==='__topic'){var ph=el('option',null,'Choose a lesson\u2026');ph.value='';sel2.appendChild(ph);
+    M.topics.forEach(function(t){var ls=M.lessons.filter(function(l){return l.topic===t});if(!ls.length)return;var g=el('optgroup');g.label=t;ls.forEach(function(l){var o=el('option',null,l.title);o.value=l.folder+'|'+l.qs[0][0]+'|'+l.qs[0][1];if(l.folder===folder)o.selected=true;g.appendChild(o)});sel2.appendChild(g)});
+    pdf.style.display='none';return}
+   var cur=false,ph2=el('option',null,'Choose a question\u2026');ph2.value='';sel2.appendChild(ph2);
+   keys(v).forEach(function(k){var l=lessonFor(v,k),o=el('option',null,k+' \u00b7 '+(l?l.title:'lesson coming soon'));o.value=l?l.folder+'|'+v+'|'+k:'';if(!l)o.disabled=true;if(l&&l.folder===folder&&k===qkey&&v===paper){o.selected=true;cur=true}sel2.appendChild(o)});
+   var P=M.papers.filter(function(p){return p.id===v})[0];
+   pdf.href=root+'pdf/'+sub+'/'+v+'.pdf';pdf.setAttribute('download',sub+'-'+v+'.pdf');pdf.title='Download '+P.label+' questions with solutions (PDF)';pdf.style.display=''}
+  sel1.onchange=fill;
+  sel2.onchange=function(){if(!sel2.value)return;var a=sel2.value.split('|'),l=M.lessons.filter(function(x){return x.folder===a[0]})[0];if(l)go(l,a[1],a[2])};
+  tag.textContent='';tag.classList.add('crumbhost');
+  box.appendChild(el('span',null,S.name));box.appendChild(el('span',null,'\u203A'));box.appendChild(sel1);box.appendChild(el('span',null,'\u203A'));box.appendChild(sel2);box.appendChild(pdf);
+  tag.appendChild(box);fill()}
 })();

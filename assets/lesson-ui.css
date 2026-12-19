@@ -35,3 +35,12 @@ svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
 .stage .head{font:600 14px system-ui,sans-serif;border-bottom:1px solid var(--line);padding-bottom:6px}
 .stage .head .home{color:var(--wire);text-decoration:none}
 .lfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:20px;border-top:1px solid var(--line);font:14px system-ui,sans-serif;color:var(--mute)}.lfoot a{color:inherit}
+
+/* breadcrumb dropdowns + footer credit */
+.stage .head{flex-wrap:wrap}
+.crumb{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:13px system-ui,sans-serif;color:var(--mute)}
+.crumb select{font:13px system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;max-width:min(46vw,330px);cursor:pointer}
+.crumb select:focus-visible,.crumb .pdfbtn:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.crumb .pdfbtn{background:var(--wire);color:#1a1005;border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700}
+.lfoot a{font-weight:700}
+.lfoot .tip{flex:1 0 100%;text-align:center;font-weight:700;color:var(--ink)}
