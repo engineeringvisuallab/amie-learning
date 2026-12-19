@@ -75,3 +75,5 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step EM1 (v5.2): Engineering Materials added as a live subject (id engmat) with the printed questions of Oct 2024 (13 parts) and Apr 2023 (16 parts), exam-style cards, Apr 2023 Q6(a) Tables 1-5 inside. All new. Source PDF kept in resources/Materials_Board_Questions.pdf (delete this folder before publishing on GitHub if you do not want the scan online). No solutions yet; waiting for the owner to say start. Owner rule: question first, exactly as printed, then solution steps. See HANDOFF 13.
 - Step EM2 (v5.3): Engineering Materials lesson 1 corrosion-reinforcement (Oct 2024 Q1(a)) built with tools/build_materials_lessons.py. Checked in headless Chromium; real voice NOT RUN. Next: Oct 2024 Q1(b).
 - Step H1 (v5.4): header = Department / Section A-B / Subject dropdowns instead of one link per subject (owner request). Files: assets/shell.js, assets/site.css. Lessons keep their own breadcrumb. Next: Materials Oct 2024 Q1(b).
+
+- v6.0 (2026-12-19): Formula, Abbreviation and Units sheets, batch 1 (7 live subjects) done. Next: Civil coming-soon subjects, then Mechanical, EEE, Chemical, CSE.

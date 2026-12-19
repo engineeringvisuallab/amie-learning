@@ -1,0 +1,33 @@
+/* Formula, Abbreviation and Units sheet page (sheets/index.html). Own file, site.css is unchanged. */
+.sheet{background:#fbf6e9;color:#23304a;border-radius:16px;padding:26px 26px 30px;margin:24px auto;max-width:1100px;box-shadow:0 14px 40px #0006;min-width:0}
+.sheet h1{margin:0 0 4px;font:700 28px Georgia,serif;color:#23304a}
+.sheet .sub{color:#8a4a2f;font-weight:700;margin:0 0 8px}
+.sheet .intro{margin:6px 0 14px;line-height:1.55}
+.sheet .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.sheet .bar a,.sheet .bar button{font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid #d8cfb8;background:#fffaf0;color:#23304a;text-decoration:none;cursor:pointer}
+.sheet .bar a:hover,.sheet .bar button:hover{background:#eee5cd}
+.sheet .bar button.pri{background:#e29a6b;border-color:#e29a6b;color:#1a1005}
+.sheet .bar input{flex:1;min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid #d8cfb8;background:#fff;font:15px system-ui,sans-serif;color:#23304a}
+.sheet h2{margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #e29a6b;font:700 21px Georgia,serif;color:#23304a}
+.sheet h3{margin:18px 0 4px;font:700 14px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8a4a2f}
+.sheet .tw{overflow-x:auto}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet th{background:#eee5cd;text-align:left;padding:7px 9px;border:1px solid #d8cfb8;font-size:13px}
+.sheet td{padding:7px 9px;border:1px solid #e3dac2;vertical-align:top;line-height:1.5}
+.sheet td.n{width:26%;font-weight:600}
+.sheet td.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px;color:#14213d}
+.sheet td.u{color:#7a2f12;font-weight:600;white-space:nowrap}
+.sheet .abbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px}
+.sheet .abbr div{padding:6px 8px;border-bottom:1px dashed #cfc6ae;line-height:1.4}
+.sheet .abbr b{color:#8a4a2f}
+.sheet .conv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+.sheet .conv div{padding:6px 8px;border-bottom:1px dashed #cfc6ae}
+.sheet .none{padding:30px 0;text-align:center}
+.sheet .note{margin-top:22px;font-size:13px;color:#66708a}
+.sheet [hidden]{display:none!important}
+@media print{
+ body{background:#fff!important}
+ #bg,.site-head,.sheet .bar{display:none!important}
+ .sheet{box-shadow:none;border-radius:0;margin:0;max-width:none;padding:0;background:#fff}
+ .sheet h2{break-after:avoid}.sheet tr{break-inside:avoid}
+}

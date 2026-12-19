@@ -36,6 +36,7 @@
  <p class="note" id="draftNote" hidden>This subject list is preliminary and is still being checked against the official IEB syllabus.</p>
 </div>
 <script src="assets/catalog.js"></script>
+<script src="assets/sheets_list.js"></script>
 <script src="assets/shell.js"></script>
 <script src="assets/motion.js"></script>
 <script>
@@ -51,7 +52,7 @@ function show(){var T=$('depts'),S=$('books'),d;T.innerHTML=S.innerHTML='';
  [d.secA,d.secB].forEach(function(list,n){if(!list.length)return;S.appendChild(el('h2','','Section '+'AB'[n]));var row=el('div','covers');S.appendChild(row);
   list.forEach(function(x,i){var id=x.id||x,s=A.subjects[id],on=s.status==='live',k=look[id]||[tint[i%tint.length],'',''];
    var a=el(on?'a':'div','tome'+(on?'':' wait'));if(on)a.href=s.href;else a.tabIndex=0;a.style.setProperty('--hue',k[0]);
-   var pg=el('div','inside');pg.appendChild(el('strong','',s.name));pg.appendChild(el('span','',on?A[id].lessons.length+' lessons':'Lessons are being written'));pg.appendChild(el('em','',on?'Open the book \u203a':'Coming soon'));
+   var pg=el('div','inside');pg.appendChild(el('strong','',s.name));pg.appendChild(el('span','',on?A[id].lessons.length+' lessons':'Lessons are being written'));pg.appendChild(el('em','',on?'Open the book \u203a':'Coming soon'));if(!on&&(window.AMIESHEETLIST||[]).indexOf(id)>-1){var sa=el('a','','\u03A3 Formula & Units sheet');sa.href='sheets/index.html?sub='+id;sa.style.cssText='display:block;margin-top:8px;font-weight:700;text-decoration:underline';pg.appendChild(sa)}
    var lid=el('div','lid');lid.appendChild(el('h3','',s.name));lid.appendChild(el('p','',on?A[id].lessons.length+' lessons':'Coming soon'));
    if(k[1]){var art=el('div','art');art.innerHTML='<svg viewBox="0 0 170 80">'+k[1]+'</svg><i>'+k[2]+'</i>';lid.appendChild(art)}
    a.appendChild(pg);a.appendChild(lid);row.appendChild(a)})})}
