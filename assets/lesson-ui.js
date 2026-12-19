@@ -84,7 +84,7 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
    var cur=false,ph2=el('option',null,'Choose a question\u2026');ph2.value='';sel2.appendChild(ph2);
    keys(v).forEach(function(k){var l=lessonFor(v,k),o=el('option',null,k+' \u00b7 '+(l?l.title:'lesson coming soon'));o.value=l?l.folder+'|'+v+'|'+k:'';if(!l)o.disabled=true;if(l&&l.folder===folder&&k===qkey&&v===paper){o.selected=true;cur=true}sel2.appendChild(o)});
    var P=M.papers.filter(function(p){return p.id===v})[0];
-   pdf.href=root+'pdf/'+sub+'/'+v+'.pdf';pdf.setAttribute('download',sub+'-'+v+'.pdf');pdf.title='Download '+P.label+' questions with solutions (PDF)';pdf.style.display=''}
+   pdf.href=root+'pdf.html?sub='+sub+'&paper='+encodeURIComponent(v);pdf.target='_blank';pdf.rel='noopener';pdf.title='Make a PDF of '+P.label+' questions with solutions';pdf.style.display=''}
   sel1.onchange=fill;
   sel2.onchange=function(){if(!sel2.value)return;var a=sel2.value.split('|'),l=M.lessons.filter(function(x){return x.folder===a[0]})[0];if(l)go(l,a[1],a[2])};
   tag.textContent='';tag.classList.add('crumbhost');

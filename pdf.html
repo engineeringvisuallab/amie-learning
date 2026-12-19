@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AMIE questions with solutions (PDF)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Builds a year-wise AMIE question paper with exam-style solutions and figures in your browser, ready to print or save as PDF with a tilted AMIE Learning with Ayatullah watermark.">
+<style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#eef2f1;font:12.2pt/1.55 'Times New Roman',Georgia,serif;color:#111}
+#bar{position:sticky;top:0;z-index:9;background:#1d2b4a;color:#fff;font:15px system-ui,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#bar button,#bar a{font:inherit;padding:7px 14px;border-radius:8px;border:0;background:#e29a6b;color:#1a1005;font-weight:700;cursor:pointer;text-decoration:none}
+#bar button:disabled{opacity:.4;cursor:default}
+#doc{position:relative;width:180mm;max-width:100%;margin:12px auto;background:#fff;padding:0}
+.wm{position:absolute;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;pointer-events:none;font:italic bold 21pt Helvetica,Arial,sans-serif;color:rgba(115,115,128,.17);z-index:5}
+.cover{height:240mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always}
+.cover h1{font-size:30pt;margin:0 0 6mm}.cover h2{font-size:17pt;font-weight:normal;margin:0 0 4mm}.cover p{font-size:11pt;color:#444;max-width:130mm}
+.toc{page-break-after:always}.toc h2{border-bottom:1.5px solid #111;padding-bottom:2mm}
+.toc table{width:100%;border-collapse:collapse;font-size:11pt}.toc td{padding:1.2mm 2mm;border-bottom:1px dotted #999}
+.q{page-break-before:always}
+.qh{display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:1.5mm;margin-bottom:3mm;font-weight:bold;font-size:13pt}
+.qt{margin:0 0 5mm;padding:3mm 4mm;border:1px solid #888;border-radius:2mm;background:#fafafa}
+.qt .l{font:bold 9pt sans-serif;color:#555;text-transform:uppercase;letter-spacing:.06em}
+.ans{border-left:1.6px solid #d33;padding-left:5mm;margin-left:1mm}
+.ln{margin:1.6mm 0;break-inside:avoid-page}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center;margin-bottom:2mm}
+.eq{text-align:center;position:relative;padding:1mm 12mm;break-inside:avoid}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 1px;line-height:1.2}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.box{display:inline-block;border:1.6px solid #111;padding:1.5mm 3mm;margin-top:1mm}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 8px;border-left:1.5px solid #111;border-right:1.5px solid #111;padding:0 5px;vertical-align:middle;text-align:center}
+.fig{break-inside:avoid;text-align:center;margin:3mm 0;padding:2mm 0}
+.fig svg{max-width:100%;height:auto;max-height:95mm}
+.fig .cap{font:italic 10pt serif;margin-top:1mm}
+.ol{margin:0;padding-left:6mm}.ol li{margin:1.2mm 0}
+.pend{font:italic 10.5pt sans-serif;color:#555;margin-top:3mm}
+svg.khata{width:100%;max-width:340px;display:block;margin:2mm auto;fill:none;stroke:#111;stroke-width:1.4}
+svg.khata text{fill:#111;stroke:none;font:10px sans-serif}
+.ln i{font-style:normal;font-weight:bold}
+@media print{
+ body{background:#fff}#bar{display:none}#doc{margin:0;width:auto}
+ @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
+}
+</style></head><body>
+<div id="bar"><span id="st">Preparing\u2026</span><button id="pr" disabled>Print / Save as PDF</button><a id="bk" href="index.html">Back</a></div>
+<div id="doc"></div>
+<script src="assets/catalog.js"></script><script src="assets/questions.js"></script><script src="assets/questions_chem.js"></script><script src="assets/exam_figures.js"></script>
+<script>
+/* Builds the year-wise question + solution document in the browser (nothing is stored on the site).
+   URL: pdf.html?sub=math1&paper=2026 . Solutions are read from the lesson pages (SOL), figures from assets/exam_figures.js. */
+(function(){
+var MARK='AMIE Learning with Ayatullah',TIP='To score good marks in the exam, you must practise a lot, at least 5 times.',DEV='https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani';
+var qs=new URLSearchParams(location.search),sub=qs.get('sub'),paper=qs.get('paper'),st=document.getElementById('st'),pr=document.getElementById('pr'),doc=document.getElementById('doc');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function strip(s){return s.replace(/<[^>]+>/g,'')}
+function fail(m){st.textContent=m;pr.style.display='none'}
+if(location.protocol==='file:')return fail('Please open the website through its web address (GitHub Pages). This page cannot read the lessons from a folder on your computer.');
+var A=window.AMIE,M=A&&A[sub];if(!M)return fail('Unknown subject.');
+var P=M.papers.filter(function(p){return p.id===paper})[0];if(!P)return fail('Unknown paper.');
+var S=A.subjects[sub],Q=((window.AMIEQ||{})[sub]||{})[paper]||{},FIG=window.AMIEFIG||{};
+var by={};M.lessons.forEach(function(l){l.qs.forEach(function(x){by[x[0]+'|'+x[1]]={l:l,m:x[2]}})});
+var cfg=P.parts||M.parts,keys=[];
+if(cfg&&paper!=='book'){Object.keys(cfg).forEach(function(n){cfg[n].split('').forEach(function(s){keys.push(s==='-'?'Q'+n:'Q'+n+'('+s+')')})})}else keys=Object.keys(Q);
+M.lessons.forEach(function(l){l.qs.forEach(function(x){if(x[0]===paper&&keys.indexOf(x[1])<0)keys.push(x[1])})});
+keys=keys.filter(function(k){return by[paper+'|'+k]||Q[k]});
+document.title='AMIE '+S.name+' - '+P.label+' (questions with solutions)';
+function getSol(folder){return new Promise(function(res,rej){var f=document.createElement('iframe'),done=false;f.style.cssText='position:absolute;left:-9999px;top:0;width:1100px;height:800px;visibility:hidden';
+ var t=setTimeout(function(){if(!done){done=true;f.remove();rej(new Error('timeout'))}},20000);
+ f.onload=function(){if(done)return;done=true;clearTimeout(t);try{var s=f.contentWindow.eval('SOL.map(function(g){return g.map(String)})');f.remove();res(s)}catch(e){f.remove();rej(e)}};
+ f.src='lessons/'+sub+'/'+folder+'/lesson.html';document.body.appendChild(f)})}
+function figHtml(folder){return (FIG[sub+'/'+folder]||[]).map(function(f,i){return '<div class="fig">'+f[0]+'<div class="cap">Fig. '+(i+1)+(f[1]?': '+f[1]:'')+'</div></div>'}).join('')}
+function solHtml(folder,sol){var out=[],figs=figHtml(folder);sol.forEach(function(g,gi){g.forEach(function(l){out.push('<div class="ln">'+l+'</div>')});if(gi===0&&figs){out.push(figs);figs=''}});if(figs)out.push(figs);return '<div class="ans">'+out.join('')+'</div>'}
+async function run(){
+ var rows=[],body=[],nfull=0,solCache={},hits=keys.filter(function(k){return by[paper+'|'+k]});
+ for(var i=0;i<hits.length;i++){var f=by[paper+'|'+hits[i]].l.folder;if(!solCache[f]){st.textContent='Reading solutions '+(i+1)+' of '+hits.length+'\u2026';try{solCache[f]=await getSol(f)}catch(e){solCache[f]=null}}}
+ keys.forEach(function(k){var h=by[paper+'|'+k],q=Q[k],marks=h?h.m:(q?q[0]:''),sol=h&&solCache[h.l.folder];
+  var status=sol?'Full solution':(q&&q[2]&&q[2].length?'Short outline':'Question only');if(sol)nfull++;
+  rows.push('<tr><td><b>'+k+'</b></td><td>'+(h?esc(h.l.title):esc(strip(q[1]).slice(0,70))+'\u2026')+'</td><td>'+marks+' marks</td><td>'+status+'</td></tr>');
+  var b='<section class="q"><div class="qh"><span>Question '+k+'</span><span>['+marks+' marks]</span></div>';
+  if(q)b+='<div class="qt"><div class="l">Question</div>'+q[1]+'</div>';else if(h)b+='<div class="qt"><div class="l">Topic</div>'+esc(h.l.title)+'</div>';
+  if(sol)b+=solHtml(h.l.folder,sol);
+  else if(q&&q[2]&&q[2].length){b+='<div class="ans"><div class="ttl">Ans. to the Q. No. '+k.slice(1)+'</div><ol class="ol">'+q[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="pend">Short outline only. The full exam-style solution with figure is not yet written for this question.</div>'}
+  else b+='<div class="pend">Solution not yet written.</div>';
+  body.push(b+'</section>')});
+ doc.innerHTML='<div class="cover"><h1>AMIE '+esc(S.name)+'</h1><h2>'+esc(P.label)+': questions with solutions</h2><p>Every solution is written the way it should be written in the exam answer script, with the figures drawn as in the script.</p><p><b>'+nfull+'</b> of '+rows.length+' questions have a full solution in this file.</p><p><b>'+TIP+'</b></p><p><i>'+MARK+'</i><br>Developed by <b>AYATULLAH</b><br><span style="font-size:9pt">'+DEV+'</span></p></div><div class="toc"><h2>Contents</h2><table>'+rows.join('')+'</table></div>'+body.join('');
+ setTimeout(function(){watermark();st.textContent='Ready: choose "Save as PDF" in the print window ('+nfull+' full solutions).';pr.disabled=false;if(!qs.has('noprint'))setTimeout(function(){window.print()},500)},400)}
+/* two small 45-degree marks per page-height, at positions that differ from page to page */
+function watermark(){doc.querySelectorAll('.wm').forEach(function(x){x.remove()});
+ var H=doc.scrollHeight,Pc=994,n=Math.ceil(H/Pc),W=doc.clientWidth,seed=13;
+ var SETS=[[[.24,.80],[.72,.30]],[[.70,.76],[.28,.26]],[[.50,.56],[.20,.86]],[[.78,.58],[.30,.20]],[[.27,.62],[.74,.16]],[[.62,.84],[.22,.38]],[[.40,.22],[.76,.70]],[[.20,.50],[.66,.28]]];
+ function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(var i=0;i<n;i++)SETS[(i*3+1)%8].forEach(function(p){var y=i*Pc+(.13+(1-p[1])*.74)*Pc+(rnd()-.5)*24,x=W*p[0]+(rnd()-.5)*30;if(y>H-90)return;var e=document.createElement('div');e.className='wm';e.textContent=MARK;e.style.left=x+'px';e.style.top=y+'px';doc.appendChild(e)})}
+pr.onclick=function(){window.print()};
+document.getElementById('bk').href='subjects/'+sub+'/index.html#paper='+paper;
+run()})();
+</script></body></html>
