@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kinetic theory of gases: assumptions, pressure and mean kinetic energy 3/2 kT (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: molecules bounce in a box. Learn the assumptions of the kinetic theory, derive the pressure of a gas, prove that the mean translational kinetic energy of one molecule is three halves kT, and calculate it at 305 K. Hear an English teacher while the exam answer is written. Based on AMIE Physics Oct 2025 Q1(a), (b), (c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Kinetic theory and thermodynamics &middot; AMIE Oct 2025 Q1(a), Q1(b), Q1(c)</div>
+<h1>Kinetic theory of gases: why one molecule carries 3/2 kT of energy</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 1 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Write down the fundamental assumptions of the kinetic theory of gases.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Show using the kinetic theory that the mean kinetic energy of translation of one molecule of a perfect gas is <span class="fr"><span>3</span><span>2</span></span><i>kT</i>, where <i>k</i> is the Boltzmann&rsquo;s constant and <i>T</i> is the absolute temperature of the gas.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>Calculate the average kinetic energy of molecule of a gas at a temperature of 305 K.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a tyre gets hard and a balloon grows on a hot day:</b> a gas is a crowd of tiny molecules hitting the walls again and again. Each hit pushes, and millions of hits per second feel like steady <b>pressure</b>. Hotter gas means faster molecules, harder hits, higher pressure. The kinetic theory turns this picture into exact formulas, and it is the base of every engine, compressor and refrigerator.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A box with moving gas molecules, one highlighted molecule hitting a wall, bars of u squared, and a graph of kinetic energy against temperature"></canvas><div id="hint">Watch the box: molecules fly at random. From step 3 one red molecule bounces between two walls. Follow the teacher's pointer to the wall, the bars and the graph.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q1(a), Q1(b), Q1(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(a), 1(b) and 1(c)</div>","<u>Given:</u> a perfect (ideal) gas of N molecules in a closed vessel at absolute temperature T."],
+["<u>Ans. to Q. No. 1(a)</u>","<u>Fundamental assumptions of the kinetic theory of gases:</u>","1. A gas consists of a very large number of identical molecules, always in rapid random motion.","2. The volume of the molecules is negligible compared with the volume of the container.","3. There is no force of attraction or repulsion between the molecules, except during a collision.","4. All collisions (molecule with molecule, molecule with wall) are perfectly elastic: no kinetic energy is lost.","5. Between collisions a molecule moves in a straight line with uniform velocity; the time of a collision is negligible compared with the time between collisions.","6. The motion is completely random, every direction is equally likely, and the effect of gravity is neglected."],
+["<u>Ans. to Q. No. 1(b)</u>","<u>To show:</u> mean kinetic energy of translation of one molecule = "+f("3","2")+" kT.","<u>Solution:</u> Let a cube of side l contain N molecules, each of mass m. Let one molecule have velocity components u, v, w along x, y, z.",eq("c&sup2; = u&sup2; + v&sup2; + w&sup2;",1),"Take the wall perpendicular to the x-axis. Before the elastic collision the x-momentum is +mu, after it is &minus;mu.",eq("change of momentum = mu &minus; (&minus;mu) = 2mu",2),"The molecule goes to the opposite wall and back, a distance 2l, at speed u. Time between two hits on the same wall:",eq("t = "+f("2l","u"),3),"Force = change of momentum per second,",eq("F<sub>1</sub> = "+f("2mu","2l/u")+" = "+f("mu&sup2;","l"),4)],
+["For all N molecules, the total force on this wall is",eq("F = "+f("m","l")+"(u<sub>1</sub>&sup2; + u<sub>2</sub>&sup2; + &hellip; + u<sub>N</sub>&sup2;) = "+f("mN","l")+" <span style='text-decoration:overline'>u&sup2;</span>",5),"Pressure = force / area, and the area of the wall is l&sup2;.",eq("P = "+f("F","l&sup2;")+" = "+f("mN <span style='text-decoration:overline'>u&sup2;</span>","l&sup3;")+" = "+f("mN <span style='text-decoration:overline'>u&sup2;</span>","V"),6),"where V = l&sup3; is the volume of the gas."],
+["The motion is random, so no direction is preferred:",eq("<span style='text-decoration:overline'>u&sup2;</span> = <span style='text-decoration:overline'>v&sup2;</span> = <span style='text-decoration:overline'>w&sup2;</span>",7),"From (1), <span style='text-decoration:overline'>c&sup2;</span> = 3<span style='text-decoration:overline'>u&sup2;</span>, so",eq("<span style='text-decoration:overline'>u&sup2;</span> = "+f("<span style='text-decoration:overline'>c&sup2;</span>","3"),8),"Putting (8) in (6),",eq("P = "+f("1","3")+" "+f("mN","V")+" <span style='text-decoration:overline'>c&sup2;</span>",9),"<div class='box'>PV = "+f("1","3")+" mN <span style='text-decoration:overline'>c&sup2;</span></div>"],
+["For a perfect gas of N molecules, where k is Boltzmann&rsquo;s constant,",eq("PV = NkT",10),"From (9) and (10):",eq(f("1","3")+" mN <span style='text-decoration:overline'>c&sup2;</span> = NkT &nbsp;&rArr;&nbsp; m<span style='text-decoration:overline'>c&sup2;</span> = 3kT",11),eq(f("1","2")+" m<span style='text-decoration:overline'>c&sup2;</span> = "+f("3","2")+" kT",12),"<div class='box'>Mean K.E. of translation of one molecule = "+f("3","2")+" kT</div>","It depends only on T, not on the kind of gas. &nbsp; Hence shown. &nbsp;"+TH],
+["<u>Ans. to Q. No. 1(c)</u>","<u>Given:</u> T = 305 K. <u>Assumed:</u> k = 1.38 &times; 10<sup>&minus;23</sup> J K<sup>&minus;1</sup> (not given in the question).","<u>To find:</u> average kinetic energy E of a molecule.","<u>Solution:</u> from (12),",eq("E = "+f("3","2")+" kT = "+f("3","2")+" &times; (1.38 &times; 10<sup>&minus;23</sup>) &times; 305",13),"<div class='box'>E = 6.31 &times; 10<sup>&minus;21</sup> J</div>","In electron-volt: "+f("6.31 &times; 10<sup>&minus;21</sup>","1.6 &times; 10<sup>&minus;19</sup>")+" &asymp; 0.039 eV &nbsp;&#10003;"]];
+const N=[
+"Welcome. Look at the box. It holds a gas, and inside it a huge number of tiny molecules fly around at random, bumping into each other and into the walls. The question has three parts. First, the assumptions we make about such a gas. Second, a proof that the average translational kinetic energy of one molecule is three halves k T. And third, a number: that energy at three hundred and five kelvin. Watch the box: no molecule keeps a straight path for long.",
+"Part a. The assumptions of the kinetic theory. One: the gas is made of a very large number of identical molecules, moving at random. Two: the molecules are so small that their own volume is negligible compared with the box. Three: there are no forces between molecules, except at the moment of a collision. Four: collisions are perfectly elastic, so no kinetic energy is lost. Five: between collisions a molecule moves in a straight line at steady speed, and a collision lasts a very short time. Six: motion is random in every direction, and gravity is ignored. Exam tip: write these as short numbered points. Four marks means about four good points.",
+"Part b begins. Take a cube of side l holding N molecules, each of mass m. Follow just one molecule, with velocity components u, v and w. Its speed squared, c squared, is u squared plus v squared plus w squared. Now watch the red molecule hit the wall that is square to the x axis. Before the hit, its momentum along x is plus m u. After an elastic bounce it is minus m u. So the change in momentum is two m u. It then flies to the far wall and back, a distance two l, at speed u. So the time between two hits on the same wall is two l over u. Force is change of momentum per second, so one molecule gives a force of m u squared over l.",
+"Step three. Now add up all N molecules. Each has its own u, so the total force on the wall is m over l, times the sum of all the u squared values. Look at the bars: that sum divided by N is the mean value, written u bar squared. So the force is m N u bar squared over l. Pressure is force per area, and the wall area is l squared. So the pressure is m N u bar squared over l cubed. And l cubed is the volume V. So P equals m N u bar squared over V. Tiny hits, millions per second, feel like one steady push. That is gas pressure.",
+"Step four. We have the speed along x only. But the molecules move in all directions equally, so no direction is special. Therefore u bar squared, v bar squared and w bar squared are equal. From the first equation, c bar squared is the sum of the three, so u bar squared is one third of c bar squared. Look at the long bar: it is split into three equal pieces. Put this in the pressure formula. We get P V equals one third m N c bar squared. This is the key result of the kinetic theory.",
+"Step five. Now the link with temperature. For a perfect gas of N molecules, P V equals N k T, where k is the Boltzmann constant. Both expressions equal P V, so one third m N c bar squared equals N k T. N cancels. So m c bar squared equals three k T. Divide by two: half m c bar squared equals three halves k T. The left side is the mean translational kinetic energy of one molecule. So it is three halves k T. Hence shown. Look at the graph: a straight line through the origin. The energy depends only on temperature, not on the type of gas. Double the kelvin temperature and the energy doubles.",
+"Part c. The numerical. Energy equals three halves k T. The question does not give k, so we state that we take the Boltzmann constant as one point three eight times ten to the minus twenty three joule per kelvin. T is three hundred and five. One point five times one point three eight times three hundred and five gives six point three one times ten to the minus twenty one joules. In electron volts, that is about zero point zero three nine. Check on the graph: the point sits on the line at three hundred and five kelvin. Exam tip: write the value of k you assume, and always give the unit."];
+const T=["Welcome: a box of gas","Part (a): the assumptions","Part (b) 1: one molecule, one wall","Part (b) 2: all molecules, pressure","Part (b) 3: all directions equal","Part (b) 4: the link with temperature","Part (c): the numerical"];
+const GX0=64,GX1=490,GY0=486,GY1=322,KB=0.0138,EE=T0=>1.5*KB*T0,TX=T0=>GX0+T0/400*(GX1-GX0),EY=e=>GY0-e/9*(GY0-GY1);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const BX=24,BY=56,BW=226,BH=190,one=(st>=2&&st<=3);
+c.strokeStyle=ink;c.lineWidth=4;c.lineJoin='round';c.strokeRect(BX,BY,BW,BH);
+Tx(st<=1?'gas in a closed box':'cube of side l, N molecules, mass m each',BX,BY-12,mute,12,true);
+let hx=0,hdir=1;
+for(let i=0;i<14;i++){const sp=.28+((i*37)%10)/30,sp2=.22+((i*53)%10)/32;
+ let x=BX+10+tri(t*sp+i*.37)*(BW-20),y=BY+10+tri(t*sp2+i*.61)*(BH-20);
+ const hl=(i==0&&one);if(hl){y=BY+BH/2;x=BX+10+tri(t*.45)*(BW-20);hx=x;hdir=((t*.45)%2)<1?1:-1}
+ c.globalAlpha=(one&&!hl)?.3:1;Dt(x,y,hl?red:wire,hl?8:6);c.globalAlpha=1;
+ if(hl){AR(x,y,x+hdir*34,y,red,2.5);Tx('u',x+hdir*14,y-10,red,14,true)}}
+if(st==2){if(hx>BX+BW-20)Ln(BX+BW,BY,BX+BW,BY+BH,red,7);if(hx<BX+20)Ln(BX,BY,BX,BY+BH,red,7)}
+if(st>=2){Ln(BX,BY+BH+14,BX+BW,BY+BH+14,mute,1.5);Tx('l',BX+BW/2-3,BY+BH+30,mute,13,true)}
+if(st==3){Ln(BX+BW,BY,BX+BW,BY+BH,red,6);[90,150,210].forEach(y=>AR(BX+BW+2,y,BX+BW+24,y,red,3))}
+// legend (right of box), only the lines of the current step
+const LG=[[1,'1. many identical molecules',ink],[1,'2. molecule volume negligible',ink],[1,'3. no forces, except in a hit',ink],[1,'4. collisions perfectly elastic',ink],[1,'5. straight lines between hits',ink],[1,'6. random motion, no gravity',ink],
+ [2,'momentum change = 2mu',red],[2,'round trip time = 2l / u',wire],[2,'F\u2081 = mu\u00b2 / l',good],
+ [3,'F = (m / l) \u03a3u\u00b2',wire],[3,'P = F / l\u00b2',ink],[3,'P = mN\u0075\u0304\u00b2 / V',red],
+ [4,'u\u0304\u00b2 = v\u0304\u00b2 = w\u0304\u00b2',ink],[4,'u\u0304\u00b2 = c\u0304\u00b2 / 3',wire],[4,'PV = (1/3) m N c\u0304\u00b2',red],
+ [5,'PV = NkT',ink],[5,'(1/3) m N c\u0304\u00b2 = NkT',wire],[5,'(1/2) m c\u0304\u00b2 = (3/2) kT',red],
+ [6,'E = (3/2) k T',ink],[6,'k = 1.38e-23 J/K',wire],[6,'T = 305 K',wire],[6,'E = 6.31e-21 J',red]];
+let k=0;LG.forEach(e=>{if(st==e[0]){Tx(e[1],276,70+k*21,e[2],13,true);k++}});
+if(st==0){Tx('a perfect gas',276,70,ink,14,true);Tx('N molecules',276,92,wire,14,true);Tx('temperature T',276,114,red,14,true)}
+// lower picture
+if(st==2){Tx('before the hit',24,322,mute,12,true);AR(120,318,190,318,wire,4);Tx('+mu',200,323,wire,15,true);
+ Tx('after the hit',24,360,mute,12,true);AR(190,356,120,356,red,4);Tx('\u2212mu',200,361,red,15,true);
+ Tx('change = mu \u2212 (\u2212mu) = 2mu',24,408,ink,17,true);Tx('one round trip = 2l at speed u',24,440,mute,13,true)}
+if(st==3){const us=[3,1.5,2.4,.8,3.2,1.9],mean=us.reduce((a,b)=>a+b)/6;Tx('u\u00b2 of six molecules (bars)',24,308,mute,12,true);
+ us.forEach((u,i)=>{Bx(40,320+i*24,u*(1+.08*Math.sin(t*2+i))*60,16,wire,.55);Tx('u\u2096\u00b2'.replace('\u2096',String(i+1)),8,333+i*24,mute,10)});
+ Ln(40+mean*60,314,40+mean*60,470,red,2.5,true);Tx('mean = u\u0304\u00b2 = (\u03a3u\u00b2) / N',24,494,red,14,true)}
+if(st==4){Tx('no direction is special',24,308,mute,12,true);
+ [['u\u0304\u00b2',wire],['v\u0304\u00b2',good],['w\u0304\u00b2',red]].forEach((q,i)=>{Tx(q[0],24,342+i*34,q[1],14,true);Bx(70,326+i*34,90,20,q[1],.55)});
+ Tx('c\u0304\u00b2 = u\u0304\u00b2 + v\u0304\u00b2 + w\u0304\u00b2',24,448,ink,14,true);Bx(24,458,90,20,wire,.55);Bx(114,458,90,20,good,.55);Bx(204,458,90,20,red,.55)}
+if(st>=5){Ln(GX0,GY1-10,GX0,GY0,mute,1.5);Ln(GX0,GY0,GX1,GY0,mute,1.5);
+ [0,100,200,300,400].forEach(T0=>{Ln(TX(T0),GY0,TX(T0),GY0+4,mute,1);Tx(String(T0),TX(T0)-9,GY0+17,mute,11)});[0,3,6,9].forEach(e=>{Ln(GX0-4,EY(e),GX0,EY(e),mute,1);Tx(String(e),42,EY(e)+4,mute,11)});
+ Tx('T (K)',452,GY0+32,mute,12);Tx('mean K.E. of a molecule (\u00d710\u207b\u00b2\u00b9 J)',10,GY1-18,mute,12);
+ Ln(TX(0),EY(0),TX(400),EY(EE(400)),wire,3.5);Tx('E = (3/2) k T',TX(130),EY(EE(130))-40,wire,13,true);
+ if(st==5){const T0=60+340*(.5+.5*Math.sin(t*.8));Dt(TX(T0),EY(EE(T0)),red,6);Tx('T = '+T0.toFixed(0)+' K,  E = '+EE(T0).toFixed(2)+'e-21 J',TX(150),EY(EE(150))+38,red,12,true)}
+ if(st==6){Ln(TX(305),GY0,TX(305),EY(EE(305)),good,1.5,true);Ln(GX0,EY(EE(305)),TX(305),EY(EE(305)),good,1.5,true);Dt(TX(305),EY(EE(305)),red,7);Tx('305 K: 6.31e-21 J',TX(305)-120,EY(EE(305))-12,red,13,true)}}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[100,175],"a gas in a closed box"],[.6,[60,215],"molecules fly at random"]],
+[[0,[276,70],"the assumptions"],[.5,[60,215],"tiny, random, elastic"]],
+[[0,[100,175],"one molecule, speed u"],[.5,[244,151],"it hits the wall"],[.8,[100,356],"momentum change 2mu"]],
+[[0,[100,215],"many hits = one push"],[.5,[150,330],"add all the u squared"],[.9,[276,112],"pressure P = F / area"]],
+[[0,[100,215],"no direction is special"],[.5,[200,350],"three equal parts"],[.9,[276,91],"PV = 1/3 m N c2"]],
+[[0,[276,70],"compare with PV = NkT"],[.5,[276,112],"mean K.E. = 3/2 kT"],[.9,[TX(300),EY(EE(300))],"a straight line"]],
+[[0,[276,70],"E = 3/2 k T"],[.5,[TX(305),EY(EE(305))],"305 K: 6.31e-21 J"],[.9,[276,133],"answer with unit"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

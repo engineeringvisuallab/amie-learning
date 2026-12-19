@@ -69,3 +69,5 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step M2-1 (v5.0): Mathematics-II added as a live subject with the printed questions of Oct 2024 and Oct 2023 (34 parts, exam-style cards). All new: nothing of Math-II existed before. No solutions yet; waiting for the owner to say start. Owner rule recorded in HANDOFF 11: question first, exactly as printed, then solution steps.
 
 - Step PH1 (v5.1): Physics added as a live subject with the printed questions of Oct 2025, Apr 2025 and Oct 2024 (63 parts, exam-style cards). All new. No solutions yet; waiting for the owner to say start. Owner rule: question first, exactly as printed, then solution steps.
+
+- Step PH2: Physics lesson 1 kinetic-theory-molecule-energy (Oct 2025 Q1(a)(b)(c)). Next: Oct 2025 Q2.

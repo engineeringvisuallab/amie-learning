@@ -25,7 +25,9 @@ PAPERS = [
 ]
 TOPICS = ['Kinetic theory and thermodynamics', 'Optics', 'Oscillations and waves', 'Acoustics',
           'Electrostatics', 'Current electricity and magnetism']
-LESSONS = []   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- filled when solutions are built
+LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- extended as lessons are built
+ ('kinetic-theory-molecule-energy', 'Kinetic theory: assumptions, pressure of a gas and mean energy 3/2 kT', 'Kinetic theory and thermodynamics', [('oct2025', 'Q1(a)', 4), ('oct2025', 'Q1(b)', 12), ('oct2025', 'Q1(c)', 4)]),
+]
 
 # Doubtful readings of the scans, to confirm with the owner
 CONFIRM = [
