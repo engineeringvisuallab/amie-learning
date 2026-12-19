@@ -58,7 +58,7 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
  var m=location.pathname.match(/\/lessons\/([^\/]+)\/([^\/]+)\//);if(!m)return;
  var sub=m[1],folder=m[2],root=location.href.split('/lessons/')[0]+'/';
  function load(src,cb){var s=document.createElement('script');s.src=root+src;s.onload=function(){cb(0)};s.onerror=function(){cb(1)};document.head.appendChild(s)}
- load('assets/catalog.js',function(e){if(e||!window.AMIE)return;load('assets/questions.js',function(){window.AMIEQ=window.AMIEQ||{};load('assets/questions_chem.js',function(){try{build()}catch(x){window.__crumbErr=x}})})});
+ load('assets/catalog.js',function(e){if(e||!window.AMIE)return;load('assets/questions.js',function(){window.AMIEQ=window.AMIEQ||{};load('assets/questions_chem.js',function(){load('assets/questions_math2.js',function(){try{build()}catch(x){window.__crumbErr=x}})})})});
  function build(){
   var A=window.AMIE,M=A[sub],S=A.subjects[sub],Q=(window.AMIEQ||{})[sub]||{};if(!M)return;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}

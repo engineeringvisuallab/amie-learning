@@ -65,3 +65,5 @@ Open question for owner: English only, or English + Bangla explanations?
   * Q6(c): head DeltaH treated as a length (pi3 = DeltaH/D); note for gDeltaH/N^2D^2 included.
 - Step Q-merge: Math-I printed questions + solutions for all 8 papers (tools/add_questions.py, q_rest.txt, solutions.json) and fluid lessons F3 merged into this main version.
 - Step P1 (v2.9): breadcrumb dropdowns on all lessons; PDF made on demand in the browser (pdf.html, no stored PDFs), tilted scattered watermark, exam-style figures for 29 Math-I lessons (assets/exam_figures.js); footer "Developed by AYATULLAH" and the practice tip on every page. Tested in headless Chromium. Next: full solutions + figures for outline-only questions (Math-I Apr 2024 to Nov 2021), then Fluid and Chemistry figures.
+
+- Step M2-1 (v5.0): Mathematics-II added as a live subject with the printed questions of Oct 2024 and Oct 2023 (34 parts, exam-style cards). All new: nothing of Math-II existed before. No solutions yet; waiting for the owner to say start. Owner rule recorded in HANDOFF 11: question first, exactly as printed, then solution steps.
