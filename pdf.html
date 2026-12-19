@@ -39,7 +39,7 @@ svg.khata text{fill:#111;stroke:none;font:10px sans-serif}
 .ln i{font-style:normal;font-weight:bold}
 @media print{
  body{background:#fff}#bar{display:none}#doc{margin:0;width:auto}
- @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A amader website ata apnakr porasonar help korar jonno. ai jonno kew coaching kora bondho korben na. ba apnar niyomito porasona komaben na. ata apnar porasona k r o baranor jonno jeno help kore ai jonno banano hoyece.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
+ @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A Our website is made to help you in your studies. So please do not stop coaching, and do not reduce your regular study because of it. It is built to help increase your study even more.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
 }
 </style></head><body>
 <div id="bar"><span id="st">Preparing\u2026</span><button id="pr" disabled>Print / Save as PDF</button><a id="bk" href="index.html">Back</a></div>
@@ -49,7 +49,7 @@ svg.khata text{fill:#111;stroke:none;font:10px sans-serif}
 /* Builds the year-wise question + solution document in the browser (nothing is stored on the site).
    URL: pdf.html?sub=math1&paper=2026 . Solutions are read from the lesson pages (SOL), figures from assets/exam_figures.js. */
 (function(){
-var MARK='AMIE Learning with Ayatullah',TIP='To score good marks in the exam, you must practise a lot, at least 5 times.',NOTE='amader website ata apnakr porasonar help korar jonno. ai jonno kew coaching kora bondho korben na. ba apnar niyomito porasona komaben na. ata apnar porasona k r o baranor jonno jeno help kore ai jonno banano hoyece.',DEV='https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani';
+var MARK='AMIE Learning with Ayatullah',TIP='To score good marks in the exam, you must practise a lot, at least 5 times.',NOTE='Our website is made to help you in your studies. So please do not stop coaching, and do not reduce your regular study because of it. It is built to help increase your study even more.',DEV='https://engineeringvisuallab.github.io/evlab/engineers/ayatullah-imani';
 var qs=new URLSearchParams(location.search),sub=qs.get('sub'),paper=qs.get('paper'),st=document.getElementById('st'),pr=document.getElementById('pr'),doc=document.getElementById('doc');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function strip(s){return s.replace(/<[^>]+>/g,'')}
