@@ -1,0 +1,302 @@
+# -*- coding: utf-8 -*-
+"""Mathematics-II quick solutions in exam-answer style (shown under the printed question on the subject page).
+Every answer was checked with sympy / numerically (see HANDOFF 11). Line helpers: H heading, T text line, E centred equation (+ number),
+A boxed answer, N note, FIG figure. Add a voice lesson later by listing it in LESSONS of math2_data.py."""
+import math
+from math2_data import fr as F, sq as S
+import math2_figs as G
+def H(q): return '<div class="sh">Ans. to the Q. No. %s</div>' % q
+def T(s): return '<div class="sl">%s</div>' % s
+def E(s, n=None): return '<div class="se">%s%s</div>' % (s, '<span class="en">(%s)</span>' % n if n else '')
+def A(s): return '<div class="sb"><b>Ans.</b> %s</div>' % s
+def N(s): return '<div class="sn">%s</div>' % s
+def TBL(rows, head=None):
+    h = '<tr>' + ''.join('<th>%s</th>' % c for c in head) + '</tr>' if head else ''
+    return '<table class="stbl">' + h + ''.join('<tr>' + ''.join('<td>%s</td>' % c for c in r) + '</tr>' for r in rows) + '</table>'
+SOL = {}
+def s(p, k, lines): SOL[(p, k)] = lines
+R6 = lambda v: '%.6f' % v
+
+# =============================================================== OCTOBER 2024
+s('oct2024', 'Q1(a)', [H('1(a)'),
+ T('Let I = &int; ' + F('x³ + 6x² + 9x − 1', S('x² + 4x + 1')) + ' dx.'),
+ T('Dividing the numerator by x² + 4x + 1,'),
+ E('x³ + 6x² + 9x − 1 = (x + 2)(x² + 4x + 1) − 3', 1),
+ T('Using (1),'),
+ E('I = &int;(x + 2)' + S('x² + 4x + 1') + ' dx − 3&int; ' + F('dx', S('x² + 4x + 1')) + ' = I₁ − 3I₂', 2),
+ T('For I₁ put u = x² + 4x + 1, so du = 2(x + 2) dx. Then'),
+ E('I₁ = ' + F('1', '2') + '&int;u<sup>1/2</sup> du = ' + F('1', '3') + 'u<sup>3/2</sup> = ' + F('1', '3') + '(x² + 4x + 1)<sup>3/2</sup>'),
+ T('For I₂, x² + 4x + 1 = (x + 2)² − (√3)². So'),
+ E('I₂ = &int; ' + F('dx', S('(x + 2)² − (√3)²')) + ' = ln|x + 2 + ' + S('x² + 4x + 1') + '|'),
+ T('Putting I₁ and I₂ in (2),'),
+ A('I = ' + F('1', '3') + '(x² + 4x + 1)<sup>3/2</sup> − 3 ln|x + 2 + ' + S('x² + 4x + 1') + '| + C')])
+s('oct2024', 'Q1(b)', [H('1(b)'),
+ T('Let I = &int; ' + F('dx', 'sin x(2 + cos x − 2 sin x)') + '. Put t = tan(x/2). Then'),
+ E('sin x = ' + F('2t', '1 + t²') + ', &nbsp; cos x = ' + F('1 − t²', '1 + t²') + ', &nbsp; dx = ' + F('2 dt', '1 + t²'), 1),
+ T('2 + cos x − 2 sin x = ' + F('2(1 + t²) + (1 − t²) − 4t', '1 + t²') + ' = ' + F('t² − 4t + 3', '1 + t²') + ' = ' + F('(t − 1)(t − 3)', '1 + t²')),
+ T('Using (1),'),
+ E('I = &int; ' + F('2 dt', '1 + t²') + ' &times; ' + F('1 + t²', '2t') + ' &times; ' + F('1 + t²', '(t − 1)(t − 3)') + ' = &int; ' + F('(1 + t²) dt', 't(t − 1)(t − 3)'), 2),
+ T('By partial fractions, let ' + F('1 + t²', 't(t − 1)(t − 3)') + ' = ' + F('A', 't') + ' + ' + F('B', 't − 1') + ' + ' + F('C', 't − 3') + '. Then'),
+ E('1 + t² = A(t − 1)(t − 3) + Bt(t − 3) + Ct(t − 1)'),
+ T('Putting t = 0: 1 = 3A, so A = 1/3. Putting t = 1: 2 = −2B, so B = −1. Putting t = 3: 10 = 6C, so C = 5/3.'),
+ E('I = ' + F('1', '3') + ' ln|t| − ln|t − 1| + ' + F('5', '3') + ' ln|t − 3| + c'),
+ A('I = ' + F('1', '3') + ' ln|tan(x/2)| − ln|tan(x/2) − 1| + ' + F('5', '3') + ' ln|tan(x/2) − 3| + C')])
+s('oct2024', 'Q1(c)', [H('1(c)'),
+ T('Let D = x sin x + cos x. Then D′ = (sin x + x cos x) − sin x = x cos x.'),
+ T('Write ' + F('x²', 'D²') + ' = (x sec x) &middot; ' + F('x cos x', 'D²') + '. Now'),
+ E('&int; ' + F('x cos x', 'D²') + ' dx = &int; ' + F('D′', 'D²') + ' dx = −' + F('1', 'D'), 1),
+ T('Integrating by parts, taking u = x sec x and using (1),'),
+ E('I = −' + F('x sec x', 'D') + ' + &int; ' + F('sec x + x sec x tan x', 'D') + ' dx = −' + F('x sec x', 'D') + ' + &int; ' + F('sec x (1 + x tan x)', 'D') + ' dx', 2),
+ T('But 1 + x tan x = ' + F('cos x + x sin x', 'cos x') + ' = D sec x, so the last integrand is sec²x. From (2),'),
+ E('I = −' + F('x sec x', 'D') + ' + tan x + C = ' + F('sin x · D − x', 'cos x · D') + ' + C'),
+ T('and sin x · D − x = x sin²x + sin x cos x − x = cos x (sin x − x cos x). Hence'),
+ A('I = ' + F('sin x − x cos x', 'x sin x + cos x') + ' + C')])
+s('oct2024', 'Q2(a)', [H('2(a)'),
+ T('<b>(i)</b> Let I<sub>n</sub> = &int;<sub>0</sub><sup>π/2</sup> sin<sup>n</sup>x dx. Integrating by parts,'),
+ E('I<sub>n</sub> = [−sin<sup>n−1</sup>x cos x]<sub>0</sub><sup>π/2</sup> + (n − 1)&int;<sub>0</sub><sup>π/2</sup> sin<sup>n−2</sup>x cos²x dx = (n − 1)(I<sub>n−2</sub> − I<sub>n</sub>)'),
+ T('so the reduction formula is'),
+ E('I<sub>n</sub> = ' + F('n − 1', 'n') + ' I<sub>n−2</sub>', 1),
+ E('I₅ = ' + F('4', '5') + ' I₃ = ' + F('4', '5') + ' &times; ' + F('2', '3') + ' I₁ = ' + F('4', '5') + ' &times; ' + F('2', '3') + ' &times; 1 = ' + F('8', '15') + ', &nbsp; (I₁ = &int;<sub>0</sub><sup>π/2</sup> sin x dx = 1)'),
+ T('<b>(ii)</b> Put x/2 = θ, so dx = 2dθ; limits 0 to π/4. Then &int;<sub>0</sub><sup>π/2</sup> tan⁵(x/2) dx = 2T₅, where T<sub>n</sub> = &int;<sub>0</sub><sup>π/4</sup> tan<sup>n</sup>θ dθ.'),
+ E('T<sub>n</sub> = &int;<sub>0</sub><sup>π/4</sup> tan<sup>n−2</sup>θ (sec²θ − 1) dθ = ' + F('1', 'n − 1') + ' − T<sub>n−2</sub>', 2),
+ E('T₁ = [ln sec θ]<sub>0</sub><sup>π/4</sup> = ln √2 = ' + F('1', '2') + ' ln 2'),
+ E('T₃ = ' + F('1', '2') + ' − T₁ = ' + F('1', '2') + ' − ' + F('1', '2') + ' ln 2, &nbsp; T₅ = ' + F('1', '4') + ' − T₃ = ' + F('1', '2') + ' ln 2 − ' + F('1', '4')),
+ A('(i) ' + F('8', '15') + ' &nbsp; (ii) 2T₅ = ln 2 − ' + F('1', '2') + ' ≈ 0.1931'),
+ N('Reading note: if the printed powers are 3, then (i) = 2/3 and (ii) = 1 − ln 2 (same formulas (1), (2)).')])
+s('oct2024', 'Q2(b)', [H('2(b)'),
+ T('Let I = &int;<sub>0</sub><sup>π/2</sup> ' + F('sin x', 'sin x + cos x') + ' dx. &nbsp;Use the property &int;<sub>0</sub><sup>a</sup> f(x) dx = &int;<sub>0</sub><sup>a</sup> f(a − x) dx with a = π/2:'),
+ E('I = &int;<sub>0</sub><sup>π/2</sup> ' + F('sin(π/2 − x)', 'sin(π/2 − x) + cos(π/2 − x)') + ' dx = &int;<sub>0</sub><sup>π/2</sup> ' + F('cos x', 'cos x + sin x') + ' dx', 1),
+ T('Adding the two forms of I,'),
+ E('2I = &int;<sub>0</sub><sup>π/2</sup> ' + F('sin x + cos x', 'sin x + cos x') + ' dx = &int;<sub>0</sub><sup>π/2</sup> dx = ' + F('π', '2')),
+ A('I = ' + F('π', '4')),
+ N('Reading note: the numerator is hidden by the watermark; read as sin x.')])
+s('oct2024', 'Q3(a)', [H('3(a)'),
+ T('Let P<sub>n</sub> = (1 + ' + F('1', 'n') + ')(1 + ' + F('2', 'n') + ')<sup>1/n</sup>(1 + ' + F('3', 'n') + ')<sup>1/n</sup> &hellip; (1 + ' + F('n', 'n') + ')<sup>1/n</sup>. Taking logarithms,'),
+ E('ln P<sub>n</sub> = ln(1 + ' + F('1', 'n') + ') + ' + F('1', 'n') + ' &sum;<sub>r=2</sub><sup>n</sup> ln(1 + ' + F('r', 'n') + ')', 1),
+ T('As n → ∞: ln(1 + 1/n) → 0, and the term r = 1 of the sum, ' + F('1', 'n') + ' ln(1 + ' + F('1', 'n') + '), also → 0, so we may take the sum from r = 1. Using lim ' + F('1', 'n') + ' &sum; f(r/n) = &int;<sub>0</sub><sup>1</sup> f(x) dx,'),
+ E('lim ln P<sub>n</sub> = &int;<sub>0</sub><sup>1</sup> ln(1 + x) dx = [(1 + x) ln(1 + x) − x]<sub>0</sub><sup>1</sup> = 2 ln 2 − 1'),
+ E('lim P<sub>n</sub> = e<sup>2 ln 2 − 1</sup> = ' + F('4', 'e')),
+ A('limit = ' + F('4', 'e') + ' ≈ 1.4715'),
+ N('Reading note: the first factor (1 + 1/n) has no power in the scan; with or without the power 1/n the limit is the same, 4/e.')])
+s('oct2024', 'Q3(b)', [H('3(b)'), G.tri_fig(),
+ T('Solving y = 2x − 1 and y = −2x + 3: 2x − 1 = −2x + 3, so x = 1, y = 1. The lines meet at (1, 1). At x = 2: y = 3 on the first line and y = −1 on the second. The region is the triangle with vertices (1, 1), (2, 3), (2, −1).'),
+ T('For 1 ≤ x ≤ 2 the upper boundary is y = 2x − 1 and the lower boundary is y = −2x + 3. Hence'),
+ E('Area = &int;<sub>1</sub><sup>2</sup> [(2x − 1) − (−2x + 3)] dx = &int;<sub>1</sub><sup>2</sup> (4x − 4) dx = [2x² − 4x]<sub>1</sub><sup>2</sup> = (8 − 8) − (2 − 4)'),
+ A('Area = 2 square units'),
+ N('Check: triangle with base 4 (on x = 2, from y = −1 to y = 3) and height 1: ½ × 4 × 1 = 2.')])
+s('oct2024', 'Q3(c)', [H('3(c)'),
+ T('<b>Gamma function:</b> for n > 0, &Gamma;(n) = &int;<sub>0</sub><sup>∞</sup> e<sup>−x</sup> x<sup>n−1</sup> dx.'),
+ T('<b>Beta function:</b> for m, n > 0, B(m, n) = &int;<sub>0</sub><sup>1</sup> x<sup>m−1</sup>(1 − x)<sup>n−1</sup> dx.'),
+ T('<b>Relation:</b> &nbsp;B(m, n) = ' + F('&Gamma;(m) &Gamma;(n)', '&Gamma;(m + n)') + '.'),
+ T('<b>Proof.</b> &Gamma;(m)&Gamma;(n) = &int;<sub>0</sub><sup>∞</sup>&int;<sub>0</sub><sup>∞</sup> e<sup>−(x+y)</sup> x<sup>m−1</sup> y<sup>n−1</sup> dx dy. Put x = ut, y = u(1 − t), with u from 0 to ∞ and t from 0 to 1. The Jacobian is'),
+ E('&part;(x, y)/&part;(u, t) = | t, u ; 1 − t, −u | = −u, &nbsp; so |J| = u'),
+ E('&Gamma;(m)&Gamma;(n) = &int;<sub>0</sub><sup>∞</sup> e<sup>−u</sup> u<sup>m+n−1</sup> du &int;<sub>0</sub><sup>1</sup> t<sup>m−1</sup>(1 − t)<sup>n−1</sup> dt = &Gamma;(m + n) B(m, n)'),
+ A('B(m, n) = ' + F('&Gamma;(m) &Gamma;(n)', '&Gamma;(m + n)')),
+])
+s('oct2024', 'Q4(a)', [H('4(a)'),
+ T('The region 0 ≤ y ≤ x², x ≤ 1 has, for each y from 0 to 1, x running from √y to 1. Revolving about the x-axis, a horizontal strip at height y gives a cylindrical shell of radius y, height (1 − √y) and thickness dy:'),
+ E('dV = 2π · y · (1 − √y) dy'),
+ E('V = 2π &int;<sub>0</sub><sup>1</sup> (y − y<sup>3/2</sup>) dy = 2π [' + F('y²', '2') + ' − ' + F('2', '5') + ' y<sup>5/2</sup>]<sub>0</sub><sup>1</sup> = 2π(' + F('1', '2') + ' − ' + F('2', '5') + ')'),
+ A('V = ' + F('π', '5') + ' cubic units'),
+ N('Check by discs: π&int;<sub>0</sub><sup>1</sup> x⁴ dx = π/5. Reading note: if the curve is y = x³, the same method gives π/7.')])
+s('oct2024', 'Q4(b)', [H('4(b)'), G.cardioid_fig(1, 'Fig. Cardioid r = 1 + cos θ'),
+ T('r = 1 + cos θ, so dr/dθ = −sin θ. The curve is symmetrical about the initial line, so the total length is twice the length for θ = 0 to π.'),
+ E('ds = ' + S('r² + (dr/dθ)²') + ' dθ = ' + S('(1 + cos θ)² + sin²θ') + ' dθ = ' + S('2 + 2cos θ') + ' dθ = 2 cos(θ/2) dθ, &nbsp; (0 ≤ θ ≤ π)'),
+ E('L = 2 &int;<sub>0</sub><sup>π</sup> 2 cos(θ/2) dθ = 4 [2 sin(θ/2)]<sub>0</sub><sup>π</sup> = 8'),
+ A('Total arc length = 8 units')])
+y4 = [1 / (1 + (k / 4) ** 2) for k in range(5)]
+tr = 0.125 * (y4[0] + y4[4] + 2 * (y4[1] + y4[2] + y4[3])); sp = (0.25 / 3) * (y4[0] + y4[4] + 4 * (y4[1] + y4[3]) + 2 * y4[2])
+s('oct2024', 'Q4(c)', [H('4(c)'),
+ T('Here f(x) = ' + F('1', '1 + x²') + ', a = 0, b = 1, h = 0.25, so n = 4 and the points are x = 0, 0.25, 0.5, 0.75, 1.'),
+ TBL([['x', '0', '0.25', '0.5', '0.75', '1'], ['y = f(x)', 'y₀ = 1', 'y₁ = ' + R6(y4[1]), 'y₂ = 0.8', 'y₃ = 0.64', 'y₄ = 0.5']]),
+ T('<b>Trapezoidal rule:</b>'),
+ E('&int; ≈ ' + F('h', '2') + '[y₀ + y₄ + 2(y₁ + y₂ + y₃)] = ' + F('0.25', '2') + '[1 + 0.5 + 2(' + R6(y4[1] + y4[2] + y4[3]) + ')] = ' + R6(tr)),
+ T('<b>Simpson&rsquo;s 1/3 rule:</b>'),
+ E('&int; ≈ ' + F('h', '3') + '[y₀ + y₄ + 4(y₁ + y₃) + 2y₂] = ' + F('0.25', '3') + '[1.5 + 4(' + R6(y4[1] + y4[3]) + ') + 1.6] = ' + R6(sp)),
+ A('Trapezoidal: ' + '%.4f' % tr + ' &nbsp; Simpson: ' + '%.4f' % sp),
+ N('Exact value = tan⁻¹1 = π/4 = 0.785398, so Simpson&rsquo;s rule is the closer one.')])
+s('oct2024', 'Q5(a)', [H('5(a)'),
+ T('Let z = y − sin 5x = a e<sup>3x</sup> + b e<sup>−2x</sup>. The roots of the auxiliary equation for z are m = 3 and m = −2, so z satisfies (D − 3)(D + 2)z = 0, that is'),
+ E('z″ − z′ − 6z = 0', 1),
+ T('Now z = y − sin 5x, z′ = y′ − 5 cos 5x, z″ = y″ + 25 sin 5x. Putting in (1),'),
+ E('(y″ + 25 sin 5x) − (y′ − 5 cos 5x) − 6(y − sin 5x) = 0'),
+ A('y″ − y′ − 6y + 31 sin 5x + 5 cos 5x = 0 &nbsp; (second order, the least order, since two constants a and b were eliminated)')])
+s('oct2024', 'Q5(b)', [H('5(b)(i)'),
+ E(F('dy', 'dx') + ' = ' + F('−(x − y − 2)', 'x − 2y − 3'), 1),
+ T('The lines x − y − 2 = 0 and x − 2y − 3 = 0 meet where y = −1, x = 1. Put x = X + 1, y = Y − 1. Then x − y − 2 = X − Y and x − 2y − 3 = X − 2Y, so'),
+ E(F('dY', 'dX') + ' = ' + F('Y − X', 'X − 2Y') + '. &nbsp; Put Y = vX: &nbsp; v + X' + F('dv', 'dX') + ' = ' + F('v − 1', '1 − 2v')),
+ E('X' + F('dv', 'dX') + ' = ' + F('v − 1', '1 − 2v') + ' − v = ' + F('2v² − 1', '1 − 2v') + ', &nbsp; so &nbsp; ' + F('(1 − 2v) dv', '2v² − 1') + ' = ' + F('dX', 'X')),
+ E('&int; ' + F('dv', '2v² − 1') + ' − &int; ' + F('2v dv', '2v² − 1') + ' = ln|X| + c'),
+ E(F('1', '2√2') + ' ln|' + F('√2 v − 1', '√2 v + 1') + '| − ' + F('1', '2') + ' ln|2v² − 1| = ln|X| + c'),
+ T('Putting v = Y/X = (y + 1)/(x − 1) and simplifying (the term ln|x − 1| cancels from both sides),'),
+ A(F('1', '2√2') + ' ln|' + F('√2(y + 1) − (x − 1)', '√2(y + 1) + (x − 1)') + '| − ' + F('1', '2') + ' ln|2(y + 1)² − (x − 1)²| = c'),
+ H('5(b)(ii)'),
+ E(F('dy', 'dx') + ' = ' + F('x' + S('x² − 1') + ' + y', S('x² − 1')) + ' = x + ' + F('y', S('x² − 1')) + ', &nbsp; i.e. &nbsp; ' + F('dy', 'dx') + ' − ' + F('1', S('x² − 1')) + ' y = x', 1),
+ T('This is linear. Integrating factor:'),
+ E('I.F. = e<sup>−&int;dx/√(x²−1)</sup> = e<sup>−ln(x + √(x²−1))</sup> = ' + F('1', 'x + ' + S('x² − 1')) + ' = x − ' + S('x² − 1')),
+ E('y(x − ' + S('x² − 1') + ') = &int; x(x − ' + S('x² − 1') + ') dx = ' + F('x³', '3') + ' − ' + F('1', '3') + '(x² − 1)<sup>3/2</sup> + c', 2),
+ T('Given y(1) = 1: 1 × 1 = ' + F('1', '3') + ' − 0 + c, so c = ' + F('2', '3') + '. From (2),'),
+ A('y = ' + F('x + ' + S('x² − 1'), '3') + '[x³ − (x² − 1)<sup>3/2</sup> + 2]')])
+s('oct2024', 'Q6(a)', [H('6(a)'),
+ T('The auxiliary equation m² − 2m + 1 = 0 gives m = 1, 1. So'),
+ E('C.F. = (c₁ + c₂x) e<sup>x</sup>'),
+ E('P.I. = ' + F('1', '(D − 1)²') + '(x² + 4x) = (1 − D)<sup>−2</sup>(x² + 4x) = (1 + 2D + 3D² + &hellip;)(x² + 4x)'),
+ E('= x² + 4x + 2(2x + 4) + 3(2) = x² + 8x + 14'),
+ E('y = (c₁ + c₂x) e<sup>x</sup> + x² + 8x + 14', 1),
+ T('Differentiating, y′ = (c₁ + c₂ + c₂x) e<sup>x</sup> + 2x + 8. Using y(0) = 1: c₁ + 14 = 1, so c₁ = −13. Using y′(0) = 0: c₁ + c₂ + 8 = 0, so c₂ = 5. From (1),'),
+ A('y = (5x − 13) e<sup>x</sup> + x² + 8x + 14'),
+ N('Reading note: if the right side is x² − 4x, then P.I. = x² − 2 and the answer is y = (3 − 3x) e<sup>x</sup> + x² − 2.')])
+s('oct2024', 'Q6(b)', [H('6(b)'),
+ T('This is Cauchy&rsquo;s (Euler&rsquo;s) equation. Put z = ln x, x = e<sup>z</sup>, and θ = d/dz. Then xD = θ and x²D² = θ(θ − 1).'),
+ E('[θ(θ − 1) − 23θ + 5] y = e<sup>2z</sup> sin z, &nbsp; i.e. &nbsp; (θ² − 24θ + 5) y = e<sup>2z</sup> sin z', 1),
+ T('Auxiliary equation m² − 24m + 5 = 0 gives m = 12 ± √139. So'),
+ E('C.F. = c₁ e<sup>(12+√139)z</sup> + c₂ e<sup>(12−√139)z</sup> = c₁ x<sup>12+√139</sup> + c₂ x<sup>12−√139</sup>'),
+ E('P.I. = ' + F('1', 'θ² − 24θ + 5') + ' e<sup>2z</sup> sin z = e<sup>2z</sup> ' + F('1', '(θ + 2)² − 24(θ + 2) + 5') + ' sin z = e<sup>2z</sup> ' + F('1', 'θ² − 20θ − 39') + ' sin z'),
+ T('Putting θ² = −1: &nbsp;'),
+ E('P.I. = e<sup>2z</sup> ' + F('1', '−40 − 20θ') + ' sin z = −' + F('e<sup>2z</sup>', '20') + ' ' + F('θ − 2', 'θ² − 4') + ' sin z = −' + F('e<sup>2z</sup>', '20') + ' ' + F('θ − 2', '−5') + ' sin z = ' + F('e<sup>2z</sup>', '100') + '(cos z − 2 sin z)'),
+ A('y = c₁ x<sup>12+√139</sup> + c₂ x<sup>12−√139</sup> + ' + F('x²', '100') + '[cos(ln x) − 2 sin(ln x)]')])
+s('oct2024', 'Q7(a)', [H('7(a)'),
+ T('The equation does not contain y or y′. Put p = y″. Then y‴ = dp/dx and'),
+ E('x' + F('dp', 'dx') + ' + p = 12x, &nbsp; i.e. &nbsp; ' + F('d', 'dx') + '(xp) = 12x'),
+ E('xp = 6x² + c₁, &nbsp; p = y″ = 6x + ' + F('c₁', 'x')),
+ E('y′ = 3x² + c₁ ln x + c₂'),
+ E('y = x³ + c₁(x ln x − x) + c₂x + c₃'),
+ A('y = x³ + c₁ x ln x + C₂ x + c₃ &nbsp; (where C₂ = c₂ − c₁; c₁, C₂, c₃ arbitrary constants)')])
+s('oct2024', 'Q7(b)', [H('7(b)'),
+ T('Try the factorization [(x + 2)D − 1](D − 2). Applying it to y:'),
+ E('[(x + 2)D − 1](y′ − 2y) = (x + 2)(y″ − 2y′) − (y′ − 2y) = (x + 2)y″ − (2x + 5)y′ + 2y'),
+ T('which is the given operator. So the equation is [(x + 2)D − 1] v = (x + 1)e<sup>x</sup>, where v = y′ − 2y.'),
+ E('v′ − ' + F('v', 'x + 2') + ' = ' + F('(x + 1) e<sup>x</sup>', 'x + 2') + ', &nbsp; I.F. = ' + F('1', 'x + 2')),
+ E(F('v', 'x + 2') + ' = &int; ' + F('(x + 1) e<sup>x</sup>', '(x + 2)²') + ' dx = &int; [' + F('e<sup>x</sup>', 'x + 2') + ' − ' + F('e<sup>x</sup>', '(x + 2)²') + '] dx = ' + F('e<sup>x</sup>', 'x + 2') + ' + c₁'),
+ E('v = e<sup>x</sup> + c₁(x + 2), &nbsp; i.e. &nbsp; y′ − 2y = e<sup>x</sup> + c₁(x + 2)'),
+ T('This is linear with I.F. e<sup>−2x</sup>:'),
+ E('y e<sup>−2x</sup> = &int; e<sup>−x</sup> dx + c₁ &int; (x + 2) e<sup>−2x</sup> dx = −e<sup>−x</sup> − c₁ e<sup>−2x</sup>(' + F('x + 2', '2') + ' + ' + F('1', '4') + ') + c₂'),
+ A('y = c₂ e<sup>2x</sup> − e<sup>x</sup> + A(2x + 5) &nbsp; (A = −c₁/4 and c₂ are arbitrary constants)')])
+
+# =============================================================== OCTOBER 2023
+s('oct2023', 'Q1(a)', [H('1(a)'),
+ T('Let I = &int; ' + F('dx', 'x²(a + bx)²') + '. Using ' + F('1', 'x(a + bx)') + ' = ' + F('1', 'a') + '(' + F('1', 'x') + ' − ' + F('b', 'a + bx') + '), and squaring,'),
+ E(F('1', 'x²(a + bx)²') + ' = ' + F('1', 'a²') + '[' + F('1', 'x²') + ' − ' + F('2b', 'a') + '(' + F('1', 'x') + ' − ' + F('b', 'a + bx') + ') + ' + F('b²', '(a + bx)²') + ']'),
+ E('I = ' + F('1', 'a²') + '[−' + F('1', 'x') + ' − ' + F('2b', 'a') + '(ln|x| − ln|a + bx|) − ' + F('b', 'a + bx') + '] + C'),
+ A('I = ' + F('1', 'a²') + '[−' + F('1', 'x') + ' − ' + F('b', 'a + bx') + ' + ' + F('2b', 'a') + ' ln|' + F('a + bx', 'x') + '|] + C')])
+s('oct2023', 'Q1(b)', [H('1(b)'),
+ T('2 + 3x − 2x² = 2[1 + ' + F('3', '2') + 'x − x²] = 2[' + F('25', '16') + ' − (x − ' + F('3', '4') + ')²]. So'),
+ E('I = ' + F('1', '√2') + '&int; ' + F('dx', S('(5/4)² − (x − 3/4)²')) + ' = ' + F('1', '√2') + ' sin⁻¹' + F('x − 3/4', '5/4')),
+ A('I = ' + F('1', '√2') + ' sin⁻¹' + F('4x − 3', '5') + ' + C')])
+s('oct2023', 'Q1(c)', [H('1(c)'),
+ T('1 − cos x = 2 sin²(x/2) and sin x = 2 sin(x/2) cos(x/2). So'),
+ E(F('1 − sin x', '1 − cos x') + ' = ' + F('1', '2') + ' cosec²(x/2) − cot(x/2)'),
+ T('Let f(x) = −cot(x/2). Then f′(x) = ' + F('1', '2') + ' cosec²(x/2), so the integrand is e<sup>x</sup>[f(x) + f′(x)]. Using &int; e<sup>x</sup>[f + f′] dx = e<sup>x</sup> f,'),
+ A('I = −e<sup>x</sup> cot(x/2) + C')])
+s('oct2023', 'Q2(a)', [H('2(a)'),
+ T('Let I<sub>m,n</sub> = &int; sin<sup>m</sup>x cos<sup>n</sup>x dx = &int; sin<sup>m−1</sup>x · (sin x cos<sup>n</sup>x) dx. Since &int; sin x cos<sup>n</sup>x dx = −' + F('cos<sup>n+1</sup>x', 'n + 1') + ', by parts'),
+ E('I<sub>m,n</sub> = −' + F('sin<sup>m−1</sup>x cos<sup>n+1</sup>x', 'n + 1') + ' + ' + F('m − 1', 'n + 1') + '&int; sin<sup>m−2</sup>x cos<sup>n+2</sup>x dx'),
+ T('Writing cos<sup>n+2</sup>x = cos<sup>n</sup>x (1 − sin²x), the last integral is I<sub>m−2,n</sub> − I<sub>m,n</sub>. So I<sub>m,n</sub>(1 + ' + F('m − 1', 'n + 1') + ') = −' + F('sin<sup>m−1</sup>x cos<sup>n+1</sup>x', 'n + 1') + ' + ' + F('m − 1', 'n + 1') + ' I<sub>m−2,n</sub>, which gives the <b>reduction formula</b>'),
+ E('I<sub>m,n</sub> = −' + F('sin<sup>m−1</sup>x cos<sup>n+1</sup>x', 'm + n') + ' + ' + F('m − 1', 'm + n') + ' I<sub>m−2,n</sub>', 1),
+ T('(Similarly I<sub>m,n</sub> = ' + F('sin<sup>m+1</sup>x cos<sup>n−1</sup>x', 'm + n') + ' + ' + F('n − 1', 'm + n') + ' I<sub>m,n−2</sub>.)'),
+ T('Putting m = 3, n = 2 in (1),'),
+ E('&int; sin³x cos²x dx = −' + F('sin²x cos³x', '5') + ' + ' + F('2', '5') + '&int; sin x cos²x dx = −' + F('sin²x cos³x', '5') + ' − ' + F('2', '15') + ' cos³x'),
+ A('&int; sin³x cos²x dx = −' + F('cos³x', '15') + '(3 sin²x + 2) + C'),
+ N('Check: with c = cos x this equals −c³/3 + c⁵/5 + C.')])
+s('oct2023', 'Q2(b)', [H('2(b)'),
+ T('Let I = &int;<sub>0</sub><sup>π/2</sup> ' + F(S('sin x'), S('sin x') + ' + ' + S('cos x')) + ' dx. Using &int;<sub>0</sub><sup>a</sup> f(x) dx = &int;<sub>0</sub><sup>a</sup> f(a − x) dx with a = π/2,'),
+ E('I = &int;<sub>0</sub><sup>π/2</sup> ' + F(S('cos x'), S('cos x') + ' + ' + S('sin x')) + ' dx'),
+ E('2I = &int;<sub>0</sub><sup>π/2</sup> dx = ' + F('π', '2')),
+ A('I = ' + F('π', '4'))])
+s('oct2023', 'Q3(a)', [H('3(a)'),
+ T('Let P<sub>n</sub> be the product of the terms (1 + ' + F('r²', 'n²') + ')<sup>2r/n²</sup>, r = 1, 2, &hellip;, n. Then'),
+ E('ln P<sub>n</sub> = &sum;<sub>r=1</sub><sup>n</sup> ' + F('2r', 'n²') + ' ln(1 + ' + F('r²', 'n²') + ') = ' + F('1', 'n') + ' &sum;<sub>r=1</sub><sup>n</sup> 2 ' + F('r', 'n') + ' ln(1 + (' + F('r', 'n') + ')²)'),
+ E('lim ln P<sub>n</sub> = &int;<sub>0</sub><sup>1</sup> 2x ln(1 + x²) dx'),
+ T('Put t = 1 + x², dt = 2x dx; limits 1 to 2:'),
+ E('= &int;<sub>1</sub><sup>2</sup> ln t dt = [t ln t − t]<sub>1</sub><sup>2</sup> = (2 ln 2 − 2) − (−1) = 2 ln 2 − 1'),
+ A('limit = e<sup>2 ln 2 − 1</sup> = ' + F('4', 'e'))])
+s('oct2023', 'Q3(b)', [H('3(b)'), G.par_line_fig(),
+ T('Solving y² = 4x and y = 2x − 4: (2x − 4)² = 4x, so x² − 5x + 4 = 0, x = 1 or 4. The curves meet at (1, −2) and (4, 4).'),
+ T('Taking horizontal strips (y from −2 to 4): the right boundary is the line x = (y + 4)/2 and the left boundary is the parabola x = y²/4.'),
+ E('Area = &int;<sub>−2</sub><sup>4</sup> [' + F('y + 4', '2') + ' − ' + F('y²', '4') + '] dy = [' + F('y²', '4') + ' + 2y − ' + F('y³', '12') + ']<sub>−2</sub><sup>4</sup>'),
+ E('= (4 + 8 − ' + F('16', '3') + ') − (1 − 4 + ' + F('2', '3') + ') = ' + F('20', '3') + ' + ' + F('7', '3')),
+ A('Area = 9 square units')])
+s('oct2023', 'Q3(c)', [H('3(c)'),
+ T('&Gamma;(n) = &int;<sub>0</sub><sup>∞</sup> e<sup>−x</sup> x<sup>n−1</sup> dx and B(m, n) = &int;<sub>0</sub><sup>1</sup> x<sup>m−1</sup>(1 − x)<sup>n−1</sup> dx, and they are related by B(m, n) = ' + F('&Gamma;(m)&Gamma;(n)', '&Gamma;(m + n)') + '. Putting m = n = 1/2, and &Gamma;(1) = 1,'),
+ E('B(' + F('1', '2') + ', ' + F('1', '2') + ') = ' + F('[&Gamma;(1/2)]²', '&Gamma;(1)') + ' = [&Gamma;(1/2)]²', 1),
+ T('Also, putting x = sin²θ, dx = 2 sin θ cos θ dθ:'),
+ E('B(' + F('1', '2') + ', ' + F('1', '2') + ') = &int;<sub>0</sub><sup>1</sup> x<sup>−1/2</sup>(1 − x)<sup>−1/2</sup> dx = &int;<sub>0</sub><sup>π/2</sup> 2 dθ = π', 2),
+ T('From (1) and (2), [&Gamma;(1/2)]² = π, and &Gamma;(1/2) > 0 (the integrand is positive), so'),
+ E('&Gamma;(' + F('1', '2') + ') = √π. &nbsp; (proved)'),
+ T('Now &int;<sub>−∞</sub><sup>∞</sup> e<sup>−x²</sup> dx = 2&int;<sub>0</sub><sup>∞</sup> e<sup>−x²</sup> dx (even function). Put t = x², dx = ' + F('dt', '2√t') + ':'),
+ E('2&int;<sub>0</sub><sup>∞</sup> e<sup>−t</sup> ' + F('dt', '2√t') + ' = &int;<sub>0</sub><sup>∞</sup> e<sup>−t</sup> t<sup>−1/2</sup> dt = &Gamma;(' + F('1', '2') + ')'),
+ A('&int;<sub>−∞</sub><sup>∞</sup> e<sup>−x²</sup> dx = √π')])
+s('oct2023', 'Q4(a)', [H('4(a)'), G.parcirc_fig(),
+ T('The circle x² + y² = 2ax has centre (a, 0) and radius a. Eliminating y² between y² = ax and the circle: x² + ax = 2ax, so x = 0 or x = a. Above the x-axis the curves meet at O(0, 0) and P(a, a).'),
+ T('Between x = 0 and x = a the circle (y = √(2ax − x²)) lies above the parabola (y = √(ax)). Hence'),
+ E('Area = &int;<sub>0</sub><sup>a</sup> [' + S('2ax − x²') + ' − √a ' + S('x') + '] dx'),
+ T('Here &int;<sub>0</sub><sup>a</sup> √(2ax − x²) dx = &int;<sub>0</sub><sup>a</sup> √(a² − (x − a)²) dx = ' + F('πa²', '4') + ' (a quarter of the circle), and &int;<sub>0</sub><sup>a</sup> √a · √x dx = √a · ' + F('2', '3') + ' a<sup>3/2</sup> = ' + F('2a²', '3') + '.'),
+ A('Area = ' + F('πa²', '4') + ' − ' + F('2a²', '3') + ' = ' + F('(3π − 8)a²', '12')),
+ N('Region taken: the part enclosed between the two curves above the x-axis (bounded by the arcs OP of the circle and the parabola). The whole region inside the circle and outside the parabola, above the axis, would be (3π − 4)a²/6.')])
+s('oct2023', 'Q4(b)', [H('4(b)'), G.cardioid_fig(2, 'Fig. Cardioid r = 2(1 + cos θ)'),
+ T('<b>Sketch:</b> r = 2(1 + cos θ) is symmetrical about the initial line (cos(−θ) = cos θ). At θ = 0, r = 4; at θ = π/2, r = 2; at θ = 2π/3, r = 1; at θ = π, r = 0 (the cusp at the pole). The curve is the heart-shaped closed curve in the figure.'),
+ E('Area = 2 &times; ' + F('1', '2') + ' &int;<sub>0</sub><sup>π</sup> r² dθ = &int;<sub>0</sub><sup>π</sup> 4(1 + cos θ)² dθ = 4&int;<sub>0</sub><sup>π</sup> (1 + 2 cos θ + ' + F('1 + cos 2θ', '2') + ') dθ'),
+ E('= 4[' + F('3θ', '2') + ' + 2 sin θ + ' + F('sin 2θ', '4') + ']<sub>0</sub><sup>π</sup> = 4 × ' + F('3π', '2')),
+ A('Area = 6π square units')])
+s('oct2023', 'Q4(c)', [H('4(c)'),
+ T('On [0, 2], 1 + x² > x (since x² − x + 1 > 0), so the curve y = 1 + x² is the outer curve and the line y = x the inner one. Washer method about the x-axis:'),
+ E('V = π&int;<sub>0</sub><sup>2</sup> [(1 + x²)² − x²] dx = π&int;<sub>0</sub><sup>2</sup> (1 + x² + x⁴) dx = π[x + ' + F('x³', '3') + ' + ' + F('x⁵', '5') + ']<sub>0</sub><sup>2</sup>'),
+ E('= π(2 + ' + F('8', '3') + ' + ' + F('32', '5') + ')'),
+ A('V = ' + F('166π', '15') + ' ≈ 34.77 cubic units')])
+f5 = lambda t: 3 / (4 + t * t); ts = [-2 + 0.5 * i for i in range(9)]; fv = [f5(t) for t in ts]
+sim5 = (0.5 / 3) * (fv[0] + fv[8] + 4 * (fv[1] + fv[3] + fv[5] + fv[7]) + 2 * (fv[2] + fv[4] + fv[6]))
+s('oct2023', 'Q5(a)', [H('5(a)'),
+ T('f(t) = ' + F('3', '4 + t²') + ', a = −2, b = 2, h = 0.5, so n = (b − a)/h = 8 intervals (9 points).'),
+ TBL([['t'] + ['%g' % t for t in ts], ['f(t)'] + ['%.6f' % v for v in fv]]),
+ T('Simpson&rsquo;s 1/3 rule: &int; ≈ ' + F('h', '3') + '[(f₀ + f₈) + 4(f₁ + f₃ + f₅ + f₇) + 2(f₂ + f₄ + f₆)]'),
+ E('= ' + F('0.5', '3') + '[0.75 + 4(' + R6(fv[1] + fv[3] + fv[5] + fv[7]) + ') + 2(' + R6(fv[2] + fv[4] + fv[6]) + ')] = ' + F('0.5', '3') + ' × ' + R6(fv[0] + fv[8] + 4 * (fv[1] + fv[3] + fv[5] + fv[7]) + 2 * (fv[2] + fv[4] + fv[6])) + ' = ' + R6(sim5)),
+ T('<b>Exact value:</b>'),
+ E('&int;<sub>−2</sub><sup>2</sup> ' + F('3', '4 + t²') + ' dt = ' + F('3', '2') + '[tan⁻¹' + F('t', '2') + ']<sub>−2</sub><sup>2</sup> = ' + F('3', '2') + '(' + F('π', '4') + ' + ' + F('π', '4') + ') = ' + F('3π', '4') + ' = ' + R6(3 * math.pi / 4)),
+ A('Simpson: ' + R6(sim5) + ' &nbsp; Exact: ' + R6(3 * math.pi / 4) + ' &nbsp; Difference ≈ %.1e (relative error ≈ %.4f %%)' % (3 * math.pi / 4 - sim5, abs(3 * math.pi / 4 - sim5) / (3 * math.pi / 4) * 100))])
+s('oct2023', 'Q5(b)', [H('5(b)(i)'),
+ T('(y − px)x = y gives xy − px² = y, so px² = y(x − 1), i.e. x² ' + F('dy', 'dx') + ' = y(x − 1). Separating the variables,'),
+ E(F('dy', 'y') + ' = ' + F('x − 1', 'x²') + ' dx = (' + F('1', 'x') + ' − ' + F('1', 'x²') + ') dx'),
+ E('ln y = ln x + ' + F('1', 'x') + ' + ln c'),
+ A('y = c x e<sup>1/x</sup>'),
+ H('5(b)(ii)'),
+ E('(2√(xy) − x) dy + y dx = 0, &nbsp; i.e. &nbsp; ' + F('dy', 'dx') + ' = ' + F('y', 'x − 2√(xy)'), 1),
+ T('Homogeneous. Put y = vx: v + x' + F('dv', 'dx') + ' = ' + F('v', '1 − 2√v') + '.'),
+ E('x' + F('dv', 'dx') + ' = ' + F('v', '1 − 2√v') + ' − v = ' + F('2v√v', '1 − 2√v') + ', &nbsp; so &nbsp; ' + F('1 − 2√v', '2v<sup>3/2</sup>') + ' dv = ' + F('dx', 'x')),
+ E('&int; (' + F('1', '2') + 'v<sup>−3/2</sup> − v<sup>−1</sup>) dv = &int; ' + F('dx', 'x') + ', &nbsp; so &nbsp; −v<sup>−1/2</sup> − ln v = ln x + c'),
+ T('i.e. ln v + ln x + v<sup>−1/2</sup> = −c, and vx = y, v<sup>−1/2</sup> = √(x/y). Hence'),
+ A('ln y + √(x/y) = C')])
+s('oct2023', 'Q6(a)', [H('6(a)'),
+ T('Auxiliary equation m⁴ − 1 = 0, so m = ±1, ±i. Hence'),
+ E('C.F. = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + c₃ cos x + c₄ sin x'),
+ T('P.I. = ' + F('1', 'D⁴ − 1') + ' x sin x = Im[ ' + F('1', 'D⁴ − 1') + ' x e<sup>ix</sup> ] = Im[ e<sup>ix</sup> ' + F('1', '(D + i)⁴ − 1') + ' x ].'),
+ E('(D + i)⁴ − 1 = D⁴ + 4iD³ − 6D² − 4iD = −4iD[1 − ' + F('3i', '2') + 'D − D² + &hellip;]'),
+ E(F('1', '(D + i)⁴ − 1') + ' x = ' + F('i', '4') + ' ' + F('1', 'D') + '[1 + ' + F('3i', '2') + 'D + &hellip;] x = ' + F('i', '4') + ' ' + F('1', 'D') + '(x + ' + F('3i', '2') + ') = ' + F('i', '4') + '(' + F('x²', '2') + ' + ' + F('3i', '2') + 'x) = ' + F('i x²', '8') + ' − ' + F('3x', '8')),
+ E('P.I. = Im[(cos x + i sin x)(−' + F('3x', '8') + ' + i' + F('x²', '8') + ')] = ' + F('x²', '8') + ' cos x − ' + F('3x', '8') + ' sin x'),
+ A('y = c₁e<sup>x</sup> + c₂e<sup>−x</sup> + c₃ cos x + c₄ sin x + ' + F('1', '8') + '(x² cos x − 3x sin x)')])
+s('oct2023', 'Q6(b)', [H('6(b)'),
+ T('Dividing the given equation by x:'),
+ E('x³y‴ + 2x²y″ − xy′ + y = ' + F('1', 'x') + ', &nbsp; which is Cauchy&rsquo;s equation.', 1),
+ T('Put z = ln x, θ = d/dz. Then x³D³ = θ(θ − 1)(θ − 2), x²D² = θ(θ − 1), xD = θ. So (1) becomes'),
+ E('[θ(θ − 1)(θ − 2) + 2θ(θ − 1) − θ + 1] y = e<sup>−z</sup>, &nbsp; i.e. &nbsp; (θ³ − θ² − θ + 1) y = (θ − 1)²(θ + 1) y = e<sup>−z</sup>'),
+ T('Roots: θ = 1, 1, −1.'),
+ E('C.F. = (c₁ + c₂ z) e<sup>z</sup> + c₃ e<sup>−z</sup>'),
+ T('For the P.I. the right side e<sup>−z</sup> has θ = −1 as a simple root, so'),
+ E('P.I. = ' + F('z e<sup>−z</sup>', '(θ − 1)²') + '|<sub>θ=−1</sub> = ' + F('z e<sup>−z</sup>', '4')),
+ A('y = (c₁ + c₂ ln x) x + ' + F('c₃', 'x') + ' + ' + F('ln x', '4x'))])
+s('oct2023', 'Q7(a)', [H('7(a)'),
+ T('Let p = dy/dx. The equation y = 2px + p²y is solved for x:'),
+ E('x = ' + F('y(1 − p²)', '2p') + ' = y(' + F('1', '2p') + ' − ' + F('p', '2') + ')'),
+ T('Differentiating with respect to y, with dx/dy = 1/p:'),
+ E(F('1', 'p') + ' = ' + F('1 − p²', '2p') + ' − y ' + F('1 + p²', '2p²') + ' ' + F('dp', 'dy')),
+ E(F('1 + p²', '2p') + ' = −y ' + F('1 + p²', '2p²') + ' ' + F('dp', 'dy') + ', &nbsp; so &nbsp; ' + F('dp', 'p') + ' = −' + F('dy', 'y')),
+ E('ln p = −ln y + ln c, &nbsp; p = ' + F('c', 'y')),
+ T('Eliminating p between this and the given equation: y = 2 ' + F('c', 'y') + ' x + ' + F('c²', 'y²') + ' y, i.e. y² = 2cx + c².'),
+ A('y² = 2cx + c² &nbsp; (c arbitrary constant)')])
+s('oct2023', 'Q7(b)', [H('7(b)'),
+ T('Factorize the operator: xD² − (x + 2)D + 2 = (xD − 2)(D − 1). Check: (xD − 2)(y′ − y) = x(y″ − y′) − 2(y′ − y) = xy″ − (x + 2)y′ + 2y. ✓'),
+ T('Let v = y′ − y. Then (xD − 2)v = x³:'),
+ E('x v′ − 2v = x³, &nbsp; v′ − ' + F('2', 'x') + ' v = x², &nbsp; I.F. = ' + F('1', 'x²')),
+ E(F('v', 'x²') + ' = &int; dx = x + c₁, &nbsp; v = x³ + c₁x²'),
+ T('So y′ − y = x³ + c₁x², with I.F. e<sup>−x</sup>:'),
+ E('y e<sup>−x</sup> = &int; e<sup>−x</sup>(x³ + c₁x²) dx = −e<sup>−x</sup>(x³ + 3x² + 6x + 6) − c₁ e<sup>−x</sup>(x² + 2x + 2) + c₂'),
+ A('y = c₂ e<sup>x</sup> + A(x² + 2x + 2) − (x³ + 3x² + 6x + 6) &nbsp; (A = −c₁ and c₂ arbitrary)')])

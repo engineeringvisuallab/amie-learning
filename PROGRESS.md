@@ -79,3 +79,4 @@ Open question for owner: English only, or English + Bangla explanations?
 - v6.0 (2026-12-19): Formula, Abbreviation and Units sheets, batch 1 (7 live subjects) done. Next: Civil coming-soon subjects, then Mechanical, EEE, Chemical, CSE.
 - v6.1 (2026-12-19): sheets batch 2: Civil part 1 (6 subjects). 13 of 63 sheets ready. Next: remaining 16 Civil subjects, then Mechanical, EEE, Chemical, CSE.
 - v6.2 (2026-12-19): subject book left page reordered (search, then Formulas entry, then papers); the 'Choose a paper' line removed. File: assets/subject.js.
+- Step M2-2 : all 34 Mathematics-II answers written in exam style, sympy-checked; 5 doubtful readings marked on the cards; doubt log in HANDOFF 11b.
