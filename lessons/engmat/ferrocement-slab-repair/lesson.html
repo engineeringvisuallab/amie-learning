@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ferrocement: advantages and repair of a spalled slab (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on ferrocement: what it is, its advantages, and the steps of repairing a concrete slab with spalling using ferrocement. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q2(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Corrosion and ferrocement &middot; AMIE Oct 2024 Q2(a)</div>
+<h1>Ferrocement: a thin, tough patch for a damaged slab</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 2 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">2. (a)</b>Write down the advantages of ferrocement. Explain the process of repairing a concrete slab with spalling using ferrocement. Show neat sketches.</div><span class="exm">(10)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why the soffit of an old balcony or roof slab loses chunks of concrete and shows rusty bars:</b> the steel inside has corroded and pushed the cover off (spalling). A neat, quick and light repair is to patch the area with ferrocement: closely spaced wire mesh buried in rich cement mortar.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Section of a concrete slab with a spalled cavity being cleaned, coated, covered with wire mesh and filled with cement mortar"></canvas><div id="hint">Watch the slab section. Follow the teacher's pointer to the spalled zone, the bars and the mesh. Press Next to move through the repair steps.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q2(a) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 2(a)</div>","<u>Given:</u> ferrocement, and a concrete slab with spalling.","<u>To write:</u> (i) advantages of ferrocement, (ii) the process of repairing the spalled slab with ferrocement, with neat sketches.","<u>Ferrocement</u> is a thin composite of rich cement mortar (sand : cement about 2 : 1, w/c about 0.4) reinforced with several closely spaced layers of small-diameter wire mesh, with or without skeletal steel."],
+["<u>(i) Advantages of ferrocement</u>","1. Thin and light, so the dead load is small.","2. Closely spaced mesh controls cracking and gives high tensile strength.","3. Tough: good impact and fatigue resistance.","4. Almost any shape can be made, with little or no formwork.","5. Cheap materials and no highly skilled labour are needed.","6. Water-tight, fire-resistant and durable with low maintenance.","7. Quick to apply, so very suitable for repair work."],
+["<u>(ii) Repair of a spalled slab</u>","1. <u>Remove the damaged concrete.</u> Chip off the loose and cracked concrete up to sound concrete, with square edges and a little extra depth around the exposed bars.","2. <u>Clean the steel.</u> Remove rust from the bars by wire brushing or sand blasting, and replace badly corroded bars.","3. <u>Protect the steel.</u> Apply an anti-corrosive coat (zinc-rich or epoxy primer) on the bars.","4. <u>Prepare the surface.</u> Wash the cavity with clean water and keep it damp but with no free water."],
+["5. <u>Bonding coat.</u> Brush a cement slurry (or epoxy bonding agent) on the concrete surface.","6. <u>Fix the mesh.</u> Anchor two or three layers of wire mesh (welded or chicken mesh) to the sound concrete with pins or nails, keeping them taut and overlapped at joints, with a small gap between layers."],
+["7. <u>Apply the mortar.</u> Plaster 1 : 2 cement mortar (w/c about 0.4) in layers, pressing it through the mesh so that every layer is fully covered and no void remains. Finish flush with the slab.","8. <u>Cure.</u> Keep the patch continuously wet for at least 7 days.","<div style=\"text-align:center\"><u>Fig. Repair of a spalled slab with ferrocement (section)</u></div><svg class=\"khata\" viewBox=\"0 0 330 150\"><path pathLength=\"1\" d=\"M10 20H320V90H10Z\"/><path pathLength=\"1\" d=\"M110 90V70H220V90\"/><circle pathLength=\"1\" cx=\"130\" cy=\"64\" r=\"4\"/><circle pathLength=\"1\" cx=\"165\" cy=\"64\" r=\"4\"/><circle pathLength=\"1\" cx=\"200\" cy=\"64\" r=\"4\"/><path pathLength=\"1\" d=\"M104 98L120 92L136 98L152 92L168 98L184 92L200 98L216 92L226 98\"/><path pathLength=\"1\" d=\"M104 98L104 78M226 98L226 78\"/><path pathLength=\"1\" d=\"M100 104H230V90\"/><text x=\"16\" y=\"14\">Sound concrete slab</text><text x=\"236\" y=\"70\">spalled zone</text><text x=\"120\" y=\"124\">2-3 layers of mesh</text><text x=\"236\" y=\"112\">cement mortar</text><text x=\"40\" y=\"112\">pins</text><text x=\"120\" y=\"140\">(mortar covers the mesh)</text><text x=\"94\" y=\"60\">bar</text></svg>","<div class='box'>chip, clean, coat steel, bond, mesh, mortar, cure</div>","<u>Conclusion:</u> the ferrocement patch restores the cover and the surface, and protects the steel from further corrosion."]
+];
+const N=[
+"Welcome. Ferrocement is a thin composite. It has rich cement mortar, made from about two parts sand to one part cement, and inside it are several layers of small wire mesh, packed closely together. Look at the slab in the picture. Its lower face has lost some concrete, which is called spalling. The question asks two things: the advantages of ferrocement, and how to repair this spalled slab with it. We start with the advantages.",
+"The advantages. First, a ferrocement layer is thin and light, so it adds little dead load. Second, the closely spaced mesh controls cracks and gives good tensile strength. Third, it is tough, with good impact resistance. Fourth, you can make almost any shape, with little or no formwork. Fifth, the materials are cheap and the work needs no highly skilled labour. Sixth, it is watertight, fire resistant and durable. And seventh, it is fast, which is why it suits repair work.",
+"Now the repair. Step one: remove the damaged concrete. Chip back to sound concrete, with square edges. Watch the bars: they are covered with rust. Step two: clean the steel, by wire brushing or sand blasting, and replace any bar that is badly corroded. Step three: protect the steel with an anti corrosive coat. You can see the bars turn blue. Step four: wash the cavity with clean water, and keep it damp, without free water on the surface.",
+"Step five: a bonding coat. Brush a cement slurry on the concrete so the new mortar sticks. Step six: fix the mesh. Pin two or three layers of wire mesh to the sound concrete. Keep them tight and overlap them at the joints, leaving a small gap between layers, so that mortar can pass between them. See the zigzag lines held by pins at both edges.",
+"Step seven: the mortar. Plaster a rich mortar, one part cement to two parts sand, with a water cement ratio of about point four. Press it through the mesh in layers, so no voids remain, and finish flush with the slab. Watch the cavity fill. Step eight: curing. Keep the patch wet for at least seven days. In the exam, draw the neat sketch shown on the right, with the labels. Remember the chain: chip, clean, coat steel, bond, mesh, mortar, cure."
+];
+const T=["Welcome: what is ferrocement","(i) Advantages","(ii) 1: remove, clean, protect steel","(ii) 2: bonding coat and mesh","(ii) 3: mortar and curing"];
+const SX0=40,SX1=480,SY0=90,SY1=230,CX0=190,CX1=350;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const mortar=st==4?ph((t*.25)%1.3):0;
+c.fillStyle='rgba(150,150,150,.3)';c.fillRect(SX0,SY0,SX1-SX0,SY1-SY0);
+if(st>=0&&st<4||mortar<1){c.fillStyle=cd;c.fillRect(CX0,SY1-34,CX1-CX0,34);c.fillStyle='rgba(60,40,20,.25)';c.fillRect(CX0,SY1-34,CX1-CX0,34)}
+if(st==4){c.fillStyle='#b9b4a8';c.fillRect(CX0,SY1-34*mortar,CX1-CX0,34*mortar)}
+c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(SX0,SY0,SX1-SX0,SY1-SY0);
+const col=st<=2?(st==2?[ '#b5532a','#7d8794','#2f6fd0'][Math.min(2,Math.floor((t*.5)%3))]:'#b5532a'):'#2f6fd0';
+[210,250,290,330].forEach(x=>{c.fillStyle=(st==0||st==1)?'#7d8794':col;c.beginPath();c.arc(x,SY1-26,6,0,7);c.fill()});
+if(st==0||st==1)[60,100,140,400,440].forEach(x=>{c.fillStyle='#7d8794';c.beginPath();c.arc(x,SY1-26,6,0,7);c.fill()});
+if(st>=3){c.strokeStyle=wire;c.lineWidth=2;[8,16].forEach(o=>{c.beginPath();for(let x=CX0-10;x<=CX1+10;x+=16){const y=SY1-34+o+(((x-CX0)/16|0)%2?-5:5);x==CX0-10?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()});[CX0-14,CX1+14].forEach(x=>{Ln(x,SY1-36,x,SY1-12,ink,3);Dt(x,SY1-36,ink,3)})}
+if(st==3){c.strokeStyle='rgba(47,125,91,.8)';c.lineWidth=3;c.setLineDash([6,4]);c.strokeRect(CX0,SY1-34,CX1-CX0,34);c.setLineDash([]);lo('bonding coat',CX0+30,SY1+20,good,12)}
+if(st==2){const w=(t*70)%140;Dt(CX0+10+w,SY1-48,red,3);lo('chipping / cleaning',CX0,SY0+30,red,12)}
+lo('slab (section)',SX0,SY0-10,mute,12);lo('spalled zone',CX0+40,SY1+20,red,12);
+if(st==0||st==1){lo('ferrocement = mesh layers + rich mortar',24,330,ink,14);c.strokeStyle=wire;c.lineWidth=1.5;for(let i=0;i<4;i++){c.beginPath();c.moveTo(300,270+i*12);c.lineTo(490,270+i*12);c.stroke()}for(let i=0;i<=12;i++){c.beginPath();c.moveTo(300+i*16,270);c.lineTo(300+i*16,306);c.stroke()}lo('closely spaced mesh',330,330,wire,12)}
+if(st==0){lo('mortar: sand : cement about 2 : 1, w/c about 0.4',24,360,mute);lo('The slab has lost cover concrete: spalling.',24,404,red,13);lo('Repair it with ferrocement.',24,430,ink,13)}
+if(st==1)['thin and light','mesh controls cracks, high tensile strength','tough, good impact resistance','any shape, little formwork','cheap, low skill','watertight, fireproof, durable, quick repair'].forEach((s,i)=>lo((i+1)+'. '+s,24,380+i*22,i==5?good:ink,12.5));
+if(st==2){['1. chip off loose concrete to sound concrete','2. clean the bars: wire brush / sand blast','3. anti-corrosive coat on the steel','4. wash, keep damp (no free water)'].forEach((s,i)=>lo(s,24,340+i*28,ink,13));lo('bars: rust \u2192 clean \u2192 coated',24,470,wire,13)}
+if(st==3){['5. bonding coat: cement slurry or epoxy','6. two or three layers of wire mesh,','   pinned to sound concrete, taut, overlapped','   small gap between the layers'].forEach((s,i)=>lo(s,24,340+i*28,ink,13))}
+if(st==4){['7. mortar 1 : 2, w/c about 0.4, pressed through','   the mesh in layers, finish flush','8. cure: keep wet for at least 7 days'].forEach((s,i)=>lo(s,24,340+i*28,ink,13));lo(mortar>=1?'patch complete':'filling the cavity...',24,470,good,14)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[270,SY1-17],"spalled zone"],[.5,[400,288],"mesh layers"],[.9,[24,360],"rich mortar"]],
+[[0,[400,288],"thin, closely spaced mesh"],[.5,[24,380],"advantages"],[.95,[24,490],"quick repair"]],
+[[0,[210,SY1-26],"rusty bars"],[.5,[270,SY0+30],"chip and clean"],[.9,[24,396],"coat the steel"]],
+[[0,[270,SY1-17],"bonding coat"],[.5,[CX0-14,SY1-24],"pins into sound concrete"],[.9,[270,SY1-24],"mesh layers"]],
+[[0,[270,SY1-10],"mortar fills the cavity"],[.6,[24,396],"cure 7 days"],[.95,[330,470],"patch complete"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

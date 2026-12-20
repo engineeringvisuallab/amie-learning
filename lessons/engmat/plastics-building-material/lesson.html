@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Plastics as a building material: properties, shortcomings, thermoplastics and thermosetting plastics (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on plastics in construction: properties, shortcomings, and a comparison of thermoplastics with thermosetting plastics, with molecule animations. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q4(b) and Apr 2023 Q2(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Plastics, rubber, paint and glass &middot; AMIE Oct 2024 Q4(b) / Apr 2023 Q2(b)</div>
+<h1>Plastics in building: light and handy, but not perfect</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 4 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Describe properties and shortcomings of plastics as a building material. Compare thermoplastics and thermo-setting plastics.</div><span class="exm">(10)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 2 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Describe properties and shortcomings of plastics as a building material. Compare thermoplastics and thermo-setting plastics.</div><span class="exm">(8)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why water pipes, switch plates and window sections are plastic, and why a plastic roof sheet sags in the sun:</b> plastics are light, rustproof and easy to shape, but they soften with heat and creep under load. Whether a plastic softens again after heating depends on its molecular structure.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Polymer chains, density and expansion bars, and animations of thermoplastic and thermosetting molecular structure"></canvas><div id="hint">Watch the molecule chains in steps 1 and 4. In the heated panel on the left, the chains move and soften; on the right the cross-links hold them fixed.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q4(b) / Apr 2023 Q2(b) &middot; 10 marks (Oct 2024) / 8 marks (Apr 2023)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 4(b) (Oct 2024) and 2(b) (Apr 2023)</div>","<u>Plastics</u> are synthetic organic materials made of long-chain molecules (polymers), which can be moulded into shape by heat and pressure. They contain a resin (binder), and fillers, plasticizers, stabilizers and pigments.","<u>To write:</u> properties and shortcomings of plastics as a building material, and a comparison of thermoplastics and thermosetting plastics."],
+["<u>Properties (advantages)</u>","1. Light weight: density about 900 to 2200 kg/m<sup>3</sup>, against 7850 for steel and 2400 for concrete.","2. Good strength-to-weight ratio.","3. Resistant to corrosion, rot, insects and many chemicals.","4. Good electrical and thermal insulation.","5. Easy to mould and fabricate into any shape (pipes, sheets, fittings); smooth, water-tight surface.","6. Low maintenance, available in many colours (and transparent).","7. Cheap in mass production."],
+["<u>Shortcomings</u>","1. Low stiffness (low modulus of elasticity) and large deflection.","2. High thermal expansion (about 5 or more times that of steel).","3. Low heat resistance: softens at low temperature; most are combustible and give toxic fumes.","4. Creep: continuous deformation under sustained load.","5. Ageing: the sun's ultraviolet rays make it brittle and fade the colour.","6. Low surface hardness (scratches easily) and attracts dust by static charge.","7. Not biodegradable, so disposal and recycling are problems."],
+["<u>Thermoplastics and thermosetting plastics</u>","<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:4px auto;line-height:1.5;font-size:15px\"><tr><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Point</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Thermoplastics</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Thermosetting plastics</th></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Structure</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Linear or slightly branched chains held by weak forces</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Cross-linked three-dimensional network of strong bonds</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Effect of heat</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Softens on heating, hardens on cooling; can be repeated</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Sets permanently on first heating; does not soften again, chars at high temperature</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Re-moulding / recycling</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Can be remoulded and recycled</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Cannot be remoulded; hard to recycle</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Hardness and strength</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Softer, flexible, tougher</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Harder, more rigid, more brittle</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Solvents</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Dissolve in some solvents</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Insoluble</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Heat and chemical resistance</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Lower</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Higher</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Examples</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">PVC, polyethylene, polypropylene, polystyrene, acrylic, nylon</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Bakelite (phenol formaldehyde), urea and melamine formaldehyde, epoxy, polyester resin</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Uses</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Pipes, sheets, tanks, damp-proof membranes, door and window sections</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Electrical fittings, laminates, adhesives, paints and coatings</td></tr></table></div>","<div class='box'>thermoplastic: soften again &middot; thermosetting: set once for ever</div>","<u>Conclusion:</u> plastics are chosen for non-structural uses (pipes, tanks, insulation, fittings, finishes) where their lightness and durability matter and loads and temperatures are small."]
+];
+const N=[
+"Welcome. Plastics are made of very long molecules called polymers. Look at the picture: many small units, called monomers, join into one long chain. By heat and pressure, plastic can be moulded into shape. The question asks for the properties and shortcomings of plastics as a building material, and a comparison of thermoplastics and thermosetting plastics.",
+"The properties. First, plastics are light. See the bars: steel has a density of seven thousand eight hundred fifty kilograms per cubic metre, concrete twenty four hundred, PVC about fourteen hundred, polyethylene about nine fifty. Second, plastics resist corrosion, rot, insects and many chemicals. They insulate heat and electricity, they are easily moulded into pipes, sheets and fittings, need little maintenance, come in many colours, and are cheap when mass produced.",
+"Now the shortcomings. Plastics have a low stiffness, so they deflect a lot. Look at the bars: their thermal expansion is five or more times that of steel. They soften at low temperatures, most burn, and give toxic fumes. Under a constant load they creep: the curve keeps rising. Sunlight makes them brittle. They scratch easily, and are not biodegradable, so disposal is a problem. That is why plastics are used for pipes, tanks, insulation and finishes, not for main structure.",
+"Now compare the two families. On the left, a thermoplastic: long separate chains held by weak forces. Watch the heat: when heated, the chains slide and the plastic softens. When cooled, it hardens again, and you can repeat this, which is why it can be remoulded and recycled. On the right, a thermosetting plastic: the chains are joined by strong cross links, a three dimensional network. Heated once, it sets for ever. It does not soften again, and strong heat only chars it.",
+"To finish, the table. Structure: linear chains against cross linked network. Heat: soften again against set once. Remoulding: yes against no. Hardness: softer and tougher against harder and more brittle. Examples of thermoplastics: PVC, polyethylene, polystyrene, acrylic. Thermosetting: bakelite, urea and melamine formaldehyde, epoxy. Remember the one line: thermoplastics soften again, thermosets set once for ever."
+];
+const T=["Welcome: what is a plastic","Properties","Shortcomings","Thermoplastic vs thermosetting: structure","Comparison summary"];
+const GX0=70,GX1=480;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const pg=ph((t*.35)%1.4),CA='#c0392b',CB='#2f6fd0';
+const bar=(l,v,max,y,col,unit)=>{lo(l,24,y+13,ink,12.5);Bx(150,y,300*v/max*pg,18,col,.75);lo(v+unit,156+300*v/max*pg,y+14,ink,12)};
+if(st==0){for(let k=0;k<2;k++){for(let i=0;i<12;i++){const x=60+i*34,y=110+k*70+Math.sin(t*2+i*.6+k)*6;if(i)Ln(x-34,110+k*70+Math.sin(t*2+(i-1)*.6+k)*6,x,y,wire,3);Dt(x,y,k?CB:CA,8)}}lo('monomer units joined into a long chain = polymer',60,92,ink,13);
+ lo('Plastic = polymer + fillers, plasticizer,',24,310,ink,14);lo('stabilizer, pigment',24,334,ink,14);lo('moulded by heat and pressure',24,364,mute,13);lo('Asked: properties, shortcomings, thermoplastic vs thermosetting',24,410,wire,12.5)}
+if(st==1){lo('density, kg/m\u00b3 (typical)',24,80,mute,12);bar('steel',7850,7850,92,'#6b7280','');bar('concrete',2400,7850,122,'#9aa0a6','');bar('PVC',1400,7850,152,CB,'');bar('polyethylene',950,7850,182,CB,'');
+ ['light weight, high strength-to-weight','resist corrosion, rot, insects, chemicals','electrical and thermal insulation','easily moulded, water-tight, smooth','low maintenance, many colours','cheap in mass production'].forEach((s,i)=>lo((i+1)+'. '+s,24,260+i*26,ink,12.5))}
+if(st==2){lo('thermal expansion, \u00d710\u207b\u2076 per \u00b0C (typical)',24,80,mute,12);bar('steel',12,70,92,'#6b7280','');bar('concrete',10,70,120,'#9aa0a6','');bar('PVC (about)',60,70,148,CA,'');
+ lo('creep: strain grows under constant load',24,210,mute,12);Ln(GX0,300,GX1,300,ink,2);Ln(GX0,300,GX0,225,ink,2);c.strokeStyle=CA;c.lineWidth=3;c.beginPath();for(let i=0;i<=60*pg;i++){const x=i/60,X=GX0+x*(GX1-GX0),Y=300-(1-Math.exp(-3*x))*50-x*20;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();lo('time \u2192',GX1-60,318,mute,11);
+ ['low stiffness, large deflection','low heat resistance, burn, toxic fumes','UV ageing: brittle, colour fades','scratch easily, attract dust','not biodegradable'].forEach((s,i)=>lo((i+1)+'. '+s,24,350+i*24,ink,12.5))}
+if(st==3){const h=.5+.5*Math.sin(t*1.4);lo('THERMOPLASTIC',50,80,CB,14);lo('THERMOSETTING',310,80,CA,14);
+ for(let i=0;i<5;i++){c.strokeStyle=CB;c.lineWidth=3;c.beginPath();for(let x=50;x<=240;x+=4){const y=120+i*32+Math.sin(x/12+t*3*h+i)*(2+10*h);x==50?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+ for(let i=0;i<5;i++){c.strokeStyle=CA;c.lineWidth=3;c.beginPath();for(let x=290;x<=480;x+=4){const y=120+i*32+Math.sin(x/12+i)*3;x==290?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+ for(let i=0;i<4;i++)for(let k=0;k<4;k++){const x=315+k*50;Ln(x,120+i*32+Math.sin(x/12+i)*3,x,120+(i+1)*32+Math.sin(x/12+i+1)*3,ink,3)}
+ lo('heat',24,290,red,13);Bx(70,277,160*h,14,red,.6);lo(h>.6?'chains slide: softens':'cooled: hardens again',50,320,CB,13);lo('cross-linked: stays solid',300,320,CA,13);
+ lo('long separate chains, weak forces',24,364,ink,13);lo('3-D network of strong cross-links',24,388,ink,13);lo('can be remoulded and recycled / sets once for ever',24,420,wire,13)}
+if(st==4){lo('Thermoplastics',40,90,CB,16);lo('Thermosetting plastics',280,90,CA,16);[['linear chains','cross-linked network'],['soften again on heating','set once, never soften'],['can be remoulded','cannot be remoulded'],['softer, tougher','harder, more brittle'],['PVC, polyethylene, acrylic','bakelite, melamine, epoxy']].forEach((r,i)=>{lo(r[0],40,130+i*52,ink,13);lo(r[1],280,130+i*52,ink,13)});lo('thermoplastics soften again; thermosets set once for ever',24,420,good,14)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[150,110],"a polymer chain"],[.5,[24,310],"what a plastic contains"],[.9,[24,410],"what is asked"]],
+[[0,[200,101],"steel is heavy"],[.4,[200,191],"plastics are light"],[.8,[24,260],"six more properties"]],
+[[0,[200,157],"high thermal expansion"],[.45,[300,260],"creep"],[.85,[24,350],"shortcomings"]],
+[[0,[145,180],"chains slide when heated"],[.5,[400,180],"cross-links hold the chains"],[.9,[330,388],"network structure"]],
+[[0,[40,130],"structure"],[.4,[280,182],"set once, never soften"],[.8,[24,420],"the key line"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

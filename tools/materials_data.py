@@ -29,6 +29,13 @@ TOPICS = ['Cement, lime and hydration', 'Aggregates and gradation', 'Concrete: w
           'Plastics, rubber, paint and glass', 'Bituminous and other materials']
 LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- extended as lessons are built
  ('corrosion-reinforcement', 'Corrosion: causes, factors and how steel rusts inside concrete', 'Corrosion and ferrocement', [('oct2024', 'Q1(a)', 10)]),
+ ('timber-defects-preservation', 'Timber: shakes, knots, rind gall and methods of preservation', 'Timber', [('oct2024', 'Q1(b)', 10)]),
+ ('ferrocement-slab-repair', 'Ferrocement: advantages and repair of a spalled slab', 'Corrosion and ferrocement', [('oct2024', 'Q2(a)', 10)]),
+ ('concrete-strength-factors', 'Strength of concrete: effect of age, curing and water/cement ratio', 'Concrete: workability and strength', [('oct2024', 'Q2(b)', 10), ('apr2023', 'Q4(b)', 10)]),
+ ('cement-compounds', 'Portland cement compounds C3S, C2S, C3A, C4AF: functions and hydration rate', 'Cement, lime and hydration', [('oct2024', 'Q3(a)', 10)]),
+ ('cement-types-compared', 'Types of cement compared: PCC, OPC, rapid hardening, quick setting, high early strength, low heat', 'Cement, lime and hydration', [('oct2024', 'Q3(b)', 10), ('apr2023', 'Q1(b)', 8)]),
+ ('blended-aggregate-fm-cc-cu', 'Blended aggregate 2:4:6: combined gradation, FM, Cc and Cu', 'Aggregates and gradation', [('oct2024', 'Q4(a)', 10)]),
+ ('plastics-building-material', 'Plastics as a building material: properties, shortcomings, thermoplastics and thermosetting plastics', 'Plastics, rubber, paint and glass', [('oct2024', 'Q4(b)', 10), ('apr2023', 'Q2(b)', 8)]),
 ]
 
 CONFIRM = [

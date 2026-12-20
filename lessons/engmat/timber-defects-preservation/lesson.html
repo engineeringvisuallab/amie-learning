@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Timber: shakes, knots, rind gall and methods of preservation (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on timber: heart, star, cup, ring and radial shakes, live and dead knots, rind gall, why timber rots, and the preservation methods: brushing, dipping, steeping, charring, hot and cold process, pressure process and sap displacement. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q1(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Timber &middot; AMIE Oct 2024 Q1(b)</div>
+<h1>Timber: defects that weaken it, and treatments that make it last</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 1 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Briefly describe shakes, knots, and rind gall defects in timber. Describe the methods that are used for preservation of timber.</div><span class="exm">(10)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a wooden door frame cracks, a plank has dark round patches, and fence posts rot at the ground level:</b> timber is a natural material that grows, shrinks and is eaten by fungi and insects. A builder must know which defects make a piece unsafe, and how to treat good timber so that it lasts for decades in a roof, a door or a bridge.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A log cross-section showing shakes, a plank with knots, a trunk with a rind gall, and tanks and a pressure cylinder for timber preservation"></canvas><div id="hint">Watch the log, the plank and the tanks. Follow the teacher's pointer. In step 2 the log shows each type of shake in turn.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q1(b) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(b)</div>","<u>Given:</u> timber used in construction.","<u>To describe:</u> (i) shakes, (ii) knots and (iii) rind gall defects in timber, and (iv) the methods used for preservation of timber."],
+["<u>(i) Shakes</u>","Shakes are cracks or splits that separate the wood fibres along the grain, partly or wholly along the length of a log. They are caused by shrinkage of the interior, frost, heat, strong winds or uneven drying.","1. <u>Heart shake:</u> a crack from the pith outwards along the medullary rays, due to shrinkage of the heartwood of an over-mature tree.","2. <u>Star shake:</u> several heart shakes radiating from the pith, wider at the bark; due to severe heat or frost.","3. <u>Cup shake:</u> a curved split between two annual rings, running part way round the section; due to uneven growth or strong winds.","4. <u>Ring shake:</u> a cup shake that runs completely round, so one annual ring separates from the next.","5. <u>Radial shake:</u> fine cracks running from the bark towards the pith, due to rapid drying of the surface.","<u>Effects:</u> the strength is reduced, water enters and rots the timber, and shaken timber is unfit for beams or good-class work.","<div style=\"text-align:center\"><u>Fig. Types of shakes (cross-section of a log)</u></div><svg class=\"khata\" viewBox=\"0 0 350 102\"><circle pathLength=\"1\" cx=\"36.0\" cy=\"42.0\" r=\"27.0\"/><circle pathLength=\"1\" cx=\"36.0\" cy=\"42.0\" r=\"2.0\"/><path pathLength=\"1\" d=\"M15 42H57\"/><text x=\"21\" y=\"84\">Heart</text><text x=\"22\" y=\"96\">shake</text><circle pathLength=\"1\" cx=\"104.0\" cy=\"42.0\" r=\"27.0\"/><circle pathLength=\"1\" cx=\"104.0\" cy=\"42.0\" r=\"2.0\"/><path pathLength=\"1\" d=\"M104 42L104 19\"/><path pathLength=\"1\" d=\"M104 42L124 54\"/><path pathLength=\"1\" d=\"M104 42L84 54\"/><text x=\"89\" y=\"84\">Star</text><text x=\"90\" y=\"96\">shake</text><circle pathLength=\"1\" cx=\"172.0\" cy=\"42.0\" r=\"27.0\"/><circle pathLength=\"1\" cx=\"172.0\" cy=\"42.0\" r=\"2.0\"/><path pathLength=\"1\" d=\"M157.0 36.5A16 16 0 0 1 187.0 36.5\"/><text x=\"157\" y=\"84\">Cup</text><text x=\"158\" y=\"96\">shake</text><circle pathLength=\"1\" cx=\"240.0\" cy=\"42.0\" r=\"27.0\"/><circle pathLength=\"1\" cx=\"240.0\" cy=\"42.0\" r=\"2.0\"/><circle pathLength=\"1\" cx=\"240.0\" cy=\"42.0\" r=\"16.0\"/><text x=\"225\" y=\"84\">Ring</text><text x=\"226\" y=\"96\">shake</text><circle pathLength=\"1\" cx=\"308.0\" cy=\"42.0\" r=\"27.0\"/><circle pathLength=\"1\" cx=\"308.0\" cy=\"42.0\" r=\"2.0\"/><path pathLength=\"1\" d=\"M335.0 42.0L325.0 42.0\"/><path pathLength=\"1\" d=\"M327.1 61.1L320.0 54.0\"/><path pathLength=\"1\" d=\"M308.0 69.0L308.0 59.0\"/><path pathLength=\"1\" d=\"M288.9 61.1L296.0 54.0\"/><path pathLength=\"1\" d=\"M281.0 42.0L291.0 42.0\"/><path pathLength=\"1\" d=\"M288.9 22.9L296.0 30.0\"/><path pathLength=\"1\" d=\"M308.0 15.0L308.0 25.0\"/><path pathLength=\"1\" d=\"M327.1 22.9L320.0 30.0\"/><text x=\"293\" y=\"84\">Radial</text><text x=\"294\" y=\"96\">shake</text></svg>"],
+["<u>(ii) Knots</u>","A knot is the base of a branch that has been enclosed by the growth of the trunk. Its fibres run at an angle to the fibres of the trunk, so the grain is disturbed around it.","1. <u>Live (tight) knot:</u> the branch was alive when it was enclosed; its fibres are intergrown with the surrounding wood.","2. <u>Dead (loose) knot:</u> the branch was dead, so the knot is held only by pressure; it may fall out and leave a hole.","3. Other forms are the pin knot (very small), the spike knot (a branch cut lengthwise) and the decayed knot.","<u>Effects:</u> the strength is reduced, especially in tension and in the bending zones of a beam; the timber is hard to saw and plane; loose knots decay and fall out. Small tight knots are allowed in low-grade work."],
+["<u>(iii) Rind gall</u>","A rind gall is a curved swelling or abnormal growth on the trunk. It is formed where a branch has been cut off or broken, or the tree has been injured: new wood grows over the wound, but the bark (rind) remains enclosed in it.","When the log is converted into planks, it shows as a curved cavity or ring of bark inside the timber.","<u>Effects:</u> the annual rings are broken and the enclosed bark makes a weak plane, so the timber may split or decay there. The defective portion is cut out before use."],
+["<u>(iv) Preservation of timber</u>","Timber is attacked by fungi (dry rot, wet rot), insects (termites, borers), marine borers and fire. Preservation means treating timber with chemicals (preservatives) to prolong its life.","<u>A good preservative</u> is toxic to fungi and insects, penetrates deeply, is not washed out, does not corrode fixings, is safe to handle and is economical.","<u>Types of preservative:</u> (a) oils: creosote, coal tar; (b) water-borne salts: copper sulphate, zinc chloride, sodium fluoride, copper-chrome-arsenic; (c) organic solvents: pentachlorophenol.","Timber must be well seasoned before treatment."],
+["<u>Methods of preservation</u>","1. <u>Brushing or spraying:</u> two or three coats of tar, creosote or paint are applied; cheap, but only the surface is protected.","2. <u>Dipping:</u> the timber is dipped into the preservative for a short time.","3. <u>Steeping:</u> the timber is soaked in a tank of preservative solution (copper sulphate, zinc chloride) for several days; penetration is better.","4. <u>Charring:</u> the surface of the lower part of posts and piles to be buried is burnt to a layer of carbon, which fungi do not attack."],
+["5. <u>Hot and cold process:</u> the timber is heated for some hours in a preservative bath at about 90 to 100 &deg;C, then moved to a cold bath of preservative. As it cools, the air and vapour inside contract and the preservative is sucked deep into the wood.","6. <u>Pressure process</u> (the most effective): the timber is put in a closed steel cylinder, preservative is pumped in and a pressure of about 1 MPa is applied until the required amount has been absorbed.","(a) Full-cell (Bethell) process: a vacuum is applied first, so the preservative fills all the cells.","(b) Empty-cell (Lowry, Rueping) process: no initial vacuum; the preservative coats the cell walls and the excess is drawn out, which saves preservative.","7. <u>Sap displacement (Boucherie):</u> preservative is fed into the butt end of a freshly felled log and pushes the sap out at the other end.","<div class='box'>Pressure process: deepest and most uniform penetration</div>","<u>Conclusion:</u> defects are avoided by careful selection and seasoning, and seasoned sound timber is preserved by a method suited to its use."]
+];
+const N=[
+"Welcome. This is a log cut across, like the end of a tree trunk. In the middle is the pith. Around it is the darker heartwood, then the lighter sapwood, and outside, the bark. The rings you see are annual rings, one for each year of growth. Next to it is a plank sawn from such a log. The question has two parts. First, three defects of timber: shakes, knots and rind gall. Second, the methods used to preserve timber. Let us take them one by one.",
+"Part i, the shakes. A shake is a crack that separates the fibres along the grain. Watch the log: the red line shows each type in turn. A heart shake is a crack from the pith outwards, caused by shrinkage of the heartwood of an old tree. A star shake is several heart shakes meeting at the pith, wider at the bark, caused by heat or frost. A cup shake is a curved split between two annual rings, going part way round. A ring shake is the same, but all the way round, so one ring comes loose from the next. And radial shakes are fine cracks from the bark inwards, caused by quick drying. All shakes reduce strength and let water in.",
+"Part ii, the knots. A knot is the base of a branch that the trunk has grown around. Look at the plank. The grain lines bend around the knot, because its fibres run in a different direction. On the left is a live or tight knot: the branch was alive, and its fibres are joined to the wood. On the right is a dead or loose knot: the branch was dead, so it is held only by pressure, and it can fall out. Knots reduce strength, mostly where the beam is in tension or bending, and they make sawing and planing hard.",
+"Part iii, the rind gall. Look at the trunk. Here a branch was cut off or broken, and the tree was wounded. The tree grows new wood over the wound, but the bark, which is called the rind, is caught inside. That makes a curved swelling on the outside, called a rind gall. On the right, the log is cut open. See how the annual rings bend around a pocket of bark. This is a weak plane, so the timber may split or rot there, and the defective part is cut out before use.",
+"Part iv, preservation. Why preserve timber? Look at the plank. Fungi grow on it and cause dry rot and wet rot. Insects such as termites and borers tunnel through it. In water, marine borers attack it, and of course, timber burns. Preservation means treating the timber with chemicals to make it last. A good preservative kills fungi and insects, goes deep, does not wash out, does not corrode nails and bolts, and is safe and cheap. The types are oils like creosote and coal tar, water borne salts like copper sulphate and zinc chloride, and solvent types like pentachlorophenol. The timber must first be well seasoned.",
+"Now the methods. First, the simple surface methods. One: brushing or spraying, two or three coats of tar, creosote or paint. It is cheap, but protects only the surface. Two: dipping, a short dip into the preservative. Three: steeping, which means soaking in a tank for several days, so penetration is better. Four: charring. The end of a post to be buried is burnt to a layer of carbon, and fungi do not attack carbon. These methods are cheap, but the protection is shallow.",
+"Now the deep methods. Five: the hot and cold process. The timber is heated in the hot bath for some hours. The air inside expands and escapes. Then it moves to the cold bath. As it cools, the air contracts, and the preservative is sucked deep inside. Six: the pressure process, the best of all. The timber is put in a closed cylinder. In the full cell or Bethell process, a vacuum comes first, then the preservative is pumped in under about one megapascal. In the empty cell or Lowry and Rueping process, there is no first vacuum, and the extra liquid is drawn out later, which saves preservative. Seven: sap displacement, called the Boucherie process. Preservative is fed into the end of a fresh log and pushes the sap out of the other end. Remember: pressure gives the deepest and most uniform treatment."
+];
+const T=["Welcome: log and plank","(i) Shakes","(ii) Knots","(iii) Rind gall","(iv) 1: why and what to use","(iv) 2: surface methods","(iv) 3: deep methods"];
+const LX=130,LY=185,LR=100;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const wood='#e8c98f',heart='#c79a5b',bark='#8a5a33',dk='#5a3a1c';
+const lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const tree=(cx,cy,r)=>{c.fillStyle=bark;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.fillStyle=wood;c.beginPath();c.arc(cx,cy,r-9,0,7);c.fill();c.fillStyle=heart;c.beginPath();c.arc(cx,cy,r*.6,0,7);c.fill();
+ c.strokeStyle='rgba(90,55,25,.5)';c.lineWidth=1;for(let k=1;k<9;k++){c.beginPath();c.arc(cx,cy,(r-9)*k/9,0,7);c.stroke()}c.fillStyle=dk;c.beginPath();c.arc(cx,cy,3,0,7);c.fill()};
+const plank=(x,y,w,h)=>{c.fillStyle=wood;c.fillRect(x,y,w,h);c.strokeStyle=dk;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+if(st==0){tree(LX,LY,LR);lo('log, cut across',LX-45,LY-LR-12,mute,12);
+ lo('pith',LX-10,LY+18,dk,11);lo('heartwood',LX-76,LY-30,dk,11);lo('sapwood',LX+36,LY-62,dk,11);lo('bark',LX+LR-30,LY+LR-4,'#fff',11);
+ plank(290,120,200,70);for(let i=1;i<6;i++){c.strokeStyle='rgba(90,55,25,.45)';c.lineWidth=1;c.beginPath();c.moveTo(290,120+i*11.6);c.lineTo(490,120+i*11.6);c.stroke()}lo('plank sawn from the log',296,212,mute,12);
+ lo('Timber is a natural material.',24,350,ink,14);lo('(i) defects: shakes, knots, rind gall',24,382,mute);lo('(ii) preservation: methods that make it last',24,408,mute);lo('Annual rings show one year of growth each.',24,450,wire,13)}
+if(st==1){tree(LX,LY,LR);const k=Math.floor(t/2.4)%5;c.strokeStyle=red;c.lineWidth=4;c.lineCap='round';
+ if(k==0){Ln(LX-62,LY,LX+62,LY,red,4)}
+ if(k==1){[-90,30,150].forEach(a=>{const r=a*Math.PI/180;Ln(LX,LY,LX+80*Math.cos(r),LY+80*Math.sin(r),red,4)})}
+ if(k==2){c.beginPath();c.arc(LX,LY,58,3.5,5.9);c.stroke()}
+ if(k==3){c.beginPath();c.arc(LX,LY,58,0,7);c.stroke()}
+ if(k==4){for(let i=0;i<10;i++){const r=i*Math.PI/5;Ln(LX+(LR-10)*Math.cos(r),LY+(LR-10)*Math.sin(r),LX+(LR-46)*Math.cos(r),LY+(LR-46)*Math.sin(r),red,3)}}
+ c.lineCap='butt';const NM=['heart shake','star shake','cup shake','ring shake','radial shake'];NM.forEach((s,i)=>lo((i+1)+'. '+s,290,100+i*30,i==k?red:mute,i==k?15:13));
+ const DS=[['crack from the pith outwards, along the rays','cause: shrinkage of heartwood in an old tree'],['several heart shakes meeting at the pith, wider at the bark','cause: severe heat or frost'],['curved split between two annual rings, part way round','cause: uneven growth, strong winds'],['the cup shake goes right round: one ring comes loose','cause: as cup shake, more severe'],['fine cracks from the bark towards the centre','cause: rapid drying of the surface']];
+ lo(NM[k],24,352,red,15);lo(DS[k][0],24,380,ink,13);lo(DS[k][1],24,406,mute,13);lo('effect: strength falls, water enters, timber rots',24,470,wire,13)}
+if(st==2){plank(40,120,440,140);const kx=[170,380],ky=[190,175];
+ for(let y=130;y<=250;y+=12){c.strokeStyle='rgba(90,55,25,.55)';c.lineWidth=1.2;c.beginPath();for(let x=40;x<=480;x+=4){let yy=y;kx.forEach((q,j)=>{const s=Math.sign(y-ky[j])||1;yy+=s*30*Math.exp(-Math.pow((x-q)/55,2))*Math.exp(-Math.pow((y-ky[j])/42,2))});x==40?c.moveTo(x,yy):c.lineTo(x,yy)}c.stroke()}
+ c.fillStyle=dk;c.beginPath();c.ellipse(170,190,22,15,0,0,7);c.fill();lo('live (tight) knot',100,276,ink,12);
+ c.fillStyle=dk;c.beginPath();c.ellipse(380,175,22,15,0,0,7);c.fill();const fall=(t*.5)%1;c.fillStyle=wood;c.beginPath();c.ellipse(380,175,13,8,0,0,7);c.fill();c.strokeStyle='#000';c.lineWidth=1;c.stroke();
+ c.fillStyle=dk;c.beginPath();c.arc(380+3*fall,175+fall*70,6,0,7);c.fill();lo('dead (loose) knot: may fall out',310,276,red,12);
+ [240,300,360].forEach(x=>AR(x,70,x,112,red,3));lo('load',380,92,red,12);const pu=.55+.45*Math.sin(t*3);c.strokeStyle=red;c.globalAlpha=pu;c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.ellipse(170,190,40,30,0,0,7);c.stroke();c.setLineDash([]);c.globalAlpha=1;lo('weak zone',138,150,red,12);
+ lo('A knot is a branch base inside the trunk.',24,330,ink,14);lo('The grain bends around it: strength is lost.',24,358,mute);lo('worst in the tension and bending zones of a beam',24,384,mute);lo('also: hard to saw, loose knots decay and fall out',24,410,mute);lo('other forms: pin, spike and decayed knots',24,452,wire,13)}
+if(st==3){c.fillStyle=heart;c.fillRect(90,70,100,240);c.strokeStyle=bark;c.lineWidth=9;c.beginPath();c.moveTo(90,70);c.lineTo(90,310);c.moveTo(190,70);c.lineTo(190,310);c.stroke();
+ for(let i=1;i<5;i++){c.strokeStyle='rgba(90,55,25,.4)';c.lineWidth=1;c.beginPath();c.moveTo(90+i*20,70);c.lineTo(90+i*20,310);c.stroke()}
+ const g=3*Math.sin(t*2);c.fillStyle=bark;c.beginPath();c.ellipse(192,190,26+g,36+g,0,0,7);c.fill();c.strokeStyle='#3d2410';c.lineWidth=2;for(let i=1;i<4;i++){c.beginPath();c.ellipse(192,190,26-i*6+g,36-i*8+g,0,0,7);c.stroke()}
+ lo('branch cut here',200,122,mute,12);Dt(190,134,dk,4);lo('rind gall (swelling)',216,194,red,12);
+ c.save();c.beginPath();c.rect(300,90,200,210);c.clip();c.fillStyle=wood;c.fillRect(300,90,200,210);for(let k=1;k<9;k++){c.strokeStyle='rgba(90,55,25,.5)';c.lineWidth=1.3;c.beginPath();c.ellipse(400,195,22+k*13,34+k*13,0,0,7);c.stroke()}c.fillStyle='#6b4220';c.beginPath();c.ellipse(400,195,22,34,0,0,7);c.fill();c.restore();c.strokeStyle=dk;c.lineWidth=2;c.strokeRect(300,90,200,210);
+ lo('log cut open',350,80,mute,12);lo('bark enclosed',340,200,'#fff',12);
+ lo('A branch was cut or broken: a wound.',24,350,ink,14);lo('New wood grows over it, the bark is caught inside.',24,378,mute);lo('The annual rings are broken: a weak plane.',24,404,mute);lo('The defective portion is cut out before use.',24,448,wire,13)}
+if(st==4){plank(40,120,230,50);for(let i=0;i<3;i++){const r=9+7*(.5+.5*Math.sin(t*1.5+i*2));c.fillStyle='rgba(90,120,70,.65)';c.beginPath();c.arc(80+i*75,145,r,0,7);c.fill()}lo('fungi: dry rot, wet rot',44,190,'#3a6b3a',12);
+ for(let i=0;i<5;i++){Dt(46+((t*38+i*47)%214),128+(i%3)*14,red,3.5)}lo('termites, borers',150,112,red,12);
+ c.strokeStyle=good;c.lineWidth=3;c.setLineDash([6,4]);c.strokeRect(34,114,242,62);c.setLineDash([]);lo('preservative layer protects',44,214,good,12);
+ ['fungi (dry rot, wet rot)','insects (termites, borers)','marine borers in water','fire'].forEach((s,i)=>lo('enemy '+(i+1)+': '+s,300,130+i*26,i<2?red:mute,12));
+ lo('Preservative types:',24,300,ink,14);lo('oils: creosote, coal tar',24,328,mute);lo('water-borne salts: copper sulphate, zinc chloride',24,352,mute);lo('solvents: pentachlorophenol',24,376,mute);lo('Seasoned timber only. Good preservative: toxic, deep,',24,416,wire,13);lo('permanent, non-corrosive, safe, cheap.',24,438,wire,13)}
+if(st==5){lo('brushing / spraying',30,84,ink,12);plank(30,150,130,34);const bx=50+90*tri(t*.5);c.fillStyle='rgba(60,30,10,.5)';c.fillRect(30,150,bx-30+8,34);c.fillStyle=red;c.fillRect(bx,120,14,26);c.fillStyle=dk;c.fillRect(bx-3,146,20,8);
+ lo('dipping / steeping',196,84,ink,12);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(196,170,130,110);c.fillStyle='rgba(60,100,160,.45)';c.fillRect(197,196,128,83);const py=100+60*(.5+.5*Math.sin(t*1.2));c.fillStyle=wood;c.fillRect(246,py,26,110);c.strokeStyle=dk;c.lineWidth=2;c.strokeRect(246,py,26,110);lo('tank',250,300,mute,12);
+ lo('charring',394,84,ink,12);c.fillStyle='rgba(120,80,40,.55)';c.fillRect(350,230,150,70);c.fillStyle=wood;c.fillRect(402,110,28,190);c.fillStyle='#222';c.fillRect(402,200,28,100);c.strokeStyle=dk;c.lineWidth=2;c.strokeRect(402,110,28,190);
+ for(let i=0;i<3;i++){const fl=6*Math.sin(t*9+i*2);c.fillStyle=i==1?'#f7a334':'#e0462b';c.beginPath();c.moveTo(404+i*10,200);c.lineTo(409+i*10,176+fl);c.lineTo(414+i*10,200);c.fill()}lo('ground level',440,270,mute,11);
+ lo('1. brushing, spraying: 2-3 coats, surface only',24,350,ink,13);lo('2. dipping: a short dip in the preservative',24,376,ink,13);lo('3. steeping: soak for days, better penetration',24,402,ink,13);lo('4. charring: carbon layer on buried ends',24,428,ink,13);lo('cheap methods, but the protection is shallow',24,470,wire,13)}
+if(st==6){lo('hot bath',30,84,red,12);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(30,150,110,100);c.fillStyle='rgba(220,110,40,.45)';c.fillRect(31,172,108,77);c.fillStyle=wood;c.fillRect(66,128,24,86);for(let i=0;i<5;i++){const b=((t*40+i*17)%70);Dt(40+i*20,246-b,'rgba(255,255,255,.8)',2.5)}
+ lo('90-100 \u00b0C',44,268,red,12);AR(146,200,172,200,mute,3);lo('cold bath',176,84,wire,12);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(176,150,110,100);c.fillStyle='rgba(60,100,160,.45)';c.fillRect(177,172,108,77);c.fillStyle=wood;c.fillRect(212,128,24,86);lo('sucks in',200,268,good,12);
+ lo('pressure cylinder',330,84,ink,12);c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(318,150,180,100);const cyc=(t*.25)%1.3,lvl=ph((cyc-.3)/.6);c.fillStyle='rgba(60,100,160,.5)';c.fillRect(320,250-98*lvl,176,98*lvl);c.fillStyle=wood;c.fillRect(340,194,136,22);c.strokeStyle=dk;c.lineWidth=2;c.strokeRect(340,194,136,22);
+ const gx=408,gy=120;c.strokeStyle=ink;c.lineWidth=2;c.fillStyle=cd;c.beginPath();c.arc(gx,gy,26,0,7);c.fill();c.stroke();Ln(gx,146,gx,150,ink,3);const ang=cyc<.3?-.9:(-.9+2.7*ph((cyc-.3)/.9));Ln(gx,gy,gx+22*Math.sin(ang),gy-22*Math.cos(ang),red,3);lo(cyc<.3?'vacuum':(cyc<.9?'filling':'~ 1 MPa'),gx-22,gy+46,red,11);
+ lo('5. hot and cold: air contracts, liquid is sucked in',24,330,ink,13);lo('6. pressure: vacuum, fill, press (about 1 MPa)',24,356,ink,13);lo('   full-cell (Bethell), empty-cell (Lowry, Rueping)',24,380,mute,12);lo('7. sap displacement (Boucherie): sap pushed out',24,410,ink,13);lo('Pressure process: deepest, most uniform.',24,466,good,14)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[LX,LY],"pith"],[.35,[LX+60,LY-50],"sapwood and heartwood"],[.7,[390,155],"a plank from the log"]],
+[[0,[LX,LY],"a shake is a crack"],[.5,[290,130],"five types"],[.9,[340,380],"cause and effect"]],
+[[0,[170,190],"live knot"],[.4,[380,175],"dead knot"],[.7,[240,92],"load on the beam"],[.95,[24,358],"grain bends"]],
+[[0,[192,190],"rind gall"],[.4,[190,134],"where the branch was cut"],[.75,[400,195],"bark enclosed"]],
+[[0,[120,145],"fungi"],[.3,[150,126],"termites"],[.55,[300,130],"enemies of timber"],[.85,[24,328],"preservative types"]],
+[[0,[100,160],"brushing"],[.35,[260,190],"dipping, steeping"],[.7,[416,230],"charring"],[.95,[24,428],"four surface methods"]],
+[[0,[85,200],"hot bath"],[.3,[230,200],"cold bath: sucks in"],[.6,[408,200],"pressure cylinder"],[.8,[24,356],"full-cell, empty-cell"],[.95,[24,466],"deepest treatment"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

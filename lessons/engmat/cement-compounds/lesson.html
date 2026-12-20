@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Portland cement compounds C3S, C2S, C3A, C4AF: functions and hydration rate (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on the four main compounds of Portland cement, what each one does, their heat of hydration and how fast each gains strength, with the exam sketch of hydration rate. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q3(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Cement, lime and hydration &middot; AMIE Oct 2024 Q3(a)</div>
+<h1>Four compounds in cement, four different jobs</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 3 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">3. (a)</b>Explain the functions of the mineral constituents (C<sub>3</sub>A, C<sub>3</sub>S, C<sub>2</sub>S, and C<sub>4</sub>AF) of Portland Cement. Show neat sketches to demonstrate hydration rate of these constituents.</div><span class="exm">(10)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a cement for a dam is different from a cement for an emergency road repair:</b> the same four compounds are present in both, but in different proportions. One gives early strength, one gives later strength, one gives a flash of heat, and one gives colour. Knowing each job lets us choose the right cement.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Bar of cement compounds, strength gain curves and heat of hydration bars for C3S, C2S, C3A and C4AF"></canvas><div id="hint">Watch the bar of compounds first, then the strength curves. The sketch in the answer script is the one to draw in the exam.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q3(a) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(a)</div>","<u>Given:</u> the main compounds of Portland cement: C<sub>3</sub>S, C<sub>2</sub>S, C<sub>3</sub>A and C<sub>4</sub>AF (Bogue compounds).","<u>To explain:</u> the function of each compound, with neat sketches of the rate of hydration."],
+["<u>1. Tricalcium silicate, C<sub>3</sub>S (alite, about 40 to 50 %)</u>","Hydrates rapidly, sets and hardens in a few hours. It gives the early strength (up to about 7 days) and most of the 28-day strength. Heat of hydration is high (about 500 J/g).","<u>2. Dicalcium silicate, C<sub>2</sub>S (belite, about 20 to 30 %)</u>","Hydrates slowly. It gives little early strength but the later strength (after about 7 days, up to a year). Heat is low (about 260 J/g) and it gives better resistance to chemical attack."],
+["<u>3. Tricalcium aluminate, C<sub>3</sub>A (about 5 to 11 %)</u>","Reacts immediately with water and causes flash set unless gypsum is added. It gives very little strength, the highest heat of hydration (about 870 J/g) and poor sulphate resistance. It acts as a flux, helping the formation of clinker in the kiln.","<u>4. Tetracalcium aluminoferrite, C<sub>4</sub>AF (about 8 to 13 %)</u>","Hydrates quickly but adds very little strength. It gives the grey colour, has a moderate heat (about 420 J/g) and also acts as a flux which lowers the burning temperature."],
+["<u>Rate of hydration</u>","Order of the rate of reaction: C<sub>3</sub>A &gt; C<sub>3</sub>S &gt; C<sub>4</sub>AF &gt; C<sub>2</sub>S.","Order of contribution to strength: early, C<sub>3</sub>S; later, C<sub>2</sub>S; C<sub>3</sub>A and C<sub>4</sub>AF very little.","<div style=\"text-align:center\"><u>Fig. Rate of strength gain of the cement compounds (illustrative)</u></div><svg class=\"khata\" viewBox=\"0 0 330 150\"><path pathLength=\"1\" d=\"M30 12V120H310\"/><path pathLength=\"1\" d=\"M30 120C45 70 80 48 300 36\"/><path pathLength=\"1\" d=\"M30 120C100 117 150 96 300 50\"/><path pathLength=\"1\" d=\"M30 120C40 108 60 104 300 102\"/><path pathLength=\"1\" d=\"M30 120C50 114 80 110 300 108\"/><text x=\"236\" y=\"30\">C&#8323;S</text><text x=\"236\" y=\"44\">C&#8322;S</text><text x=\"270\" y=\"98\">C&#8323;A</text><text x=\"262\" y=\"118\">C&#8324;AF</text><text x=\"4\" y=\"10\">Strength</text><text x=\"40\" y=\"136\">1 d</text><text x=\"100\" y=\"136\">3 d</text><text x=\"160\" y=\"136\">7 d</text><text x=\"222\" y=\"136\">28 d</text><text x=\"280\" y=\"136\">90 d</text></svg>"],
+["<div class='box'>C<sub>3</sub>S early strength &middot; C<sub>2</sub>S later strength &middot; C<sub>3</sub>A heat and flash set &middot; C<sub>4</sub>AF colour and flux</div>","<u>Conclusion:</u> rapid hardening cement has more C<sub>3</sub>S, low heat cement has more C<sub>2</sub>S and less C<sub>3</sub>A, and sulphate resisting cement has a very low C<sub>3</sub>A."]
+];
+const N=[
+"Welcome. Cement powder is made of four main compounds, formed in the kiln. Look at the bar. About half is tricalcium silicate, written C three S. About a quarter is dicalcium silicate, C two S. Then tricalcium aluminate, C three A, and tetracalcium aluminoferrite, C four A F. Each one reacts with water at its own speed, gives its own strength and its own heat. Let us see what each one does.",
+"The two silicates give the strength. C three S, called alite, hydrates fast. It sets and hardens in a few hours, gives the early strength up to about seven days, and most of the twenty eight day strength. Its heat is high, about five hundred joules per gram. C two S, called belite, is slow. It gives little early strength but keeps gaining after seven days, up to a year. Its heat is low, about two hundred sixty, and it resists chemical attack better.",
+"Now the two aluminates. C three A reacts at once with water and would cause flash set, so we add gypsum. It adds almost no strength, gives the highest heat, about eight hundred seventy, and is weak against sulphates. In the kiln, it helps as a flux. C four A F also hydrates quickly, adds little strength, and has medium heat. It gives cement its grey colour, and it is also a flux. Look at the heat bars on the picture.",
+"Part two of the question: the sketch of hydration rate. Watch the curves. The red C three S curve climbs fast. The blue C two S curve starts slowly, and then catches up at later ages. C three A and C four A F stay low. In the exam, draw axes with age in days and strength, and draw these four curves with labels, as in the answer script. The order of speed is C three A, C three S, C four A F, and last C two S.",
+"To finish. C three S gives early strength. C two S gives later strength. C three A gives heat and flash set. C four A F gives colour and flux. So rapid hardening cement has more C three S. Low heat cement has more C two S and less C three A. And sulphate resisting cement has very little C three A."
+];
+const T=["Welcome: four compounds","C3S and C2S: strength","C3A and C4AF","Rate of hydration: the sketch","Summary"];
+const GX0=70,GX1=480,GY0=300,GY1=70;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CO=['#c0392b','#2f6fd0','#d49a1a','#6b7280'],NM=['C\u2083S','C\u2082S','C\u2083A','C\u2084AF'];
+const axes=()=>{Ln(GX0,GY0,GX1,GY0,ink,2);Ln(GX0,GY0,GX0,GY1-10,ink,2);['1 d','3 d','7 d','28 d','90 d'].forEach((s,i)=>lo(s,GX0+i*(GX1-GX0)/4-8,GY0+18,mute,11));lo('age',GX1-30,GY0+36,mute,12);lo('strength (illustrative)',GX0-40,GY1-18,mute,12)};
+const D=[[[0,25],[1,45],[2,60],[3,75],[4,80]],[[0,2],[1,6],[2,12],[3,35],[4,75]],[[0,8],[1,12],[2,14],[3,15],[4,15]],[[0,6],[1,9],[2,12],[3,14],[4,14]]];
+const pg=ph((t*.3)%1.4);
+const cv=(k)=>{const p=D[k],s=(p.length-1)*pg;c.strokeStyle=CO[k];c.lineWidth=3;c.beginPath();for(let i=0;i<p.length;i++){if(i>s+.001)break;const X=GX0+p[i][0]*(GX1-GX0)/4,Y=GY0-p[i][1]/100*(GY0-GY1);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();const e=Math.min(p.length-1,Math.floor(s));lo(NM[k],GX0+p[e][0]*(GX1-GX0)/4+6,GY0-p[e][1]/100*(GY0-GY1)-6,CO[k],12)};
+const heat=()=>{const H=[500,260,870,420];lo('heat of hydration, J/g (about)',24,346,ink,13);H.forEach((v,i)=>{lo(NM[i],24,376+i*26,CO[i],12);Bx(80,364+i*26,300*v/900,16,CO[i],.7);lo(''+v,86+300*v/900,377+i*26,ink,12)})};
+if(st==0){const P=[50,25,10,10,5],NN=[NM[0],NM[1],NM[2],NM[3],'gypsum, others'],CC=[CO[0],CO[1],CO[2],CO[3],'#b5b0a4'];let x=40;P.forEach((v,i)=>{const w=440*v/100*ph(pg*1.6);Bx(x,150,w,70,CC[i],.8);if(w>40)lo(NN[i],x+6,190,'#fff',13);x+=440*v/100});lo('Portland cement clinker (about, by mass)',40,136,mute,12);
+ lo('C\u2083S about 50 %   C\u2082S about 25 %',24,290,ink,13);lo('C\u2083A about 10 %   C\u2084AF about 10 %',24,316,ink,13);lo('C = CaO, S = SiO\u2082, A = Al\u2082O\u2083, F = Fe\u2082O\u2083',24,366,wire,13);lo('Each compound: its own speed, strength, heat.',24,420,mute,13)}
+if(st==1){axes();cv(0);cv(1);lo('C\u2083S: fast, early strength, heat about 500 J/g',24,346,CO[0],13);lo('C\u2082S: slow, later strength, heat about 260 J/g',24,372,CO[1],13);lo('C\u2082S also resists chemical attack better.',24,400,mute,13)}
+if(st==2){axes();cv(2);cv(3);heat();lo('gypsum stops the flash set of C\u2083A',300,420,red,12)}
+if(st==3){axes();[0,1,2,3].forEach(cv);lo('speed: C\u2083A > C\u2083S > C\u2084AF > C\u2082S',24,346,ink,14);lo('early strength: C\u2083S',24,376,CO[0],13);lo('later strength: C\u2082S',24,400,CO[1],13);lo('C\u2083A, C\u2084AF: very little strength',24,424,mute,13)}
+if(st==4){[['C\u2083S','early strength'],['C\u2082S','later strength'],['C\u2083A','heat, flash set'],['C\u2084AF','colour, flux']].forEach((r,i)=>{Bx(40,100+i*52,70,34,CO[i],.8);lo(r[0],50,123+i*52,'#fff',14);lo(r[1],126,123+i*52,ink,15)});lo('rapid hardening: more C\u2083S',24,350,ink,13);lo('low heat: more C\u2082S, less C\u2083A',24,376,ink,13);lo('sulphate resisting: very low C\u2083A',24,402,ink,13)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[150,185],"C3S, about half"],[.5,[330,185],"C2S, C3A, C4AF"],[.9,[24,366],"each has its own job"]],
+[[0,[GX0+60,GY0-120],"C3S: fast, early strength"],[.5,[GX1-60,GY0-190],"C2S catches up later"],[.9,[24,372],"heat and strength"]],
+[[0,[GX0+160,GY0-30],"C3A and C4AF: little strength"],[.5,[340,430],"C3A: highest heat"],[.9,[330,420],"gypsum controls flash set"]],
+[[0,[GX0+100,GY0-130],"C3S rises fast"],[.5,[GX1-30,GY0-190],"C2S later"],[.9,[24,346],"order of speed"]],
+[[0,[75,117],"C3S early"],[.3,[75,169],"C2S later"],[.6,[75,221],"C3A heat"],[.85,[75,273],"C4AF colour"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
