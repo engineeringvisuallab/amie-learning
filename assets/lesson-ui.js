@@ -92,4 +92,4 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
   tag.appendChild(box);fill()}
 })();
 /* WhatsApp advice / feedback button on every lesson */
-(function(){var s=document.createElement('script');s.src='../../../assets/wa.js';document.head.appendChild(s)})();
+(function(){['wa.js','lessonx.js'].forEach(function(f){var s=document.createElement('script');s.src='../../../assets/'+f;document.head.appendChild(s)})})();

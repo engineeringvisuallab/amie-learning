@@ -52,5 +52,5 @@
  /* footer "Chat on WhatsApp" buttons open the same box */
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wabtn');if(b){e.preventDefault();openBox(b)}});
  document.addEventListener('amielang',function(){if(ov.classList.contains('open'))paint()});
- window.AMIEWA={open:openBox};
+ window.AMIEWA={open:openBox,send:function(txt){window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(txt),'_blank','noopener')}};
 })();
