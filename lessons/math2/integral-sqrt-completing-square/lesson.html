@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Integral of 1 / sqrt(2 + 3x - 2x^2): complete the square, inverse sine (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson with a voice teacher and the full exam answer script: Integral of 1 / sqrt(2 + 3x - 2x^2): complete the square, inverse sine (voice lesson with exam script).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/math2/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-II lessons</a>
+<div class="tag">Mathematics-II &middot; Integration &middot; AMIE Oct 2023 Q1(b)</div>
+<h1>One over the square root of 2 + 3x - 2x squared: completing the square</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2023 Q. No. 1 &middot; 6 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>&int;<span class="fr"><span><i>dx</i></span><span>&radic;<span style="border-top:1px solid currentColor">2 + 3x &minus; 2x<sup>2</sup></span></span></span></div><span class="exm">(6)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Circles hide behind square roots of quadratics.</b> The answer is an inverse sine because 2 + 3x - 2x&sup2; is a circle in disguise. The same step appears in arc lengths, in the motion of a pendulum and in finding the area of a circular segment.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of the function, of the quadratic in two forms, and of the inverse-sine integral"></canvas><div id="hint">Watch the graph: the dark curve is the function. The coloured curves are the pieces of the working. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2023 Q1(b) &middot; 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const sq=s=>`&radic;<span style="border-top:1px solid currentColor">${s}</span>`;
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 1(b)</div>"], ["2 + 3x \u2212 2x\u00b2 = 2[1 + <span class=\"fr\"><span>3</span><span>2</span></span>x \u2212 x\u00b2] = 2[<span class=\"fr\"><span>25</span><span>16</span></span> \u2212 (x \u2212 <span class=\"fr\"><span>3</span><span>4</span></span>)\u00b2]. So"], ["<div class=\"eq\">I = <span class=\"fr\"><span>1</span><span>\u221a2</span></span>&int; <span class=\"fr\"><span>dx</span><span>&radic;<span style=\"border-top:1px solid currentColor\">(5/4)\u00b2 \u2212 (x \u2212 3/4)\u00b2</span></span></span> = <span class=\"fr\"><span>1</span><span>\u221a2</span></span> sin\u207b\u00b9<span class=\"fr\"><span>x \u2212 3/4</span><span>5/4</span></span></div>"], ["<div class='box'><b>Ans.</b> I = <span class=\"fr\"><span>1</span><span>\u221a2</span></span> sin\u207b\u00b9<span class=\"fr\"><span>4x \u2212 3</span><span>5</span></span> + C</div>"]];
+const N=["Welcome. Integrate one over the square root of two plus three x minus two x squared. The dark curve blows up at both ends, because the expression under the root becomes zero at x equal to minus one half and at x equal to two. Between those ends the function is positive and defined. A square root of a quadratic is a signal: complete the square, then compare with a standard form.", "Step one. Complete the square. Take the factor two out: two times, one plus three halves x minus x squared. Then one plus three halves x minus x squared equals twenty five over sixteen, minus x minus three quarters, all squared. Check: expanding gives back one plus three halves x minus x squared. On the graph the orange curve is the original quadratic and the dashed dark curve is the completed square form: they lie exactly on top of each other. So two plus three x minus two x squared equals two times, five over four squared minus x minus three quarters squared.", "Step two. Pull the two out of the root as one over root two. What remains is one over the square root of a squared minus X squared, with a equal to five over four and X equal to x minus three quarters. The standard result is inverse sine of X over a. So the integral is one over root two, times inverse sine of, x minus three quarters over five quarters.", "Step three. Simplify the fraction inside: x minus three quarters over five quarters equals four x minus three over five. That gives the boxed answer, plus the constant C. The green curve is the antiderivative and its slope matches the height of the dark curve, as the numbers on the screen show."];
+const T=["Part (b): what is asked", "Step 1: complete the square", "Step 2: use the standard form", "Step 3: simplify and check"];
+const f5=x=>1/Math.sqrt(2+3*x-2*x*x),q5=x=>2+3*x-2*x*x,q5b=x=>2*(25/16-(x-.75)*(x-.75)),F5=x=>Math.asin((4*x-3)/5)/Math.SQRT2,XM=()=>-.2+1.4*(.5+.5*Math.sin(performance.now()/1000*.6)),SL=(F,x)=>(F(x+1e-5)-F(x-1e-5))/2e-5;
+const COL={};
+const WIN=[[-0.5, 2, -2, 3], [-0.5, 2, -2, 3], [-0.5, 2, -2, 3], [-0.5, 2, -2, 3]];
+const S=[{show:[['f',f5,'ink',4],['d',()=>XM(),()=>f5(XM()),'ink']],leg:[['dark curve: f(x) = 1 / \u221a(2 + 3x \u2212 2x\u00b2)','ink'],['it blows up where 2 + 3x \u2212 2x\u00b2 = 0','mute']]},{show:[['f',q5,'wire',4],['f',q5b,'ink',2.5,1],['h',0,'mute']],leg:[['orange: 2 + 3x \u2212 2x\u00b2','wire'],['dashed dark: 2[ (5/4)\u00b2 \u2212 (x \u2212 3/4)\u00b2 ]','ink'],['the same curve: the two forms are equal','mute']]},{show:[['f',f5,'ink',2.5,1],['f',F5,'good',4],['d',()=>XM(),()=>F5(XM()),'good']],leg:[['green: F(x) = (1/\u221a2) sin\u207b\u00b9 [ (x \u2212 3/4) / (5/4) ]','good'],['it runs from \u2212\u03c0/(2\u221a2) to +\u03c0/(2\u221a2)','mute']]},{show:[['f',f5,'ink',2.5,1],['f',F5,'good',4],['tan',F5,()=>XM(),()=>f5(XM()),'good',.18],['d',()=>XM(),()=>F5(XM()),'good']],leg:[[()=>'slope of the green curve at x = '+XM().toFixed(2)+' : '+SL(F5,XM()).toFixed(3),'good'],[()=>'height of the dark curve f = '+f5(XM()).toFixed(3),'ink'],['equal, so the answer is correct','mute']]}];
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+Object.assign(COL,{ink:ink,mute:mute,wire:wire,good:good,red:red});
+const V=v=>typeof v=='function'?v():v;
+const nice=(a,b,n)=>{const r=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p,st=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o};
+const DR=it=>{const k=it[0];
+ if(k=='f')plot(it[1],COL[it[2]],it[3]||3,it[4]);
+ else if(k=='p'){c.strokeStyle=COL[it[5]];c.lineWidth=it[6]||3;c.beginPath();const t0=V(it[3]),t1=V(it[4]);for(let i=0;i<=300;i++){const u=t0+(t1-t0)*i/300,X=GX(it[1](u)),Y=GY(it[2](u));i?c.lineTo(X,Y):c.moveTo(X,Y)}if(it[7]){c.closePath();c.globalAlpha=.22;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}c.stroke()}
+ else if(k=='fill'){c.beginPath();const a=V(it[3]),b=V(it[4]);for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;i?c.lineTo(GX(x),GY(it[1](x))):c.moveTo(GX(x),GY(it[1](x)))}for(let i=80;i>=0;i--){const x=a+(b-a)*i/80;c.lineTo(GX(x),GY(it[2](x)))}c.closePath();c.globalAlpha=.28;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}
+ else if(k=='v'){Ln(GX(V(it[1])),gy,GX(V(it[1])),gy+gh,COL[it[2]||'mute'],1.5,true)}
+ else if(k=='h'){Ln(gx,GY(V(it[1])),gx+gw,GY(V(it[1])),COL[it[2]||'mute'],1.5,true)}
+ else if(k=='s'){Ln(GX(V(it[1])),GY(V(it[2])),GX(V(it[3])),GY(V(it[4])),COL[it[5]],it[6]||3,it[7])}
+ else if(k=='tan'){const x0=V(it[2]),y0=it[1](x0),sl=V(it[3]),w=it[5]||.5;Ln(GX(x0-w),GY(y0-w*sl),GX(x0+w),GY(y0+w*sl),COL[it[4]],4)}
+ else if(k=='trap'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1.5;for(let i=0;i<n;i++){const x0=a+i*h,x1=x0+h;c.beginPath();c.moveTo(GX(x0),GY(0));c.lineTo(GX(x0),GY(it[1](x0)));c.lineTo(GX(x1),GY(it[1](x1)));c.lineTo(GX(x1),GY(0));c.closePath();c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.stroke()}}
+ else if(k=='rect'){const a=it[2],b=it[3],n=Math.round(V(it[4])),h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1;for(let i=1;i<=n;i++){const x1=a+i*h,y=it[1](x1);c.globalAlpha=.25;c.fillRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y));c.globalAlpha=1;c.strokeRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y))}}
+ else if(k=='quad'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.lineWidth=3;c.beginPath();for(let i=0;i<n;i+=2){const x0=a+i*h,xm=x0+h,x1=x0+2*h,y0=it[1](x0),ym=it[1](xm),y1=it[1](x1);for(let j=0;j<=20;j++){const u=-1+j/10,y=ym+(y1-y0)*u/2+(y0+y1-2*ym)*u*u/2,x=xm+u*h;(i==0&&j==0)?c.moveTo(GX(x),GY(y)):c.lineTo(GX(x),GY(y))}}c.stroke()}
+ else if(k=='field'){const nx=it[2],ny=it[3];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=W.x0+(W.x1-W.x0)*(i+.5)/nx,y=W.y0+(W.y1-W.y0)*(j+.5)/ny;let s=it[1](x,y);if(!isFinite(s))continue;const px=GX(x),py=GY(y),an=Math.atan(-s*(gh/(W.y1-W.y0))/(gw/(W.x1-W.x0)));const d=Math.min(15,gw/nx*.38);c.strokeStyle=COL[it[4]||'mute'];c.lineWidth=1.6;c.beginPath();c.moveTo(px-d*Math.cos(an),py-d*Math.sin(an));c.lineTo(px+d*Math.cos(an),py+d*Math.sin(an));c.stroke()}}
+ else if(k=='d'){const X=V(it[1]),Y=V(it[2]);Dt(GX(X),GY(Y),COL[it[3]],6);if(it[4])Tx(it[4],GX(X)+8,GY(Y)-8,COL[it[3]],12,true)}
+ else if(k=='t'){Tx(it[1],GX(it[2]),GY(it[3]),COL[it[4]||'ink'],12,true)}};
+const w_=WIN[st];win(w_[0],w_[1],w_[2],w_[3]);frame();
+nice(w_[0],w_[1],5).forEach(v=>{Ln(GX(v),gy+gh,GX(v),gy+gh+4,mute,1);Tx(String(v),GX(v)-6,gy+gh+17,mute,11)});
+nice(w_[2],w_[3],5).forEach(v=>{Ln(gx-4,GY(v),gx,GY(v),mute,1);Tx(String(v),4,GY(v)+4,mute,11)});
+const s_=S[st];clipOn();s_.show.forEach(DR);c.restore();
+(s_.leg||[]).forEach((e,k)=>Tx(V(e[0]),gx,36+k*22,COL[e[1]],13,true));
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [[[0,[40,36],"the function"],[0.5,g2(XM(),f5(XM())),"its height"],[0.9,g2(1.97,2.8),"blows up at x = 2"]],
+[[0,[40,36],"the quadratic"],[0.6,g2(.75,q5(.75)),"top at x = 3/4"],[0.9,[40,58],"completed square form"]],
+[[0,[40,36],"the integral"],[0.6,g2(XM(),F5(XM())),"the inverse sine curve"]],
+[[0,[40,36],"slope of the answer"],[0.6,g2(XM(),F5(XM())),"its slope"],[0.9,g2(XM(),f5(XM())),"equals this height"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

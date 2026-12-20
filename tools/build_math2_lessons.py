@@ -12,7 +12,7 @@ from math2_pointers import PTR_M2
 from math2_data import LESSONS as PL, Q as PQ, PAPERS as PP
 SHORT = {x['id']: x['short'] for x in PP}
 
-TPL = open(os.path.join(ROOT, 'tools', 'lesson_template.html'), newline='').read()
+TPL = open(os.path.join(ROOT, 'tools', 'lesson_template.html'), newline='', encoding='utf-8').read()
 SUBJ, SUBJ_NAME = 'math2', 'Mathematics-II'
 HEAD = "const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);\n"
 HELP = r'''const t=performance.now()/1000,cd=css('--card');
@@ -57,7 +57,7 @@ def build(k):
     assert '{{' not in s, k['folder']
     d = os.path.join(ROOT, 'lessons', SUBJ, k['folder'])
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'lesson.html'), 'w').write(s)
+    open(os.path.join(d, 'lesson.html'), 'w', encoding='utf-8').write(s)
     add_ui.patch(k['folder'], PTR_M2[k['folder']], SUBJ)
 
 for k in L:

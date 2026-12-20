@@ -29,6 +29,13 @@ TOPICS = ['Integration', 'Reduction formulae', 'Definite integrals', 'Beta and G
           'Numerical integration', 'First order differential equations', 'Higher order differential equations']
 LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- voice lessons, see HANDOFF 17 for the full plan A1..A23
  ('integral-sqrt-quadratic', 'Integral of a cubic over the square root of a quadratic: divide, substitute, standard form', 'Integration', [('oct2024', 'Q1(a)', 6)]),
+ ('integral-tan-half-substitution', 'The half-angle substitution t = tan(x/2) and partial fractions', 'Integration', [('oct2024', 'Q1(b)', 7)]),
+ ('integral-by-parts-quotient', 'x squared over (x sin x + cos x) squared: a hidden derivative and integration by parts', 'Integration', [('oct2024', 'Q1(c)', 7)]),
+ ('integral-partial-fractions-ab', 'One over x squared (a + bx) squared: squaring a partial-fraction identity', 'Integration', [('oct2023', 'Q1(a)', 7)]),
+ ('integral-sqrt-completing-square', 'One over the square root of 2 + 3x - 2x squared: complete the square, inverse sine', 'Integration', [('oct2023', 'Q1(b)', 6)]),
+ ('integral-exponential-half-angle', 'e^x (1 - sin x) / (1 - cos x): the e^x [f + f prime] shortcut', 'Integration', [('oct2023', 'Q1(c)', 7)]),
+ ('reduction-sin-and-tan-powers', 'Reduction formulae for sin^n x and tan^n x, value for n = 5', 'Reduction formulae', [('oct2024', 'Q2(a)', 12)]),
+ ('reduction-sin-m-cos-n', 'Reduction formula for sin^m x cos^n x and its use for sin^3 x cos^2 x', 'Reduction formulae', [('oct2023', 'Q2(a)', 12)]),
 ]
 
 # ------------------------------------------------------------------ printed questions
