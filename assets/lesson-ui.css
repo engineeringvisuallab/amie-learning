@@ -52,3 +52,11 @@ svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
 .crumb .pdfbtn{background:var(--wire);color:#1a1005;border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700}
 .lfoot a{font-weight:700}
 .lfoot .tip{flex:1 0 100%;text-align:center;font-weight:700;color:var(--ink)}.lfoot .note{flex:1 0 100%;text-align:center;color:var(--ink);font-weight:400}
+/* printed exam question pinned at the top of the lesson screen (v7.5) */
+.stage .qtop{flex:none;position:relative}
+.stage .qtop .qin{max-height:24vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.stage .qtop .qhint{display:none}
+.stage .qtop .card.exq{margin:0!important;border:0;border-radius:0;background:transparent;padding:6px 12px;font-size:15px;line-height:1.65}
+.stage .qtop .card.exq+.card.exq{border-top:1px dashed var(--line)}
+.stage .qtop .exq .tag{font-size:12px}
+@media(max-width:859px){.stage .qtop .card.exq{font-size:14px;line-height:1.5}.stage .qtop .qin{max-height:58px;overflow:hidden;cursor:pointer}.stage .qtop .qhint{display:block;width:100%;margin:2px 0 0;padding:0;border:0;background:none;color:var(--wire);font:12px system-ui,sans-serif;text-align:right;cursor:pointer}.stage .qtop.open .qin{position:absolute;left:0;right:0;top:0;max-height:60vh;overflow:auto;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.45)}.stage .qtop.open .qhint{visibility:hidden}}
