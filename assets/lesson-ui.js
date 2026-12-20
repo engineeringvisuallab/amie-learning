@@ -91,3 +91,5 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
   box.appendChild(el('span',null,S.name));box.appendChild(el('span',null,'\u203A'));box.appendChild(sel1);box.appendChild(el('span',null,'\u203A'));box.appendChild(sel2);box.appendChild(pdf);
   tag.appendChild(box);fill()}
 })();
+/* WhatsApp advice / feedback button on every lesson */
+(function(){var s=document.createElement('script');s.src='../../../assets/wa.js';document.head.appendChild(s)})();

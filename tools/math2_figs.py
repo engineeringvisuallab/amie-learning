@@ -21,7 +21,7 @@ def tri_fig():   # Oct 2024 Q3(b)
     c1 = [(x, 2 * x - 1) for x in rng(0.2, 2.4)]; c2 = [(x, -2 * x + 3) for x in rng(0.2, 2.4)]
     vl = [(2, -1.5), (2, 3.5)]
     return fig((0, 3), (-2, 4), [(c1, '#0f4c81'), (c2, '#b4531f'), (vl, '#2a7f4f')], [([(1, 1), (2, 3), (2, -1)], '#e29a6b')],
-               [(2.25, 3.2, 'y = 2x &minus; 1'), (2.2, -1.2, 'y = &minus;2x + 3'), (2.05, 1.0, 'x = 2'), (0.85, 1.35, '(1, 1)'), (1.4, 3.7, 'Area = 2 sq. unit')], caption='Fig. Region bounded by the three lines')
+               [(2.25, 3.2, 'y = 2x &minus; 1'), (2.2, -1.2, 'y = &minus;2x + 3'), (2.05, 1.0, 'x = 2'), (0.85, 1.35, '(1, 1)'), (0.05, 3.5, 'Area = 2 sq. unit')], caption='Fig. Region bounded by the three lines')
 def par_line_fig():   # Oct 2023 Q3(b)
     par = [(y * y / 4, y) for y in rng(-3, 4.6)]; ln = [(x, 2 * x - 4) for x in rng(0.3, 4.4)]
     reg = [(y * y / 4, y) for y in rng(-2, 4, 60)] + [((y + 4) / 2, y) for y in rng(4, -2, 60)]
