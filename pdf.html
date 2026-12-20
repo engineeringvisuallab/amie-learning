@@ -3,16 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:search" content="Builds a year-wise AMIE question paper with exam-style solutions and figures in your browser, ready to print or save as PDF with a tilted AMIE Learning with Ayatullah watermark.">
 <style>
-@page{size:A4;margin:16mm 15mm 18mm 15mm}
+@page{size:A4;margin:22mm 22mm 30mm 22mm}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#eef2f1;font:12.2pt/1.55 'Times New Roman',Georgia,serif;color:#111}
 #bar{position:sticky;top:0;z-index:9;background:#1d2b4a;color:#fff;font:15px system-ui,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 #bar button,#bar a{font:inherit;padding:7px 14px;border-radius:8px;border:0;background:#e29a6b;color:#1a1005;font-weight:700;cursor:pointer;text-decoration:none}
 #bar button:disabled{opacity:.4;cursor:default}
-#doc{position:relative;width:180mm;max-width:100%;margin:12px auto;background:#fff;padding:0}
+#doc{position:relative;width:166mm;max-width:100%;margin:12px auto;background:#fff;padding:0}
 .wm{position:absolute;transform:translate(-50%,-50%) rotate(-45deg);white-space:nowrap;pointer-events:none;font:italic bold 21pt Helvetica,Arial,sans-serif;color:rgba(115,115,128,.17);z-index:5}
-.cover{height:240mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always}
+.cover{height:235mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always}
 .cover h1{font-size:30pt;margin:0 0 6mm}.cover h2{font-size:17pt;font-weight:normal;margin:0 0 4mm}.cover p{font-size:11pt;color:#444;max-width:130mm}
 .toc{page-break-after:always}.toc h2{border-bottom:1.5px solid #111;padding-bottom:2mm}
 .toc table{width:100%;border-collapse:collapse;font-size:11pt}.toc td{padding:1.2mm 2mm;border-bottom:1px dotted #999}
@@ -39,7 +39,7 @@ svg.khata text{fill:#111;stroke:none;font:10px sans-serif}
 .ln i{font-style:normal;font-weight:bold}
 @media print{
  body{background:#fff}#bar{display:none}#doc{margin:0;width:auto}
- @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A Our website is made to help you in your studies. So please do not stop coaching, and do not reduce your regular study because of it. It is built to help increase your study even more.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  engineeringvisuallab.github.io/amie-learning \00B7  page " counter(page);white-space:pre-line;text-align:center;font:8pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
+ @page{@bottom-center{content:"To score good marks in the exam, you must practise a lot, at least 5 times.\A Our website is made to help you in your studies. So please do not stop coaching,\A and do not reduce your regular study because of it. It is built to help increase your study even more.\A AMIE Learning with Ayatullah \00B7  Developed by AYATULLAH \00B7  engineeringvisuallab.github.io/amie-learning \00B7  page " counter(page);white-space:pre-line;text-align:center;font:7.5pt sans-serif;color:#444;vertical-align:top;padding-top:3mm}}
 }
 </style></head><body>
 <div id="bar"><span id="st">Preparing\u2026</span><button id="pr" disabled>Print / Save as PDF</button><a id="bk" href="index.html">Back</a></div>
@@ -86,7 +86,7 @@ async function run(){
  setTimeout(function(){watermark();st.textContent='Ready: choose "Save as PDF" in the print window ('+nfull+' full solutions).';pr.disabled=false;if(!qs.has('noprint'))setTimeout(function(){window.print()},500)},400)}
 /* two small 45-degree marks per page-height, at positions that differ from page to page */
 function watermark(){doc.querySelectorAll('.wm').forEach(function(x){x.remove()});
- var H=doc.scrollHeight,Pc=994,n=Math.ceil(H/Pc),W=doc.clientWidth,seed=13;
+ var H=doc.scrollHeight,Pc=926,n=Math.ceil(H/Pc),W=doc.clientWidth,seed=13;
  var SETS=[[[.24,.80],[.72,.30]],[[.70,.76],[.28,.26]],[[.50,.56],[.20,.86]],[[.78,.58],[.30,.20]],[[.27,.62],[.74,.16]],[[.62,.84],[.22,.38]],[[.40,.22],[.76,.70]],[[.20,.50],[.66,.28]]];
  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
  for(var i=0;i<n;i++)SETS[(i*3+1)%8].forEach(function(p){var y=i*Pc+(.13+(1-p[1])*.74)*Pc+(rnd()-.5)*24,x=W*p[0]+(rnd()-.5)*30;if(y>H-90)return;var e=document.createElement('div');e.className='wm';e.textContent=MARK;e.style.left=x+'px';e.style.top=y+'px';doc.appendChild(e)})}
