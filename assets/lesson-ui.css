@@ -60,3 +60,36 @@ svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
 .stage .qtop .card.exq+.card.exq{border-top:1px dashed var(--line)}
 .stage .qtop .exq .tag{font-size:12px}
 @media(max-width:859px){.stage .qtop .card.exq{font-size:14px;line-height:1.5}.stage .qtop .qin{max-height:58px;overflow:hidden;cursor:pointer}.stage .qtop .qhint{display:block;width:100%;margin:2px 0 0;padding:0;border:0;background:none;color:var(--wire);font:12px system-ui,sans-serif;text-align:right;cursor:pointer}.stage .qtop.open .qin{position:absolute;left:0;right:0;top:0;max-height:60vh;overflow:auto;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.45)}.stage .qtop.open .qhint{visibility:hidden}}
+/* phone (v7.6): the page scrolls, the picture gets the full width and is square, the controls stay stuck at the top */
+@media(max-width:859px){
+.stage{height:auto;min-height:0}
+.stage .bar{position:sticky;top:0;z-index:40;background:var(--bg);padding:6px 0;gap:4px 8px;border-bottom:1px solid var(--line)}
+.stage .bar button{padding:5px 10px;font-size:14px}
+.stage .bar select{padding:4px 6px;font-size:14px}
+.stage .bar #ptrLbl{font-size:13px}
+.stage .bar .dots{font-size:12px}
+.stage .split{display:flex;flex-direction:column;flex:none;gap:12px}
+.stage .figure{display:block}
+.stage .figure canvas{display:block;flex:none;width:100%;height:auto;aspect-ratio:1/1;max-height:none}
+#solcard{height:75vh;height:75dvh;min-height:440px}
+}
+/* phone: compact two-row control bar (v7.6) */
+@media(max-width:859px){
+.stage .bar{flex-wrap:wrap;gap:5px 8px;padding:5px 0}
+.stage .bar .voice{flex:0 0 100%;display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+.stage .bar .voice #play{flex:1 1 auto;white-space:nowrap}
+.stage .bar .voice #replay{flex:none}
+.stage .bar .voice label{font-size:0;flex:none}
+.stage .bar .voice select{font-size:14px}
+.stage .bar .nav{display:contents}
+.stage .bar .nav button{flex:none}
+.stage .bar .dots{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .bar #ptrLbl{flex:none;font-size:12px;white-space:nowrap}
+}
+@media(max-width:859px){
+.stage .bar .voice{flex-wrap:wrap;gap:5px 8px}
+.stage .bar .voice #play{flex:1 1 120px;min-width:0}
+.stage .bar .voice select{max-width:74px;padding:4px 2px}
+.stage .bar .voice #lgsw{flex:none}
+}
+
