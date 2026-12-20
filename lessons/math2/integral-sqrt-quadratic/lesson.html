@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Integral of (x^3 + 6x^2 + 9x - 1) / sqrt(x^2 + 4x + 1): divide, substitute, standard form (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson with a voice teacher: split a cubic over the square root of a quadratic by division, integrate one piece by the substitution u = x^2 + 4x + 1 and the other by the standard logarithm form, then check by differentiating. Exam answer script included.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/math2/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-II lessons</a>
+<div class="tag">Mathematics-II &middot; Integration &middot; AMIE Oct 2024 Q1(a)</div>
+<h1>Integrating a cubic over the square root of a quadratic</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 1 &middot; 6 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>&int;<span class="fr"><span>x<sup>3</sup> + 6x<sup>2</sup> + 9x &minus; 1</span><span>&radic;<span style="border-top:1px solid currentColor">x<sup>2</sup> + 4x + 1</span></span></span> <i>dx</i></div><span class="exm">(6)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Going backwards from a rate to a total:</b> an integral rebuilds the whole from its rate of change, like finding the length of a curved cable from how its slope changes, or the water collected from the flow rate. Square roots of quadratics appear again and again in such lengths and areas, so this exact method (divide, substitute, use the standard form) is one every engineer must know.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of the fraction, its two pieces, and the integral curves with a moving point and a tangent line"></canvas><div id="hint">Watch the graph: the dark curve is the fraction. The orange and red pieces add up to it. The green curves are the integrals, and the short line shows their slope. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q1(a) &middot; 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const sq=s=>`&radic;<span style="border-top:1px solid currentColor">${s}</span>`;
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(a)</div>","<u>Given:</u> I = &int; "+f("x&sup3; + 6x&sup2; + 9x &minus; 1",sq("x&sup2; + 4x + 1"))+" dx","<u>To find:</u> the indefinite integral I."],
+["<u>Solution:</u> divide the numerator by x&sup2; + 4x + 1. The quotient is (x + 2) and the remainder is &minus;3, so",eq("x&sup3; + 6x&sup2; + 9x &minus; 1 = (x + 2)(x&sup2; + 4x + 1) &minus; 3",1),"<i>Check:</i> (x + 2)(x&sup2; + 4x + 1) = x&sup3; + 6x&sup2; + 9x + 2, and 2 &minus; 3 = &minus;1.","Using (1),",eq("I = &int;(x + 2)"+sq("x&sup2; + 4x + 1")+" dx &minus; 3&int; "+f("dx",sq("x&sup2; + 4x + 1"))+" = I<sub>1</sub> &minus; 3I<sub>2</sub>",2)],
+["<u>For I<sub>1</sub>:</u> put u = x&sup2; + 4x + 1. Then du = (2x + 4) dx = 2(x + 2) dx, so (x + 2) dx = "+f("1","2")+" du.",eq("I<sub>1</sub> = "+f("1","2")+"&int;u<sup>1/2</sup> du = "+f("1","2")+" &times; "+f("2","3")+" u<sup>3/2</sup> = "+f("1","3")+"(x&sup2; + 4x + 1)<sup>3/2</sup>",3)],
+["<u>For I<sub>2</sub>:</u> complete the square, x&sup2; + 4x + 1 = (x + 2)&sup2; &minus; (&radic;3)&sup2;. Using the standard form &int; "+f("dX",sq("X&sup2; &minus; a&sup2;"))+" = ln|X + "+sq("X&sup2; &minus; a&sup2;")+"| with X = x + 2 and a = &radic;3,",eq("I<sub>2</sub> = &int; "+f("dx",sq("(x + 2)&sup2; &minus; (&radic;3)&sup2;"))+" = ln|x + 2 + "+sq("x&sup2; + 4x + 1")+"|",4)],
+["Putting (3) and (4) in (2),","<div class='box'><b>Ans.</b> I = "+f("1","3")+"(x&sup2; + 4x + 1)<sup>3/2</sup> &minus; 3 ln|x + 2 + "+sq("x&sup2; + 4x + 1")+"| + C</div>","where C is the constant of integration."],
+["<u>Check by differentiation:</u>",eq(f("d","dx")+"[ "+f("1","3")+"(x&sup2; + 4x + 1)<sup>3/2</sup> ] = (x + 2)"+sq("x&sup2; + 4x + 1"),5),eq(f("d","dx")+"[ &minus;3 ln|x + 2 + "+sq("x&sup2; + 4x + 1")+"| ] = "+f("&minus;3",sq("x&sup2; + 4x + 1")),6),"Adding (5) and (6) and using (1) gives back "+f("x&sup3; + 6x&sup2; + 9x &minus; 1",sq("x&sup2; + 4x + 1"))+". "+TH+" the answer is correct.","<i>Exam tip:</i> never forget + C. A quick differentiation check costs half a minute."]];
+const N=[
+"Welcome. The question gives us a fraction: x cubed plus six x squared plus nine x minus one, all over the square root of x squared plus four x plus one. We must integrate it. Look at the dark curve on the graph: that is this fraction. Integrating means finding a new curve whose slope, at every point, equals the height of the dark curve. The shaded area under the dark curve, from zero up to the moving point, is exactly the rise of that new curve. So our job is to find the formula of the new curve.",
+"Step one. The top is a cubic and the bottom is a square root of a quadratic, so we first divide the numerator by the quadratic. The quotient is x plus two, and the remainder is minus three. So the numerator equals x plus two, times the quadratic, minus three. Check: x plus two times the quadratic gives x cubed plus six x squared plus nine x plus two, and two minus three is minus one. Correct. Now divide everything by the square root. The fraction splits into two simple pieces: x plus two times the square root of the quadratic, which is the orange curve, and minus three over the square root of the quadratic, which is the red curve. On the graph, the dark curve is exactly the orange curve plus the red curve. We call the two integrals I one and I two.",
+"Step two. Integral I one: x plus two, times the square root of the quadratic. Look closely. The derivative of the quadratic is two x plus four, which is two times x plus two. So the factor x plus two is almost the derivative of what sits inside the root. This is the signal for a substitution. Put u equal to x squared plus four x plus one. Then du equals two times x plus two, dx. So x plus two, dx, equals one half du. The integral becomes one half, times the integral of u to the power one half. The power rule gives one half, times two thirds, u to the three halves, which is one third u to the three halves. Back in x, I one is one third, times the quadratic to the power three halves. On the graph the green curve is I one, and the short line shows that its slope equals the height of the orange curve.",
+"Step three. Integral I two: one over the square root of the quadratic. Here we complete the square. x squared plus four x plus one equals x plus two, all squared, minus three, and three is the square of root three. Now it matches a standard form: the integral of one over the square root of X squared minus a squared is the natural log of X plus the square root of X squared minus a squared. Here X is x plus two and a is root three. So I two equals the natural log of, x plus two plus the square root of the quadratic. The green curve is minus three times this, and its slope matches the red curve.",
+"Step four. Put the results into equation two. I equals I one minus three I two. So the integral equals one third, times the quadratic to the power three halves, minus three times the natural log of x plus two plus the square root of the quadratic, plus a constant C. Never forget the constant: the whole curve can slide up or down and its slope does not change. On the graph, the final green curve is the sum of the two dashed pieces. At the moving point, add their heights.",
+"Step five. The check. Differentiate the answer. The first term gives x plus two, times the square root of the quadratic. The second term gives minus three over the square root of the quadratic. Their sum, using equation one, is exactly the original fraction. On the graph, the slope of the final green curve at the moving point equals the height of the dark curve, and the number is shown on the screen. So the integral is correct. In the exam, write the plus C, and if time allows, show this quick check."];
+const T=["Part (a): what is asked","Step 1: divide the numerator","Step 2: I1 by substitution","Step 3: I2 by a standard form","Step 4: put the parts together","Step 5: check by differentiating"];
+const q2=x=>x*x+4*x+1,sqq=x=>Math.sqrt(q2(x)),fF=x=>(x*x*x+6*x*x+9*x-1)/sqq(x),g1=x=>(x+2)*sqq(x),h1=x=>-3/sqq(x),
+I1=x=>q2(x)**1.5/3,I2=x=>-3*Math.log(x+2+sqq(x)),FF=x=>I1(x)+I2(x),XM=()=>.3+3.4*(.5+.5*Math.sin(performance.now()/1000*.6));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+win(0,4,-10,66);frame();
+for(let v=0;v<=4;v++){Ln(GX(v),gy+gh,GX(v),gy+gh+4,mute,1);Tx(String(v),GX(v)-3,gy+gh+17,mute,11)}
+[0,20,40,60].forEach(v=>{Ln(gx-4,GY(v),gx,GY(v),mute,1);Tx(String(v),6,GY(v)+4,mute,11)});Tx('x',gx+gw-10,gy+gh+17,mute,12,true);
+const xm=XM(),tg=(fn,sl,col)=>{Ln(GX(xm-.55),GY(fn(xm)-.55*sl),GX(xm+.55),GY(fn(xm)+.55*sl),col,4)};
+clipOn();
+if(st==0){c.beginPath();c.moveTo(GX(0),GY(0));for(let i=0;i<=60;i++){const x=xm*i/60;c.lineTo(GX(x),GY(fF(x)))}c.lineTo(GX(xm),GY(0));c.closePath();c.globalAlpha=.25;c.fillStyle=wire;c.fill();c.globalAlpha=1;
+ plot(fF,ink,4)}
+if(st==1){plot(fF,ink,4);plot(g1,wire,3);plot(h1,red,3)}
+if(st==2){plot(g1,wire,3);plot(I1,good,4);tg(I1,g1(xm),good)}
+if(st==3){plot(h1,red,3);plot(I2,good,4);tg(I2,h1(xm),good)}
+if(st==4){plot(I1,wire,2.5,true);plot(I2,red,2.5,true);plot(FF,good,4)}
+if(st==5){plot(fF,ink,3,true);plot(FF,good,4);tg(FF,fF(xm),good)}
+c.restore();
+const X=GX(xm);Ln(X,gy,X,gy+gh,mute,1,true);
+if(st==0)Dt(X,GY(fF(xm)),ink,6);
+if(st==1){Dt(X,GY(fF(xm)),ink,6);Dt(X,GY(g1(xm)),wire,5);Dt(X,GY(h1(xm)),red,5)}
+if(st==2)Dt(X,GY(I1(xm)),good,6);
+if(st==3)Dt(X,GY(I2(xm)),good,6);
+if(st==4){Dt(X,GY(I1(xm)),wire,5);Dt(X,GY(I2(xm)),red,5);Dt(X,GY(FF(xm)),good,6)}
+if(st==5)Dt(X,GY(FF(xm)),good,6);
+const LG=[
+ [['dark curve: f(x) = (x\u00b3+6x\u00b2+9x\u22121) / \u221a(x\u00b2+4x+1)',ink],['shaded area = rise of the integral',wire],['we need the curve whose slope is f(x)',mute]],
+ [['dark: f(x)',ink],['orange: (x+2)\u221a(x\u00b2+4x+1)',wire],['red: \u22123 / \u221a(x\u00b2+4x+1)',red],['f = orange + red at every x',mute]],
+ [['orange: (x+2)\u221a(x\u00b2+4x+1)',wire],['green: I\u2081 = (1/3)(x\u00b2+4x+1)^(3/2)',good],['slope of green = height of orange',mute]],
+ [['red: \u22123 / \u221a(x\u00b2+4x+1)',red],['green: \u22123 ln(x+2+\u221a(x\u00b2+4x+1))',good],['slope of green = height of red',mute]],
+ [['I = I\u2081 \u2212 3I\u2082  (green = orange + red)',good],['dashed: the two pieces',mute],['at the moving point add their heights',mute]],
+ [['slope of the green curve at x = '+xm.toFixed(2)+' : '+((FF(xm+1e-5)-FF(xm-1e-5))/2e-5).toFixed(3),good],['height of the dark curve f('+xm.toFixed(2)+') = '+fF(xm).toFixed(3),ink],['they are equal: the answer is correct',mute]]];
+LG[st].forEach((e,k)=>Tx(e[0],gx,36+k*24,e[1],13,true));
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[40,36],"the fraction to integrate"],[.5,g2(XM(),fF(XM())),"its height f(x)"],[.9,g2(XM()*.5,fF(XM()*.5)*.4),"area under the curve"]],
+[[0,[40,36],"divide the numerator"],[.4,g2(XM(),g1(XM())),"orange piece"],[.8,g2(XM(),h1(XM())),"red piece"]],
+[[0,[40,36],"I1: substitute u"],[.5,g2(XM(),I1(XM())),"the integral I1"],[.9,g2(XM(),g1(XM())),"slope = orange height"]],
+[[0,[40,60],"I2: standard form"],[.5,g2(XM(),I2(XM())),"minus 3 ln(...)"],[.9,g2(XM(),h1(XM())),"slope = red height"]],
+[[0,[40,36],"I = I1 - 3 I2"],[.5,g2(XM(),FF(XM())),"the sum curve"],[.9,[40,84],"always add + C"]],
+[[0,[40,36],"differentiate the answer"],[.5,g2(XM(),FF(XM())),"slope of the answer"],[.9,g2(XM(),fF(XM())),"same height: correct"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

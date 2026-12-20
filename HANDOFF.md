@@ -253,3 +253,42 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - MALE VOICE FIRST (owner request 2026-12-20): the end of assets/lesson-ui.js (loaded by every lesson, before lang-voice.js) wraps speechSynthesis.speak(): it picks the best MALE voice by name for English and for Bangla (David, Mark, Guy, Daniel...; Pradeep, Bashkar...), else the first voice with pitch 0.8. Two drop-downs in the voice bar (English voice, Bangla voice, remembered as amieVoice_en / amieVoice_bn) let the student choose any voice. Real male voices depend on the device; a guaranteed male voice everywhere needs pre-recorded audio files (not done, files would be large).
 - Owner approved the sample after testing on his phone (2026-12-20). Add Bangla to a lesson with: python3 tools/add_bn_voice.py lessons/<subject>/<lesson> narration.json (writes narration_bn.js and adds the two script tags). Lessons with Bangla so far: physics/kinetic-theory-molecule-energy, physics/carnot-engine-efficiency. Next in order: the other physics lessons, then the other subjects, one lesson per step.
 - First sample details: lessons/physics/kinetic-theory-molecule-energy (7 steps). Tested with a mocked speechSynthesis in jsdom (order of runs, voices, step advance, switching back). NOT yet tested on a real phone: owner to test voice quality, pauses between runs and the Bangla wording. After the owner's OK: write narration_bn.js for the other lessons one by one.
+
+
+## 17. GAP-CLOSING WORK PLAN (v7.0, 2026-12-20) - make every subject match the main system
+- WHY: audit of the zip found: Mathematics-II has 0 voice lessons (34 printed parts, only quick "Show solution" scripts); Chemistry has 12 lessons for 47 of 75 parts (28 parts only a short numbered list); Math-I covers 2026 and Oct 2024 fully but only 7/8/1/1 parts of Apr 2024, Oct 2023, Apr 2023, Oct 2022 and nothing of Apr 2022 and Nov 2021; Engineering Materials 1 of 29 parts; SOM and BFM have no printed-question cards; khata figures (drawn inside the answer script) exist only in SOM; Bangla teacher voice only in 2 physics lessons.
+- OWNER ORDER (2026-12-20): do ONE step at a time, in this order, starting with Math-II ("age math 2 ta koro"). After each step update PROGRESS.md and deliver a zip with ONLY the changed/new files.
+- STEP A = Mathematics-II voice lessons (all 34 parts). Same system as Physics: tools/build_math2_lessons.py (builder, copy of build_physics_lessons.py), tools/math2_lessons_*.py (lesson blocks), tools/math2_pointers.py (PTR_M2). Each lesson = printed question card first (exam style), plain question, real-life meaning, moving graph with teacher's pointer, answer script with numbered equations and boxed Ans., English voice, check step (differentiate the answer, or substitute into the ODE). Reuse the sympy-checked answers in tools/math2_solutions.py (do not re-derive differently). Rebuild: python3 tools/build_math2_lessons.py && python3 tools/build_math2.py. Lesson list (folder = tags):
+  A1 integral-sqrt-quadratic = Oct24 Q1(a)
+  A2 integral-tan-half-substitution = Oct24 Q1(b)
+  A3 integral-by-parts-quotient = Oct24 Q1(c)
+  A4 integral-partial-fractions-ab = Oct23 Q1(a)
+  A5 integral-sqrt-completing-square = Oct23 Q1(b)
+  A6 integral-exponential-half-angle = Oct23 Q1(c)
+  A7 reduction-sin-and-tan-powers = Oct24 Q2(a)
+  A8 reduction-sin-m-cos-n = Oct23 Q2(a)
+  A9 definite-integral-properties = Oct24 Q2(b), Oct23 Q2(b)
+  A10 limit-of-sum-as-integral = Oct24 Q3(a), Oct23 Q3(a)
+  A11 beta-gamma-relation = Oct24 Q3(c)
+  A12 gamma-half-gaussian = Oct23 Q3(c)
+  A13 area-between-curves = Oct24 Q3(b), Oct23 Q3(b)
+  A14 volume-of-revolution = Oct24 Q4(a), Oct23 Q4(c)
+  A15 cardioid-length-and-area = Oct24 Q4(b), Oct23 Q4(b)
+  A16 area-parabola-circle = Oct23 Q4(a)
+  A17 trapezoid-and-simpson = Oct24 Q4(c), Oct23 Q5(a)
+  A18 form-ode-eliminate-constants = Oct24 Q5(a)
+  A19 first-order-ode-oct24 = Oct24 Q5(b)(i)(ii)
+  A20 first-order-ode-oct23 = Oct23 Q5(b)(i)(ii), Q7(a)
+  A21 constant-coefficient-ode = Oct24 Q6(a), Oct23 Q6(a)
+  A22 cauchy-euler-ode = Oct24 Q6(b), Oct23 Q6(b)
+  A23 ode-y-absent-and-factorised-operators = Oct24 Q7(a)(b), Oct23 Q7(b)
+  (a lesson with two papers = two question cards at the top and the two answers in the script, as in physics/carnot-engine-efficiency). Keep the owner's doubt notes (CONFIRM list, HANDOFF 11b) and show them in the lesson too.
+- STEP B = Chemistry: the 28 parts that still have only a short list: full voice lessons (tools/chem_data.py LESSONS, tools/build_chem_lessons.py, tools/chem_pointers.py), exam-card + answer-script style, then exam figures for the PDF.
+- STEP C = Math-I: Apr 2024 Q3, Q4(b)(c), Q5, Q6, Q7; then Oct 2023, Apr 2023, Oct 2022, Apr 2022, Nov 2021 (see section 9; compare with existing lessons first, same question = add the year tag only).
+- STEP D = Engineering Materials: Oct 2024 Q1(b) onward, then Apr 2023 (section 13).
+- STEP E = SOM and BFM printed-question cards (owner must supply the paper PDF/photos), then the exam card in each lesson.
+- STEP F = khata figures (drawn inside the answer script) for Math-I, Physics, Chemistry, BFM (section 3e).
+- STEP G = Bangla teacher voice for the other lessons (section 16), one lesson at a time.
+- Rules that never change: English-only website; question first exactly as printed; answer script style 3d; real spoken voice cannot be tested here, say so; no word like "full marks" promise.
+
+- STATUS (2026-12-20): A1 done (integral-sqrt-quadratic). Next step to build: A2. How to add one: append a lesson(...) block to tools/math2_lessons_a.py (copy A1: SOL, N, T, draw), add its PTR_M2 entry in tools/math2_pointers.py, add its tuple in LESSONS of tools/math2_data.py, then run python3 tools/build_math2_lessons.py && python3 tools/build_math2.py. Graph helpers in draw(): win, frame, plot, clipOn, Ln, Tx, Dt, GX, GY; define curves in DATA as top-level consts so PTR_M2 can reuse them (XM() = moving point).

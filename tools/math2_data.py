@@ -27,7 +27,9 @@ PAPERS = [
 ]
 TOPICS = ['Integration', 'Reduction formulae', 'Definite integrals', 'Beta and Gamma functions', 'Area, volume and arc length',
           'Numerical integration', 'First order differential equations', 'Higher order differential equations']
-LESSONS = []   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- filled when solutions are built
+LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- voice lessons, see HANDOFF 17 for the full plan A1..A23
+ ('integral-sqrt-quadratic', 'Integral of a cubic over the square root of a quadratic: divide, substitute, standard form', 'Integration', [('oct2024', 'Q1(a)', 6)]),
+]
 
 # ------------------------------------------------------------------ printed questions
 Q = {'oct2024': {}, 'oct2023': {}}
