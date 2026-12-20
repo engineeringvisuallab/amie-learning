@@ -36,6 +36,11 @@ LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- voice less
  ('integral-exponential-half-angle', 'e^x (1 - sin x) / (1 - cos x): the e^x [f + f prime] shortcut', 'Integration', [('oct2023', 'Q1(c)', 7)]),
  ('reduction-sin-and-tan-powers', 'Reduction formulae for sin^n x and tan^n x, value for n = 5', 'Reduction formulae', [('oct2024', 'Q2(a)', 12)]),
  ('reduction-sin-m-cos-n', 'Reduction formula for sin^m x cos^n x and its use for sin^3 x cos^2 x', 'Reduction formulae', [('oct2023', 'Q2(a)', 12)]),
+ ('definite-integral-properties', 'The mirror trick for integrals from 0 to pi/2: sin x / (sin x + cos x) and its root version', 'Definite integrals', [('oct2024', 'Q2(b)', 8), ('oct2023', 'Q2(b)', 8)]),
+ ('limit-of-sum-as-integral', 'A limit of a long product as a definite integral: both answers 4/e', 'Definite integrals', [('oct2024', 'Q3(a)', 6), ('oct2023', 'Q3(a)', 6)]),
+ ('beta-gamma-relation', 'Beta and Gamma functions: definitions and the relation B(m, n) = G(m)G(n)/G(m + n)', 'Beta and Gamma functions', [('oct2024', 'Q3(c)', 7)]),
+ ('gamma-half-gaussian', 'Gamma(1/2) = root pi and the area under the bell curve e^(-x^2)', 'Beta and Gamma functions', [('oct2023', 'Q3(c)', 7)]),
+ ('area-between-curves', 'Area between curves: the triangle between three lines, and parabola with a line', 'Area, volume and arc length', [('oct2024', 'Q3(b)', 7), ('oct2023', 'Q3(b)', 7)]),
 ]
 
 # ------------------------------------------------------------------ printed questions

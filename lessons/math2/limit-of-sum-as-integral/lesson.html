@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A limit of a long product as a definite integral: both answers are 4/e (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson with a voice teacher and the full exam answer script: A limit of a long product as a definite integral: both answers are 4/e (voice lesson with exam script).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/math2/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-II lessons</a>
+<div class="tag">Mathematics-II &middot; Definite integrals &middot; AMIE Oct 2024 Q3(a) and Oct 2023 Q3(a)</div>
+<h1>A limit of a long product: take logarithms and read it as an area</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 3 &middot; 6 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Use definite integral to evaluate lim<sub><i>n</i>&rarr;&infin;</sub> [ (1 + <span class="fr"><span>1</span><span>n</span></span>)(1 + <span class="fr"><span>2</span><span>n</span></span>)<sup>1/n</sup> (1 + <span class="fr"><span>3</span><span>n</span></span>)<sup>1/n</sup> &hellip; (1 + <span class="fr"><span>n</span><span>n</span></span>)<sup>1/n</sup> ].</div><span class="exm">(6)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2023 Q. No. 3 &middot; 6 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Evaluate lim<sub><i>n</i>&rarr;&infin;</sub> { (1 + <span class="fr"><span>1</span><span>n<sup>2</sup></span></span>)<sup><span class="fr"><span>2</span><span>n<sup>2</sup></span></span></sup> (1 + <span class="fr"><span>2<sup>2</sup></span><span>n<sup>2</sup></span></span>)<sup><span class="fr"><span>4</span><span>n<sup>2</sup></span></span></sup> (1 + <span class="fr"><span>3<sup>2</sup></span><span>n<sup>2</sup></span></span>)<sup><span class="fr"><span>6</span><span>n<sup>2</sup></span></span></sup> &hellip; (1 + <span class="fr"><span>n<sup>2</sup></span><span>n<sup>2</sup></span></span>)<sup><span class="fr"><span>2n</span><span>n<sup>2</sup></span></span></sup> } using definite integrals.</div><span class="exm">(6)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>From many small pieces to one exact total:</b> a long sum of thin slices becomes an area when the slices get thinner. This is how a computer approximates an integral, and how engineers turn a limit of sums into an exact formula.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graph of a logarithm curve with thin rectangles whose total area approaches the integral"></canvas><div id="hint">Watch the graph: the orange rectangles are the terms of the sum. As n grows the rectangles get thinner and their total area becomes the integral. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q3(a) and Oct 2023 Q3(a) &middot; 6 + 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const sq=s=>`&radic;<span style="border-top:1px solid currentColor">${s}</span>`;
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 3(a)</div>", "Let P<sub>n</sub> = (1 + <span class=\"fr\"><span>1</span><span>n</span></span>)(1 + <span class=\"fr\"><span>2</span><span>n</span></span>)<sup>1/n</sup>(1 + <span class=\"fr\"><span>3</span><span>n</span></span>)<sup>1/n</sup> &hellip; (1 + <span class=\"fr\"><span>n</span><span>n</span></span>)<sup>1/n</sup>. Taking logarithms,", "<div class=\"eq\">ln P<sub>n</sub> = ln(1 + <span class=\"fr\"><span>1</span><span>n</span></span>) + <span class=\"fr\"><span>1</span><span>n</span></span> &sum;<sub>r=2</sub><sup>n</sup> ln(1 + <span class=\"fr\"><span>r</span><span>n</span></span>)<span class=\"no\">(1)</span></div>"], ["As n \u2192 \u221e: ln(1 + 1/n) \u2192 0, and the term r = 1 of the sum, <span class=\"fr\"><span>1</span><span>n</span></span> ln(1 + <span class=\"fr\"><span>1</span><span>n</span></span>), also \u2192 0, so we may take the sum from r = 1. Using lim <span class=\"fr\"><span>1</span><span>n</span></span> &sum; f(r/n) = &int;<sub>0</sub><sup>1</sup> f(x) dx,", "<div class=\"eq\">lim ln P<sub>n</sub> = &int;<sub>0</sub><sup>1</sup> ln(1 + x) dx = [(1 + x) ln(1 + x) \u2212 x]<sub>0</sub><sup>1</sup> = 2 ln 2 \u2212 1</div>"], ["<div class=\"eq\">lim P<sub>n</sub> = e<sup>2 ln 2 \u2212 1</sup> = <span class=\"fr\"><span>4</span><span>e</span></span></div>", "<div class='box'><b>Ans.</b> limit = <span class=\"fr\"><span>4</span><span>e</span></span> \u2248 1.4715</div>", "<i>Reading note: the first factor (1 + 1/n) has no power in the scan; with or without the power 1/n the limit is the same, 4/e.</i>"], ["<div class='ttl'>Ans. to the Q. No. 3(a)</div>", "Let P<sub>n</sub> be the product of the terms (1 + <span class=\"fr\"><span>r\u00b2</span><span>n\u00b2</span></span>)<sup>2r/n\u00b2</sup>, r = 1, 2, &hellip;, n. Then", "<div class=\"eq\">ln P<sub>n</sub> = &sum;<sub>r=1</sub><sup>n</sup> <span class=\"fr\"><span>2r</span><span>n\u00b2</span></span> ln(1 + <span class=\"fr\"><span>r\u00b2</span><span>n\u00b2</span></span>) = <span class=\"fr\"><span>1</span><span>n</span></span> &sum;<sub>r=1</sub><sup>n</sup> 2 <span class=\"fr\"><span>r</span><span>n</span></span> ln(1 + (<span class=\"fr\"><span>r</span><span>n</span></span>)\u00b2)</div>"], ["<div class=\"eq\">lim ln P<sub>n</sub> = &int;<sub>0</sub><sup>1</sup> 2x ln(1 + x\u00b2) dx</div>", "Put t = 1 + x\u00b2, dt = 2x dx; limits 1 to 2:", "<div class=\"eq\">= &int;<sub>1</sub><sup>2</sup> ln t dt = [t ln t \u2212 t]<sub>1</sub><sup>2</sup> = (2 ln 2 \u2212 2) \u2212 (\u22121) = 2 ln 2 \u2212 1</div>", "<div class='box'><b>Ans.</b> limit = e<sup>2 ln 2 \u2212 1</sup> = <span class=\"fr\"><span>4</span><span>e</span></span></div>"]];
+const N=["Welcome. We have a long product with n factors and must find its limit as n goes to infinity. A product is hard to handle, so take logarithms: the logarithm turns the product into a sum. The sum is one over n, times the sum of log of one plus r over n, for r from one to n, apart from small end terms. Look at the graph: each term is the area of a thin rectangle of width one over n and height log of one plus x, taken at x equal to r over n. Watch n change: the sum of the rectangles is printed on the screen.", "Step two. As n goes to infinity the rectangles become infinitely thin. The sum of their areas becomes the exact area under the curve: the integral from zero to one of log of one plus x. Integrate by parts: the antiderivative is one plus x times log of one plus x, minus x. Put in the limits: two log two minus one. On the screen the area is about zero point three eight six three.", "Step three. We found that the logarithm of P n tends to two log two minus one. So P n itself tends to e to the power of two log two minus one, which is four over e, about one point four seven one five. The numbers on the screen are P n for n equal ten, one hundred and one thousand: they climb steadily towards four over e. A reading note: the first factor had no power in the scan, but the limit is the same either way.", "Now the October twenty twenty three question. The factors are one plus r squared over n squared, each raised to the power two r over n squared. Take the logarithm: the sum of two r over n squared, times log of one plus r squared over n squared. Write it as one over n, times the sum of two r over n, times log of one plus r over n squared. That is again a Riemann sum, this time for the curve two x log of one plus x squared. Watch the orange rectangles.", "In the limit the sum becomes the integral from zero to one of two x log of one plus x squared. Put t equal to one plus x squared. Then dt is two x dx, and the limits change from one to two. The integral becomes the integral from one to two of log t. The antiderivative is t log t minus t. Between one and two this gives two log two minus one, the same number as before. Notice the picture: the area under the curve on zero to one, in orange, is exactly the area under log t on one to two, in green. So the limit is e to the two log two minus one, which is four over e."];
+const T=["Part (a): the product and its logarithm", "Part (a): the sum becomes an integral", "Part (a): back to the product", "Oct 2023: the product and its logarithm", "Oct 2023: substitution and the answer"];
+const a10=x=>Math.log(1+x),b10=x=>2*x*Math.log(1+x*x),n10=()=>Math.round(3+17*(.5+.5*Math.sin(performance.now()/1000*.5))),pr1=n=>{let s=Math.log(1+1/n);for(let r=2;r<=n;r++)s+=Math.log(1+r/n)/n;return Math.exp(s)},rs1=n=>{let s=0;for(let r=1;r<=n;r++)s+=Math.log(1+r/n)/n;return s},rs2=n=>{let s=0;for(let r=1;r<=n;r++)s+=b10(r/n)/n;return s};
+const COL={};
+const WIN=[[0, 1.1, 0, 0.8], [0, 1.1, 0, 0.8], [0, 1.1, 0, 0.8], [0, 1.1, 0, 1.6], [0, 2.1, 0, 1.6]];
+const S=[{show:[['rect',a10,0,1,()=>n10(),'wire'],['f',a10,'ink',4]],leg:[['dark curve: ln(1 + x)','ink'],[()=>'n = '+n10()+' rectangles : sum of their areas = '+rs1(n10()).toFixed(4),'wire'],['ln P(n) is this sum, apart from a term that goes to 0','mute']]},{show:[['fill',a10,x=>0,0,1,'wire'],['f',a10,'ink',4]],leg:[['limit of ln P(n) = ∫₀¹ ln(1 + x) dx','ink'],[()=>'numerical area = '+rs1(2000).toFixed(4)+'      2 ln 2 − 1 = '+(2*Math.log(2)-1).toFixed(4),'good']]},{show:[['fill',a10,x=>0,0,1,'wire'],['f',a10,'ink',4]],leg:[[()=>'P(10) = '+pr1(10).toFixed(4),'ink'],[()=>'P(100) = '+pr1(100).toFixed(4),'ink'],[()=>'P(1000) = '+pr1(1000).toFixed(4),'ink'],['limit = e^(2 ln 2 − 1) = 4/e = 1.4715','good']]},{show:[['rect',b10,0,1,()=>n10(),'wire'],['f',b10,'ink',4]],leg:[['dark curve: 2x ln(1 + x²)','ink'],[()=>'n = '+n10()+' rectangles : sum of their areas = '+rs2(n10()).toFixed(4),'wire']]},{show:[['fill',b10,x=>0,0,1,'wire'],['p',x=>x,b10,0,1,'ink',4],['fill',x=>Math.log(x),x=>0,1,2,'good'],['p',x=>x,x=>Math.log(x),1,2,'good',4]],leg:[['orange: 2x ln(1 + x²) on [0, 1]     green: ln t on [1, 2]','ink'],[()=>'orange area = '+rs2(2000).toFixed(4),'wire'],[()=>'green area = '+(2*Math.log(2)-1).toFixed(4)+' = 2 ln 2 − 1','good'],['limit = e^(2 ln 2 − 1) = 4/e','ink']]}];
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+Object.assign(COL,{ink:ink,mute:mute,wire:wire,good:good,red:red});
+const V=v=>typeof v=='function'?v():v;
+const nice=(a,b,n)=>{const r=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p,st=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o};
+const DR=it=>{const k=it[0];
+ if(k=='f')plot(it[1],COL[it[2]],it[3]||3,it[4]);
+ else if(k=='p'){c.strokeStyle=COL[it[5]];c.lineWidth=it[6]||3;c.beginPath();const t0=V(it[3]),t1=V(it[4]);for(let i=0;i<=300;i++){const u=t0+(t1-t0)*i/300,X=GX(it[1](u)),Y=GY(it[2](u));i?c.lineTo(X,Y):c.moveTo(X,Y)}if(it[7]){c.closePath();c.globalAlpha=.22;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}c.stroke()}
+ else if(k=='fill'){c.beginPath();const a=V(it[3]),b=V(it[4]);for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;i?c.lineTo(GX(x),GY(it[1](x))):c.moveTo(GX(x),GY(it[1](x)))}for(let i=80;i>=0;i--){const x=a+(b-a)*i/80;c.lineTo(GX(x),GY(it[2](x)))}c.closePath();c.globalAlpha=.28;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}
+ else if(k=='v'){Ln(GX(V(it[1])),gy,GX(V(it[1])),gy+gh,COL[it[2]||'mute'],1.5,true)}
+ else if(k=='h'){Ln(gx,GY(V(it[1])),gx+gw,GY(V(it[1])),COL[it[2]||'mute'],1.5,true)}
+ else if(k=='s'){Ln(GX(V(it[1])),GY(V(it[2])),GX(V(it[3])),GY(V(it[4])),COL[it[5]],it[6]||3,it[7])}
+ else if(k=='tan'){const x0=V(it[2]),y0=it[1](x0),sl=V(it[3]),w=it[5]||.5;Ln(GX(x0-w),GY(y0-w*sl),GX(x0+w),GY(y0+w*sl),COL[it[4]],4)}
+ else if(k=='trap'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1.5;for(let i=0;i<n;i++){const x0=a+i*h,x1=x0+h;c.beginPath();c.moveTo(GX(x0),GY(0));c.lineTo(GX(x0),GY(it[1](x0)));c.lineTo(GX(x1),GY(it[1](x1)));c.lineTo(GX(x1),GY(0));c.closePath();c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.stroke()}}
+ else if(k=='rect'){const a=it[2],b=it[3],n=Math.round(V(it[4])),h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1;for(let i=1;i<=n;i++){const x1=a+i*h,y=it[1](x1);c.globalAlpha=.25;c.fillRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y));c.globalAlpha=1;c.strokeRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y))}}
+ else if(k=='quad'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.lineWidth=3;c.beginPath();for(let i=0;i<n;i+=2){const x0=a+i*h,xm=x0+h,x1=x0+2*h,y0=it[1](x0),ym=it[1](xm),y1=it[1](x1);for(let j=0;j<=20;j++){const u=-1+j/10,y=ym+(y1-y0)*u/2+(y0+y1-2*ym)*u*u/2,x=xm+u*h;(i==0&&j==0)?c.moveTo(GX(x),GY(y)):c.lineTo(GX(x),GY(y))}}c.stroke()}
+ else if(k=='field'){const nx=it[2],ny=it[3];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=W.x0+(W.x1-W.x0)*(i+.5)/nx,y=W.y0+(W.y1-W.y0)*(j+.5)/ny;let s=it[1](x,y);if(!isFinite(s))continue;const px=GX(x),py=GY(y),an=Math.atan(-s*(gh/(W.y1-W.y0))/(gw/(W.x1-W.x0)));const d=Math.min(15,gw/nx*.38);c.strokeStyle=COL[it[4]||'mute'];c.lineWidth=1.6;c.beginPath();c.moveTo(px-d*Math.cos(an),py-d*Math.sin(an));c.lineTo(px+d*Math.cos(an),py+d*Math.sin(an));c.stroke()}}
+ else if(k=='d'){const X=V(it[1]),Y=V(it[2]);Dt(GX(X),GY(Y),COL[it[3]],6);if(it[4])Tx(it[4],GX(X)+8,GY(Y)-8,COL[it[3]],12,true)}
+ else if(k=='t'){Tx(it[1],GX(it[2]),GY(it[3]),COL[it[4]||'ink'],12,true)}};
+const w_=WIN[st];win(w_[0],w_[1],w_[2],w_[3]);frame();
+nice(w_[0],w_[1],5).forEach(v=>{Ln(GX(v),gy+gh,GX(v),gy+gh+4,mute,1);Tx(String(v),GX(v)-6,gy+gh+17,mute,11)});
+nice(w_[2],w_[3],5).forEach(v=>{Ln(gx-4,GY(v),gx,GY(v),mute,1);Tx(String(v),4,GY(v)+4,mute,11)});
+const s_=S[st];clipOn();s_.show.forEach(DR);c.restore();
+(s_.leg||[]).forEach((e,k)=>Tx(V(e[0]),gx,36+k*22,COL[e[1]],13,true));
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [[[0,[40,36],"the curve"],[0.5,[40,58],"the sum of the rectangles"]],
+[[0,[40,36],"the integral"],[0.8,g2(.6,.2),"the exact area"]],
+[[0,[40,36],"ten terms"],[0.5,[40,80],"a thousand terms"],[0.9,[40,102],"the limit is four over e"]],
+[[0,[40,36],"the curve"],[0.5,[40,58],"the sum of the rectangles"]],
+[[0,[40,36],"the original curve"],[0.5,[40,80],"the same area after substitution"],[0.9,[40,102],"four over e"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
