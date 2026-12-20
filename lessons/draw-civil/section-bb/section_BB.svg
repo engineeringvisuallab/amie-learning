@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1010" width="1240" height="1010" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<pattern id="brick" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#222" stroke-width="1"/></pattern>
+<pattern id="rcc" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#d9d9d9"/><circle cx="2" cy="2" r="0.9" fill="#222"/><circle cx="6.5" cy="6" r="0.9" fill="#222"/><path d="M4 8l1.5 0" stroke="#222" stroke-width=".8"/></pattern>
+<pattern id="pcc" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#444"/><circle cx="5.5" cy="5" r="0.8" fill="#444"/></pattern>
+<pattern id="sand" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h4M6 5h3" stroke="#777" stroke-width=".8"/></pattern>
+<pattern id="earth" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#555" stroke-width=".9"/></pattern>
+</defs>
+<rect width="1240" height="1010" fill="#fff"/>
+<style>text{fill:#111}.d{font-size:12px}.l{font-size:13px;font-weight:700}.r{font-size:15px;letter-spacing:1px}.n{font-size:11.5px}.m{font-size:12px}</style>
+<rect x="79.6" y="659.0" width="956.6" height="83.6" fill="url(#earth)" stroke="none" stroke-width="0"/>
+<rect x="79.6" y="659.0" width="956.6" height="0.0" fill="none" stroke="#111" stroke-width="0"/>
+<rect x="123.6" y="703.0" width="868.6" height="33.0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="168.3" y="626.0" width="779.2" height="77.0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="168.3" y="637.0" width="275.0" height="66.0" fill="url(#sand)" stroke="none" stroke-width="0"/>
+<rect x="168.3" y="629.7" width="275.0" height="7.3" fill="url(#pcc)" stroke="#111" stroke-width="1"/>
+<rect x="168.3" y="626.0" width="275.0" height="3.7" fill="#bbb" stroke="#111" stroke-width="1"/>
+<rect x="461.7" y="637.0" width="174.2" height="66.0" fill="url(#sand)" stroke="none" stroke-width="0"/>
+<rect x="461.7" y="629.7" width="174.2" height="7.3" fill="url(#pcc)" stroke="#111" stroke-width="1"/>
+<rect x="461.7" y="626.0" width="174.2" height="3.7" fill="#bbb" stroke="#111" stroke-width="1"/>
+<rect x="654.2" y="637.0" width="293.3" height="66.0" fill="url(#sand)" stroke="none" stroke-width="0"/>
+<rect x="654.2" y="629.7" width="293.3" height="7.3" fill="url(#pcc)" stroke="#111" stroke-width="1"/>
+<rect x="654.2" y="626.0" width="293.3" height="3.7" fill="#bbb" stroke="#111" stroke-width="1"/>
+<rect x="126.2" y="719.5" width="66.0" height="5.5" fill="url(#pcc)" stroke="#111" stroke-width="1.2"/>
+<rect x="126.2" y="697.5" width="66.0" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="140.8" y="681.0" width="36.7" height="22.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="150.0" y="648.0" width="18.3" height="33.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="150.0" y="626.0" width="18.3" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="419.5" y="719.5" width="66.0" height="5.5" fill="url(#pcc)" stroke="#111" stroke-width="1.2"/>
+<rect x="419.5" y="697.5" width="66.0" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="434.2" y="681.0" width="36.7" height="22.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="443.3" y="648.0" width="18.3" height="33.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="443.3" y="626.0" width="18.3" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="612.0" y="719.5" width="66.0" height="5.5" fill="url(#pcc)" stroke="#111" stroke-width="1.2"/>
+<rect x="612.0" y="697.5" width="66.0" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="626.7" y="681.0" width="36.7" height="22.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="635.8" y="648.0" width="18.3" height="33.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="635.8" y="626.0" width="18.3" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="923.7" y="719.5" width="66.0" height="5.5" fill="url(#pcc)" stroke="#111" stroke-width="1.2"/>
+<rect x="923.7" y="697.5" width="66.0" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<rect x="938.3" y="681.0" width="36.7" height="22.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="947.5" y="648.0" width="18.3" height="33.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="947.5" y="626.0" width="18.3" height="22.0" fill="url(#rcc)" stroke="#111" stroke-width="1.4"/>
+<line x1="79.6" y1="659.0" x2="126.2" y2="659.0" stroke="#111" stroke-width="2.2" />
+<line x1="989.7" y1="659.0" x2="1036.2" y2="659.0" stroke="#111" stroke-width="2.2" />
+<line x1="126.2" y1="659.0" x2="989.7" y2="659.0" stroke="#777" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="150.0" y="439.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="150.0" y="219.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="443.3" y="439.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="443.3" y="219.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="635.8" y="439.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="635.8" y="219.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="947.5" y="439.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="947.5" y="219.0" width="18.3" height="187.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<polygon points="150.0,406.0 965.8,406.0 965.8,439.0 947.5,439.0 947.5,415.2 654.2,415.2 654.2,439.0 635.8,439.0 635.8,415.2 461.7,415.2 461.7,439.0 443.3,439.0 443.3,415.2 168.3,415.2 168.3,439.0 150.0,439.0" fill="url(#rcc)" stroke="#111" stroke-width="1.5"/>
+<polygon points="150.0,186.0 965.8,186.0 965.8,219.0 947.5,219.0 947.5,195.2 654.2,195.2 654.2,219.0 635.8,219.0 635.8,195.2 461.7,195.2 461.7,219.0 443.3,219.0 443.3,195.2 168.3,195.2 168.3,219.0 150.0,219.0" fill="url(#rcc)" stroke="#111" stroke-width="1.5"/>
+<rect x="159.2" y="180.5" width="797.5" height="5.5" fill="#bbb" stroke="#111" stroke-width="1"/>
+<rect x="150.0" y="120.0" width="9.2" height="66.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="956.7" y="120.0" width="9.2" height="66.0" fill="url(#brick)" stroke="#111" stroke-width="1.2"/>
+<rect x="147.8" y="117.8" width="13.6" height="6.6" fill="url(#rcc)" stroke="#111" stroke-width="1.1"/>
+<rect x="954.5" y="117.8" width="13.6" height="6.6" fill="url(#rcc)" stroke="#111" stroke-width="1.1"/>
+<text x="305.8" y="524.8" class="r" text-anchor="middle" >DRAWING CUM DINING</text>
+<text x="548.7" y="524.8" class="r" text-anchor="middle" >PASSAGE / STAIR</text>
+<text x="800.8" y="524.8" class="r" text-anchor="middle" >GUEST BED</text>
+<text x="305.8" y="304.8" class="r" text-anchor="middle" >BED-2</text>
+<text x="548.7" y="304.8" class="r" text-anchor="middle" >PASSAGE / STAIR</text>
+<text x="800.8" y="304.8" class="r" text-anchor="middle" >MASTER BED</text>
+<text x="548.7" y="544.6" class="n" text-anchor="middle" font-style="italic">stair flight runs normal to the section (not cut)</text>
+<text x="548.7" y="324.6" class="n" text-anchor="middle" font-style="italic">stair flight runs normal to the section (not cut)</text>
+<line x1="425.3" y1="626.0" x2="425.3" y2="415.2" stroke="#111" stroke-width="1" />
+<line x1="421.3" y1="630.0" x2="429.3" y2="622.0" stroke="#111" stroke-width="1.6" />
+<line x1="421.3" y1="419.2" x2="429.3" y2="411.2" stroke="#111" stroke-width="1.6" />
+<text x="419.3" y="520.6" class="d" text-anchor="middle" transform="rotate(-90 419.3 520.6)">9'-7" clear</text>
+<line x1="929.5" y1="406.0" x2="929.5" y2="195.2" stroke="#111" stroke-width="1" />
+<line x1="925.5" y1="410.0" x2="933.5" y2="402.0" stroke="#111" stroke-width="1.6" />
+<line x1="925.5" y1="199.2" x2="933.5" y2="191.2" stroke="#111" stroke-width="1.6" />
+<text x="923.5" y="300.6" class="d" text-anchor="middle" transform="rotate(-90 923.5 300.6)">9'-7" clear</text>
+<line x1="150.0" y1="95.0" x2="965.8" y2="95.0" stroke="#111" stroke-width="1" />
+<line x1="150.0" y1="107.0" x2="150.0" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="146.0" y1="99.0" x2="154.0" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="168.3" y1="107.0" x2="168.3" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="164.3" y1="99.0" x2="172.3" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="443.3" y1="107.0" x2="443.3" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="439.3" y1="99.0" x2="447.3" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="461.7" y1="107.0" x2="461.7" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="457.7" y1="99.0" x2="465.7" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="635.8" y1="107.0" x2="635.8" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="631.8" y1="99.0" x2="639.8" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="654.2" y1="107.0" x2="654.2" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="650.2" y1="99.0" x2="658.2" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="947.5" y1="107.0" x2="947.5" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="943.5" y1="99.0" x2="951.5" y2="91.0" stroke="#111" stroke-width="1.8" />
+<line x1="965.8" y1="107.0" x2="965.8" y2="83.0" stroke="#555" stroke-width="0.7" />
+<line x1="961.8" y1="99.0" x2="969.8" y2="91.0" stroke="#111" stroke-width="1.8" />
+<text x="159.2" y="89.0" class="d" text-anchor="middle" font-size="10px">10"</text>
+<text x="305.8" y="89.0" class="d" text-anchor="middle" >12'-6"</text>
+<text x="452.5" y="89.0" class="d" text-anchor="middle" font-size="10px">10"</text>
+<text x="548.8" y="89.0" class="d" text-anchor="middle" >7'-11"</text>
+<text x="645.0" y="89.0" class="d" text-anchor="middle" font-size="10px">10"</text>
+<text x="800.8" y="89.0" class="d" text-anchor="middle" >13'-4"</text>
+<text x="956.7" y="89.0" class="d" text-anchor="middle" font-size="10px">10"</text>
+<line x1="150.0" y1="62.0" x2="965.8" y2="62.0" stroke="#111" stroke-width="1" />
+<line x1="150.0" y1="74.0" x2="150.0" y2="50.0" stroke="#555" stroke-width="0.7" />
+<line x1="146.0" y1="66.0" x2="154.0" y2="58.0" stroke="#111" stroke-width="1.8" />
+<line x1="965.8" y1="74.0" x2="965.8" y2="50.0" stroke="#555" stroke-width="0.7" />
+<line x1="961.8" y1="66.0" x2="969.8" y2="58.0" stroke="#111" stroke-width="1.8" />
+<text x="557.9" y="56.0" class="d" text-anchor="middle" >37'-1"</text>
+<text x="557.9" y="50.0" class="d" text-anchor="middle" ></text>
+<line x1="150.0" y1="116.0" x2="150.0" y2="50.0" stroke="#555" stroke-width="0.7" />
+<line x1="965.8" y1="116.0" x2="965.8" y2="50.0" stroke="#555" stroke-width="0.7" />
+<line x1="994.4" y1="725.0" x2="1040.0" y2="725.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,715.0 1047.0,715.0 1040.0,725.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="722.0" class="d" text-anchor="start" >-4'-6"</text>
+<text x="1054.0" y="736.0" class="n" text-anchor="start" >FOOTING BASE</text>
+<line x1="970.2" y1="659.0" x2="1040.0" y2="659.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,649.0 1047.0,649.0 1040.0,659.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="656.0" class="d" text-anchor="start" >-1'-6"</text>
+<text x="1054.0" y="670.0" class="n" text-anchor="start" >G.L.</text>
+<line x1="970.2" y1="626.0" x2="1040.0" y2="626.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,616.0 1047.0,616.0 1040.0,626.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="623.0" class="d" text-anchor="start" >±0'-0"</text>
+<text x="1054.0" y="637.0" class="n" text-anchor="start" >G.F.L.</text>
+<line x1="970.2" y1="406.0" x2="1040.0" y2="406.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,396.0 1047.0,396.0 1040.0,406.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="403.0" class="d" text-anchor="start" >+10'-0"</text>
+<text x="1054.0" y="417.0" class="n" text-anchor="start" >F.F.L.</text>
+<line x1="970.2" y1="186.0" x2="1040.0" y2="186.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,176.0 1047.0,176.0 1040.0,186.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="183.0" class="d" text-anchor="start" >+20'-0"</text>
+<text x="1054.0" y="197.0" class="n" text-anchor="start" >ROOF SLAB TOP</text>
+<line x1="970.2" y1="120.0" x2="1040.0" y2="120.0" stroke="#444" stroke-width="0.8" stroke-dasharray="5 3"/>
+<polygon points="1033.0,110.0 1047.0,110.0 1040.0,120.0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="1054.0" y="117.0" class="d" text-anchor="start" >+23'-0"</text>
+<text x="1054.0" y="131.0" class="n" text-anchor="start" >PARAPET TOP</text>
+<line x1="1000.0" y1="626.0" x2="1000.0" y2="120.0" stroke="#111" stroke-width="1" />
+<line x1="996.0" y1="630.0" x2="1004.0" y2="622.0" stroke="#111" stroke-width="1.8" />
+<line x1="996.0" y1="410.0" x2="1004.0" y2="402.0" stroke="#111" stroke-width="1.8" />
+<line x1="996.0" y1="190.0" x2="1004.0" y2="182.0" stroke="#111" stroke-width="1.8" />
+<line x1="996.0" y1="124.0" x2="1004.0" y2="116.0" stroke="#111" stroke-width="1.8" />
+<text x="994.0" y="516.0" class="d" text-anchor="middle" transform="rotate(-90 994.0 516.0)">10'-0"</text>
+<text x="994.0" y="296.0" class="d" text-anchor="middle" transform="rotate(-90 994.0 296.0)">10'-0"</text>
+<text x="994.0" y="153.0" class="d" text-anchor="middle" transform="rotate(-90 994.0 153.0)">3'-0"</text>
+<g class="m">
+<text x="136.8" y="285.0" class="n" text-anchor="end" >10" brick wall</text>
+<line x1="137.9" y1="287.2" x2="158.8" y2="296.0" stroke="#333" stroke-width="0.8" />
+<text x="136.8" y="494.0" class="n" text-anchor="end" >10" brick wall</text>
+<line x1="137.9" y1="496.2" x2="158.8" y2="505.0" stroke="#333" stroke-width="0.8" />
+<text x="136.8" y="205.8" class="n" text-anchor="end" >10"x18" RCC beam</text>
+<line x1="137.9" y1="208.0" x2="158.8" y2="210.2" stroke="#333" stroke-width="0.8" />
+<text x="136.8" y="425.8" class="n" text-anchor="end" >5" slab + 10"x18" beam</text>
+<line x1="137.9" y1="428.0" x2="158.8" y2="430.2" stroke="#333" stroke-width="0.8" />
+<text x="995.5" y="627.1" class="n" text-anchor="middle" ></text>
+<text x="121.4" y="716.2" class="n" text-anchor="end" >Footing 3'-0" x 12"</text>
+<line x1="122.5" y1="714.0" x2="141.2" y2="711.8" stroke="#333" stroke-width="0.8" />
+<text x="121.4" y="736.0" class="n" text-anchor="end" >3" PCC bed</text>
+<line x1="122.5" y1="733.8" x2="141.2" y2="722.8" stroke="#333" stroke-width="0.8" />
+<text x="136.8" y="639.2" class="n" text-anchor="end" >Plinth beam 10"x12"</text>
+<line x1="137.9" y1="640.3" x2="158.8" y2="637.0" stroke="#333" stroke-width="0.8" />
+<text x="293.0" y="661.2" class="n" text-anchor="middle" >Sand filling</text>
+<text x="293.0" y="639.6" class="n" text-anchor="middle" >3" PCC + floor finish (below G.F.L.)</text>
+<text x="136.8" y="142.0" class="n" text-anchor="end" >5" parapet, 3'-0" high</text>
+<line x1="137.9" y1="144.2" x2="152.2" y2="153.0" stroke="#333" stroke-width="0.8" />
+</g>
+<line x1="79.6" y1="742.6" x2="1036.2" y2="742.6" stroke="#111" stroke-width="1.2" />
+<text x="557.9" y="759.8" class="l" text-anchor="middle" font-size="18px" font-weight="700">SECTION B-B</text>
+<rect x="40" y="800" width="1160" height="190" fill="none" stroke="#111" stroke-width="1.6"/><line x1="40" y1="840" x2="1200" y2="840" stroke="#111"/><line x1="700" y1="800" x2="700" y2="990" stroke="#111"/>
+<text x="60.0" y="826.0" class="l" text-anchor="start" >TWO-STOREY RESIDENTIAL BUILDING  -  SECTION B-B (from Fig-1: Ground Floor Plan and 1st Floor Plan)</text>
+<text x="720.0" y="826.0" class="d" text-anchor="start" >Drawn to proportion, dimensions in feet and inches (not to scale)</text>
+<text x="60.0" y="866.0" class="m" text-anchor="start" font-weight="700">ASSUMPTIONS (not given on the plan; check against your question and class notes):</text>
+<text x="60.0" y="886.0" class="n" text-anchor="start" >1. Walls 10" brick, RCC slabs 5" thick, beams 10"x18" over the walls (size taken from the note on the plan).</text>
+<text x="60.0" y="906.0" class="n" text-anchor="start" >2. Floor to floor 10'-0"; plinth 1'-6" above G.L.; parapet 5" thick, 3'-0" high; terrace finish 3".</text>
+<text x="60.0" y="926.0" class="n" text-anchor="start" >3. Strip footing 3'-0" wide x 12" thick, 3'-0" below G.L. (base at 4'-6" below G.F.L.); plinth beam 10"x12".</text>
+<text x="60.0" y="946.0" class="n" text-anchor="start" >4. Section B-B cuts through no door or window. The stair flight in the passage runs normal to the cut and is not drawn.</text>
+<text x="60.0" y="966.0" class="n" text-anchor="start" >5. Rooms cut: Drawing cum Dining / Bed-2, Passage with stair, Guest Bed / Master Bed (widths 12'-6", 7'-11", 13'-4").</text>
+<text x="720.0" y="866.0" class="m" text-anchor="start" font-weight="700">MATERIALS</text>
+<rect x="720" y="878" width="46" height="14" fill="url(#brick)" stroke="#111"/>
+<text x="778.0" y="890.0" class="n" text-anchor="start" >Brick masonry</text>
+<rect x="720" y="898" width="46" height="14" fill="url(#rcc)" stroke="#111"/>
+<text x="778.0" y="910.0" class="n" text-anchor="start" >RCC</text>
+<rect x="720" y="918" width="46" height="14" fill="url(#pcc)" stroke="#111"/>
+<text x="778.0" y="930.0" class="n" text-anchor="start" >PCC</text>
+<rect x="720" y="938" width="46" height="14" fill="url(#sand)" stroke="#111"/>
+<text x="778.0" y="950.0" class="n" text-anchor="start" >Sand filling</text>
+<rect x="720" y="958" width="46" height="14" fill="url(#earth)" stroke="#111"/>
+<text x="778.0" y="970.0" class="n" text-anchor="start" >Earth</text>
+</svg>
