@@ -33,7 +33,7 @@ Next (in order):
 - Step 5: More 3D lessons: work done, pair of planes, direction cosines. Calculus topics remaining: curvature, asymptotes, tangent/normal, Maclaurin (e^x/(1+e^x)), limits, continuity/differentiability, Rolle/MVT, Leibnitz.
 - Step 6: Remaining topic families one by one (section 2 of HANDOFF.md), each with lesson + exam answer.
 - Step 7: GitHub publishing guide for the owner.
-Open question for owner: English only, or English + Bangla explanations?
+Decided by owner (2026-12-20): English only.
 
 - Step S1 (v2.4): Strength of Materials started (id som). Lessons from the AMIE Oct 2024 paper: Q1 beam-overhang-sfd-bmd, Q2 principal-stress (built by tools/build_som_lessons.py). Checked in a stubbed browser only; owner should check on a real screen. Next: Q3 to Q10, one by one.
 - Step S2 (v2.5): SOM Q3 cantilever-elastic-curve, Q4 box-beam-bending, Q5 t-beam-glue-shear. Stubbed-browser check only. Q4 assumes A = top outer face, B = inner face of bottom board; owner to confirm. Next: Q6, Q7, Q8.
@@ -83,3 +83,6 @@ Open question for owner: English only, or English + Bangla explanations?
 - v6.2 (2026-12-19): subject book left page reordered (search, then Formulas entry, then papers); the 'Choose a paper' line removed. File: assets/subject.js.
 - Step M2-2 : all 34 Mathematics-II answers written in exam style, sympy-checked; 5 doubtful readings marked on the cards; doubt log in HANDOFF 11b.
 - Premium UI layer, WhatsApp button and new PDF website link added (HANDOFF 11c).
+- v6.4 (2026-12-20): one pattern for questions and solutions across subjects: Times New Roman 17px question card + answer board (shared CSS in assets/lesson-ui.css), math1 and chem lesson cards converted to the exam layout, subject.js draws all questions in the exam style. Fractions/units skipped by owner request. bfm and som still need their printed question text (HANDOFF 14).
+- v6.5 (2026-12-20): website is English only: language button, Bangla dictionary (i18n.js stub) and Bangla WhatsApp text removed (HANDOFF 15).
+- v6.6 (2026-12-20): SAMPLE of the optional Bangla teacher voice (English default, Bangla + English words mixed) in lessons/physics/kinetic-theory-molecule-energy, shared module assets/lang-voice.js (HANDOFF 16). Waiting for the owner's phone test before other lessons.

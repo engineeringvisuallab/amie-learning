@@ -22,9 +22,8 @@
  try{if(!sessionStorage.getItem('amieWAtip')){sessionStorage.setItem('amieWAtip','1');setTimeout(function(){a.classList.add('show');setTimeout(function(){a.classList.remove('show')},6000)},5000)}}catch(e){}
 
  /* Writing box: click the WhatsApp button, write your opinion or problem, then send it on WhatsApp. */
- var TX={en:{ttl:'Tell us your opinion or problem',sub:'Write it here, then tap Send. WhatsApp will open with your message ready.',nm:'Your name (optional)',ty:'What is it about?',types:['Opinion / suggestion','Problem','Mistake found','Request a lesson','Thank you note'],ph:'Write your message here...',go:'Send on WhatsApp',x:'Close',er:'Please write a short message first.',hi:'Assalamu alaikum! AMIE Visual Learning',l1:'Type',l2:'Name',l3:'Page',l4:'Message'},
-  bn:{ttl:'আপনার মতামত বা সমস্যা লিখুন',sub:'এখানে লিখুন, তারপর পাঠান চাপুন। আপনার বার্তাসহ হোয়াটসঅ্যাপ খুলবে।',nm:'আপনার নাম (ঐচ্ছিক)',ty:'কী বিষয়ে?',types:['মতামত / পরামর্শ','সমস্যা','ভুল পেয়েছি','লেসনের অনুরোধ','ধন্যবাদ বার্তা'],ph:'আপনার বার্তা এখানে লিখুন...',go:'হোয়াটসঅ্যাপে পাঠান',x:'বন্ধ করুন',er:'আগে একটি ছোট বার্তা লিখুন।',hi:'আসসালামু আলাইকুম! AMIE Visual Learning',l1:'বিষয়',l2:'নাম',l3:'পেজ',l4:'বার্তা'}};
- function lang(){try{return localStorage.getItem('amieLang')==='bn'?'bn':'en'}catch(e){return 'en'}}
+ var TX={en:{ttl:'Tell us your opinion or problem',sub:'Write it here, then tap Send. WhatsApp will open with your message ready.',nm:'Your name (optional)',ty:'What is it about?',types:['Opinion / suggestion','Problem','Mistake found','Request a lesson','Thank you note'],ph:'Write your message here...',go:'Send on WhatsApp',x:'Close',er:'Please write a short message first.',hi:'Assalamu alaikum! AMIE Visual Learning',l1:'Type',l2:'Name',l3:'Page',l4:'Message'}};
+ function lang(){return 'en'}
  var mcss='.amie-wm{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,10,20,.7);backdrop-filter:blur(4px);font-family:system-ui,"Noto Sans Bengali","Nirmala UI",sans-serif}.amie-wm.open{display:flex}'
  +'.amie-wm .bx{width:min(460px,100%);max-height:100%;overflow:auto;padding:22px;border-radius:20px;background:#0e1c32;color:#e8f0fb;border:1px solid rgba(143,180,227,.3);box-shadow:0 30px 80px rgba(0,0,0,.6)}'
  +'.amie-wm h2{margin:0 0 6px;font-size:20px;line-height:1.3}.amie-wm p{margin:0 0 14px;color:#93a9c6;font-size:14px}'
@@ -51,6 +50,6 @@
  a.addEventListener('click',function(e){e.preventDefault();openBox(a)});
  /* footer "Chat on WhatsApp" buttons open the same box */
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wabtn');if(b){e.preventDefault();openBox(b)}});
- document.addEventListener('amielang',function(){if(ov.classList.contains('open'))paint()});
+ 
  window.AMIEWA={open:openBox,send:function(txt){window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(txt),'_blank','noopener')}};
 })();

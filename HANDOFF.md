@@ -66,7 +66,7 @@ Every lesson runs three things together: (1) the side picture explains the idea,
 - One folder per lesson: lessons/<subject>/<topic>/lesson.html plus exam_answer.md.
 - Shared look and shared template so new subjects are just more lessons.
 - Host free on GitHub Pages.
-- Bilingual idea (English + Bangla explanation) is under consideration; ask the owner.
+- Site language: ENGLISH ONLY (owner decision 2026-12-20, see section 15). No Bangla anywhere on the website.
 
 ## 4b. How lessons are built (build system)
 - `tools/lesson_template.html` = the shared page (CSS, voice engine, split screen, 3D + 2D drawing helpers).
@@ -230,3 +230,24 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - Batch plan: batch 1 = the 7 live subjects (math1, math2, physics, chem, bfm, som, engmat): DONE. Batch 2 (Civil, part 1) DONE: mechanics, pmm, surveying, c-struct, c-rcc, c-geo. Civil still to do: eng-econ, draw-civil, c-design, c-hydro, c-transport, c-water, c-pcm, comp-fund, c-steel, c-rail, c-channel, c-soildyn, c-waste, c-socio, c-prof, c-geology. Next batches, department-wise from catalog.js: Civil, Mechanical, EEE, Chemical, CSE (skip subjects that already have a file). To add a subject: copy a data file, rename to the catalog id, fill it, run build_sheets.py.
 - Content source: standard textbook coverage of the subject, not the official IEB syllabus (the catalog is DRAFT). Values to re-check when the syllabus is confirmed: engmat ACI 318 target-strength rule, bfm minor-loss coefficients.
 - Checked in headless Chromium (Playwright): all 7 sheets load, tables and search work, subject-page link works on paper tab and All topics, not-ready sheet shows the message, phone width 390 has no sideways scroll, no script errors. Print to a real PDF was NOT RUN.
+
+## 14. One pattern for question and solution pages (v6.4, 2026-12-20)
+- OWNER RULE: every subject shows the printed question and the answer in the SAME font and size: Times New Roman 17px, question card as exam paper ((a)(b)(c) label on the left, marks in brackets at the right margin, line-height 2.1), answer board lines 17px.
+- Shared CSS now lives in assets/lesson-ui.css (.exq, .exr, .exb, .exl, .exm and #sol .ln). Lesson files no longer need an inline .exq style (old inline copies are harmless).
+- Lesson question cards of math1 (47) and chem (12) were rewritten from the old plain card (.examq) to the exam card (.exq) inside <!--examq--> ... <!--/examq-->. New lessons of any subject must use the same markup: tag line 'Question - AMIE <paper> Q. No. n(x) - m marks', then <div class="exr"><div class="exb"><b class="exl">(x)</b>text</div><span class="exm">(m)</span></div>.
+- assets/subject.js: all subjects now draw question cards in the exam style (plain text from questions.js / questions_chem.js is wrapped by exwrap()); chem short solutions still open under 'Show solution'. assets/site.css: solution details font 16px -> 17px.
+- NOT done on purpose (owner said skip): fractions (numerator/denominator, .fr) and units styling.
+- OPEN: bfm (16 lessons) and som (13 lessons) have no printed question text in the repo, so their lessons and subject pages cannot show the exam-style question card yet. Needs the printed paper text (owner to supply the PDF/photos), then add assets/questions_bfm.js and questions_som.js in the physics format and a <!--examq--> block in each lesson.
+- NOTE: the old generator scripts of math1/chem lessons are not in tools/, so regenerating those lessons would bring back the old plain card; patch the generator first.
+
+## 15. English only (v6.5, 2026-12-20)
+- OWNER RULE: the website (menus, buttons, header, footer, home and subject pages, answer board) is always in English. EXCEPTION since section 16: an optional Bangla version of the TEACHER narration inside a lesson.
+- Removed: the language button in the header (assets/premium.js), the Bangla dictionary (assets/i18n.js is now an English-only stub that can be deleted; nothing loads it any more) and the Bangla message set of the WhatsApp box (assets/wa.js).
+- Checked by script: no Bengali characters or escapes remain in any website file.
+
+## 16. Optional Bangla teacher voice in a lesson (v6.6, 2026-12-20, SAMPLE)
+- OWNER DECISION: default is English. A student can switch a lesson to Bangla. The Bangla version is Bangla with English technical words mixed in (like a real Bangladeshi teacher), not pure Bangla. Numbers and formulas are written as English words so the English voice reads them. The answer board (exam script), pointer labels, buttons and titles stay English always.
+- Files: assets/lang-voice.js (shared, does everything) + lessons/<subject>/<lesson>/narration_bn.js (window.AMIEBN = one Bangla string per step, SAME number and order as N in lesson.html). A lesson gets the switch only if its lesson.html has, after <!--ui-end-->: <script src="narration_bn.js"></script><script src="../../../assets/lang-voice.js"></script>. A rebuild of the lesson by a generator script removes this line, so add it to the generator too.
+- How it works: the switch (English | Bangla, remembered in localStorage amieLessonLang) replaces N[] in place with the Bangla text (so caption, timing and lesson-ui.js keep working) and wraps speechSynthesis.speak(): the text is cut into Bangla runs (spoken with a bn voice, lang bn-BD) and English runs (spoken with the lesson's English voice), played one after the other; the lesson goes to the next step when the last run ends. speechSynthesis.cancel is wrapped to stop the chain.
+- Needs a Bangla voice on the device (Android Chrome: Google Bangla; iPhone: Bengali; Windows: language pack). If none exists the Bangla parts may stay silent; the Bangla caption is always shown.
+- SAMPLE only: lessons/physics/kinetic-theory-molecule-energy (7 steps). Tested with a mocked speechSynthesis in jsdom (order of runs, voices, step advance, switching back). NOT yet tested on a real phone: owner to test voice quality, pauses between runs and the Bangla wording. After the owner's OK: write narration_bn.js for the other lessons one by one.

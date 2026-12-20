@@ -47,16 +47,13 @@
  function savedItems(){return savedList().map(function(x){return {t:x.t,s:x.s,u:x.u,k:((x.t||'')+' '+(x.s||'')).toLowerCase()}})}
  var depth=(base.match(/\.\.\//g)||[]).length;
  function relPath(){var p=location.pathname.split('/'),r=p.slice(p.length-1-depth).join('/');if(r==='index.html'&&depth===0)r='';return r+location.search+location.hash}
- /* more header buttons: language, saved, share */
+ /* more header buttons: saved, share */
  if(head){var inn2=head.querySelector('.in'),sb0=head.querySelector('.sbtn');
   if(inn2&&sb0){
-   var lb=el('button','sbtn lbtn');lb.type='button';lb.setAttribute('aria-label','Language');
-   function syncLang(){lb.textContent=window.AMIEI18N&&AMIEI18N.get()==='bn'?'EN':'\u09ac\u09be\u0982\u09b2\u09be'}
-   lb.onclick=function(){if(window.AMIEI18N){AMIEI18N.set(AMIEI18N.get()==='bn'?'en':'bn');syncLang()}};syncLang();document.addEventListener('amielang',syncLang);
    var sv=el('button','sbtn svbtn');sv.type='button';sv.setAttribute('aria-label','Saved lessons');function svCount(){var n=savedList().length;sv.innerHTML='<span aria-hidden="true">\u2605</span>'+(n?'<b>'+n+'</b>':'')}svCount();sv.onclick=function(){open('saved')};
    var sh=el('button','sbtn shbtn');sh.type='button';sh.setAttribute('data-share','1');sh.setAttribute('aria-label','Share');sh.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
    sh.onclick=function(){if(window.AMIEShare)AMIEShare.open(sh,{title:(d.title||'').replace(/\s*\|\s*AMIE Visual Learning.*/,''),rel:relPath()})};
-   inn2.insertBefore(lb,sb0);inn2.insertBefore(sv,sb0);inn2.insertBefore(sh,sb0);
+   inn2.insertBefore(sv,sb0);inn2.insertBefore(sh,sb0);
    addEventListener('storage',svCount);document.addEventListener('amiesaved',svCount)}}
  /* remember where the student stopped (subject pages) */
  var sid=d.body.getAttribute('data-subject');
@@ -81,16 +78,15 @@
    var sel=el('select');sel.setAttribute('aria-label','What is it about?');['Suggestion','Mistake found','Request a lesson','Thank you note'].forEach(function(o){var op=el('option',null,o);op.value=o;sel.appendChild(op)});
    var ta=el('textarea');ta.rows=4;ta.maxLength=900;ta.placeholder='Your message';ta.setAttribute('aria-label','Your message');
    var go=el('button','fgo','Send on WhatsApp');go.type='button';var er=el('div','ferr');
-   go.onclick=function(){var m=ta.value.trim();if(!m){er.textContent=window.AMIEI18N?AMIEI18N.t('Please write a short message first.'):'Please write a short message first.';ta.focus();return}er.textContent='';
+   go.onclick=function(){var m=ta.value.trim();if(!m){er.textContent='Please write a short message first.';ta.focus();return}er.textContent='';
     var txt='Assalamu alaikum! AMIE Visual Learning feedback\nType: '+sel.value+(rate?'\nRating: '+rate+'/5':'')+(nm.value.trim()?'\nName: '+nm.value.trim():'')+'\nMessage: '+m;
     if(window.AMIEWA&&AMIEWA.send)AMIEWA.send(txt);else if(window.AMIEWA)AMIEWA.open(go)};
    form.appendChild(lab);form.appendChild(nm);form.appendChild(sel);form.appendChild(ta);form.appendChild(go);form.appendChild(er);
    box.appendChild(left);box.appendChild(form);sec.appendChild(box);how.parentNode.insertBefore(sec,how.nextSibling);
-   if(window.AMIEI18N)AMIEI18N.apply();if(location.hash==='#feedback')sec.scrollIntoView()}
+   if(location.hash==='#feedback')sec.scrollIntoView()}
   var tsc=d.createElement('script');tsc.src=base+'assets/testimonials.js';tsc.onload=tsc.onerror=buildFeedback;d.head.appendChild(tsc)}
- /* language + share helpers */
+ /* share helper */
  var s1=d.createElement('script');s1.src=base+'assets/share.js';d.head.appendChild(s1);
- var s0=d.createElement('script');s0.src=base+'assets/i18n.js';s0.onload=function(){var b=d.querySelector('.lbtn');if(b)b.textContent=AMIEI18N.get()==='bn'?'EN':'\u09ac\u09be\u0982\u09b2\u09be'};d.head.appendChild(s0);
  /* WhatsApp button */
  var s=d.createElement('script');s.src=base+'assets/wa.js';d.head.appendChild(s);
 })();
