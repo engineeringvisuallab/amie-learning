@@ -41,6 +41,10 @@ LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- voice less
  ('beta-gamma-relation', 'Beta and Gamma functions: definitions and the relation B(m, n) = G(m)G(n)/G(m + n)', 'Beta and Gamma functions', [('oct2024', 'Q3(c)', 7)]),
  ('gamma-half-gaussian', 'Gamma(1/2) = root pi and the area under the bell curve e^(-x^2)', 'Beta and Gamma functions', [('oct2023', 'Q3(c)', 7)]),
  ('area-between-curves', 'Area between curves: the triangle between three lines, and parabola with a line', 'Area, volume and arc length', [('oct2024', 'Q3(b)', 7), ('oct2023', 'Q3(b)', 7)]),
+ ('volume-of-revolution', 'Volume of revolution: cylindrical shells and washers', 'Area, volume and arc length', [('oct2024', 'Q4(a)', 6), ('oct2023', 'Q4(c)', 6)]),
+ ('cardioid-length-and-area', 'The cardioid: arc length of r = 1 + cos(theta) and area of r = 2(1 + cos(theta))', 'Area, volume and arc length', [('oct2024', 'Q4(b)', 6), ('oct2023', 'Q4(b)', 7)]),
+ ('area-parabola-circle', 'Area between the parabola y^2 = ax and the circle x^2 + y^2 = 2ax', 'Area, volume and arc length', [('oct2023', 'Q4(a)', 7)]),
+ ('trapezoid-and-simpson', 'Trapezoidal and Simpson rules: 1/(1 + x^2) and 3/(4 + t^2)', 'Numerical integration', [('oct2024', 'Q4(c)', 8), ('oct2023', 'Q5(a)', 8)]),
 ]
 
 # ------------------------------------------------------------------ printed questions
