@@ -93,3 +93,36 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
 })();
 /* WhatsApp advice / feedback button on every lesson */
 (function(){['wa.js','lessonx.js'].forEach(function(f){var s=document.createElement('script');s.src='../../../assets/'+f;document.head.appendChild(s)})})();
+/* Male voice first, for English and Bangla (owner request 2026-12-20). Runs before lang-voice.js, so it also covers the Bangla chunks.
+   The browser decides which voices exist, so this picks the best male voice by name; if the device has none, the first voice is used with a lower pitch.
+   The student can pick any voice in the two drop-downs; the choice is remembered (amieVoice_en, amieVoice_bn). */
+(function(){
+ var ss=window.speechSynthesis;if(!ss||ss.__amiePref)return;ss.__amiePref=1;
+ var orig=ss.speak.bind(ss);
+ var FEM=/Female|Zira|Hazel|Susan|Heera|Aria|Jenny|Samantha|Karen|Moira|Tessa|Victoria|Allison|Ava\b|Emma|Sonia|Libby|Natasha|Clara|Michelle|Ana\b|Nabanita|Tanishaa|Piya|Siri|Joanna|Kendra|Kimberly|Salli|Amy|Olivia|Catherine|Fiona|Veena|Zoe|Nora|Ayesha/i;
+ var MALE=/\bMale\b|David|\bMark\b|\bGuy\b|Daniel|\bAlex\b|\bFred\b|Aaron|Arthur|Oliver|George|James|Ryan|Christopher|\bEric\b|Roger|Steffan|Brian|Andrew|Davis|Thomas|Rishi|Ravi|Prabhat|Liam|Connor|Pradeep|Bashkar|Bhaskar|Matthew|Joey|Justin|Kevin|Russell|Geraint/i;
+ function isMale(v){return MALE.test(v.name)&&!FEM.test(v.name)}
+ function list(k){return ss.getVoices().filter(function(v){return k==='bn'?/^bn/i.test(v.lang):/^en/i.test(v.lang)})}
+ function score(v,k){var s=isMale(v)?10:0;if(/Natural|Online/i.test(v.name))s+=3;
+  if(k==='bn'){if(/bn[-_]BD/i.test(v.lang))s+=1}else{if(/en[-_]US/i.test(v.lang))s+=2;else if(/en[-_](GB|IN)/i.test(v.lang))s+=1}return s}
+ function saved(k){try{return localStorage.getItem('amieVoice_'+k)||''}catch(e){return''}}
+ function pick(k){var l=list(k),n=saved(k),i,best=null,bs=-1,s;if(!l.length)return{v:null,pitch:1};
+  if(n)for(i=0;i<l.length;i++)if(l[i].name===n)return{v:l[i],pitch:1};
+  for(i=0;i<l.length;i++){s=score(l[i],k);if(s>bs){bs=s;best=l[i]}}
+  return{v:best,pitch:isMale(best)?1:0.8}}
+ ss.speak=function(u){var k=/^bn/i.test(u.lang||'')?'bn':'en',p=pick(k);if(p.v)u.voice=p.v;u.pitch=p.pitch;return orig(u)};
+ function build(){var host=document.querySelector('.voice');if(!host)return;
+  [].forEach.call(host.querySelectorAll('.vsel'),function(x){x.remove()});
+  [['en','English voice'],['bn','Bangla voice']].forEach(function(a){var k=a[0],l=list(k);
+   if(!l.length||(k==='bn'&&!window.AMIEBN))return;
+   var w=document.createElement('label'),s=document.createElement('select'),o,cur=saved(k);
+   w.className='vsel';w.style.cssText='display:inline-flex;align-items:center;gap:4px;font:600 13px system-ui,sans-serif';
+   w.appendChild(document.createTextNode(a[1]+':'));s.style.cssText='max-width:170px;font:13px system-ui,sans-serif';
+   o=document.createElement('option');o.value='';o.textContent='Auto (male first)';s.appendChild(o);
+   l.forEach(function(v){o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/^Microsoft /,'')+(isMale(v)?' (male)':'');s.appendChild(o)});
+   s.value=cur;if(s.value!==cur)s.value='';
+   s.onchange=function(){try{localStorage.setItem('amieVoice_'+k,s.value)}catch(e){}};
+   w.appendChild(s);host.appendChild(w)})}
+ var t;function later(){clearTimeout(t);t=setTimeout(build,50)}
+ addEventListener('load',later);ss.addEventListener&&ss.addEventListener('voiceschanged',later);
+})();
