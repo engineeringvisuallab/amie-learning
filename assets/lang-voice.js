@@ -1,14 +1,14 @@
 /* English / Bangla teacher voice for a lesson (opt-in, default English).
    A lesson that has a Bangla version loads, before this file, its own narration_bn.js which sets window.AMIEBN (one string per step,
-   same number of steps as N). Bangla text may contain English technical words in Latin letters.
+   same number of steps as N). OWNER RULE: the Bangla text is PURE Bangla script (no Latin letters, no digits); English mode is English only.
    How it works: in Bangla mode N[] is replaced by the Bangla text (captions + timing), and speechSynthesis.speak() is wrapped:
-   each Bangla part is spoken with a Bangla voice and each English part with the lesson's English voice, one after the other.
-   The answer board (exam script) always stays English. */
+   the Bangla text is spoken sentence by sentence with a Bangla voice (long text is cut at the Bangla full stop so the browser does not stop early).
+   The answer board (exam script), step titles and pointer labels stay English. */
 (function(){
  var ss=window.speechSynthesis;
  if(!ss||typeof N==='undefined'||!window.AMIEBN||window.AMIEBN.length!==N.length)return;
  var BN=window.AMIEBN.slice(),EN=N.slice(),capEl=document.getElementById('cap'),hintEN=capEl?capEl.textContent:'',
-  hintBN='Play \u099a\u09be\u09aa\u09cb\u0964 \u098f\u0995\u099c\u09a8 teacher \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf step \u09ac\u09be\u0982\u09b2\u09be \u0986\u09b0 English \u09ae\u09bf\u09b2\u09bf\u09af\u09bc\u09c7 \u09ac\u09c1\u099d\u09bf\u09af\u09bc\u09c7 \u09a6\u09c7\u09ac\u09c7\u09a8, \u09b8\u09be\u09a5\u09c7 \u099b\u09ac\u09bf \u0986\u09b0 solution \u09a7\u09be\u09aa\u09c7 \u09a7\u09be\u09aa\u09c7 \u0986\u09b8\u09ac\u09c7\u0964',
+  hintBN='প্লে চাপো। একজন শিক্ষক প্রতিটি ধাপ বাংলায় বুঝিয়ে দেবেন, সাথে ছবি আর সমাধান ধাপে ধাপে আসবে।',
   mode='en',gen=0,origSpeak=ss.speak.bind(ss),origCancel=ss.cancel.bind(ss);
  var BNRE=/[\u0980-\u09FF\u0964\u0965]/;
  ss.cancel=function(){gen++;return origCancel()};
@@ -18,7 +18,7 @@
    if(!cur){cur={l:k||'en',t:''};runs.push(cur)}
    else if(k&&k!==cur.l){cur={l:k,t:''};runs.push(cur)}
    cur.t+=c}
-  return runs.filter(function(r){return /[A-Za-z0-9\u0980-\u09FF]/.test(r.t)})}
+  var out=[];runs.forEach(function(r){if(r.l==='bn'){r.t.split(/(?<=[\u0964?!:])\s*/).forEach(function(x){out.push({l:'bn',t:x})})}else out.push(r)});return out.filter(function(r){return /[A-Za-z0-9\u0980-\u09FF]/.test(r.t)})}
  ss.speak=function(u){
   if(mode!=='bn'||!BNRE.test(u.text))return origSpeak(u);
   var g=gen,parts=split(u.text),i=0,bv=bnVoice();
