@@ -92,4 +92,5 @@ svg.khata text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
 .stage .bar .voice select{max-width:74px;padding:4px 2px}
 .stage .bar .voice #lgsw{flex:none}
 }
-
+/* no graph-paper grid behind lessons (owner request, v7.7); also covers lesson files built before the template change */
+body{background-image:none!important}

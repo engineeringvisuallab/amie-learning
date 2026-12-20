@@ -1,4 +1,4 @@
-/* Motion-graphics background: drifting sine waves, graph-paper grid, floating maths symbols, a rotating wire cube and a tracer dot with its tangent. */
+/* Motion-graphics background: drifting sine waves, floating maths symbols, a rotating wire cube and a tracer dot with its tangent. */
 (function(){
  var cv=document.getElementById('bg');if(!cv)return;var c=cv.getContext('2d');var dpr=1,W=0,H=0;
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,8 +23,7 @@ var at=[[.08,.2],[.9,.16],[.86,.52],[.09,.56],[.14,.87],[.92,.84],[.55,.93],[.5,
  function frame(t){
   c.clearRect(0,0,W,H);
   // grid
-  c.lineWidth=1;c.strokeStyle='rgba(120,160,210,.07)';var g=44,ox=(t*.01)%g;c.beginPath();
-  for(var x=-ox;x<W;x+=g){c.moveTo(x,0);c.lineTo(x,H)}for(var y=0;y<H;y+=g){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+  // (graph-paper grid removed on owner request, v7.7)
   // waves
   for(var k=0;k<5;k++){c.beginPath();c.lineWidth=k==1?2.4:1.4;c.strokeStyle=k%2?'rgba(111,207,159,'+(.14+k*.02)+')':'rgba(226,154,111,'+(.16+k*.02)+')';
    var A=30+k*14,f=.006+k*.0018,sp=.0006*(1+k*.4),base=H*(.2+k*.16);
