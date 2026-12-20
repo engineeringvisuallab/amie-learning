@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Free, damped and forced vibrations: differential equation and solution of damped motion (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: distinguish free, damped and forced vibrations, establish the differential equation of damped motion, derive its general solution (under-damped, critically damped and over-damped), and test whether a 4 g particle with an elastic force of 52 dyne per cm and damping 14 dyne s per cm oscillates. English voice teacher with exam script. Based on AMIE Physics Oct 2025 Q5.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Oscillations and waves &middot; AMIE Oct 2025 Q5(a), Q5(b), Q5(c)</div>
+<h1>Damped vibrations: why every swing gets smaller</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 5 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>What are free, damped and forced vibrations?</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Establish the differential equation of damped motion. Derive the general solution of the damped vibration.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>A particle of mass 4 g is subjected to an elastic force of 52 dyne cm<sup>&minus;1</sup> and a damping force of 14 dyne cm<sup>&minus;1</sup> s. Find whether the motion is oscillatory or not.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Car shock absorbers, door closers and the needle of a meter</b> are designed damped systems. Too little damping and the car keeps bouncing; too much and the door slams slowly. The best choice, critical damping, lets the system return to rest fastest without overshooting.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Three kinds of vibration traces, a mass in a damping fluid, and curves for under-damped, critically damped and over-damped motion"></canvas><div id="hint">Watch the amplitude fall inside the dashed envelope. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q5(a), Q5(b), Q5(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(a), 5(b) and 5(c)</div>","<u>Given:</u> a particle of mass m, elastic (restoring) force &minus;kx and a resisting force proportional to the velocity."],
+["<u>Ans. to Q. No. 5(a)</u>","<u>Free vibration:</u> the body is displaced once and left to vibrate with its natural frequency; there is no resistance and no outside force, so the amplitude stays constant (an ideal case).","<u>Damped vibration:</u> the vibration is opposed by resistive forces (air, friction, viscosity). Energy is lost, so the amplitude falls steadily with time and the motion finally stops.","<u>Forced vibration:</u> the body is made to vibrate by an external periodic force. After the first moments it vibrates with the frequency of the driving force, not its natural frequency, with constant amplitude. The amplitude is greatest (resonance) when the two frequencies are equal."],
+["<u>Ans. to Q. No. 5(b)</u>","<u>Differential equation.</u> Forces on the particle: restoring force &minus;kx and damping force &minus;r(dx/dt), where r = damping constant. By Newton&rsquo;s second law,",eq("m "+f("d<sup>2</sup>x","dt<sup>2</sup>")+" = &minus;kx &minus; r "+f("dx","dt"),1),eq(f("d<sup>2</sup>x","dt<sup>2</sup>")+" + 2b "+f("dx","dt")+" + &omega;<sub>0</sub><sup>2</sup>x = 0",2),"where 2b = r/m and &omega;<sub>0</sub><sup>2</sup> = k/m (&omega;<sub>0</sub> = natural angular frequency without damping)."],
+["<u>General solution.</u> Try x = Ae<sup>&alpha;t</sup>. Putting it in (2): &alpha;<sup>2</sup> + 2b&alpha; + &omega;<sub>0</sub><sup>2</sup> = 0, so",eq("&alpha; = &minus;b &plusmn; &radic;(b<sup>2</sup> &minus; &omega;<sub>0</sub><sup>2</sup>)",3),"The general solution is x = A<sub>1</sub>e<sup>&alpha;<sub>1</sub>t</sup> + A<sub>2</sub>e<sup>&alpha;<sub>2</sub>t</sup>. Three cases:","<b>Case 1: b &gt; &omega;<sub>0</sub> (over-damped).</b> Both &alpha; are real and negative: x decays without oscillating, slowly.","<b>Case 2: b = &omega;<sub>0</sub> (critically damped).</b> x = (A + Bt)e<sup>&minus;bt</sup>: returns to rest fastest, no oscillation.","<b>Case 3: b &lt; &omega;<sub>0</sub> (under-damped).</b> Put &radic;(b<sup>2</sup> &minus; &omega;<sub>0</sub><sup>2</sup>) = i&omega;&prime;, with &omega;&prime; = &radic;(&omega;<sub>0</sub><sup>2</sup> &minus; b<sup>2</sup>):"],
+["<div class='box'>x = a<sub>0</sub> e<sup>&minus;bt</sup> sin(&omega;&prime;t + &phi;)</div>","with "+f("","")+"&omega;&prime; = &radic;(&omega;<sub>0</sub><sup>2</sup> &minus; b<sup>2</sup>) = &radic;("+f("k","m")+" &minus; "+f("r<sup>2</sup>","4m<sup>2</sup>")+"). The motion is oscillatory with amplitude a<sub>0</sub>e<sup>&minus;bt</sup> decreasing exponentially, and period T&prime; = 2&pi;/&omega;&prime; is longer than 2&pi;/&omega;<sub>0</sub>.","The motion is oscillatory only if b &lt; &omega;<sub>0</sub>, i.e. r<sup>2</sup> &lt; 4mk."],
+["<u>Ans. to Q. No. 5(c)</u>","<u>Given:</u> m = 4 g, k = 52 dyne cm<sup>&minus;1</sup>, r = 14 dyne cm<sup>&minus;1</sup> s.","<u>Solution:</u> compare r<sup>2</sup> with 4mk:",eq("r<sup>2</sup> = 14<sup>2</sup> = 196 &nbsp;, &nbsp; 4mk = 4 &times; 4 &times; 52 = 832",4),"Since r<sup>2</sup> &lt; 4mk, i.e. b = r/2m = 1.75 s<sup>&minus;1</sup> &lt; &omega;<sub>0</sub> = &radic;(52/4) = 3.61 s<sup>&minus;1</sup>,","<div class='box'>the motion is oscillatory (under-damped)</div>","Its angular frequency is &omega;&prime; = &radic;(13 &minus; 3.06) = 3.15 rad s<sup>&minus;1</sup>, so T&prime; &asymp; 2.0 s."]];
+const N=[
+"Welcome. Every real vibration slowly dies away. A swing stops, a plucked string falls silent. The question asks us to tell apart free, damped and forced vibrations, to find the equation and the solution of damped motion, and to test whether a given particle oscillates at all. Watch the mass: its swings get smaller.",
+"Part a. Look at the three traces. Free vibration: the body vibrates at its natural frequency, with no resistance, so the amplitude stays the same. Damped vibration: there is resistance, energy is lost, and the amplitude falls steadily. Forced vibration: an outside periodic force drives the body, and after a short time it vibrates at the driving frequency, with a steady amplitude. When the driving frequency equals the natural frequency, we have resonance and a very large amplitude.",
+"Part b. Two forces act on the particle: the spring force, minus k x, and the damping force, minus r times the velocity. Newton's second law gives m d two x over d t squared equals minus k x minus r d x over d t. Divide by m, and write two b for r over m, and omega zero squared for k over m. The equation is: second derivative plus two b times first derivative plus omega zero squared x equals zero. Look at the arrows on the mass: the damping arrow always opposes the motion.",
+"Now solve it. Try x equals A e to the alpha t. The characteristic equation is alpha squared plus two b alpha plus omega zero squared equals zero, so alpha equals minus b plus or minus the square root of b squared minus omega zero squared. Look at the three curves. If b is bigger than omega zero, both roots are real: the motion creeps back to rest, over damped. If b equals omega zero, it is critically damped: the fastest return without oscillation. If b is smaller, the root is imaginary, and the motion oscillates.",
+"For the under damped case, write the square root of omega zero squared minus b squared as omega prime. The solution is x equals a zero e to the minus b t, times sine of omega prime t plus phi. A sine wave inside an exponentially falling envelope. Look at the dashed envelope: the amplitude falls as e to the minus b t. The period is a little longer than without damping. Exam tip: write the three cases with their conditions, and draw the three curves.",
+"Part c. The numerical. The mass is four grams, the spring constant is fifty two dyne per centimetre, and the damping constant is fourteen. The motion oscillates when r squared is less than four m k. r squared is one ninety six. Four m k is four times four times fifty two, eight thirty two. One ninety six is much less than eight thirty two, so the motion is oscillatory. In other words b is one point seven five, smaller than omega zero, three point six one. The angular frequency is three point one five radians per second, a period of about two seconds."];
+const T=["Welcome: a swinging mass loses energy","Part (a): free, damped, forced","Part (b) 1: the differential equation","Part (b) 2: three cases of damping","Part (b) 3: the under-damped solution","Part (c): the numerical"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const X0=60,XW=430;const dec=(b,w,A,y0,col,tt)=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();for(let x=0;x<=XW;x+=3){const u=x/XW*10;const yy=y0-A*Math.exp(-b*u)*Math.sin(w*u);x?c.lineTo(X0+x,yy):c.moveTo(X0+x,yy)}c.stroke()};
+if(st==0){const xm=Math.exp(-.12*((t*1.2)%14))*Math.sin(t*3.4),mx=300+90*xm;Ln(40,150,40,250,ink,6);c.strokeStyle=mute;c.lineWidth=2.5;c.beginPath();c.moveTo(40,200);for(let i=1;i<14;i++)c.lineTo(40+(mx-24-40)*i/14,200+(i%2?-12:12));c.lineTo(mx-24,200);c.stroke();Bx(mx-24,176,48,48,wire,.5);Bx(150,260,330,36,wire,.1);Tx('thick liquid',160,284,mute,12,true);Tx('swings get smaller and smaller',24,360,ink,15,true);dec(.25,3.4,70,440,red)}
+if(st==1){Tx('FREE: constant amplitude',24,56,good,14,true);dec(0,4,38,100,good);Tx('DAMPED: amplitude falls',24,170,red,14,true);dec(.35,4,38,230,red);Tx('FORCED: driven, steady amplitude, frequency of the driver',24,300,wire,14,true);
+ c.strokeStyle=wire;c.lineWidth=2.5;c.beginPath();for(let x=0;x<=XW;x+=3){const u=x/XW*10;const yy=360-(u<1.5?38*(u/1.5):38)*Math.sin(5*u-t*0);x?c.lineTo(X0+x,yy):c.moveTo(X0+x,yy)}c.stroke();Tx('resonance when the two frequencies are equal',24,430,mute,13,true)}
+if(st==2){Ln(40,100,40,200,ink,6);c.strokeStyle=mute;c.lineWidth=2.5;const mx=300+60*Math.sin(t*3)*Math.exp(-.1*((t*1.2)%10));c.beginPath();c.moveTo(40,150);for(let i=1;i<14;i++)c.lineTo(40+(mx-24-40)*i/14,150+(i%2?-12:12));c.lineTo(mx-24,150);c.stroke();Bx(mx-24,126,48,48,wire,.5);const v=Math.cos(t*3);AR(mx,190,mx-v*50,190,good,3);Tx('damping force \u2212r v',mx-60,214,good,12,true);AR(mx,110,mx-(mx-300)*.7,110,red,3);Tx('spring force \u2212kx',mx-50,100,red,12,true);
+ Tx('m d\u00b2x/dt\u00b2 = \u2212kx \u2212 r dx/dt',24,290,ink,16,true);Tx('d\u00b2x/dt\u00b2 + 2b dx/dt + \u03c9\u2080\u00b2x = 0',24,326,red,16,true);Tx('2b = r/m,   \u03c9\u2080\u00b2 = k/m',24,360,wire,14,true)}
+if(st==3){const y0=270;Ln(X0,y0,X0+XW,y0,mute,1);
+ c.strokeStyle=red;c.lineWidth=3;c.beginPath();for(let x=0;x<=XW;x+=3){const u=x/XW*8,yy=y0-80*Math.exp(-.45*u)*Math.cos(2.4*u);x?c.lineTo(X0+x,yy):c.moveTo(X0+x,yy)}c.stroke();
+ c.strokeStyle=good;c.beginPath();for(let x=0;x<=XW;x+=3){const u=x/XW*8,yy=y0-80*(1+1.5*u)*Math.exp(-1.5*u);x?c.lineTo(X0+x,yy):c.moveTo(X0+x,yy)}c.stroke();
+ c.strokeStyle=wire;c.beginPath();for(let x=0;x<=XW;x+=3){const u=x/XW*8,yy=y0-80*(1.4*Math.exp(-.45*u)-.4*Math.exp(-2.8*u));x?c.lineTo(X0+x,yy):c.moveTo(X0+x,yy)}c.stroke();
+ Tx('b < \u03c9\u2080  under-damped (oscillates)',24,60,red,13,true);Tx('b = \u03c9\u2080  critically damped (fastest return)',24,84,good,13,true);Tx('b > \u03c9\u2080  over-damped (creeps back)',24,108,wire,13,true);
+ Tx('x = A e^(\u03b1t),   \u03b1 = \u2212b \u00b1 \u221a(b\u00b2 \u2212 \u03c9\u2080\u00b2)',24,380,ink,15,true)}
+if(st==4){const y0=250;Ln(X0,y0,X0+XW,y0,mute,1);Pl(u=>80*Math.exp(-.35*u),0,10,u=>X0+u/10*XW,y=>y0-y,mute,2,true);Pl(u=>-80*Math.exp(-.35*u),0,10,u=>X0+u/10*XW,y=>y0-y,mute,2,true);dec(.35,3,80,y0,red);
+ Tx('envelope  a\u2080 e^(\u2212bt)',320,y0-70,mute,13,true);Tx('x = a\u2080 e^(\u2212bt) sin(\u03c9\u2032t + \u03c6)',24,370,red,18,true);Tx('\u03c9\u2032 = \u221a(\u03c9\u2080\u00b2 \u2212 b\u00b2)',24,404,ink,16,true);Tx('oscillates only if b < \u03c9\u2080,  i.e.  r\u00b2 < 4mk',24,436,wire,14,true)}
+if(st==5){Tx('m = 4 g,  k = 52 dyne/cm,  r = 14 dyne s/cm',24,70,ink,15,true);Tx('r\u00b2 = 196',24,126,ink,18,true);Tx('4mk = 4 \u00d7 4 \u00d7 52 = 832',24,160,ink,18,true);Bx(24,200,196/832*400,24,wire,.5);Bx(24,236,400,24,mute,.3);Tx('r\u00b2',30,218,ink,12,true);Tx('4mk',30,254,ink,12,true);Tx('r\u00b2 < 4mk:  oscillatory (under-damped)',24,310,red,20,true);Tx('b = 1.75 s\u207b\u00b9  <  \u03c9\u2080 = 3.61 s\u207b\u00b9',24,350,wire,15,true);Tx('\u03c9\u2032 = 3.15 rad/s,   T\u2032 \u2248 2.0 s',24,380,mute,14,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[300,200],"the mass in a thick liquid"],[.5,[24,360],"swings shrink"],[.9,[250,420],"decay"]],
+[[0,[24,100],"free: constant"],[.4,[24,230],"damped: falls"],[.8,[24,360],"forced: driven"]],
+[[0,[300,150],"two forces"],[.5,[24,290],"Newton's second law"],[.9,[24,326],"the equation"]],
+[[0,[24,60],"under-damped"],[.4,[24,84],"critical"],[.8,[24,108],"over-damped"]],
+[[0,[250,170],"falling envelope"],[.5,[24,370],"the solution"],[.9,[24,436],"condition"]],
+[[0,[24,126],"r squared = 196"],[.4,[24,160],"4mk = 832"],[.8,[24,310],"oscillatory"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

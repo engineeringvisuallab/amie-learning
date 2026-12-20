@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Thermal equilibrium, reversible and irreversible processes and Carnot engine numericals (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: explain thermal equilibrium, distinguish reversible and irreversible processes, and solve two Carnot engine numericals (450 K and 350 K with 1 kcal, and steam point to ice point). English voice teacher with exam script. Based on AMIE Physics Apr 2025 Q2(a), Q2(c) and Oct 2024 Q2(a), Q2(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Kinetic theory and thermodynamics &middot; AMIE Apr 2025 Q2(a), Q2(c); Oct 2024 Q2(a), Q2(c)</div>
+<h1>Thermal equilibrium, reversible processes and Carnot numericals</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2025 Q. No. 2 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Explain the thermal equilibrium.</div><span class="exm">(2)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>A Carnot engine is operated between two reservoirs at temperatures of 450 K and 350 K. If the engine receives 1 kcal of heat from the source in each cycle, calculate (i) amount of heat rejected to the sink in each cycle, and (ii) efficiency of the engine.</div><span class="exm">(6)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 2 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Distinguish between reversible and irreversible processes in thermodynamics.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>Find the efficiency of a Carnot engine working between the steam point and the ice point.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>A cup of tea cools until it is as warm as the room:</b> that is thermal equilibrium, and it is why a thermometer works. A tea cup never re-heats itself: that is an irreversible process. Real engines are always irreversible, so the Carnot engine, which is reversible, gives the best efficiency you could dream of.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Two blocks reaching equal temperature, a slow reversible piston and a sudden irreversible expansion, and a Carnot engine heat flow diagram"></canvas><div id="hint">Watch the two blocks reach the same temperature, the slow piston and the sudden expansion, and the Carnot heat flow. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2025 Q2(a), Q2(c); Oct 2024 Q2(a), Q2(c) &middot; 2 + 6 marks (Apr 2025); 4 + 4 marks (Oct 2024)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to Apr 2025 Q. No. 2(a), 2(c) and Oct 2024 Q. No. 2(a), 2(c)</div>","<u>Given:</u> thermal equilibrium; reversible and irreversible processes; two Carnot engines."],
+["<u>Ans. to Apr 2025 Q. No. 2(a)</u>","<u>Thermal equilibrium:</u> When two bodies at different temperatures are placed in contact, heat flows from the hotter to the colder one until both reach the <b>same temperature</b>. Then there is no net flow of heat between them: they are in thermal equilibrium.","<u>Zeroth law:</u> if A is in thermal equilibrium with C, and B is in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. This is why a thermometer (C) can measure temperature."],
+["<u>Ans. to Oct 2024 Q. No. 2(a)</u>","<table class='kt'><tr><th></th><th>Reversible process</th><th>Irreversible process</th></tr><tr><td>1</td><td>Can be retraced exactly in the opposite direction</td><td>Cannot be retraced</td></tr><tr><td>2</td><td>Infinitely slow; system always in equilibrium</td><td>Fast; system goes through non-equilibrium states</td></tr><tr><td>3</td><td>No friction or other dissipation</td><td>Friction, viscosity, heat flow across a finite temperature difference</td></tr><tr><td>4</td><td>Total entropy stays constant</td><td>Total entropy increases</td></tr><tr><td>5</td><td>Ideal, only approached: slow isothermal expansion, ice melting at 0 &deg;C</td><td>All natural processes: free expansion, diffusion, cooling of tea</td></tr></table>"],
+["For a Carnot engine (reversible, ideal gas), with absolute temperatures T<sub>1</sub> (source) and T<sub>2</sub> (sink),",eq(f("Q<sub>2</sub>","Q<sub>1</sub>")+" = "+f("T<sub>2</sub>","T<sub>1</sub>")+" , &nbsp;&nbsp; &eta; = 1 &minus; "+f("T<sub>2</sub>","T<sub>1</sub>"),1),"Temperatures must be in kelvin."],
+["<u>Ans. to Apr 2025 Q. No. 2(c)</u>","<u>Given:</u> T<sub>1</sub> = 450 K, T<sub>2</sub> = 350 K, Q<sub>1</sub> = 1 kcal = 1000 cal.","<u>(i) Heat rejected:</u>",eq("Q<sub>2</sub> = Q<sub>1</sub> "+f("T<sub>2</sub>","T<sub>1</sub>")+" = 1000 &times; "+f("350","450")+" = 777.8 cal = 0.778 kcal",2),"<u>(ii) Efficiency:</u>",eq("&eta; = 1 &minus; "+f("350","450")+" = "+f("100","450")+" = 0.222",3),"<div class='box'>Q<sub>2</sub> = 0.778 kcal &nbsp;, &nbsp; &eta; = 22.2 %</div>"],
+["<u>Ans. to Oct 2024 Q. No. 2(c)</u>","<u>Given:</u> source at the steam point, T<sub>1</sub> = 100 + 273 = 373 K; sink at the ice point, T<sub>2</sub> = 0 + 273 = 273 K.",eq("&eta; = "+f("T<sub>1</sub> &minus; T<sub>2</sub>","T<sub>1</sub>")+" = "+f("373 &minus; 273","373")+" = "+f("100","373")+" = 0.268",4),"<div class='box'>&eta; = 26.8 %</div>","Even a perfect engine between boiling and freezing water turns only about a quarter of the heat into work."]];
+const N=[
+"Welcome. This lesson covers four short questions from two papers. The first is about thermal equilibrium, the second about reversible and irreversible processes, and the last two are Carnot engine numericals. Look at the picture: a hot block and a cold block, touching.",
+"Thermal equilibrium. Watch the two blocks. The hot one cools, the cold one warms, and both settle at the same temperature. After that there is no net heat flow. That is thermal equilibrium. The zeroth law adds: if A and C are in equilibrium, and B and C are in equilibrium, then A and B are too. That is why a thermometer works. Exam tip: two marks, so one definition and one line on the zeroth law is enough.",
+"Reversible and irreversible processes. On the left, the piston moves infinitely slowly, with tiny weights removed one by one. At every moment the gas is in equilibrium, and we could put the weights back and retrace the path exactly. That is reversible. On the right, the partition breaks suddenly and the gas rushes into the empty space. It cannot go back by itself. That is irreversible, like friction, diffusion and heat flow through a temperature difference. Four marks: give four points of difference, with an example.",
+"Before the numericals, recall the Carnot result. Q two over Q one equals T two over T one, and efficiency is one minus T two over T one. The temperatures must be in kelvin. Remember to convert degrees Celsius by adding two seven three.",
+"Numerical from April twenty twenty five. The source is at four fifty kelvin, the sink at three fifty, and the engine takes one kilocalorie. The heat rejected is one thousand calories times three fifty over four fifty, that is seven seven seven point eight calories, or zero point seven seven eight kilocalorie. The efficiency is one minus three fifty over four fifty, which is a hundred over four fifty, zero point two two two, about twenty two percent. Look at the bars: the heat rejected is most of the heat taken.",
+"Numerical from October twenty twenty four. The source is at the steam point, one hundred degrees Celsius, so three seven three kelvin. The sink is at the ice point, two seven three kelvin. The efficiency is a hundred over three seventy three, zero point two six eight, which is twenty six point eight percent. Exam tip: if you use a hundred and zero degrees directly, you get a hundred percent, which is wrong. Always convert to kelvin."];
+const T=["Welcome","Thermal equilibrium (Apr 2025 Q2a)","Reversible and irreversible (Oct 2024 Q2a)","The Carnot results to use","Numerical: 450 K and 350 K (Apr 2025 Q2c)","Numerical: steam and ice point (Oct 2024 Q2c)"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const blocks=(prog)=>{const T1=90-prog*30,T2=30+prog*30;Bx(60,120,170,110,red,.18+.1*(T1/90));Bx(250,120,170,110,wire,.18+.1*(T2/90));Tx('hot  '+T1.toFixed(0)+'\u00b0C',90,180,red,16,true);Tx('cold  '+T2.toFixed(0)+'\u00b0C',275,180,wire,16,true);if(prog<.98)AR(236,175,246,175,red,3)};
+if(st==0)blocks(0);
+if(st==1){const pr=Math.min(1,(t*.25)%1.6);blocks(pr);Tx(pr>=.98?'same temperature: thermal equilibrium':'heat flows hot \u2192 cold',60,290,ink,16,true);Tx('Zeroth law: A = C and B = C  \u21d2  A = B',60,340,mute,14,true);Tx('thermometer C',60,380,wire,14,true)}
+if(st==2){const s=.5+.5*Math.sin(t*.6);Tx('REVERSIBLE',40,56,good,16,true);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(40,90,190,120);Bx(44,94+s*0+10,(60+s*110),112-10-4,good,.15);Ln(44+60+s*110,98,44+60+s*110,206,ink,6);for(let i=0;i<5;i++)Bx(120+i*14,78-(i<Math.floor(s*5)?16:0),10,8,mute,.6);Tx('infinitely slow, can be retraced',34,236,ink,12,true);
+ Tx('IRREVERSIBLE',290,56,red,16,true);c.strokeRect(280,90,190,120);const q=Math.min(1,(t*.4)%2);Ln(375,90,375,q<.1?210:150,mute,3,true);for(let i=0;i<8;i++){const xx=q<.1?290+(i*9)%70:290+tri(t*.5+i*.3)*170,yy=100+tri(t*.7+i*.5)*100;Dt(xx,yy,red,5)}Tx('sudden, cannot go back',300,236,ink,12,true);
+ Tx('friction, diffusion, finite \u0394T = irreversible',40,300,mute,14,true);Tx('entropy: constant  |  increases',40,330,ink,14,true)}
+if(st==3){Tx('\u03b7 = 1 \u2212 T\u2082 / T\u2081',40,140,red,24,true);Tx('Q\u2082 / Q\u2081 = T\u2082 / T\u2081',40,190,ink,20,true);Tx('T in kelvin:   K = \u00b0C + 273',40,250,wire,17,true);Tx('steam point 100\u00b0C = 373 K',40,290,mute,14,true);Tx('ice point   0\u00b0C = 273 K',40,314,mute,14,true)}
+if(st==4){Bx(60,60,400,44,red,.25);Tx('SOURCE 450 K',70,88,red,14,true);Bx(60,400,400,44,wire,.25);Tx('SINK 350 K',70,428,wire,14,true);const Q1=1000,Q2=777.8,W=222.2;Bx(120,130,200*(Q1/1000)*1.0,26,red,.5);Tx('Q\u2081 = 1000 cal',126,148,ink,13,true);Bx(120,200,200*(W/1000),26,good,.55);Tx('W = 222.2 cal',126+200*W/1000+6,218,ink,13,true);Bx(120,270,200*(Q2/1000),26,wire,.5);Tx('Q\u2082 = 777.8 cal',126,288,ink,13,true);Tx('Q\u2082 = 1000 \u00d7 350/450 = 0.778 kcal',60,350,red,15,true);Tx('\u03b7 = 100/450 = 0.222 = 22.2 %',60,380,ink,15,true)}
+if(st==5){Ln(60,150,460,150,mute,3);Tx('ice point',50,130,wire,13,true);Tx('steam point',380,130,red,13,true);Dt(60,150,wire,9);Dt(460,150,red,9);Tx('273 K',50,180,wire,14,true);Tx('373 K',440,180,red,14,true);Tx('\u0394T = 100 K',220,140,ink,13,true);
+ Tx('\u03b7 = (373 \u2212 273) / 373 = 100/373',40,260,ink,17,true);Tx('\u03b7 = 0.268 = 26.8 %',40,300,red,24,true);Bx(40,340,300,24,mute,.2);Bx(40,340,300*0.268,24,good,.6);Tx('work',46,358,ink,12,true);Tx('wasted heat 73 %',150,358,ink,12,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[145,175],"a hot block"],[.5,[335,175],"a cold block"]],
+[[0,[145,175],"heat flows out"],[.5,[335,175],"heat flows in"],[.85,[60,290],"same temperature"]],
+[[0,[135,150],"slow: reversible"],[.5,[375,150],"sudden: irreversible"],[.9,[40,330],"entropy"]],
+[[0,[40,140],"the efficiency"],[.5,[40,190],"heat ratio"],[.9,[40,250],"kelvin only"]],
+[[0,[120,143],"heat taken in"],[.4,[120,213],"work"],[.7,[120,283],"heat rejected"],[.95,[60,380],"efficiency 22 percent"]],
+[[0,[60,150],"ice point"],[.5,[460,150],"steam point"],[.9,[40,300],"26.8 percent"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

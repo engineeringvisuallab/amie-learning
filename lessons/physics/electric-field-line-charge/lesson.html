@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Electric field and potential, field of an infinite line of charge by Gauss’s theorem, dipole torque and work (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: define electric field, field strength and electric potential, state Gauss’s theorem, derive the field E = lambda / (2 pi epsilon0 y) of an infinite line of charge, find the torque and work for an electric dipole, and the linear charge density from a given field. English voice teacher with exam script. Based on AMIE Physics Oct 2025 Q7 and Oct 2024 Q5.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Electrostatics &middot; AMIE Oct 2025 Q7(a), Q7(b), Q7(c); Oct 2024 Q5(a), Q5(b), Q5(c)</div>
+<h1>Electric field of a charged wire: Gauss’s theorem at work</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 7 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>What are electric field and electric field strength?</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Show that the electric field due to an infinite line of charge at a point is given by <i>E</i> = <span class="fr"><span>&lambda;</span><span>2&pi; &epsilon;<sub>o</sub> <i>y</i></span></span>, where &lambda; is the linear charge density and <i>y</i> is the perpendicular distance of the point from the line.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>An electric dipole consists of two opposite charges of magnitude 2.2 &times;10<sup>&minus;6</sup> C separated by a distance 1.2 cm. It is placed in an external electric field of 2.5 &times; 10<sup>&minus;6</sup> N/C. (i) What maximum torque does the field exert on the dipole? (ii) How much work must an external agent do to turn the dipole from its initial alignment given by <i>&theta;</i> = 0&deg; to final alignment <i>&theta;</i> = 90&deg;?</div><span class="exm">(4)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 5 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Define electric field and electric potential.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>State Gauss&rsquo;s theorem in electrostatics. Using this theorem, derive an expression for the electric field intensity due to an infinitely long, straight wire of linear charge density &lambda;.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>An infinite line charge produces a field of 9 &times; 10<sup>4</sup> NC<sup>&minus;1</sup> at a distance of 2 cm. Calculate the linear charge density.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>High-voltage power lines, the wire in a lightning rod and the wire in a Geiger counter</b> are long charged lines. The field E = λ / (2πε0 y) tells us how strong the field is near them, which decides whether the air will break down into a spark or a corona.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A point charge with a test charge, a closed surface with field lines, a charged line with a Gaussian cylinder, a graph of E against distance, and an electric dipole turning in a field"></canvas><div id="hint">Watch the field arrows spreading out from the charged wire and the dotted cylinder around it. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q7(a), Q7(b), Q7(c); Oct 2024 Q5(a), Q5(b), Q5(c) &middot; 4 + 12 + 4 marks (Oct 2025); 4 + 12 + 4 marks (Oct 2024)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to Oct 2025 Q. No. 7 and Oct 2024 Q. No. 5</div>","<u>Given:</u> an infinitely long straight line of charge with linear charge density &lambda; (charge per unit length); an electric dipole in a field."],
+["<u>Ans. to Oct 2025 Q. No. 7(a) and Oct 2024 Q. No. 5(a)</u>","<u>Electric field:</u> the region around a charged body in which another charge experiences an electric force.","<u>Electric field strength (intensity)</u> at a point is the force acting on a unit positive test charge placed there:",eq("E = "+f("F","q<sub>0</sub>")+" &nbsp;(q<sub>0</sub> &rarr; 0)",1),"It is a vector, unit N C<sup>&minus;1</sup> (or V m<sup>&minus;1</sup>), directed away from a positive charge.","<u>Electric potential</u> at a point is the work done in bringing a unit positive test charge from infinity to that point:",eq("V = "+f("W","q<sub>0</sub>")+" , &nbsp;&nbsp; E = &minus;"+f("dV","dr"),2),"It is a scalar, unit volt (J C<sup>&minus;1</sup>); for a point charge V = q / 4&pi;&epsilon;<sub>0</sub>r."],
+["<u>Ans. to Oct 2025 Q. No. 7(b) and Oct 2024 Q. No. 5(b)</u>","<u>Gauss&rsquo;s theorem:</u> The total electric flux through any closed surface is equal to 1/&epsilon;<sub>0</sub> times the total charge enclosed by it:",eq("&Phi; = &oint; <b>E</b>&middot;d<b>A</b> = "+f("q","&epsilon;<sub>0</sub>"),3)],
+["<u>Field of an infinite line charge.</u> By symmetry, E is everywhere perpendicular to the line (radial) and has the same magnitude at all points at the same distance y from it.","Choose as Gaussian surface a closed coaxial cylinder of radius y and length l.","<u>Flux through the two flat ends:</u> E is parallel to the end faces, so E&middot;dA = 0: zero flux.","<u>Flux through the curved surface:</u> E is perpendicular to the surface and constant, area = 2&pi;yl:",eq("&Phi; = E &times; 2&pi;yl",4),"<u>Charge enclosed:</u> q = &lambda;l."],
+["From Gauss&rsquo;s theorem, E(2&pi;yl) = &lambda;l / &epsilon;<sub>0</sub>, so","<div class='box'>E = "+f("&lambda;","2&pi;&epsilon;<sub>0</sub> y")+"</div>","The field points radially outward for &lambda; &gt; 0 and falls off as 1/y (not 1/y<sup>2</sup>). &nbsp;Hence shown. &nbsp;"+TH],
+["<u>Ans. to Oct 2025 Q. No. 7(c)</u>","<u>Given:</u> q = 2.2 &times; 10<sup>&minus;6</sup> C, separation d = 1.2 cm = 1.2 &times; 10<sup>&minus;2</sup> m, E = 2.5 &times; 10<sup>&minus;6</sup> N C<sup>&minus;1</sup> (as printed).","Dipole moment:",eq("p = qd = 2.2 &times; 10<sup>&minus;6</sup> &times; 1.2 &times; 10<sup>&minus;2</sup> = 2.64 &times; 10<sup>&minus;8</sup> C m",5),"<u>(i) Maximum torque</u> (&theta; = 90&deg;):",eq("&tau;<sub>max</sub> = pE = 2.64 &times; 10<sup>&minus;8</sup> &times; 2.5 &times; 10<sup>&minus;6</sup> = 6.6 &times; 10<sup>&minus;14</sup> N m",6),"<u>(ii) Work to turn it from 0&deg; to 90&deg;:</u>",eq("W = pE(cos0&deg; &minus; cos90&deg;) = pE = 6.6 &times; 10<sup>&minus;14</sup> J",7)],
+["<u>Ans. to Oct 2024 Q. No. 5(c)</u>","<u>Given:</u> E = 9 &times; 10<sup>4</sup> N C<sup>&minus;1</sup> at y = 2 cm = 0.02 m. <u>To find:</u> &lambda;.","From E = &lambda; / 2&pi;&epsilon;<sub>0</sub>y,",eq("&lambda; = 2&pi;&epsilon;<sub>0</sub> y E = "+f("yE","2k")+" = "+f("0.02 &times; 9 &times; 10<sup>4</sup>","2 &times; 9 &times; 10<sup>9</sup>"),8),"<div class='box'>&lambda; = 1.0 &times; 10<sup>&minus;7</sup> C m<sup>&minus;1</sup></div>","(using 1/4&pi;&epsilon;<sub>0</sub> = k = 9 &times; 10<sup>9</sup> N m<sup>2</sup> C<sup>&minus;2</sup>)"]];
+const N=[
+"Welcome. A charge changes the space around it. Look at the field arrows spreading from a positive charge. A second small charge placed anywhere feels a push along those arrows. The questions from two papers ask for the definitions of field and potential, the proof of the field of a long charged wire using Gauss's theorem, and two numericals: a dipole in a field, and a wire's charge density.",
+"Part a. The electric field is the region around a charge where another charge feels a force. The field strength at a point is the force on a unit positive test charge, E equals F over q zero, in newtons per coulomb. It is a vector. Look at the small test charge: the arrow shows the force on it. The potential at a point is the work done in bringing a unit positive charge from infinity to that point, in volts. It is a scalar, and the field is the negative gradient of the potential.",
+"Gauss's theorem says: the total flux through any closed surface equals the charge inside, divided by epsilon zero. Look at the closed surface. Lines leaving through the surface count positive. Charges outside the surface send lines in and out again, with zero net flux. So only the enclosed charge counts, whatever the shape of the surface. Exam tip: state the theorem in words and as the integral equation.",
+"Now the long wire. By symmetry the field points straight out from the wire, and has the same size at every point at distance y. So choose a cylinder around the wire, radius y and length l. Look at the end caps. The field is parallel to them, so no flux goes through the ends. Through the curved surface the field is perpendicular and constant, so the flux is E times the area, two pi y l. The charge inside is lambda times l.",
+"Gauss's theorem: E times two pi y l equals lambda l over epsilon zero. The l cancels. E equals lambda over two pi epsilon zero y. Look at the graph: the field falls as one over y, slowly, not as one over y squared as for a point charge. Boxed. Hence shown. Exam tip: draw the cylinder, say why the ends give zero flux, and say why we chose a cylinder.",
+"Part c from October twenty twenty five. A dipole in a field. The dipole moment is p equals q d, which is two point two times ten to the minus six, times one point two times ten to the minus two, two point six four times ten to the minus eight coulomb metres. Look at the dipole turning. The torque is largest at ninety degrees: p times E, six point six times ten to the minus fourteen newton metres. The work to turn it from zero to ninety degrees is p E times cos zero minus cos ninety, which is also six point six times ten to the minus fourteen joules.",
+"The last numerical, from October twenty twenty four. A line charge gives a field of nine times ten to the four newtons per coulomb at two centimetres. From E equals lambda over two pi epsilon zero y, lambda equals y E over two k, where k is nine times ten to the nine. That is zero point zero two times nine times ten to the four, over eighteen times ten to the nine: one times ten to the minus seven coulombs per metre."];
+const T=["Welcome: a charge and its field","Definitions: field, strength, potential","Gauss's theorem","The line charge: choosing the cylinder","The result E = lambda / 2 pi epsilon y","Dipole in a field (Oct 2025 Q7c)","Linear charge density (Oct 2024 Q5c)"];
+const LX=150;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const radial=(cx,cy,n,r0,r1,col)=>{for(let i=0;i<n;i++){const a=i/n*2*Math.PI;AR(cx+r0*Math.cos(a),cy+r0*Math.sin(a),cx+r1*Math.cos(a),cy+r1*Math.sin(a),col,2)}};
+if(st==0||st==1){const cx=150,cy=210;radial(cx,cy,12,22,82,red);Cr(cx,cy,16,red,3,true);Tx('+Q',cx-10,cy+5,ink,14,true);
+ const a=.6+.2*Math.sin(t),tx=cx+130*Math.cos(a)+30,ty=cy-90*Math.sin(a)+50;Dt(tx,ty,wire,7);Tx('q\u2080',tx+8,ty-8,wire,13,true);AR(tx,ty,tx+(tx-cx)/Math.hypot(tx-cx,ty-cy)*44,ty+(ty-cy)/Math.hypot(tx-cx,ty-cy)*44,good,3.5);Tx('F',tx+30,ty+30,good,14,true);
+ if(st==0)Tx('a charge sets up a field around it',24,380,ink,15,true);
+ if(st==1){Tx('E = F / q\u2080   (N/C, a vector)',24,350,red,16,true);Tx('V = W / q\u2080   (volt, a scalar)',24,382,wire,16,true);Tx('E = \u2212 dV/dr',24,414,ink,15,true);Ln(300,300,300,420,mute,1);Ln(300,420,480,420,mute,1);Pl(r=>1/r,.5,4,r=>300+(r-.5)/3.5*180,v=>420-v*55,wire,3);Tx('V vs r',420,320,wire,12,true)}}
+if(st==2){c.strokeStyle=wire;c.lineWidth=3;c.beginPath();c.ellipse(200,220,120,90,0,0,7);c.stroke();Dt(170,210,red,8);Tx('+',166,214,cd,13,true);Dt(230,235,wire,8);Tx('\u2212',226,239,cd,13,true);for(let i=0;i<6;i++){const a=i*1.05+.3;AR(170+8*Math.cos(a),210+8*Math.sin(a),170+155*Math.cos(a)*0+ (a<3.2?-1:1)*0+ 120*Math.cos(a)*1.0,210+100*Math.sin(a)*.9,red,1.8)}Dt(430,150,ink,6);Tx('outside charge',385,138,mute,12,true);Ln(400,150,300,150,mute,1.5,true);Ln(300,150,420,200,mute,1.5,true);
+ Tx('\u03a6 = \u222eE\u00b7dA = q / \u03b5\u2080',24,380,red,19,true);Tx('q = total charge inside the closed surface',24,410,ink,14,true);Tx('charges outside give zero net flux',24,436,mute,13,true)}
+if(st==3||st==4){Ln(LX,40,LX,360,red,6);for(let y=70;y<=340;y+=30)Tx('+',LX-5,y+4,cd,11,true);
+ const rY=90;c.strokeStyle=wire;c.lineWidth=2.5;c.beginPath();c.ellipse(LX,130,rY,22,0,0,7);c.stroke();c.beginPath();c.ellipse(LX,270,rY,22,0,0,7);c.stroke();Ln(LX-rY,130,LX-rY,270,wire,2.5);Ln(LX+rY,130,LX+rY,270,wire,2.5);
+ [160,200,240].forEach(y=>{AR(LX+8,y+18,LX+rY+40,y+18,red,2.5);AR(LX-8,y+18,LX-rY-40,y+18,red,2.5)});Tx('y',LX+40,240,ink,13,true);Tx('l',LX+rY+8,200,ink,13,true);Tx('Gaussian cylinder',LX-70,100,wire,12,true);Tx('E',LX+rY+44,232,red,14,true);
+ if(st==3){Tx('ends: E \u2225 face, flux 0',300,100,mute,13,true);Tx('curved surface: \u03a6 = E \u00d7 2\u03c0 y l',300,130,ink,14,true);Tx('charge inside q = \u03bb l',300,160,wire,14,true);Tx('E (2\u03c0 y l) = \u03bb l / \u03b5\u2080',24,410,red,18,true)}
+ if(st==4){Tx('E = \u03bb / (2\u03c0\u03b5\u2080 y)',300,90,red,20,true);Ln(310,390,490,390,mute,1);Ln(310,390,310,230,mute,1);Pl(y=>1/y,.4,4,y=>310+(y-.4)/3.6*180,e=>390-e*55,red,3.5);Tx('y',480,408,mute,12);Tx('E \u221d 1/y',380,260,red,13,true);Tx('slower than a point charge (1/y\u00b2)',24,440,mute,13,true)}}
+if(st==5){const th=Math.PI/2*(.5+.5*Math.cos(t*.9)),cx=190,cy=220,L=70;for(let y=110;y<=330;y+=44)AR(60,y,330,y,mute,1.5);Tx('E',340,224,mute,14,true);
+ const dx=Math.cos(th)*L,dy=-Math.sin(th)*L;Ln(cx-dx,cy-dy,cx+dx,cy+dy,ink,5);Dt(cx+dx,cy+dy,red,11);Dt(cx-dx,cy-dy,wire,11);Tx('+q',cx+dx+10,cy+dy,red,13,true);Tx('\u2212q',cx-dx-34,cy-dy,wire,13,true);Tx('\u03b8 = '+(th*180/Math.PI).toFixed(0)+'\u00b0',cx+20,cy+70,ink,13,true);
+ Tx('p = q d = 2.64 \u00d7 10\u207b\u2078 C m',24,380,ink,15,true);Tx('\u03c4\u2098\u2090\u2093 = pE = 6.6 \u00d7 10\u207b\u00b9\u2074 N m',24,410,red,15,true);Tx('W = pE(cos0\u00b0 \u2212 cos90\u00b0) = 6.6 \u00d7 10\u207b\u00b9\u2074 J',24,438,wire,15,true)}
+if(st==6){Ln(LX,60,LX,260,red,6);AR(LX+10,160,LX+110,160,red,3);Tx('E = 9\u00d710\u2074 N/C',LX+16,148,red,13,true);Ln(LX+10,200,LX+110,200,mute,1);Ln(LX+110,190,LX+110,210,mute,1);Tx('y = 2 cm',LX+20,224,ink,12,true);
+ Tx('E = \u03bb / (2\u03c0\u03b5\u2080 y)  \u21d2  \u03bb = 2\u03c0\u03b5\u2080 y E = yE / 2k',24,320,ink,15,true);Tx('= 0.02 \u00d7 9\u00d710\u2074 / (2 \u00d7 9\u00d710\u2079)',24,350,wire,15,true);Tx('\u03bb = 1.0 \u00d7 10\u207b\u2077 C/m',24,392,red,22,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[150,210],"a positive charge"],[.5,[230,160],"field arrows spread out"],[.9,[24,380],"a field in space"]],
+[[0,[260,250],"test charge q0"],[.5,[24,350],"field strength"],[.9,[24,382],"potential"]],
+[[0,[200,220],"closed surface"],[.5,[170,210],"charge inside counts"],[.9,[24,380],"Gauss's theorem"]],
+[[0,[LX,200],"the charged wire"],[.4,[LX+90,200],"curved surface: flux E times area"],[.8,[LX,100],"ends: no flux"]],
+[[0,[300,90],"the result"],[.5,[400,260],"falls as 1/y"],[.9,[24,440],"slower than a point charge"]],
+[[0,[190,220],"the dipole turns"],[.5,[24,410],"maximum torque"],[.9,[24,438],"work done"]],
+[[0,[LX+60,160],"field 9e4 N/C"],[.5,[24,350],"lambda = yE / 2k"],[.9,[24,392],"1e-7 C/m"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>van der Waals equation of a real gas, critical constants and Tc of carbon dioxide (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: why a real gas does not obey PV = RT. Explain the van der Waals equation, derive the volume correction b and the pressure correction a over V squared, discuss its agreement with experiment, find the critical constants and calculate the critical temperature of carbon dioxide. English voice teacher with exam script. Based on AMIE Physics Apr 2025 Q1.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Kinetic theory and thermodynamics &middot; AMIE Apr 2025 Q1(a), Q1(b), Q1(c)</div>
+<h1>van der Waals' equation: two small corrections that make a gas real</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2025 Q. No. 1 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Explain van der Waal&rsquo;s equation for a real gas.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Briefly describe the considerations which led van der Waals&rsquo; to his gas equation<div style="text-align:center;margin:2px 0">( <i>P</i> + <span class="fr"><span>a</span><span><i>V</i><sup>2</sup></span></span> )( <i>V</i> &minus; <i>b</i> ) = <i>RT</i>.</div>Discuss how far this equation is in keeping with experimental facts.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>For carbon dioxide it is found that if unit pressure be taken as the standard barometric pressure and unit volume as the volume at N.T.P. then a = 0.00874 and b = 0.0023. Calculate T<sub>c</sub> for carbon dioxide gas.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why gas cylinders can be liquefied:</b> a perfect gas can never become a liquid, but a real gas can, because its molecules have size and attract each other. The van der Waals equation is the simplest model that shows both, and its critical temperature tells an engineer how cold a gas must be before pressure alone can liquefy it (LPG, CO₂ fire extinguishers, refrigerants).</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Pressure volume curves of a perfect gas and a real gas, two molecules showing excluded volume, attraction near a wall, and critical isotherms"></canvas><div id="hint">Watch the graphs and pictures. Follow the teacher’s pointer to the curve, the two molecules and the critical point.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2025 Q1(a), Q1(b), Q1(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(a), 1(b) and 1(c)</div>","<u>Given:</u> one mole of a real gas. The constants a and b for carbon dioxide are given in part (c)."],
+["<u>Ans. to Q. No. 1(a)</u>","A perfect gas obeys PV = RT. A real gas does not, because its molecules <b>(i)</b> have a definite size and <b>(ii)</b> attract each other. van der Waals corrected both:","<b>Volume:</b> V is replaced by (V &minus; b), the space really free for the molecules to move in.","<b>Pressure:</b> P is replaced by (P + a/V&sup2;), because the attraction reduces the pressure on the wall.",eq("(P + "+f("a","V&sup2;")+")(V &minus; b) = RT &nbsp;(one mole)",1),"a and b are constants for a particular gas."],
+["<u>Ans. to Q. No. 1(b)</u>","<u>Consideration 1: finite size of the molecules.</u> Let each molecule be a hard sphere of diameter &sigma;. The centres of two molecules cannot come closer than &sigma;, so around a pair there is an excluded volume of a sphere of radius &sigma;:",eq("excluded volume of a pair = "+f("4","3")+"&pi;&sigma;&sup3;",2),"Per molecule this is half, "+f("2","3")+"&pi;&sigma;&sup3;. For one mole (N<sub>A</sub> molecules):",eq("b = N<sub>A</sub> "+f("2","3")+"&pi;&sigma;&sup3; = 4 &times; (actual volume of the molecules)",3),"So the free volume is (V &minus; b)."],
+["<u>Consideration 2: attraction between molecules.</u> A molecule inside the gas is pulled equally in all directions: the net pull is zero. A molecule near the wall is pulled <i>inward</i> by the molecules behind it, so it strikes the wall with less momentum and the measured pressure is less than for a perfect gas.","The inward pull is proportional to the number of molecules in the surface layer (&prop; n) and to the number pulling them (&prop; n). Since n &prop; 1/V,",eq("pressure lost = "+f("a","V&sup2;"),4),"So P<sub>perfect</sub> = P + a/V&sup2;. Using both corrections in PV = RT:","<div class='box'>(P + "+f("a","V&sup2;")+")(V &minus; b) = RT</div>"],
+["<u>How far does it agree with experiment?</u>","1. At low pressure and high temperature a/V&sup2; and b are negligible and it reduces to PV = RT. &#10003;","2. Above T<sub>c</sub> the isotherms look like the experimental ones. Below T<sub>c</sub> there is a wavy loop, which Andrews&rsquo; experiments replace by a horizontal line (liquid and vapour together). &#10003;","3. It predicts a critical point (V<sub>c</sub> = 3b, P<sub>c</sub> = a/27b&sup2;, T<sub>c</sub> = 8a/27Rb). &#10003;","4. But it gives P<sub>c</sub>V<sub>c</sub>/RT<sub>c</sub> = 3/8 = 0.375, while experiment gives about 0.27 to 0.30, and a, b vary a little with temperature.","So the agreement is <b>good qualitatively, only approximate quantitatively</b>."],
+["<u>Ans. to Q. No. 1(c)</u>","<u>To find:</u> T<sub>c</sub>. First the critical constants. For one mole, P = "+f("RT","V &minus; b")+" &minus; "+f("a","V&sup2;")+". At the critical point the isotherm has a horizontal point of inflection:",eq(f("&part;P","&part;V")+" = &minus;"+f("RT","(V&minus;b)&sup2;")+" + "+f("2a","V&sup3;")+" = 0",5),eq(f("&part;&sup2;P","&part;V&sup2;")+" = "+f("2RT","(V&minus;b)&sup3;")+" &minus; "+f("6a","V&#8308;")+" = 0",6),"Dividing (5) by (6): "+f("V&minus;b","2")+" = "+f("V","3")+" &nbsp;&rArr;&nbsp; V<sub>c</sub> = 3b. Putting this in (5):","<div class='box'>T<sub>c</sub> = "+f("8a","27Rb")+" , &nbsp; P<sub>c</sub> = "+f("a","27b&sup2;")+"</div>"],
+["<u>Given:</u> a = 0.00874, b = 0.0023, in units where unit pressure = 1 atm and unit volume = volume of the gas at N.T.P.","At N.T.P. (P = 1, V = 1, T = 273 K), PV = RT gives",eq("R = "+f("1 &times; 1","273"),7),eq("T<sub>c</sub> = "+f("8a","27Rb")+" = "+f("8 &times; 0.00874 &times; 273","27 &times; 0.0023"),8),"<div class='box'>T<sub>c</sub> &asymp; 307 K &nbsp;(about 34 &deg;C)</div>","The measured value for CO<sub>2</sub> is about 304 K. &nbsp;&#10003;"]];
+const N=[
+"Welcome. A perfect gas follows P V equals R T exactly. Look at the dashed curve. A real gas, the red curve, bends away from it, especially when it is squeezed. The question asks us to explain the van der Waals equation, to show where its two corrections come from and how well it matches experiment, and then to find the critical temperature of carbon dioxide. Watch how the real gas curve rises faster at small volume.",
+"Part a. Two things are wrong with the perfect gas picture. Molecules have a real size, and they attract each other. Van der Waals fixed both with two corrections. The volume V becomes V minus b, the space really free for the molecules. And the pressure P becomes P plus a over V squared, because attraction pulls the gas inward and lowers the pressure on the wall. Together: P plus a over V squared, times V minus b, equals R T, for one mole. Exam tip: write the equation, and say clearly what a and b stand for.",
+"Part b, first consideration: size. Watch the two molecules. Each is a hard sphere of diameter sigma. Their centres can never come closer than sigma. So around a pair, a sphere of radius sigma is forbidden, which is four thirds pi sigma cubed. Divide by two to give each molecule its share: two thirds pi sigma cubed. For a mole, multiply by Avogadro's number. That is b, and it equals four times the real volume of the molecules. So the free volume is V minus b.",
+"Second consideration: attraction. Look at the molecule inside the gas. It is pulled equally in all directions, so the pulls cancel. Now look at the molecule near the wall. There are molecules only on one side, so it is pulled inward, and it hits the wall more softly. The pull depends on the number of molecules in the surface layer, and on the number of molecules pulling them. Both are proportional to the density, so the pressure lost is proportional to one over V squared. Call it a over V squared. Add it to the measured pressure and we get the van der Waals equation.",
+"How well does it agree with experiment? Look at the curves. Above the critical temperature, the blue curve, it looks like a real gas. At the critical temperature, the red curve has an inflection point: this is the critical point, which the equation predicts. Below it, the green curve has a loop. Experiments show a flat line there, where liquid and vapour exist together. So the equation is right in spirit. But it predicts the ratio P c V c over R T c as three eighths, and experiments give nearly 0.3. So: good qualitatively, only roughly quantitatively.",
+"Part c. To find the critical temperature we need the critical constants. Write P as R T over V minus b, minus a over V squared. At the critical point the tangent is horizontal, so the first derivative is zero. And it is also a point of inflection, so the second derivative is zero. Divide the two equations: V minus b over two equals V over three, so V c equals three b. Put this back: T c equals eight a over twenty seven R b. And P c equals a over twenty seven b squared.",
+"Now the numbers. The constants a and b are given in units where unit pressure is one atmosphere and unit volume is the volume at N T P. At N T P, P and V are both one and T is two seven three, so R equals one over two seven three. Then T c equals eight times point zero zero eight seven four times two seven three, over twenty seven times point zero zero two three. That is about three hundred and seven kelvin, around thirty four degrees Celsius. The measured value is about three hundred and four. Exam tip: say what units R is in, because here R is not eight point three one."];
+const T=["Welcome: perfect gas and real gas","Part (a): the equation","Part (b) 1: size of the molecules","Part (b) 2: attraction","Part (b) 3: agreement with experiment","Part (c) 1: critical constants","Part (c) 2: the numerical"];
+const Pv=(Tr,V)=>8*Tr/(3*V-1)-3/(V*V),VX=V=>60+(V-.4)/2.8*430,PYy=P=>300-P/2.4*220;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const clipPlot=(fn,col,w,dash)=>{c.save();c.beginPath();c.rect(60,70,430,232);c.clip();Pl(fn,.4,3.2,VX,PYy,col,w,dash);c.restore()};
+const axes=()=>{Ln(60,302,490,302,mute,1.5);Ln(60,66,60,302,mute,1.5);Tx('V',482,318,mute,13,true);Tx('P',40,76,mute,13,true)};
+if(st==0){axes();clipPlot(V=>8*1.1/(3*V),mute,2.5,true);clipPlot(V=>Pv(1.1,V),red,3.5);Tx('perfect gas   PV = RT',296,100,mute,13,true);Tx('real gas',296,122,red,13,true);Tx('molecules have size and attract',296,144,ink,12)}
+if(st==1){Tx('perfect gas:   PV = RT',40,110,ink,19,true);Tx('real gas:   (P + a/V\u00b2)(V \u2212 b) = RT',40,160,red,19,true);Tx('P \u2192 P + a/V\u00b2     attraction between molecules',40,230,wire,15,true);Tx('V \u2192 V \u2212 b           size of the molecules',40,262,good,15,true);Tx('a and b: constants of the gas',40,320,mute,14,true)}
+if(st==2){const x2=212+70*(.5+.5*Math.sin(t*.9));Cr(160,200,26,wire,3,true);Cr(x2,200,26,red,3,true);Dt(160,200,wire,3);Dt(x2,200,red,3);Cr(160,200,52,mute,2);c.setLineDash([]);Ln(160,200,212,200,ink,1.5);Tx('\u03c3',180,190,ink,14,true);
+ Tx('centres cannot come closer than \u03c3',24,120,mute,13,true);Tx('excluded volume of a pair = (4/3)\u03c0\u03c3\u00b3',24,300,ink,15,true);Tx('per molecule = (2/3)\u03c0\u03c3\u00b3',24,332,wire,15,true);Tx('b = N\u2090 (2/3)\u03c0\u03c3\u00b3 = 4 \u00d7 volume of molecules',24,364,red,15,true);Tx('free volume = V \u2212 b',24,404,good,17,true)}
+if(st==3){c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(40,70,300,230);Ln(340,60,340,310,red,6);Tx('wall',350,190,red,13,true);
+ [[70,110],[110,250],[150,90],[240,260],[260,120],[90,180],[230,95],[130,210],[280,200],[200,150]].forEach((p,i)=>Dt(p[0]+4*Math.sin(t*1.3+i),p[1]+4*Math.cos(t*1.1+i),mute,6));
+ Dt(190,185,wire,9);for(let a=0;a<6;a++)AR(190+10*Math.cos(a*1.047),185+10*Math.sin(a*1.047),190+36*Math.cos(a*1.047),185+36*Math.sin(a*1.047),wire,2);Tx('inside: pulls cancel',100,290,wire,12,true);
+ Dt(318,150,red,9);[2.5,2.8,3.1,3.4,3.7].forEach(a=>AR(318+Math.cos(a)*10,150-Math.sin(a)*10*-1,318+Math.cos(a)*40,150+Math.sin(a)*40*-1,red,2.5));Tx('near the wall: pulled inward',150,60,red,12,true);
+ Tx('pressure lost = a / V\u00b2',24,350,ink,17,true);Tx('pull \u221d n (surface layer) \u00d7 n (molecules pulling)',24,380,mute,13,true);Tx('n \u221d 1/V  \u21d2  \u221d 1/V\u00b2',24,404,mute,13,true)}
+if(st>=4&&st<=5){axes();clipPlot(V=>Pv(1.1,V),wire,3);clipPlot(V=>Pv(1,V),red,4);clipPlot(V=>Pv(.9,V),good,3);Dt(VX(1),PYy(1),red,6);
+ const LG=[[4,'T > Tc: smooth curve',wire],[4,'T = Tc: inflection, critical point',red],[4,'T < Tc: loop (liquid + vapour)',good],[4,'PcVc / RTc = 3/8 = 0.375',ink],[4,'measured: about 0.27 to 0.30',mute],
+  [5,'P = RT/(V\u2212b) \u2212 a/V\u00b2',ink],[5,'dP/dV = 0  and  d\u00b2P/dV\u00b2 = 0',mute],[5,'Vc = 3b',wire],[5,'Pc = a / 27b\u00b2',wire],[5,'Tc = 8a / 27Rb',red]];
+ let k=0;LG.forEach(e=>{if(st==e[0]){Tx(e[1],290,86+k*21,e[2],12,true);k++}});
+ if(st==5)Ln(VX(.7),PYy(1),VX(1.3),PYy(1),red,2,true)}
+if(st==6){Tx('R = 1 / 273',24,90,ink,17,true);Tx('Tc = 8a / (27 R b)',24,126,ink,17,true);Tx('= 8 \u00d7 0.00874 \u00d7 273 / (27 \u00d7 0.0023)',24,158,wire,15,true);Tx('Tc \u2248 307 K',24,200,red,22,true);
+ Ln(60,320,460,320,mute,2);[0,100,200,300,400].forEach(T0=>{Ln(60+T0,320,60+T0,326,mute,1);Tx(String(T0),50+T0,342,mute,11)});Tx('temperature (K)',200,364,mute,12);
+ Dt(60+307,320,red,8);Tx('calculated 307 K',60+307-110,300,red,13,true);Dt(60+304,320,good,5);Tx('measured about 304 K',60+304-60,384,good,12,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[VX(1.2),PYy(Pv(1.1,1.2))],"real gas"],[.5,[VX(2.2),PYy(8.8/6.6)],"perfect gas"]],
+[[0,[40,110],"perfect gas"],[.4,[40,160],"real gas"],[.8,[40,262],"size correction"]],
+[[0,[160,200],"molecule 1"],[.4,[212,200],"centres stop at sigma"],[.8,[24,364],"b = 4 x volume"]],
+[[0,[190,185],"pulls cancel inside"],[.4,[318,150],"pulled inward at the wall"],[.8,[24,350],"pressure lost a / V2"]],
+[[0,[VX(1.2),PYy(Pv(1.1,1.2))],"above Tc"],[.4,[VX(1),PYy(1)],"the critical point"],[.8,[290,149],"3/8 against 0.3"]],
+[[0,[290,86],"the equation for P"],[.4,[VX(1),PYy(1)],"flat tangent here"],[.8,[290,170],"Tc = 8a / 27Rb"]],
+[[0,[24,126],"Tc formula"],[.5,[24,200],"307 K"],[.9,[367,320],"on the scale"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

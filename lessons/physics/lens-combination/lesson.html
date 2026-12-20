@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Deviation by a thin lens, equivalent focal length of two lenses and principal points (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: show that the deviation of a ray by a thin lens depends only on the height of the ray, derive the equivalent focal length f = f1 f2 / (f1 + f2 - d) of two thin lenses separated by a distance d, and locate the principal points of a 22 cm and 6 cm combination 12 cm apart. English voice teacher with exam script. Based on AMIE Physics Oct 2025 Q3.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Optics &middot; AMIE Oct 2025 Q3(a), Q3(b), Q3(c)</div>
+<h1>Two lenses acting as one: equivalent focal length and principal points</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 3 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Explain that the deviation of the ray produced by the lens is independent of the direction of the ray.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Two thin convex lenses of focal lengths f<sub>1</sub>, and f<sub>2</sub> are placed coaxially in air a certain distance d apart. Show that their equivalent focal length f is given by <i>f</i> = <span class="fr"><span>f<sub>1</sub>f<sub>2</sub></span><span>f<sub>1</sub> + f<sub>2</sub> &minus; d</span></span>.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>Two thin convex lenses of focal lengths 22 cm and 6 cm are placed 12 cm apart. Find the positions of the principal points of the combination.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>A camera lens, a microscope or a pair of glasses with extra lenses</b> is always a combination of lenses. The equivalent focal length f = f₁f₂ / (f₁ + f₂ − d) tells the designer what the whole group does, as if it were one single lens, and the principal points tell where to measure from.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Rays through a thin lens, a parallel ray through two lenses with its equivalent lens, and principal points marked on the axis"></canvas><div id="hint">Follow the red ray. Watch how it bends at each lens by an amount that depends only on its height. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q3(a), Q3(b), Q3(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(a), 3(b) and 3(c)</div>","<u>Given:</u> thin convex lenses, paraxial rays (small angles)."],
+["<u>Ans. to Q. No. 3(a)</u>","A thin lens can be treated as a pile of thin prisms. At a height h above the axis the lens acts like a prism of small angle A. For a convex lens of radii R<sub>1</sub>, R<sub>2</sub>:",eq("A = "+f("h","R<sub>1</sub>")+" + "+f("h","R<sub>2</sub>"),1),"Deviation by a thin prism of refractive index &mu; is &delta; = (&mu; &minus; 1)A, so",eq("&delta; = (&mu; &minus; 1)h("+f("1","R<sub>1</sub>")+" + "+f("1","R<sub>2</sub>")+") = "+f("h","f"),2),"using the lens-maker&rsquo;s formula. &delta; depends only on the height h of the ray and on f, <b>not on the direction (angle) of the incident ray</b>. Rays at the same height are all turned through the same angle."],
+["<u>Ans. to Q. No. 3(b)</u>","<u>To show:</u> f = "+f("f<sub>1</sub>f<sub>2</sub>","f<sub>1</sub> + f<sub>2</sub> &minus; d")+".","<u>Solution:</u> A ray parallel to the axis meets the first lens at height h<sub>1</sub>. By (2) the first lens turns it by",eq("&delta;<sub>1</sub> = "+f("h<sub>1</sub>","f<sub>1</sub>"),3),"It then travels the distance d and meets the second lens at height",eq("h<sub>2</sub> = h<sub>1</sub> &minus; d&delta;<sub>1</sub> = h<sub>1</sub>("+"1 &minus; "+f("d","f<sub>1</sub>")+")",4),"The second lens turns it further by",eq("&delta;<sub>2</sub> = "+f("h<sub>2</sub>","f<sub>2</sub>")+" = "+f("h<sub>1</sub>","f<sub>2</sub>")+"("+"1 &minus; "+f("d","f<sub>1</sub>")+")",5)],
+["Total deviation produced by the combination:",eq("&delta; = &delta;<sub>1</sub> + &delta;<sub>2</sub> = h<sub>1</sub>["+f("1","f<sub>1</sub>")+" + "+f("1","f<sub>2</sub>")+" &minus; "+f("d","f<sub>1</sub>f<sub>2</sub>")+"]",6),"A single equivalent lens of focal length f gives &delta; = h<sub>1</sub>/f. Comparing,",eq(f("1","f")+" = "+f("1","f<sub>1</sub>")+" + "+f("1","f<sub>2</sub>")+" &minus; "+f("d","f<sub>1</sub>f<sub>2</sub>"),7),"<div class='box'>f = "+f("f<sub>1</sub>f<sub>2</sub>","f<sub>1</sub> + f<sub>2</sub> &minus; d")+"</div>","Hence shown. &nbsp;"+TH],
+["<u>Ans. to Q. No. 3(c)</u>","<u>Given:</u> f<sub>1</sub> = 22 cm, f<sub>2</sub> = 6 cm, d = 12 cm.","<u>Equivalent focal length:</u>",eq("f = "+f("22 &times; 6","22 + 6 &minus; 12")+" = "+f("132","16")+" = 8.25 cm",8),"<u>Principal points.</u> The final ray (deviation h<sub>1</sub>/f) meets the incident ray (height h<sub>1</sub>) at the second principal point H&prime;, at a distance from L<sub>2</sub> of",eq("L<sub>2</sub>H&prime; = "+f("fd","f<sub>1</sub>")+" = "+f("8.25 &times; 12","22")+" = 4.5 cm &nbsp;(towards L<sub>1</sub>)",9),"By the same argument for a ray entering from the other side, the first principal point H is at",eq("L<sub>1</sub>H = "+f("fd","f<sub>2</sub>")+" = "+f("8.25 &times; 12","6")+" = 16.5 cm &nbsp;(towards L<sub>2</sub>)",10)],
+["<div class='box'>H is 16.5 cm from L<sub>1</sub> (4.5 cm beyond L<sub>2</sub>); &nbsp; H&prime; is 4.5 cm from L<sub>2</sub> on the L<sub>1</sub> side (7.5 cm from L<sub>1</sub>).</div>","Measured from H and H&prime; the combination behaves like one lens of focal length 8.25 cm. &nbsp;&#10003;"]];
+const N=[
+"Welcome. A camera or a microscope never uses just one lens. The question asks three things. First, why a thin lens bends a ray by an amount that does not depend on the direction of the ray. Second, a proof of the equivalent focal length of two thin lenses. And third, a numerical for lenses of twenty two and six centimetres. Look at the picture: a ray parallel to the axis meets the first lens, bends, meets the second lens, and bends again.",
+"Part a. Think of a thin lens as a pile of very thin prisms. At height h above the axis, the lens acts like a prism of small angle A, equal to h over R one plus h over R two. A thin prism turns a ray by mu minus one times its angle. So the deviation is mu minus one times h times one over R one plus one over R two, and by the lens maker's formula that is h over f. Look at the three rays. They come in at different directions, but all hit the lens at the same height. All three are turned by the same angle, h over f. So the deviation depends only on the height, not on the direction.",
+"Part b. Now two lenses. A ray comes in parallel to the axis at height h one. The first lens turns it by h one over f one. It travels a distance d, losing height d times that angle, so at the second lens its height is h one times one minus d over f one. The second lens turns it again, by this height over f two. Watch the red ray: it bends twice.",
+"Add the two deviations. The total is h one times one over f one, plus one over f two, minus d over f one f two. A single equivalent lens would give h one over f. So one over f equals one over f one plus one over f two minus d over f one f two. Rearranging, f equals f one f two over f one plus f two minus d. Look at the dashed ray: the equivalent lens is placed at the second principal plane, and it sends the ray to the same focus. Exam tip: draw this ray diagram in the exam.",
+"Part c. The numbers. F one is twenty two, f two is six and d is twelve centimetres. So f equals twenty two times six, which is one thirty two, over twenty two plus six minus twelve, that is sixteen. F equals eight point two five centimetres. Next, the principal points. From the diagram, the second principal point is at f d over f one from the second lens: eight point two five times twelve over twenty two, four point five centimetres, on the first lens side.",
+"By the same argument, the first principal point is at f d over f two from the first lens: eight point two five times twelve over six, sixteen point five centimetres, towards the second lens. That is four point five centimetres beyond the second lens. Look at the axis drawn to scale: lens one, lens two, and the two principal points. The principal points can lie outside the combination. Exam tip: say clearly from which lens each distance is measured."];
+const T=["Welcome: a ray through two lenses","Part (a): deviation depends on height","Part (b) 1: ray through two lenses","Part (b) 2: the equivalent lens","Part (c) 1: equivalent focal length","Part (c) 2: the principal points"];
+const L1X=150,L2X=290,AY=250,F1=200,F2=100,H1=70;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const lens=(x,col)=>{AR(x,AY,x,AY-110,col,4);AR(x,AY,x,AY+110,col,4)};
+const axis=()=>Ln(20,AY,500,AY,mute,1.2,true);
+if(st==0||st==2||st==3){axis();lens(L1X,wire);lens(L2X,wire);Tx('L\u2081',L1X-8,AY+130,wire,14,true);Tx('L\u2082',L2X-8,AY+130,wire,14,true);
+ const y0=AY-H1,s1=H1/F1,h2=H1*(1-140/F1),s2=s1+h2/F2,xe=L2X+h2/s2;
+ Ln(30,y0,L1X,y0,red,3);Ln(L1X,y0,L2X,AY-h2,red,3);Ln(L2X,AY-h2,xe,AY,red,3);Dt(xe,AY,red,5);Tx('h\u2081',36,y0-8,red,13,true);Tx('h\u2082',L2X+6,AY-h2-8,red,13,true);
+ if(st==3){const xh=L2X-(h2-H1)/-s2*-1;const Hx=L2X+(H1-h2)/s2*-1;Ln(Hx,AY-130,Hx,AY+130,good,2,true);Tx('H\u2032',Hx-8,AY-136,good,14,true);Ln(30,y0,Hx,y0,good,1.5,true);Ln(Hx,y0,xe,AY,good,2.5,true);Tx('equivalent lens, f = f\u2081f\u2082/(f\u2081+f\u2082\u2212d)',24,400,ink,14,true)}
+ if(st==2){Tx('\u03b4\u2081 = h\u2081 / f\u2081',24,360,ink,15,true);Tx('h\u2082 = h\u2081 (1 \u2212 d/f\u2081)',24,386,wire,15,true);Tx('\u03b4\u2082 = h\u2082 / f\u2082',24,412,ink,15,true)}
+ if(st==0)Tx('a ray bends at each lens',24,400,mute,14,true)}
+if(st==1){axis();const X=260,y0=AY-60,d=.3;AR(X,AY,X,AY-110,wire,4);AR(X,AY,X,AY+110,wire,4);
+ [[0,'#0','ray 1'],[-.15,'#1','ray 2'],[.15,'#2','ray 3']].forEach((r,i)=>{const col=[red,good,ink][i],m=r[0],mo=m+d;Ln(X-170,y0-m*170,X,y0,col,2.5);Ln(X,y0,X+170,y0+mo*170,col,2.5)});
+ Dt(X,y0,red,5);Tx('same height h',X+10,y0-10,red,13,true);Tx('every ray is turned by the same angle \u03b4 = h / f',24,360,ink,16,true);Tx('lens = thin prisms: \u03b4 = (\u03bc \u2212 1) A,  A = h/R\u2081 + h/R\u2082',24,392,mute,13,true);Tx('depends on h only, not on direction',24,420,wire,14,true)}
+if(st==4){axis();lens(L1X,wire);lens(L2X,wire);Tx('f\u2081 = 22 cm',L1X-30,AY+130,wire,13,true);Tx('f\u2082 = 6 cm',L2X-20,AY+130,wire,13,true);Ln(L1X,AY+80,L2X,AY+80,mute,1.5);Tx('d = 12 cm',L1X+30,AY+96,mute,13,true);
+ Tx('f = f\u2081 f\u2082 / (f\u2081 + f\u2082 \u2212 d)',24,60,ink,17,true);Tx('= 22 \u00d7 6 / (22 + 6 \u2212 12)',24,92,wire,16,true);Tx('= 132 / 16 = 8.25 cm',24,124,red,20,true)}
+if(st==5){const X=cm=>60+cm*14;axis();Ln(20,AY,500,AY,mute,1.2);lens(X(0),wire);lens(X(12),wire);Tx('L\u2081',X(0)-8,AY+130,wire,14,true);Tx('L\u2082',X(12)-8,AY+130,wire,14,true);
+ Ln(X(16.5),AY-90,X(16.5),AY+90,red,2.5,true);Tx('H',X(16.5)-4,AY-96,red,15,true);Ln(X(7.5),AY-90,X(7.5),AY+90,good,2.5,true);Tx('H\u2032',X(7.5)-8,AY-96,good,15,true);
+ AR(X(0),AY+60,X(16.5),AY+60,red,2);Tx('L\u2081H = 16.5 cm',X(0)+30,AY+56,red,12,true);AR(X(12),AY+34,X(7.5),AY+34,good,2);Tx('L\u2082H\u2032 = 4.5 cm',X(7.5)-10,AY+30,good,12,true);
+ Tx('f = 8.25 cm measured from H and H\u2032',24,380,ink,15,true);Tx('drawn to scale: 1 cm = 14 px',24,410,mute,12)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[30,AY-H1],"ray parallel to the axis"],[.4,[L1X,AY-H1],"first lens"],[.8,[L2X,AY-20],"second lens"]],
+[[0,[260,AY-60],"same height on the lens"],[.5,[330,AY-30],"all turned by h/f"],[.9,[24,392],"prism idea"]],
+[[0,[L1X,AY-H1],"deviation h1 / f1"],[.4,[L2X,AY-20],"new height h2"],[.8,[24,412],"deviation h2 / f2"]],
+[[0,[L2X,AY-20],"add both deviations"],[.5,[200,AY-H1],"equivalent lens H'"],[.9,[24,400],"the result"]],
+[[0,[L1X,AY+130],"f1 = 22"],[.4,[L2X,AY+130],"f2 = 6"],[.9,[24,124],"f = 8.25 cm"]],
+[[0,[60+7.5*14,AY-96],"second principal point"],[.5,[60+16.5*14,AY-96],"first principal point"],[.9,[24,380],"f from H and H'"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

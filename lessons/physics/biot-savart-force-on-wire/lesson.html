@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Biot–Savart law and the sideways force on a current-carrying wire (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: state and explain the Biot–Savart law, show that the force on a straight wire of length l carrying current i at right angles to a magnetic field B is F = i l x B, and find the magnetic field from a force of 2.85 N on 0.800 m of wire carrying 2.75 A. English voice teacher with exam script. Based on AMIE Physics Oct 2024 Q6.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Current electricity and magnetism &middot; AMIE Oct 2024 Q6(a), Q6(b), Q6(c)</div>
+<h1>Magnetic field of a current and the force it exerts on a wire</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 6 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>State and explain Biot-savart law.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>If a straight metal wire of length &lsquo;<i>l</i>&rsquo; carrying a current &lsquo;<i>i</i>&rsquo; is placed at right angles to a uniform magnetic field <b>B</b> then show that the sideways deflecting force on it is given by, <b>F</b> = <i>i</i><b>l</b> &times; <b>B</b>.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>A wire of length 0.800 m carrying a current of 2.75 A, placed perpendicular to a uniform magnetic field, experiences a force of 2.85 N. What is the magnitude of the magnetic field where the wire is located?</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Every electric motor, loudspeaker and railway tram motor</b> works because a wire carrying current in a magnetic field feels a sideways force F = i l B. The Biot–Savart law is how we find the field made by the current itself, for example inside a coil.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A current element with the magnetic field at a point, electrons moving in a wire in a magnetic field being pushed sideways, force direction by the left hand rule, and the numerical"></canvas><div id="hint">Watch the current element, the field it makes, and the electrons being pushed sideways in the field. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q6(a), Q6(b), Q6(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(a), 6(b) and 6(c)</div>","<u>Given:</u> currents in wires and magnetic fields in vacuum."],
+["<u>Ans. to Q. No. 6(a)</u>","<u>Biot&ndash;Savart law:</u> The magnetic field d<b>B</b> at a point P due to a small current element i d<b>l</b> is",eq("dB = "+f("&mu;<sub>0</sub>","4&pi;")+" "+f("i dl sin&theta;","r<sup>2</sup>")+" &nbsp;&nbsp;, &nbsp; d<b>B</b> = "+f("&mu;<sub>0</sub>","4&pi;")+" "+f("i d<b>l</b> &times; <b>r</b>","r<sup>3</sup>"),1),"<u>Explanation:</u> dB is","1. proportional to the current i and to the length dl of the element,","2. proportional to sin&theta;, where &theta; is the angle between d<b>l</b> and the line r from the element to P,","3. inversely proportional to r<sup>2</sup>.","Its direction is perpendicular to the plane containing d<b>l</b> and r, given by the right-hand screw rule. &mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup> T m A<sup>&minus;1</sup> is the permeability of free space. The total field is the sum (integral) over the whole circuit."],
+["<u>Ans. to Q. No. 6(b)</u>","<u>To show:</u> <b>F</b> = i<b>l</b> &times; <b>B</b>.","<u>Solution:</u> A current in a metal is a drift of free electrons. Let a straight wire of length l and area of cross-section A have n free electrons per unit volume, drifting with velocity <b>v</b><sub>d</sub>. The wire is placed in a uniform magnetic field <b>B</b>.","The magnetic force on one moving charge q is",eq("<b>f</b> = q(<b>v</b><sub>d</sub> &times; <b>B</b>)",2),"Number of charge carriers in the length l:",eq("N = nAl",3)],
+["Total force on the wire (all carriers feel the same force):",eq("<b>F</b> = N q (<b>v</b><sub>d</sub> &times; <b>B</b>) = nAl q (<b>v</b><sub>d</sub> &times; <b>B</b>)",4),"The current is i = nAq v<sub>d</sub>. Let the vector <b>l</b> have length l and point along the current. Then (nAq v<sub>d</sub>) <b>l</b> = i<b>l</b>:","<div class='box'><b>F</b> = i <b>l</b> &times; <b>B</b></div>","When the wire is at right angles to B, F = Bil (the &lsquo;sideways deflecting force&rsquo;). &nbsp;Hence shown. &nbsp;"+TH,"Direction: perpendicular to both l and B, by Fleming&rsquo;s left-hand rule (first finger &ndash; field, second finger &ndash; current, thumb &ndash; force)."],
+["<u>Ans. to Q. No. 6(c)</u>","<u>Given:</u> l = 0.800 m, i = 2.75 A, F = 2.85 N, wire perpendicular to B (&theta; = 90&deg;).","<u>Solution:</u> F = Bil,",eq("B = "+f("F","il")+" = "+f("2.85","2.75 &times; 0.800")+" = "+f("2.85","2.20"),5),"<div class='box'>B = 1.30 T</div>"]];
+const N=[
+"Welcome. A wire carrying current makes a magnetic field around itself, and a wire carrying current in a magnetic field feels a force. The question asks about both. First the law that gives the field of a current. Second, a proof of the force on a wire. And third, a numerical to find a field from a measured force.",
+"Part a. The Biot Savart law. Take a tiny piece of the wire, length d l, carrying current i. At a point P, a distance r away, it makes a magnetic field d B equal to mu zero over four pi times i d l sine theta over r squared. Look at the picture: theta is the angle between the element and the line to P. The field is stronger for a bigger current and a longer element, strongest when theta is ninety degrees, and weaker as one over r squared. Its direction is at right angles to both, by the right hand screw rule: here out of the page.",
+"Part b. A current in a metal is a drift of electrons. Take a wire of length l and area A, with n free electrons per unit volume, placed in a field B. Look at the electrons drifting along the wire. Each moving charge feels the magnetic force q times v d cross B. The number of charges in the length l is n A l.",
+"All of them are pushed the same way, so the total force on the wire is n A l q times v d cross B. Now the current is i equal to n A q v d. So n A q v d times l becomes i l. The force is F equals i l cross B. When the wire is at right angles to the field, F equals B i l. The direction is given by Fleming's left hand rule: first finger for the field, second finger for the current, thumb for the force. Look at the wire being pushed up.",
+"Part c. The numbers. The wire is point eight hundred metres long, the current is two point seven five amperes and the force is two point eight five newtons. The wire is perpendicular to the field, so F equals B i l. B equals F over i l, that is two point eight five over two point seven five times point eight, which is two point eight five over two point two zero: one point three zero tesla."];
+const T=["Welcome: current, field and force","Part (a): the Biot-Savart law","Part (b) 1: charges in a wire in a field","Part (b) 2: the force on the wire","Part (c): the numerical"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+if(st==0||st==1){const ox=120,oy=330;Ln(60,330,200,330,ink,6);Tx('current element i dl',70,352,ink,13,true);AR(80,330,150,330,red,3);Dt(310,160,red,8);Tx('P',320,150,ink,15,true);Ln(150,330,310,160,mute,2,true);Tx('r',215,235,ink,15,true);Ln(150,330,230,330,mute,1,true);Tx('\u03b8',186,316,ink,14,true);
+ Cr(310,160,18,wire,2.5);Tx('\u2299',303,165,wire,18,true);Tx('dB  (out of the page)',335,170,wire,12,true);
+ if(st==1){Tx('dB = (\u03bc\u2080/4\u03c0) i dl sin\u03b8 / r\u00b2',24,60,red,17,true);Tx('\u221d i,  \u221d dl,  \u221d sin\u03b8,  \u221d 1/r\u00b2',24,92,ink,14,true);Tx('direction: right-hand screw rule',24,120,mute,13,true);Tx('\u03bc\u2080 = 4\u03c0 \u00d7 10\u207b\u2077 T m/A',24,148,mute,13,true)}
+ if(st==0)Tx('current makes a field; a field pushes a current',24,420,ink,15,true)}
+if(st==2||st==3){Bx(60,190,380,70,mute,.15);for(let y=60;y<=420;y+=60)for(let x=80;x<=460;x+=80){Tx('\u00d7',x,y,wire,14,true)}Tx('B into the page',360,60,wire,13,true);
+ for(let i=0;i<7;i++){const x=430-((i*60+(t*40))%360);Dt(x,225,wire,6);AR(x-8,225,x-30,225,wire,2);AR(x,218,x,200,red,2)}Tx('electrons drift \u2190 (current i \u2192)',80,290,ink,13,true);Tx('force on each moving charge f = q v\u1d05 \u00d7 B',80,314,red,13,true);Tx('N = n A l carriers in length l',80,338,ink,13,true);
+ if(st==3){AR(250,190,250,110,red,5);Tx('F = i l \u00d7 B',262,130,red,17,true);Tx('F = n A l q (v\u1d05 \u00d7 B),  i = n A q v\u1d05',24,380,ink,14,true);Tx('F = i l \u00d7 B,  and F = B i l  at 90\u00b0',24,408,red,16,true);Tx('Fleming\u2019s left-hand rule: field, current, force',24,436,mute,13,true)}}
+if(st==4){Bx(120,160,260,60,mute,.15);for(let x=140;x<=360;x+=60)Tx('\u00d7',x,120,wire,14,true);Tx('B',400,120,wire,14,true);AR(250,160,250,100,red,4);Tx('F = 2.85 N',262,110,red,14,true);Ln(100,190,400,190,ink,5);AR(130,190,200,190,wire,3);Tx('i = 2.75 A',150,210,ink,13,true);Ln(100,240,400,240,ink,1);Tx('l = 0.800 m',200,260,ink,13,true);
+ Tx('F = B i l  \u21d2  B = F / i l',24,330,ink,16,true);Tx('= 2.85 / (2.75 \u00d7 0.800) = 2.85 / 2.20',24,362,wire,15,true);Tx('B = 1.30 T',24,410,red,24,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[100,330],"a current element"],[.5,[310,160],"field at P"],[.9,[24,420],"current and field"]],
+[[0,[24,60],"the law"],[.5,[215,235],"distance r"],[.9,[335,170],"field direction"]],
+[[0,[200,225],"electrons drift"],[.5,[80,314],"force on each charge"],[.9,[80,338],"count the carriers"]],
+[[0,[250,150],"force on the wire"],[.5,[24,380],"add all the forces"],[.9,[24,436],"left hand rule"]],
+[[0,[250,190],"the wire"],[.5,[24,330],"B = F / i l"],[.9,[24,410],"1.30 tesla"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

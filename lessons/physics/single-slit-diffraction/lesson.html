@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fresnel and Fraunhofer diffraction and the intensity of a single slit pattern (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: distinguish Fresnel and Fraunhofer diffraction, derive the intensity I = R0 squared sin squared beta over beta squared for single slit Fraunhofer diffraction using the vector (phasor) method, and calculate a wavelength from the first minimum. English voice teacher with exam script. Based on AMIE Physics Oct 2025 Q4.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Optics &middot; AMIE Oct 2025 Q4(a), Q4(b), Q4(c)</div>
+<h1>Single slit diffraction: why light spreads and where it goes dark</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 4 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Distinguish between Fresnel and Fraunhofer classes of diffraction.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Derive the intensity equation of the single slit Fraunhofer diffraction of light as<div style="text-align:center;margin:2px 0"><i>I</i> = R<sub>0</sub><sup>2</sup> <span class="fr"><span>sin<sup>2</sup> &beta;</span><span>&beta;<sup>2</sup></span></span>, where symbols have their usual meaning.</div></div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>In Fraunhofer diffraction due to a narrow slit a screen is placed 2.6 cm away from the lens to obtain the pattern. If the slit width is 0.26 mm and the first minima lie 8 mm on either side of the central maximum, calculate the wavelength of light.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a CD shimmers and why the smallest detail a telescope can see is limited:</b> light that passes through a narrow opening spreads out into a bright central band and dark bands. The same single slit pattern sets the limit of resolution of cameras, microscopes and radio dishes.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A single slit with light spreading to a screen, a phasor arc whose chord gives the amplitude, the intensity curve with minima, and the triangle used for the numerical"></canvas><div id="hint">Watch the arrows add up in the phasor picture and follow the red dot on the intensity curve. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q4(a), Q4(b), Q4(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 4(a), 4(b) and 4(c)</div>","<u>Given:</u> a narrow slit of width a illuminated by plane monochromatic light of wavelength &lambda;."],
+["<u>Ans. to Q. No. 4(a)</u>","<table class='kt'><tr><th></th><th>Fresnel diffraction</th><th>Fraunhofer diffraction</th></tr><tr><td>1</td><td>Source or screen (or both) at a finite distance from the obstacle</td><td>Source and screen effectively at infinite distance</td></tr><tr><td>2</td><td>Incident wavefront is spherical or cylindrical</td><td>Incident wavefront is plane (parallel beam)</td></tr><tr><td>3</td><td>No lenses are needed</td><td>Two convex lenses are used to get parallel light and to focus it</td></tr><tr><td>4</td><td>Mathematics is complicated (half-period zones)</td><td>Mathematics is simple (plane waves)</td></tr></table>"],
+["<u>Ans. to Q. No. 4(b)</u>","<u>To derive:</u> I = R<sub>0</sub><sup>2</sup> "+f("sin<sup>2</sup>&beta;","&beta;<sup>2</sup>")+".","<u>Solution:</u> Let plane light fall on a slit of width a. Light diffracted at an angle &theta; is focused at a point P. Divide the slit into a very large number n of equal narrow strips, each sending a wavelet of amplitude A.","The path difference between the rays from the two edges is a sin&theta;, so the total phase difference between the edges is",eq("2&beta; = "+f("2&pi;","&lambda;")+" a sin&theta; &nbsp;&Rightarrow;&nbsp; &beta; = "+f("&pi; a sin&theta;","&lambda;"),1),"Adjacent strips differ in phase by &delta; = 2&beta;/n."],
+["The n wavelets are added as vectors of equal length A, each turned by &delta; from the last. As n &rarr; &infin; they form an arc of a circle of radius r. At &theta; = 0 all are in phase, so the arc would be straight with length",eq("R<sub>0</sub> = nA",2),"The arc subtends an angle 2&beta; at its centre, so R<sub>0</sub> = r(2&beta;):",eq("r = "+f("R<sub>0</sub>","2&beta;"),3),"The resultant amplitude R is the chord of the arc:",eq("R = 2r sin&beta; = "+f("R<sub>0</sub> sin&beta;","&beta;"),4)],
+["Intensity is proportional to the square of the amplitude, so",eq("I = R<sup>2</sup> = R<sub>0</sub><sup>2</sup> "+f("sin<sup>2</sup>&beta;","&beta;<sup>2</sup>"),5),"Hence shown. &nbsp;"+TH,"<u>Central maximum:</u> &beta; &rarr; 0, sin&beta;/&beta; &rarr; 1, I = R<sub>0</sub><sup>2</sup> (maximum).","<u>Minima:</u> sin&beta; = 0 with &beta; &ne; 0, i.e. &beta; = &plusmn;&pi;, &plusmn;2&pi;, &hellip;, so",eq("a sin&theta; = n&lambda; &nbsp;(n = 1, 2, 3, &hellip;)",6),"<u>Secondary maxima</u> (tan&beta; = &beta;) are much weaker: about 4.5 %, 1.6 % &hellip; of the central one."],
+["<u>Ans. to Q. No. 4(c)</u>","<u>Given:</u> a = 0.26 mm, D = 2.6 cm = 26 mm, first minimum at y = 8 mm from the centre.","For the first minimum (n = 1): a sin&theta; = &lambda;, and for a small angle sin&theta; &asymp; "+f("y","D")+":",eq("&lambda; = "+f("a y","D")+" = "+f("0.26 &times; 8","26")+" mm = 0.08 mm",7),"<div class='box'>&lambda; = 8 &times; 10<sup>&minus;5</sup> m</div>","<i>Note:</i> exact sin&theta; = 8/&radic;(8&sup2; + 26&sup2;) = 0.294 would give 7.65 &times; 10<sup>&minus;5</sup> m. A visible wavelength is about 5 &times; 10<sup>&minus;7</sup> m, so the printed 2.6 cm is probably 2.6 m; then &lambda; = 8 &times; 10<sup>&minus;7</sup> m (8000 &Aring;). Answered here as printed."]];
+const N=[
+"Welcome. Light going through a very narrow slit does not make a sharp shadow. It spreads, and on the screen we see a wide bright band with dark bands on both sides. This is diffraction. The question asks us to compare the two classes of diffraction, to derive the intensity formula of the single slit, and to find a wavelength from the position of the first dark band.",
+"Part a. Fresnel and Fraunhofer diffraction. In Fresnel diffraction, the source or the screen is at a finite distance, the wavefront is spherical or cylindrical, and no lenses are needed. The maths is hard. In Fraunhofer diffraction, source and screen are effectively at infinity, so the wavefront is plane, and we use two convex lenses to make the beam parallel and to focus it. The maths is simple. Look at the two pictures. Four marks: write four points of difference.",
+"Part b. Divide the slit of width a into very many narrow strips. Each sends a small wavelet to the point P on the screen. The ray from one edge travels a sine theta farther than the ray from the other edge. So the phase difference between the two edges is two pi over lambda times a sine theta. Call half of it beta. Beta equals pi a sine theta over lambda. Look at the slit: the strips are the thin slices.",
+"Now add the wavelets as arrows. Each strip gives an arrow of the same length, each turned a little from the last. Watch: as the angle grows, the arrows curl into an arc of a circle. The arc length is always R zero, the amplitude at the centre. The arc subtends the angle two beta, so its radius is R zero over two beta. The resultant is the chord, two r sine beta, which is R zero sine beta over beta. Look at the chord shrink as beta grows. Intensity is the square.",
+"So the intensity I equals R zero squared times sine squared beta over beta squared. At the centre, beta is zero and the intensity is largest. Look at the curve. It touches zero when sine beta is zero, at beta equal to plus or minus pi, two pi, three pi. That is a sine theta equal to n lambda, the condition for the dark bands. The side maxima are weak, only four point five percent, then one point six percent. Exam tip: draw this curve and write the minima condition.",
+"Part c. The numerical. The slit is point two six millimetres wide. The screen is two point six centimetres from the lens, and the first minimum is eight millimetres from the centre. At the first minimum a sine theta equals lambda. For small angles, sine theta is y over D, which is eight over twenty six. So lambda equals point two six millimetres times eight over twenty six, which is point zero eight millimetres, eight times ten to the minus five metres. Look at the triangle. This is far bigger than visible light, so the printed distance is probably two point six metres, which would give eight times ten to the minus seven. We answer as printed and note it."];
+const T=["Welcome: light through a narrow slit","Part (a): Fresnel and Fraunhofer","Part (b) 1: strips and phase difference","Part (b) 2: adding the wavelets","Part (b) 3: the intensity curve","Part (c): the numerical"];
+const IX=b=>270+b/(3*Math.PI)*210,IY=i=>420-i*170,sinc=b=>b==0?1:Math.pow(Math.sin(b)/b,2);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const slit=(x,w)=>{Ln(x,60,x,250-w/2,ink,5);Ln(x,250+w/2,x,440,ink,5)};
+if(st==0){slit(120,40);for(let k=0;k<5;k++){const r=((t*30+k*40)%200);c.strokeStyle=wire;c.globalAlpha=Math.max(0,1-r/200);c.lineWidth=2;c.beginPath();c.arc(120,250,r,-1.1,1.1);c.stroke();c.globalAlpha=1}
+ Ln(460,60,460,440,mute,3);for(let y=-190;y<=190;y+=4){const b=y/40*Math.PI/1.0,i=sinc(b);Ln(460,250+y,460+i*38,250+y,red,2)}
+ AR(30,250,110,250,wire,3);Tx('plane light',20,236,wire,12,true);Tx('slit',108,50,ink,12,true);Tx('screen',430,50,ink,12,true)}
+if(st==1){Tx('FRESNEL',60,60,red,15,true);Dt(50,150,red,7);for(let k=1;k<4;k++){c.strokeStyle=red;c.lineWidth=1.5;c.beginPath();c.arc(50,150,40*k,-.5,.5);c.stroke()}Ln(170,110,170,190,ink,5);Ln(250,100,250,200,mute,3);Tx('source and screen near',60,230,ink,12,true);Tx('curved wavefront, no lenses',60,250,mute,12,true);
+ Tx('FRAUNHOFER',300,60,good,15,true);Ln(300,150,360,150,good,2);for(let y=-30;y<=30;y+=15)Ln(320,150+y,340,150+y,good,2);Ln(370,110,370,190,ink,5);Ln(440,100,440,200,mute,3);Tx('plane wavefront, with lenses',290,230,ink,12,true);Tx('source and screen at infinity',290,250,mute,12,true);
+ Tx('Fresnel: spherical wave, close, no lens, hard maths',24,340,red,13,true);Tx('Fraunhofer: plane wave, far, lenses, simple maths',24,366,good,13,true)}
+if(st==2){slit(150,150);for(let i=0;i<7;i++){const y=250-75+i*25+12;Dt(150,y,wire,4);Ln(150,y,400,y+(y-250)*.0+Math.tan(.4)*250*(-1)+(i-3)*0,mute,.5)}
+ const th=.35;[175,325].forEach(y=>Ln(150,y,150+260,y-Math.tan(th)*260,red,2));Ln(150,325,240,325,mute,1,true);Ln(150,175,150+60,175,mute,1,true);Tx('\u03b8',200,310,red,14,true);Ln(150,325,150+(325-175)*Math.sin(th)*Math.cos(th)*0+0,325,mute,1);
+ Tx('a',116,255,ink,15,true);Tx('path difference of the edge rays = a sin\u03b8',24,380,ink,14,true);Tx('phase difference = 2\u03b2 = (2\u03c0/\u03bb) a sin\u03b8',24,406,wire,14,true);Tx('\u03b2 = \u03c0 a sin\u03b8 / \u03bb',24,436,red,17,true)}
+if(st==3){const beta=.2+2.8*(.5+.5*Math.sin(t*.5)),L=210,n=80;let x=70,y=300,pts=[[x,y]];for(let i=0;i<n;i++){const ph=((i+.5)/n*2-1)*beta;x+=Math.cos(ph)*L/n;y-=Math.sin(ph)*L/n*0+Math.sin(ph)*L/n*-1;pts.push([x,y])}
+ c.strokeStyle=wire;c.lineWidth=4;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+ const p0=pts[0],p1=pts[n];Ln(p0[0],p0[1],p1[0],p1[1],red,4);Dt(p0[0],p0[1],ink,5);Tx('arc length = R\u2080',70,350,wire,14,true);Tx('chord R = R\u2080 sin\u03b2 / \u03b2',70,376,red,14,true);Tx('\u03b2 = '+beta.toFixed(2)+'   R / R\u2080 = '+(Math.sin(beta)/beta).toFixed(2),70,408,ink,14,true);Tx('arc angle = 2\u03b2,  radius r = R\u2080 / 2\u03b2',70,436,mute,13,true);Tx('amplitudes add as arrows',24,80,mute,14,true);Tx('as \u03b2 grows the arc curls up',24,104,mute,13)}
+if(st==4){Ln(40,IY(0),490,IY(0),mute,1.5);Ln(IX(0),IY(1.15),IX(0),IY(0),mute,1);Pl(sinc,-3*Math.PI,3*Math.PI,IX,IY,red,3.5);[-3,-2,-1,1,2,3].forEach(n=>{Dt(IX(n*Math.PI),IY(0),ink,4);Tx((n<0?'\u2212':'')+Math.abs(n)+'\u03c0',IX(n*Math.PI)-8,IY(0)+18,ink,12,true)});
+ const b=(t*.9%6.0)-3,bb=b*Math.PI;Dt(IX(bb),IY(sinc(bb)),good,6);Tx('I = R\u2080\u00b2 sin\u00b2\u03b2 / \u03b2\u00b2',40,90,red,17,true);Tx('central maximum: \u03b2 = 0',40,122,ink,14,true);Tx('minima: a sin\u03b8 = n\u03bb',40,148,wire,14,true);Tx('side maxima: 4.5 %, 1.6 % ...',40,174,mute,13,true);Tx('\u03b2',480,IY(0)+18,mute,13,true)}
+if(st==5){Ln(60,300,320,300,ink,3);Ln(320,300,320,220,wire,3);Ln(60,300,320,220,red,3);Tx('D = 2.6 cm',150,322,ink,14,true);Tx('y = 8 mm',330,264,wire,14,true);Tx('\u03b8',100,292,red,16,true);Tx('lens',40,330,mute,12,true);Tx('screen',300,210,mute,12,true);
+ Tx('a sin\u03b8 = \u03bb,   sin\u03b8 \u2248 y / D = 8 / 26',24,60,ink,15,true);Tx('\u03bb = a y / D = 0.26 \u00d7 8 / 26 mm',24,92,wire,15,true);Tx('\u03bb = 0.08 mm = 8 \u00d7 10\u207b\u2075 m',24,130,red,20,true);Tx('as printed. If D were 2.6 m: \u03bb = 8 \u00d7 10\u207b\u2077 m',24,380,mute,13,true);Tx('(visible light is about 5 \u00d7 10\u207b\u2077 m)',24,402,mute,13,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[120,250],"the narrow slit"],[.5,[400,250],"waves spread out"],[.9,[460,250],"bright centre, dark sides"]],
+[[0,[50,150],"Fresnel: near"],[.5,[330,150],"Fraunhofer: far, plane waves"],[.9,[24,340],"four points of difference"]],
+[[0,[150,250],"slit width a"],[.5,[240,300],"angle theta"],[.9,[24,436],"beta"]],
+[[0,[70,300],"arrows add up"],[.5,[70,376],"chord is the amplitude"],[.9,[70,436],"arc subtends 2 beta"]],
+[[0,[IX(0),IY(1)],"central maximum"],[.5,[IX(Math.PI),IY(0)],"first minimum"],[.9,[40,148],"minima condition"]],
+[[0,[60,300],"lens"],[.4,[320,260],"8 mm from the centre"],[.8,[24,130],"lambda = 0.08 mm"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

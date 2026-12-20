@@ -71,6 +71,8 @@ Open question for owner: English only, or English + Bangla explanations?
 - Step PH1 (v5.1): Physics added as a live subject with the printed questions of Oct 2025, Apr 2025 and Oct 2024 (63 parts, exam-style cards). All new. No solutions yet; waiting for the owner to say start. Owner rule: question first, exactly as printed, then solution steps.
 
 - Step PH2: Physics lesson 1 kinetic-theory-molecule-energy (Oct 2025 Q1(a)(b)(c)). Next: Oct 2025 Q2.
+- Step PH3: Physics lesson 2 carnot-engine-efficiency (Oct 2025 Q2 a-c, Apr 2025 Q2(b), Oct 2024 Q2(b)). Next: Oct 2025 Q3.
+- Step PH4: all remaining Physics lessons done (18 lessons, 63 of 63 question parts). Nothing left for Physics except the checks listed in HANDOFF section 12 (voice, PDF page, real browser).
 
 - Step EM1 (v5.2): Engineering Materials added as a live subject (id engmat) with the printed questions of Oct 2024 (13 parts) and Apr 2023 (16 parts), exam-style cards, Apr 2023 Q6(a) Tables 1-5 inside. All new. Source PDF kept in resources/Materials_Board_Questions.pdf (delete this folder before publishing on GitHub if you do not want the scan online). No solutions yet; waiting for the owner to say start. Owner rule: question first, exactly as printed, then solution steps. See HANDOFF 13.
 - Step EM2 (v5.3): Engineering Materials lesson 1 corrosion-reinforcement (Oct 2024 Q1(a)) built with tools/build_materials_lessons.py. Checked in headless Chromium; real voice NOT RUN. Next: Oct 2024 Q1(b).

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reverberation, reverberation time and Sabine’s formula (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: define reverberation and reverberation time, derive Sabine’s formula T = 0.161 V / (sum of a S) from the growth and decay of sound in an auditorium, and calculate the average absorption coefficient and reverberation time of a room. English voice teacher with exam script. Based on AMIE Physics Oct 2025 Q6.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Acoustics &middot; AMIE Oct 2025 Q6(a), Q6(b), Q6(c)</div>
+<h1>Reverberation: why a hall can sound clear or muddy</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2025 Q. No. 6 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>What are reverberation and reverberation time?</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Find out the reverberation formula to express the rise and fall of sound in an auditorium.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>The volume of a room is 600 cm<sup>3</sup>. The areas of wall, floor and ceiling are 220, 110 and 110 cm<sup>2</sup>, respectively. The average absorption coefficient for walls, ceiling and floor are 0.03, 0.80 and 0.06. Calculate the average sound absorption coefficient and the reverberation time.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Concert halls, classrooms, mosques and cinemas</b> are designed so that sound dies away neither too fast (it sounds dead) nor too slowly (it sounds muddy, words blur together). The reverberation time, about 1 second for speech and 2 seconds for music, is the number an acoustic engineer designs for.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A room with sound reflecting from the walls, the growth and decay curve of sound intensity, and a bar chart of absorbing areas"></canvas><div id="hint">Watch the sound intensity rise to a steady level and fall again. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2025 Q6(a), Q6(b), Q6(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(a), 6(b) and 6(c)</div>","<u>Given:</u> a hall of volume V with surfaces of areas S<sub>1</sub>, S<sub>2</sub>, &hellip; and absorption coefficients a<sub>1</sub>, a<sub>2</sub>, &hellip;"],
+["<u>Ans. to Q. No. 6(a)</u>","<u>Reverberation:</u> The persistence of sound in a room after the source has stopped, because of repeated reflections from the walls, floor and ceiling, until it is completely absorbed.","<u>Reverberation time (T):</u> The time taken for the intensity of sound to fall to one-millionth (10<sup>&minus;6</sup>) of its initial value after the source is switched off; that is, a fall of 60 dB."],
+["<u>Ans. to Q. No. 6(b)</u>","<u>To find:</u> the formula for the rise and fall of sound in a hall.","<u>Rise of sound.</u> Let the source give power P (energy per second) in a hall of volume V. Let E = energy density (energy per unit volume), and let A = &Sigma;aS = total absorption. At speed c, the energy absorbed per second at the surfaces is proportional to the energy density and to the absorption:",eq("absorbed per second = "+f("c","4")+" A E",1),"(the factor 1/4 comes from averaging over all directions of incidence). The energy in the hall is E V, so the rate of increase is",eq("V "+f("dE","dt")+" = P &minus; "+f("cA","4")+" E",2)],
+["Solving (2) with E = 0 at t = 0:",eq("E = "+f("4P","cA")+"(1 &minus; e<sup>&minus;cAt/4V</sup>)",3),"The energy rises and reaches a steady maximum E<sub>m</sub> = 4P/cA.","<u>Fall of sound.</u> When the source is switched off (P = 0, starting from E<sub>m</sub>), (2) gives",eq("V "+f("dE","dt")+" = &minus;"+f("cA","4")+" E &nbsp;&Rightarrow;&nbsp; E = E<sub>m</sub> e<sup>&minus;cAt/4V</sup>",4)],
+["<u>Reverberation time:</u> E falls to 10<sup>&minus;6</sup> E<sub>m</sub> when t = T:",eq("10<sup>&minus;6</sup> = e<sup>&minus;cAT/4V</sup> &nbsp;&Rightarrow;&nbsp; T = "+f("4V","cA")+" ln 10<sup>6</sup> = "+f("4V &times; 13.8","cA"),5),"With c = 340 m s<sup>&minus;1</sup> (V in m<sup>3</sup>, A in m<sup>2</sup>):","<div class='box'>T = "+f("0.161 V","&Sigma;aS")+" &nbsp;(Sabine&rsquo;s formula)</div>","Large volume and small absorption give a long reverberation time."],
+["<u>Ans. to Q. No. 6(c)</u>","<u>Given:</u> V = 600 (units<sup>3</sup>); wall 220, floor 110, ceiling 110 (units<sup>2</sup>); a<sub>wall</sub> = 0.03, a<sub>ceiling</sub> = 0.80, a<sub>floor</sub> = 0.06. <i>Printed in cm; taken as m<sup>3</sup> and m<sup>2</sup> for Sabine&rsquo;s formula.</i>","<u>Total absorption:</u>",eq("&Sigma;aS = 220 &times; 0.03 + 110 &times; 0.80 + 110 &times; 0.06 = 6.6 + 88 + 6.6 = 101.2",6),"<u>Average absorption coefficient:</u>",eq("&#257; = "+f("&Sigma;aS","&Sigma;S")+" = "+f("101.2","220 + 110 + 110")+" = "+f("101.2","440")+" = 0.23",7),"<u>Reverberation time:</u>",eq("T = "+f("0.161 V","&Sigma;aS")+" = "+f("0.161 &times; 600","101.2")+" = 0.95 s",8),"<div class='box'>&#257; = 0.23 &nbsp;, &nbsp; T &asymp; 0.95 s</div>"]];
+const N=[
+"Welcome. Clap your hands in a big empty hall and you hear the sound last after the clap has ended. Look at the room: the sound bounces from wall to wall, losing a little energy at each reflection. The question asks us to define this effect, to derive the formula for how the sound rises and falls in a hall, and to calculate the reverberation time of a room.",
+"Part a. Reverberation is the persistence of sound in a room after the source has stopped, caused by repeated reflections. The reverberation time is the time taken for the sound intensity to fall to one millionth of its initial value, a drop of sixty decibels. Look at the curve: the sound falls steeply at first and then fades. Exam tip: two definitions, four marks, so write both clearly.",
+"Part b. Switch the source on. It supplies energy at a rate P. The walls absorb energy at a rate proportional to the energy density E, to the speed of sound c, and to the total absorption A, which is the sum of the absorption coefficient times area for all surfaces. The factor one quarter comes from averaging over directions. The energy in the hall is E times V. So V dE over dt equals P minus c A over four times E. Look at the bars: the bigger the absorbing area, the faster the sound is soaked up.",
+"Solve it with E zero at the start. E equals four P over c A times one minus e to the minus c A t over four V. The sound rises and levels off at four P over c A. Look at the left side of the curve. Now switch the source off. With P equal to zero, E falls exponentially: E equals E maximum times e to the minus c A t over four V. That is the right side of the curve.",
+"The reverberation time T is when E has fallen to ten to the minus six of its maximum. Take logarithms: T equals four V over c A times the natural log of a million, which is thirteen point eight. Put c equal to three hundred and forty metres per second. We get T equals zero point one six one V over the sum of a S. This is Sabine's formula. A big hall with little absorption rings for a long time.",
+"Part c. The numbers. The areas are two twenty, one ten and one ten, and the coefficients point zero three, point eight and point zero six. The total absorption is six point six plus eighty eight plus six point six, which is one hundred and one point two. The total area is four forty, so the average coefficient is point two three. And T equals point one six one times six hundred over one hundred and one point two, which is point nine five seconds. The question prints centimetres, but we use metres in Sabine's formula."];
+const T=["Welcome: sound in a room","Part (a): the definitions","Part (b) 1: energy balance","Part (b) 2: rise and fall","Part (b) 3: Sabine's formula","Part (c): the numerical"];
+const RX=u=>60+u/16*430,RY=e=>420-e*210;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const room=()=>{c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(40,70,260,180);const tt=t*1.2;for(let i=0;i<3;i++){const a=i*2.1+.4,sp=1.3+i*.4;const x=170+105*tri(tt*sp*.5+i)*2-105,y=160+70*tri(tt*sp*.37+i*2)*2-70;Dt(170+(x-170)*.95,y,wire,6);}Dt(70,160,red,9);Tx('source',50,150,red,12,true);for(let k=0;k<4;k++){const r=((t*40+k*30)%120);c.strokeStyle=wire;c.globalAlpha=Math.max(0,1-r/120);c.lineWidth=2;c.beginPath();c.arc(70,160,r,-1.2,1.2);c.stroke();c.globalAlpha=1}};
+const curve=(upto)=>{Ln(60,420,500,420,mute,1.5);Ln(60,200,60,420,mute,1.5);Tx('time',470,440,mute,12);Tx('sound energy E',330,250,mute,12,true);const Em=1;Pl(u=>u<8?Em*(1-Math.exp(-.5*u)):Em*Math.exp(-.5*(u-8)),0,upto,RX,RY,red,3.5)};
+if(st==0){room();Tx('sound bounces and fades slowly',24,330,ink,15,true);Tx('hall: volume V, surface areas S, absorption a',24,360,mute,13,true)}
+if(st==1){curve(16);Ln(RX(8),200,RX(8),420,mute,1,true);Tx('source off',RX(8)+4,214,ink,12,true);Ln(60,RY(1e-0*.05),RX(13),RY(1e-0*.05),good,1.5,true);Tx('10\u207b\u2076 of the initial value:  60 dB drop',90,100,good,14,true);Tx('reverberation time T = time for the sound to fall by 60 dB',24,70,ink,14,true);Dt(RX(8),RY(1),red,5);Dt(RX(8+6.9),RY(Math.exp(-.5*6.9)),good,6);Tx('T',RX(8+3.4),RY(0.5)+40,good,16,true)}
+if(st==2){room();Tx('V dE/dt = P \u2212 (cA/4) E',24,310,red,17,true);Tx('P: power supplied by the source',24,340,ink,13,true);Tx('(cA/4) E: absorbed by the surfaces',24,364,mute,13,true);Tx('A = \u03a3 a S  (total absorption)',24,388,wire,14,true);[['wall',220,.03],['ceiling',110,.8],['floor',110,.06]].forEach((q,i)=>{Bx(330,90+i*50,q[1]*q[2]*1.5+3,24,wire,.5);Tx(q[0]+'  a S = '+(q[1]*q[2]).toFixed(1),336,106+i*50+0,ink,11,true)})}
+if(st==3){curve(16);Tx('rise:  E = (4P/cA)(1 \u2212 e^(\u2212cAt/4V))',24,70,wire,14,true);Tx('fall:  E = E\u2098 e^(\u2212cAt/4V)',24,100,red,14,true);Tx('E\u2098 = 4P / cA',100,RY(1)-8,ink,13,true);const u=(t*2.2)%16;Dt(RX(u),RY(u<8?1-Math.exp(-.5*u):Math.exp(-.5*(u-8))),good,7)}
+if(st==4){curve(16);Tx('E = 10\u207b\u2076 E\u2098  at t = T',24,70,ink,15,true);Tx('T = (4V / cA) ln 10\u2076',24,102,wire,15,true);Tx('T = 0.161 V / \u03a3aS',24,148,red,22,true);Tx('Sabine\u2019s formula, c = 340 m/s',24,178,mute,13,true)}
+if(st==5){Tx('\u03a3aS = 220\u00d70.03 + 110\u00d70.80 + 110\u00d70.06',24,70,ink,14,true);Tx('= 6.6 + 88 + 6.6 = 101.2',24,98,wire,15,true);Tx('\u0101 = 101.2 / 440 = 0.23',24,144,red,19,true);Tx('T = 0.161 \u00d7 600 / 101.2',24,200,ink,16,true);Tx('T \u2248 0.95 s',24,240,red,22,true);[['wall',6.6],['ceiling',88],['floor',6.6]].forEach((q,i)=>{Bx(60,290+i*40,q[1]*3.6,24,i==1?red:wire,.5);Tx(q[0]+'  '+q[1],68,306+i*40,ink,12,true)});Tx('ceiling absorbs most (a = 0.80)',24,430,mute,13,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[70,160],"the source"],[.5,[170,160],"sound bounces"],[.9,[24,360],"hall volume and absorption"]],
+[[0,[RX(8),RY(1)],"source switched off"],[.5,[RX(14),RY(.05)],"1 millionth"],[.9,[24,70],"reverberation time T"]],
+[[0,[24,310],"energy balance"],[.5,[330,140],"absorbing surfaces"],[.9,[24,388],"A = sum aS"]],
+[[0,[RX(3),RY(.8)],"rising"],[.5,[RX(8),RY(1)],"steady maximum"],[.9,[RX(12),RY(.3)],"falling"]],
+[[0,[24,70],"fall to 10^-6"],[.5,[24,102],"take the log"],[.9,[24,148],"Sabine's formula"]],
+[[0,[24,98],"total absorption"],[.5,[24,144],"average coefficient"],[.9,[24,240],"T = 0.95 s"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

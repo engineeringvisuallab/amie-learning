@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Electric flux, Gauss’s law and the field of sheets of charge (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: define electric flux, state and prove Gauss’s law, derive the field of a plane sheet of charge sigma over 2 epsilon0, and find the field in the three regions of two large sheets of charge +6.8 and -4.3 mC per square metre. English voice teacher with exam script. Based on AMIE Physics Apr 2025 Q6.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Electrostatics &middot; AMIE Apr 2025 Q6(a), Q6(b), Q6(c)</div>
+<h1>Gauss’s law and the field of charged sheets</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2025 Q. No. 6 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Define electric flux. Give an expression for the flux in an electric field.</div><span class="exm">(4)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>State and prove Gauss&rsquo;s law of electrostatics. Using this theorem, derive an expression for the electric field at a point due to a plane sheet of charge.</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>Portions of two large sheets of charge with uniform surface charge densities &sigma;<sub>+</sub> = +6.8 mC/m<sup>2</sup> and &sigma;<sub>&minus;</sub> = &minus;4.3 mC/m<sup>2</sup>. Find the electric field <i>E</i> of two sheets.</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>The two plates of a capacitor</b> are two large sheets of opposite charge. The field between them, σ/ε0, is what stores energy in a camera flash and in the memory cells of a computer. Gauss’s law gives that field in one line.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A loop in a uniform field tilting to change the flux, a charge inside a sphere and an odd shaped surface, a pillbox around a charged sheet, and field arrows around two sheets"></canvas><div id="hint">Watch the field lines pass through the tilting loop, the pillbox around the sheet and the arrows in three regions. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2025 Q6(a), Q6(b), Q6(c) &middot; 4 + 12 + 4 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(a), 6(b) and 6(c)</div>","<u>Given:</u> electric field <b>E</b>, charges and charged sheets in vacuum."],
+["<u>Ans. to Q. No. 6(a)</u>","<u>Electric flux:</u> The number of electric field lines passing normally through a surface. For a small area d<b>A</b> in a field <b>E</b>:",eq("d&Phi; = <b>E</b>&middot;d<b>A</b> = E dA cos&theta;",1),"where &theta; is the angle between E and the normal to the surface. For a uniform field over a plane area A:",eq("&Phi; = EA cos&theta; &nbsp;&nbsp;, &nbsp; &Phi; = &int; <b>E</b>&middot;d<b>A</b> &nbsp;(in general)",2),"Flux is a scalar; unit N m<sup>2</sup> C<sup>&minus;1</sup> (or V m)."],
+["<u>Ans. to Q. No. 6(b)</u>","<u>Gauss&rsquo;s law:</u> The total flux through any closed surface in vacuum is 1/&epsilon;<sub>0</sub> times the net charge enclosed:",eq("&Phi; = &oint; <b>E</b>&middot;d<b>A</b> = "+f("q","&epsilon;<sub>0</sub>"),3),"<u>Proof.</u> Charge q at the centre of a sphere of radius r. E = q/4&pi;&epsilon;<sub>0</sub>r<sup>2</sup> is radial and constant on the sphere, parallel to d<b>A</b>:",eq("&Phi; = E &times; 4&pi;r<sup>2</sup> = "+f("q","4&pi;&epsilon;<sub>0</sub>r<sup>2</sup>")+" &times; 4&pi;r<sup>2</sup> = "+f("q","&epsilon;<sub>0</sub>"),4),"For a surface of any shape, the flux through the area dA is d&Phi; = "+f("q","4&pi;&epsilon;<sub>0</sub>")+" "+f("dA cos&theta;","r<sup>2</sup>")+" = "+f("q","4&pi;&epsilon;<sub>0</sub>")+" d&Omega;, where d&Omega; is the solid angle. The whole closed surface subtends &Omega; = 4&pi;, so &Phi; = q/&epsilon;<sub>0</sub>. For a charge outside the surface the incoming and outgoing flux cancel: &Phi; = 0. For many charges, add (superposition). &nbsp;"+TH],
+["<u>Field of a plane sheet of charge</u> (infinite, surface charge density &sigma; C m<sup>&minus;2</sup>). By symmetry E is perpendicular to the sheet, equal in magnitude at equal distances on both sides, pointing away from it for &sigma; &gt; 0.","Take a cylindrical pillbox (Gaussian surface) of end area A, cutting the sheet, with the ends at equal distances on both sides.","Flux through the curved wall = 0 (E parallel to it). Flux through the two ends = EA + EA = 2EA. Charge enclosed = &sigma;A. Gauss&rsquo;s law:",eq("2EA = "+f("&sigma;A","&epsilon;<sub>0</sub>"),5),"<div class='box'>E = "+f("&sigma;","2&epsilon;<sub>0</sub>")+"</div>","independent of the distance from the sheet."],
+["<u>Ans. to Q. No. 6(c)</u>","<u>Given:</u> &sigma;<sub>+</sub> = +6.8 mC m<sup>&minus;2</sup> = 6.8 &times; 10<sup>&minus;3</sup> C m<sup>&minus;2</sup>, &sigma;<sub>&minus;</sub> = &minus;4.3 &times; 10<sup>&minus;3</sup> C m<sup>&minus;2</sup>, two large parallel sheets. Each sheet gives E = |&sigma;|/2&epsilon;<sub>0</sub>, away from + and towards &minus;; add as vectors.","<u>Between the sheets</u> (both fields point from the + sheet towards the &minus; sheet):",eq("E = "+f("&sigma;<sub>+</sub> + |&sigma;<sub>&minus;</sub>|","2&epsilon;<sub>0</sub>")+" = "+f("(6.8 + 4.3) &times; 10<sup>&minus;3</sup>","2 &times; 8.85 &times; 10<sup>&minus;12</sup>"),6),"<div class='box'>E = 6.27 &times; 10<sup>8</sup> N C<sup>&minus;1</sup>, from + to &minus;</div>"],
+["<u>Outside the sheets</u> (the two fields oppose; the + sheet is the larger):",eq("E = "+f("&sigma;<sub>+</sub> &minus; |&sigma;<sub>&minus;</sub>|","2&epsilon;<sub>0</sub>")+" = "+f("(6.8 &minus; 4.3) &times; 10<sup>&minus;3</sup>","2 &times; 8.85 &times; 10<sup>&minus;12</sup>"),7),"<div class='box'>E = 1.41 &times; 10<sup>8</sup> N C<sup>&minus;1</sup>, directed away from the sheets on both outer sides</div>","So E is large (6.27 &times; 10<sup>8</sup> N C<sup>&minus;1</sup>) between the sheets and smaller (1.41 &times; 10<sup>8</sup> N C<sup>&minus;1</sup>) outside."]];
+const N=[
+"Welcome. Imagine rain falling through a window. The amount that comes in depends on how hard it rains, how big the window is, and how the window is tilted. Electric flux is exactly that, with field lines in place of rain. The question asks us to define flux, to state and prove Gauss's law, to find the field of a sheet of charge, and to find the field around two sheets.",
+"Part a. Electric flux through a small area is E dot d A, which is E d A cosine theta, where theta is the angle between the field and the normal to the surface. Watch the loop tilt. Face on, all the lines go through: maximum flux. Edge on, none go through: zero flux. For a uniform field over a flat area, the flux is E A cosine theta. It is a scalar, measured in newton metre squared per coulomb.",
+"Part b. Gauss's law: the flux through any closed surface equals the charge inside divided by epsilon zero. Proof for a point charge at the centre of a sphere: the field is radial and the same everywhere on the sphere, so the flux is E times four pi r squared. With E equal to q over four pi epsilon zero r squared, the flux is q over epsilon zero. For an odd shape, the flux through each small piece depends only on the solid angle. The total solid angle around a point is four pi, so the answer is the same. Look at the two surfaces. A charge outside gives zero.",
+"Now a large flat sheet with surface charge density sigma. By symmetry the field is perpendicular to the sheet, the same on both sides. Take a pillbox through the sheet. Look at the pillbox: the curved wall has no flux because the field is parallel to it. The two ends together give two E A. The charge inside is sigma A. So two E A equals sigma A over epsilon zero. E equals sigma over two epsilon zero. It does not depend on the distance.",
+"Part c. Two large sheets: plus six point eight, and minus four point three millicoulombs per square metre. Each one gives sigma over two epsilon zero. Between the sheets, the plus sheet pushes away and the minus sheet pulls toward, so both fields point the same way and they add. Look at the arrows in the middle. The field is six point eight plus four point three, over two epsilon zero: six point two seven times ten to the eight newtons per coulomb, from the plus sheet to the minus sheet.",
+"Outside the sheets, the two fields point opposite ways and subtract. The plus sheet is stronger, so the net field points away from the sheets. It is six point eight minus four point three, over two epsilon zero: one point four one times ten to the eight newtons per coulomb, on both outer sides. Exam tip: state the three regions separately, with direction, and use epsilon zero equal to eight point eight five times ten to the minus twelve."];
+const T=["Welcome: flux, like rain through a window","Part (a): electric flux","Part (b) 1: Gauss's law and its proof","Part (b) 2: the field of a plane sheet","Part (c) 1: between two sheets","Part (c) 2: outside the sheets"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const lines=(x0,x1,n,col)=>{for(let i=0;i<n;i++){const y=100+i*40;AR(x0,y,x1,y,col||mute,2)}};
+if(st==0||st==1){lines(40,470,8,mute);const th=Math.PI/2*(.5+.5*Math.cos(t*.8)),cx=250,cy=260,L=110;const dx=Math.sin(th)*0,dy=Math.cos(th)*L;Ln(cx-Math.sin(th)*L*0+0,cy-L*Math.cos(th),cx+0,cy+L*Math.cos(th),red,6);Ln(cx,cy,cx+60*Math.cos(th+Math.PI/2)*-1*0+60*Math.cos(th),cy,wire,0);
+ const nx=Math.cos(th),ny=0;AR(cx,cy,cx+70*Math.cos(th),cy-70*Math.sin(th)*0,good,3);Tx('normal',cx+72*Math.cos(th),cy-8,good,12,true);Tx('loop',cx-L*.1,cy-L*Math.cos(th)-10,red,12,true);Tx('\u03b8 = '+(th*180/Math.PI).toFixed(0)+'\u00b0   flux = EA cos\u03b8 = '+(Math.cos(th)).toFixed(2)+' EA',24,420,ink,15,true);
+ if(st==1){Tx('\u03a6 = \u222b E\u00b7dA = EA cos\u03b8',24,380,red,17,true)}if(st==0)Tx('E field lines like rain; the loop is the window',24,380,mute,14,true)}
+if(st==2){Cr(150,200,90,wire,3);Dt(150,200,red,8);Tx('+q',138,170,ink,13,true);radial(150,200,10,12,86,red);c.strokeStyle=mute;c.lineWidth=2.5;c.beginPath();c.moveTo(310,120);c.bezierCurveTo(420,80,490,200,420,260);c.bezierCurveTo(380,320,300,300,290,220);c.bezierCurveTo(280,160,300,140,310,120);c.stroke();Dt(370,190,red,8);Tx('+q',358,166,ink,13,true);for(let i=0;i<8;i++){const a=i*.8;AR(370+10*Math.cos(a),190+10*Math.sin(a),370+70*Math.cos(a),190+60*Math.sin(a),red,1.5)}
+ Dt(470,320,wire,6);Tx('charge outside: net flux 0',330,350,mute,12,true);Tx('\u03a6 = q / \u03b5\u2080 for any closed surface',24,400,red,17,true);Tx('E \u00d7 4\u03c0r\u00b2 = q/\u03b5\u2080   (sphere);  d\u03a9 total = 4\u03c0',24,428,ink,13,true)}
+function radial(cx,cy,n,r0,r1,col){for(let i=0;i<n;i++){const a=i/n*2*Math.PI;AR(cx+r0*Math.cos(a),cy+r0*Math.sin(a),cx+r1*Math.cos(a),cy+r1*Math.sin(a),col,2)}}
+if(st==3){const x=260;Ln(x,50,x,380,red,7);[130,200,270].forEach(y=>{AR(x+8,y,x+110,y,red,2);AR(x-8,y,x-110,y,red,2)});c.strokeStyle=wire;c.lineWidth=2.5;c.strokeRect(x-70,150,140,100);Ln(x-70,150,x+70,150,wire,2.5);Tx('pillbox, end area A',x+80,160,wire,12,true);Tx('+\u03c3 sheet',x+8,60,red,13,true);
+ Tx('ends: flux = EA + EA',24,320,ink,14,true);Tx('wall: no flux',24,344,mute,13,true);Tx('inside: \u03c3 A',24,368,wire,14,true);Tx('2EA = \u03c3A / \u03b5\u2080  \u21d2  E = \u03c3 / 2\u03b5\u2080',24,420,red,19,true)}
+if(st==4||st==5){const xp=190,xm=350;Ln(xp,60,xp,360,red,7);Ln(xm,60,xm,360,wire,7);Tx('+6.8 mC/m\u00b2',xp-70,50,red,12,true);Tx('\u22124.3 mC/m\u00b2',xm-20,50,wire,12,true);
+ [120,200,280].forEach(y=>{if(st==4){AR(xp+10,y,xm-10,y,red,4)}else{AR(xp-10,y,xp-100,y,red,2.5);AR(xm+10,y,xm+100,y,red,2.5)}});
+ if(st==4){Tx('E = (6.8 + 4.3)\u00d710\u207b\u00b3 / (2 \u00d7 8.85\u00d710\u207b\u00b9\u00b2)',24,400,ink,14,true);Tx('E = 6.27 \u00d7 10\u2078 N/C,  from + to \u2212',24,430,red,17,true);Tx('both fields add',xp+30,100,mute,12,true)}
+ else{Tx('E = (6.8 \u2212 4.3)\u00d710\u207b\u00b3 / (2 \u00d7 8.85\u00d710\u207b\u00b9\u00b2)',24,400,ink,14,true);Tx('E = 1.41 \u00d7 10\u2078 N/C, away from the sheets',24,430,red,17,true);Tx('fields oppose',xp+30,100,mute,12,true)}}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[40,200],"field lines like rain"],[.5,[250,260],"the loop is the window"],[.9,[24,380],"depends on the tilt"]],
+[[0,[250,260],"tilting loop"],[.5,[250,260],"face on: maximum"],[.9,[24,380],"edge on: zero"]],
+[[0,[150,200],"charge in a sphere"],[.5,[370,190],"any shape, same flux"],[.9,[330,350],"outside charge: zero"]],
+[[0,[260,200],"the charged sheet"],[.5,[190,150],"the pillbox"],[.9,[24,420],"E = sigma / 2 eps0"]],
+[[0,[270,200],"between: fields add"],[.5,[24,400],"values"],[.9,[24,430],"6.27e8 N/C"]],
+[[0,[100,200],"outside: fields oppose"],[.5,[24,400],"values"],[.9,[24,430],"1.41e8 N/C"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

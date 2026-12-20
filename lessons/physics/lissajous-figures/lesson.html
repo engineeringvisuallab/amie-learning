@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lissajous figures: two perpendicular simple harmonic motions and a numerical on SHM (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson: define Lissajous figures, derive the general equation of the path of a particle acted on by two perpendicular simple harmonic motions with different amplitudes and a phase difference, study the cases 0, pi/4 and pi, and find amplitude, frequency and displacement of y = 12 sin(2 pi t / 10 + pi/4) at t = 1.25 s. English voice teacher with exam script. Based on AMIE Physics Apr 2025 Q4.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/physics/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Physics lessons</a>
+<div class="tag">Physics &middot; Oscillations and waves &middot; AMIE Apr 2025 Q4(a), Q4(b), Q4(c)</div>
+<h1>Lissajous figures: drawing with two vibrations at right angles</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2025 Q. No. 4 &middot; 20 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Define the lissajous figures.</div><span class="exm">(2)</span></div><div class="exr"><div class="exb"><b class="exl">(b)</b>Derive a general expression for the resultant vibration of a particle simultaneously acted upon two initially perpendicular simple harmonic vibrations, having the same time but different amplitudes and phase angles. What happens if the phase difference is (i) 0, (ii) &pi;/4 and (iii) &pi; radians?</div><span class="exm">(12)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>A particle executes simple harmonic motion given by the equation,<div style="text-align:center;margin:2px 0"><i>y</i> = 12 sin( <span class="fr"><span>2&pi;<i>t</i></span><span>10</span></span> + &pi;/4 )</div>Calculate (i) amplitude, (ii) frequency, and (iii) displacement at <i>t</i> = 1.25 sec.</div><span class="exm">(6)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>An oscilloscope draws Lissajous figures</b> when two signals are fed to its x and y inputs. Engineers use the shape to compare two frequencies and to read the phase difference between two signals. A straight line means the signals are in step; a circle means they are a quarter cycle apart.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="A dot tracing a Lissajous figure, the equation of the ellipse, straight lines and tilted ellipse for different phase differences, and a sine curve for the numerical"></canvas><div id="hint">Watch the dot trace the figure while the two motions (below and to the left) go on. Follow the teacher’s pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2025 Q4(a), Q4(b), Q4(c) &middot; 2 + 12 + 6 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 4(a), 4(b) and 4(c)</div>","<u>Given:</u> two simple harmonic motions at right angles, of the same period."],
+["<u>Ans. to Q. No. 4(a)</u>","<u>Lissajous figures:</u> The curves traced by a particle that is acted on by <b>two mutually perpendicular simple harmonic motions at the same time</b> are called Lissajous figures. The shape depends on the ratio of the two frequencies, the amplitudes and the phase difference between the two motions. They can be shown on a cathode-ray oscilloscope or with Lissajous&rsquo; apparatus."],
+["<u>Ans. to Q. No. 4(b)</u>","<u>To derive:</u> the path when the two vibrations have the same period, different amplitudes a and b, and a phase difference &phi;.","<u>Solution:</u> Let the displacements along x and y be",eq("x = a sin &omega;t",1),eq("y = b sin(&omega;t + &phi;)",2),"From (1): sin&omega;t = x/a and cos&omega;t = &radic;(1 &minus; x<sup>2</sup>/a<sup>2</sup>). Expanding (2):",eq(f("y","b")+" = sin&omega;t cos&phi; + cos&omega;t sin&phi; = "+f("x","a")+" cos&phi; + &radic;(1 &minus; "+f("x<sup>2</sup>","a<sup>2</sup>")+") sin&phi;",3)],
+["Take "+f("x","a")+"cos&phi; to the left, square both sides:",eq("("+f("y","b")+" &minus; "+f("x","a")+"cos&phi;)<sup>2</sup> = (1 &minus; "+f("x<sup>2</sup>","a<sup>2</sup>")+") sin<sup>2</sup>&phi;",4),"Expanding and using sin<sup>2</sup>&phi; + cos<sup>2</sup>&phi; = 1:","<div class='box'>"+f("x<sup>2</sup>","a<sup>2</sup>")+" + "+f("y<sup>2</sup>","b<sup>2</sup>")+" &minus; "+f("2xy cos&phi;","ab")+" = sin<sup>2</sup>&phi;</div>","This is the equation of an <b>ellipse</b>. Its shape depends on &phi;."],
+["<u>(i) &phi; = 0:</u> cos&phi; = 1, sin&phi; = 0:",eq("("+f("x","a")+" &minus; "+f("y","b")+")<sup>2</sup> = 0 &nbsp;&Rightarrow;&nbsp; y = "+f("b","a")+"x",5),"A <b>straight line</b> through the origin (1st and 3rd quadrants), slope b/a.","<u>(ii) &phi; = &pi;/4:</u> cos&phi; = 1/&radic;2, sin<sup>2</sup>&phi; = 1/2:",eq(f("x<sup>2</sup>","a<sup>2</sup>")+" + "+f("y<sup>2</sup>","b<sup>2</sup>")+" &minus; "+f("&radic;2 xy","ab")+" = "+f("1","2"),6),"A <b>tilted (oblique) ellipse</b>.","<u>(iii) &phi; = &pi;:</u> cos&phi; = &minus;1, sin&phi; = 0:",eq("("+f("x","a")+" + "+f("y","b")+")<sup>2</sup> = 0 &nbsp;&Rightarrow;&nbsp; y = &minus;"+f("b","a")+"x",7),"A <b>straight line</b> in the 2nd and 4th quadrants, slope &minus;b/a."],
+["<u>Ans. to Q. No. 4(c)</u>","<u>Given:</u> y = 12 sin( "+f("2&pi;t","10")+" + "+f("&pi;","4")+" ). Compare with y = A sin(&omega;t + &alpha;).","<u>(i) Amplitude:</u> A = 12 (units of y).","<u>(ii) Frequency:</u> &omega; = "+f("2&pi;","10")+" rad s<sup>&minus;1</sup>, so",eq("n = "+f("&omega;","2&pi;")+" = "+f("1","10")+" = 0.1 Hz &nbsp;(T = 10 s)",8),"<u>(iii) Displacement at t = 1.25 s:</u> phase = "+f("2&pi; &times; 1.25","10")+" + "+f("&pi;","4")+" = "+f("&pi;","4")+" + "+f("&pi;","4")+" = "+f("&pi;","2"),"<div class='box'>y = 12 sin(&pi;/2) = 12</div>","<i>Exam tip:</i> put the calculator in <b>radian</b> mode. In degree mode you would wrongly get about 8.5."]];
+const N=[
+"Welcome. Watch the dot. It moves in two directions at once: left and right as a simple harmonic motion, and up and down as another. Together they draw a closed curve. The question asks us to define these curves, to find their equation, to see what they look like for three phase differences, and to solve a numerical on one simple harmonic motion.",
+"Part a. A Lissajous figure is the curve drawn by a particle that is acted on by two simple harmonic motions at right angles at the same time. The shape depends on three things: the ratio of the two frequencies, the amplitudes, and the phase difference. Look at the two small motions: one along the bottom, one along the side. Exam tip: two marks, so one clear definition is enough.",
+"Part b. Take x equals a sine omega t, and y equals b sine omega t plus phi. Same period, different amplitudes, with a phase difference phi. From the first, sine omega t is x over a and cosine omega t is the square root of one minus x squared over a squared. Expand the second equation using the sine of a sum. We get y over b equals x over a cosine phi, plus the square root term times sine phi.",
+"Move the first term to the left and square both sides. Expand, and use sine squared plus cosine squared equals one. The result is x squared over a squared, plus y squared over b squared, minus two x y cosine phi over a b, equals sine squared phi. This is the general equation of an ellipse. Watch it: as phi changes, the ellipse changes shape.",
+"Now three cases. When phi is zero, the equation becomes x over a minus y over b all squared equals zero, so y equals b over a times x: a straight line, as in the first picture. When phi is pi over four, we get a tilted ellipse. When phi is pi, y equals minus b over a times x: a straight line again, but sloping the other way. Look at the three figures being drawn together.",
+"Part c. Compare y equals twelve sine of two pi t over ten plus pi over four with y equals A sine of omega t plus alpha. The amplitude is twelve. Omega is two pi over ten, so the frequency is omega over two pi, which is one tenth, zero point one hertz. At t equals one point two five seconds, the phase is two pi times one point two five over ten, which is pi over four, plus pi over four. That is pi over two. So y equals twelve times sine pi over two, which is twelve. Keep your calculator in radian mode."];
+const gxT=60+1.25/12*430;
+const T=["Welcome: two motions at right angles","Part (a): the definition","Part (b) 1: the two equations","Part (b) 2: the ellipse equation","Part (b) 3: phase difference 0, pi/4, pi","Part (c): the numerical"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const lis=(cx,cy,a,b,phi,col,w,dot)=>{c.strokeStyle=col;c.lineWidth=w||2.5;c.beginPath();for(let i=0;i<=120;i++){const u=i/120*2*Math.PI,x=cx+a*Math.sin(u),y=cy-b*Math.sin(u+phi);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();if(dot){const u=t*2;Dt(cx+a*Math.sin(u),cy-b*Math.sin(u+phi),red,6);return[u]}};
+if(st==0||st==1||st==2||st==3){const cx=200,cy=210,a=100,b=70,ph=st==0?Math.PI/2:st==3?(Math.PI/4+.9*Math.sin(t*.5)+.9):Math.PI/3;c.strokeStyle=mute;c.lineWidth=1;c.strokeRect(cx-a-10,cy-b-10,2*a+20,2*b+20);lis(cx,cy,a,b,ph,wire,2.5,false);const u=t*2;const px=cx+a*Math.sin(u),py=cy-b*Math.sin(u+ph);Dt(px,py,red,7);
+ Ln(px,cy+b+10,px,py,mute,1,true);Ln(cx-a-10,py,px,py,mute,1,true);Dt(px,cy+b+22,red,5);Dt(cx-a-22,py,red,5);Tx('x = a sin \u03c9t',cx-40,cy+b+44,ink,13,true);Tx('y = b sin(\u03c9t + \u03c6)',cx-a-80,cy+b+44+0,ink,0.1);
+ Ln(cx-a-22,cy-b,cx-a-22,cy+b,mute,1);Ln(cx-a,cy+b+22,cx+a,cy+b+22,mute,1);
+ if(st==1){Tx('two vibrations at right angles',24,380,ink,15,true);Tx('Lissajous figure = the path of the dot',24,408,red,15,true);Tx('depends on: frequency ratio, amplitudes, phase \u03c6',24,436,mute,13,true)}
+ if(st==2){Tx('x = a sin \u03c9t',24,370,ink,17,true);Tx('y = b sin(\u03c9t + \u03c6)',24,402,ink,17,true);Tx('y/b = (x/a) cos\u03c6 + \u221a(1 \u2212 x\u00b2/a\u00b2) sin\u03c6',24,436,wire,14,true)}
+ if(st==3){Tx('x\u00b2/a\u00b2 + y\u00b2/b\u00b2 \u2212 2xy cos\u03c6/(ab) = sin\u00b2\u03c6',24,370,red,15,true);Tx('an ellipse; \u03c6 = '+(ph%(2*Math.PI)).toFixed(2)+' rad',24,402,ink,14,true);Tx('its shape depends on \u03c6',24,430,mute,13,true)}
+ if(st==0){Tx('two vibrations at right angles',24,380,mute,14,true)}}
+if(st==4){[[0,'\u03c6 = 0','y = (b/a) x',1],[Math.PI/4,'\u03c6 = \u03c0/4','tilted ellipse',2],[Math.PI,'\u03c6 = \u03c0','y = \u2212(b/a) x',3]].forEach((q,i)=>{const cx=90+i*170,cy=190;c.strokeStyle=mute;c.lineWidth=1;c.strokeRect(cx-60,cy-60,120,120);lis(cx,cy,50,50*.8,q[0],wire,3,false);const u=t*2;Dt(cx+50*Math.sin(u),cy-40*Math.sin(u+q[0]),red,6);Tx(q[1],cx-26,cy-76,ink,14,true);Tx(q[2],cx-44,cy+84,i==1?wire:red,13,true)});
+ Tx('(x/a \u2212 y/b)\u00b2 = 0  \u21d2  straight line, slope b/a',24,330,ink,14,true);Tx('\u03c6 = \u03c0/4:  x\u00b2/a\u00b2 + y\u00b2/b\u00b2 \u2212 \u221a2 xy/(ab) = \u00bd',24,360,ink,14,true);Tx('(x/a + y/b)\u00b2 = 0  \u21d2  straight line, slope \u2212b/a',24,390,ink,14,true)}
+if(st==5){const gx=60,gw=430,y0=250,TT=10;Ln(gx,y0,gx+gw,y0,mute,1);Pl(u=>12*Math.sin(2*Math.PI*u/10+Math.PI/4),0,12,u=>gx+u/12*gw,y=>y0-y*7,red,3);Ln(gx+1.25/12*gw,y0-120,gx+1.25/12*gw,y0+60,mute,1,true);Dt(gx+1.25/12*gw,y0-12*7,good,7);Tx('t = 1.25 s: y = 12',gx+1.25/12*gw+8,y0-12*7-8,good,13,true);
+ [0,5,10].forEach(u=>Tx(String(u),gx+u/12*gw-4,y0+16,mute,11));Tx('t (s)',470,y0+16,mute,12);Tx('A = 12',24,70,ink,16,true);Tx('n = \u03c9 / 2\u03c0 = 1/10 = 0.1 Hz',24,100,wire,16,true);Tx('phase at 1.25 s = \u03c0/4 + \u03c0/4 = \u03c0/2',24,350,ink,15,true);Tx('y = 12 sin(\u03c0/2) = 12',24,384,red,20,true);Tx('calculator in radian mode!',24,420,mute,13,true)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[260,210],"the dot"],[.5,[200,284],"motion along x"],[.9,[24,380],"two vibrations"]],
+[[0,[260,210],"the dot traces the figure"],[.5,[24,408],"Lissajous figure"],[.9,[24,436],"what it depends on"]],
+[[0,[24,370],"first motion"],[.5,[24,402],"second motion, with phase"],[.9,[24,436],"expand the sine"]],
+[[0,[24,370],"general equation"],[.5,[200,210],"an ellipse"],[.9,[24,402],"depends on phi"]],
+[[0,[90,190],"phi = 0: a line"],[.4,[260,190],"phi = pi/4: ellipse"],[.8,[430,190],"phi = pi: a line"]],
+[[0,[24,70],"amplitude 12"],[.4,[24,100],"frequency 0.1 Hz"],[.8,[gxT,138],"displacement at 1.25 s"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

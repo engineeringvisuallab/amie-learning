@@ -27,6 +27,23 @@ TOPICS = ['Kinetic theory and thermodynamics', 'Optics', 'Oscillations and waves
           'Electrostatics', 'Current electricity and magnetism']
 LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- extended as lessons are built
  ('kinetic-theory-molecule-energy', 'Kinetic theory: assumptions, pressure of a gas and mean energy 3/2 kT', 'Kinetic theory and thermodynamics', [('oct2025', 'Q1(a)', 4), ('oct2025', 'Q1(b)', 12), ('oct2025', 'Q1(c)', 4)]),
+ ('carnot-engine-efficiency', 'Laws of thermodynamics and the efficiency of a Carnot engine', 'Kinetic theory and thermodynamics', [('oct2025', 'Q2(a)', 4), ('oct2025', 'Q2(b)', 12), ('oct2025', 'Q2(c)', 4), ('apr2025', 'Q2(b)', 12), ('oct2024', 'Q2(b)', 12)]),
+ ('vdw-equation', 'van der Waals equation, critical constants and Tc of CO₂', 'Kinetic theory and thermodynamics', [('apr2025', 'Q1(a)', 4), ('apr2025', 'Q1(b)', 12), ('apr2025', 'Q1(c)', 4)]),
+ ('equipartition-specific-heats', 'Equipartition of energy, degrees of freedom and the ratio of specific heats', 'Kinetic theory and thermodynamics', [('oct2024', 'Q1(a)', 4), ('oct2024', 'Q1(b)', 12), ('oct2024', 'Q1(c)', 4)]),
+ ('thermal-equilibrium-reversibility', 'Thermal equilibrium, reversible and irreversible processes, Carnot numericals', 'Kinetic theory and thermodynamics', [('apr2025', 'Q2(a)', 2), ('apr2025', 'Q2(c)', 6), ('oct2024', 'Q2(a)', 4), ('oct2024', 'Q2(c)', 4)]),
+ ('lens-combination', 'Deviation by a thin lens and two thin lenses in combination', 'Optics', [('oct2025', 'Q3(a)', 4), ('oct2025', 'Q3(b)', 12), ('oct2025', 'Q3(c)', 4)]),
+ ('single-slit-diffraction', 'Fresnel and Fraunhofer diffraction, single slit intensity', 'Optics', [('oct2025', 'Q4(a)', 4), ('oct2025', 'Q4(b)', 12), ('oct2025', 'Q4(c)', 4)]),
+ ('youngs-double-slit', 'Coherent sources and Young’s double-slit experiment', 'Optics', [('apr2025', 'Q3(a)', 5), ('apr2025', 'Q3(b)', 11), ('apr2025', 'Q3(c)', 4)]),
+ ('newtons-rings', 'Interference of light and Newton’s rings', 'Optics', [('oct2024', 'Q7(a)', 4), ('oct2024', 'Q7(b)', 12), ('oct2024', 'Q7(c)', 4)]),
+ ('simple-harmonic-motion', 'Simple harmonic motion: equation, solution, period and amplitude', 'Oscillations and waves', [('oct2024', 'Q3(a)', 4), ('oct2024', 'Q3(b)', 12), ('oct2024', 'Q3(c)', 4)]),
+ ('damped-vibrations', 'Free, damped and forced vibrations; damped motion', 'Oscillations and waves', [('oct2025', 'Q5(a)', 4), ('oct2025', 'Q5(b)', 12), ('oct2025', 'Q5(c)', 4)]),
+ ('lissajous-figures', 'Lissajous figures: two perpendicular simple harmonic motions', 'Oscillations and waves', [('apr2025', 'Q4(a)', 2), ('apr2025', 'Q4(b)', 12), ('apr2025', 'Q4(c)', 6)]),
+ ('wave-motion-energy', 'Particle and wave velocity, wave equation, energy density', 'Oscillations and waves', [('apr2025', 'Q5(a)', 4), ('apr2025', 'Q5(b)', 10), ('apr2025', 'Q5(c)', 6), ('oct2024', 'Q4(a)', 4), ('oct2024', 'Q4(b)', 12), ('oct2024', 'Q4(c)', 4)]),
+ ('reverberation', 'Reverberation time and Sabine’s formula', 'Acoustics', [('oct2025', 'Q6(a)', 4), ('oct2025', 'Q6(b)', 12), ('oct2025', 'Q6(c)', 4)]),
+ ('electric-field-line-charge', 'Electric field, potential and field of a line charge; the dipole', 'Electrostatics', [('oct2025', 'Q7(a)', 4), ('oct2025', 'Q7(b)', 12), ('oct2025', 'Q7(c)', 4), ('oct2024', 'Q5(a)', 4), ('oct2024', 'Q5(b)', 12), ('oct2024', 'Q5(c)', 4)]),
+ ('gauss-law-sheets', 'Electric flux, Gauss’s law and the field of sheets of charge', 'Electrostatics', [('apr2025', 'Q6(a)', 4), ('apr2025', 'Q6(b)', 12), ('apr2025', 'Q6(c)', 4)]),
+ ('ohms-law-current-density', 'Ohm’s law, current density and drift velocity', 'Current electricity and magnetism', [('apr2025', 'Q7(a)', 4), ('apr2025', 'Q7(b)', 10), ('apr2025', 'Q7(c)', 6)]),
+ ('biot-savart-force-on-wire', 'Biot–Savart law and the force on a current-carrying wire', 'Current electricity and magnetism', [('oct2024', 'Q6(a)', 4), ('oct2024', 'Q6(b)', 12), ('oct2024', 'Q6(c)', 4)]),
 ]
 
 # Doubtful readings of the scans, to confirm with the owner
@@ -36,6 +53,9 @@ CONFIRM = [
  'Apr 2025 Q4(b): printed "having the same time"; kept as printed (probably "same time period")',
  'Oct 2025 Q6(c): volume in cm^3 and areas in cm^2 as printed (a real room would be m^3 and m^2)',
  'Oct 2025 Q7(c): field 2.5 x 10^-6 N/C as printed',
+ 'Oct 2025 Q4(c): screen 2.6 cm from the lens gives a wavelength of 8 x 10^-5 m (not visible light); answered as printed, with a note that 2.6 m would give 8 x 10^-7 m',
+ 'Oct 2024 / Apr 2025 wave question y = 0.1 sin 2pi(340t - 0.15): the printed equation has no x, so the wave velocity needs the second term read as 0.15x; assumption stated in the solution',
+ 'Oct 2024 Q1(c): kinetic energy of hydrogen per gram-molecule answered as translational 3/2 RT, with 5/2 RT (with rotation) shown as a note',
 ]
 
 Q = {'oct2025': {}, 'apr2025': {}, 'oct2024': {}}
