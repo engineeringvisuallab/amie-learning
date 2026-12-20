@@ -45,6 +45,12 @@ LESSONS = [   # (folder, title, topic, [(paper, 'Qn(x)', marks)])  -- voice less
  ('cardioid-length-and-area', 'The cardioid: arc length of r = 1 + cos(theta) and area of r = 2(1 + cos(theta))', 'Area, volume and arc length', [('oct2024', 'Q4(b)', 6), ('oct2023', 'Q4(b)', 7)]),
  ('area-parabola-circle', 'Area between the parabola y^2 = ax and the circle x^2 + y^2 = 2ax', 'Area, volume and arc length', [('oct2023', 'Q4(a)', 7)]),
  ('trapezoid-and-simpson', 'Trapezoidal and Simpson rules: 1/(1 + x^2) and 3/(4 + t^2)', 'Numerical integration', [('oct2024', 'Q4(c)', 8), ('oct2023', 'Q5(a)', 8)]),
+ ('form-ode-eliminate-constants', 'Forming an ODE by eliminating constants: y = a e^(3x) + b e^(-2x) + sin 5x', 'First order differential equations', [('oct2024', 'Q5(a)', 6)]),
+ ('first-order-ode-oct24', 'First-order equations: homogeneous with a shifted origin, and a linear equation with y(1) = 1', 'First order differential equations', [('oct2024', 'Q5(b)', 14)]),
+ ('first-order-ode-oct23', 'First-order equations: separable, homogeneous, and y = 2px + p^2 y', 'First order differential equations', [('oct2023', 'Q5(b)', 12), ('oct2023', 'Q7(a)', 10)]),
+ ('constant-coefficient-ode', 'Constant coefficients: the initial value problem and (D^4 - 1)y = x sin x', 'Higher order differential equations', [('oct2024', 'Q6(a)', 10), ('oct2023', 'Q6(a)', 10)]),
+ ('cauchy-euler-ode', 'Cauchy\u2019s (Euler\u2019s) equation: substitute x = e^z', 'Higher order differential equations', [('oct2024', 'Q6(b)', 10), ('oct2023', 'Q6(b)', 10)]),
+ ('ode-y-absent-and-factorised-operators', 'Equations with y absent, and factorisation of operators', 'Higher order differential equations', [('oct2024', 'Q7(a)', 8), ('oct2024', 'Q7(b)', 12), ('oct2023', 'Q7(b)', 10)]),
 ]
 
 # ------------------------------------------------------------------ printed questions

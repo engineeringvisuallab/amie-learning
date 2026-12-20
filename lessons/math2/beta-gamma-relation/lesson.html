@@ -126,6 +126,13 @@ const DR=it=>{const k=it[0];
  else if(k=='rect'){const a=it[2],b=it[3],n=Math.round(V(it[4])),h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1;for(let i=1;i<=n;i++){const x1=a+i*h,y=it[1](x1);c.globalAlpha=.25;c.fillRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y));c.globalAlpha=1;c.strokeRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y))}}
  else if(k=='quad'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.lineWidth=3;c.beginPath();for(let i=0;i<n;i+=2){const x0=a+i*h,xm=x0+h,x1=x0+2*h,y0=it[1](x0),ym=it[1](xm),y1=it[1](x1);for(let j=0;j<=20;j++){const u=-1+j/10,y=ym+(y1-y0)*u/2+(y0+y1-2*ym)*u*u/2,x=xm+u*h;(i==0&&j==0)?c.moveTo(GX(x),GY(y)):c.lineTo(GX(x),GY(y))}}c.stroke()}
  else if(k=='field'){const nx=it[2],ny=it[3];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=W.x0+(W.x1-W.x0)*(i+.5)/nx,y=W.y0+(W.y1-W.y0)*(j+.5)/ny;let s=it[1](x,y);if(!isFinite(s))continue;const px=GX(x),py=GY(y),an=Math.atan(-s*(gh/(W.y1-W.y0))/(gw/(W.x1-W.x0)));const d=Math.min(15,gw/nx*.38);c.strokeStyle=COL[it[4]||'mute'];c.lineWidth=1.6;c.beginPath();c.moveTo(px-d*Math.cos(an),py-d*Math.sin(an));c.lineTo(px+d*Math.cos(an),py+d*Math.sin(an));c.stroke()}}
+ else if(k=='ode'){const f=it[1],x0=V(it[2]),y0=V(it[3]),col=COL[it[4]||'red'],lw=it[5]||3;
+  const run=dir=>{const pts=[[x0,y0]];let x=x0,y=y0;const h=dir*(W.x1-W.x0)/400;for(let i=0;i<400;i++){const k1=f(x,y),k2=f(x+h/2,y+h/2*k1),k3=f(x+h/2,y+h/2*k2),k4=f(x+h,y+h*k3),yn=y+h/6*(k1+2*k2+2*k3+k4);if(!isFinite(yn)||Math.abs(yn)>1e4)break;x+=h;y=yn;pts.push([x,y]);if(x<W.x0||x>W.x1)break}return pts};
+  const part=(pp,lim)=>{c.beginPath();pp.forEach((q,i)=>i?c.lineTo(GX(q[0]),GY(q[1])):c.moveTo(GX(q[0]),GY(q[1])));c.stroke()};
+  c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(it[6]?[6,5]:[]);part(run(1));part(run(-1));c.setLineDash([]);
+  if(it[7]!==0){Dt(GX(x0),GY(y0),col,5)}}
+ else if(k=='fam'){const cs=V(it[2]);cs.forEach(cc=>plot(x=>it[1](x,cc),COL[it[3]||'mute'],it[4]||1.8,it[5]))}
+ else if(k=='tang'){const f=it[1],x0=V(it[2]),y0=V(it[3]),sl=f(x0,y0),w=it[5]||.5*(W.x1-W.x0)/6;if(isFinite(sl))Ln(GX(x0-w),GY(y0-w*sl),GX(x0+w),GY(y0+w*sl),COL[it[4]||'good'],4)}
  else if(k=='d'){const X=V(it[1]),Y=V(it[2]);Dt(GX(X),GY(Y),COL[it[3]],6);if(it[4])Tx(it[4],GX(X)+8,GY(Y)-8,COL[it[3]],12,true)}
  else if(k=='t'){Tx(it[1],GX(it[2]),GY(it[3]),COL[it[4]||'ink'],12,true)}};
 const w_=WIN[st];win(w_[0],w_[1],w_[2],w_[3]);frame();

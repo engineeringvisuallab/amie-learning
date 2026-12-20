@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Linear equations with constant coefficients: the initial value problem y″ - 2y′ + y = x² + 4x, and (D^4 - 1)y = x sin x (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson with a voice teacher and the full exam answer script: Linear equations with constant coefficients: the initial value problem y″ - 2y′ + y = x² + 4x, and (D^4 - 1)y = x sin x (voice lesson with exam script).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/math2/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Mathematics-II lessons</a>
+<div class="tag">Mathematics-II &middot; Higher order differential equations &middot; AMIE Oct 2024 Q6(a) and Oct 2023 Q6(a)</div>
+<h1>Complementary function plus particular integral</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}.kt{border-collapse:collapse;font-size:15px;line-height:1.5;margin:6px 0}.kt td,.kt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 6 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Solve the initial value problem<div style="text-align:center;margin:8px 0"><span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span> &minus; 2<span class="fr"><span>dy</span><span>dx</span></span> + y = x<sup>2</sup> + 4x</div>together with the initial conditions y(0) = 1 and y&prime;(0) = 0.</div><span class="exm">(10)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2023 Q. No. 6 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">(a)</b>Solve: (D<sup>4</sup> &minus; 1)y = x sin x.</div><span class="exm">(10)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Vibrations and circuits:</b> a spring, a beam or an electric circuit is described by a linear equation with constant coefficients. Its motion is the natural motion (the complementary function) plus the motion forced from outside (the particular integral). Initial conditions then pick one curve from the family.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graphs of the complementary function, the particular integral and the full solution with a moving point"></canvas><div id="hint">Watch the graph: the dark curve is the function. The coloured curves are the pieces of the working. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q6(a) and Oct 2023 Q6(a) &middot; 10 + 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const sq=s=>`&radic;<span style="border-top:1px solid currentColor">${s}</span>`;
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 6(a)</div>", "The auxiliary equation m\u00b2 \u2212 2m + 1 = 0 gives m = 1, 1. So"], ["<div class=\"eq\">C.F. = (c\u2081 + c\u2082x) e<sup>x</sup></div>", "<div class=\"eq\">P.I. = <span class=\"fr\"><span>1</span><span>(D \u2212 1)\u00b2</span></span>(x\u00b2 + 4x) = (1 \u2212 D)<sup>\u22122</sup>(x\u00b2 + 4x) = (1 + 2D + 3D\u00b2 + &hellip;)(x\u00b2 + 4x)</div>", "<div class=\"eq\">= x\u00b2 + 4x + 2(2x + 4) + 3(2) = x\u00b2 + 8x + 14</div>"], ["<div class=\"eq\">y = (c\u2081 + c\u2082x) e<sup>x</sup> + x\u00b2 + 8x + 14<span class=\"no\">(1)</span></div>", "Differentiating, y\u2032 = (c\u2081 + c\u2082 + c\u2082x) e<sup>x</sup> + 2x + 8. Using y(0) = 1: c\u2081 + 14 = 1, so c\u2081 = \u221213. Using y\u2032(0) = 0: c\u2081 + c\u2082 + 8 = 0, so c\u2082 = 5. From (1),", "<div class='box'><b>Ans.</b> y = (5x \u2212 13) e<sup>x</sup> + x\u00b2 + 8x + 14</div>"], ["<i>Reading note: if the right side is x\u00b2 \u2212 4x, then P.I. = x\u00b2 \u2212 2 and the answer is y = (3 \u2212 3x) e<sup>x</sup> + x\u00b2 \u2212 2.</i>"], ["<div class='ttl'>Ans. to the Q. No. 6(a)</div>", "Auxiliary equation m\u2074 \u2212 1 = 0, so m = \u00b11, \u00b1i. Hence", "<div class=\"eq\">C.F. = c\u2081e<sup>x</sup> + c\u2082e<sup>\u2212x</sup> + c\u2083 cos x + c\u2084 sin x</div>"], ["P.I. = <span class=\"fr\"><span>1</span><span>D\u2074 \u2212 1</span></span> x sin x = Im[ <span class=\"fr\"><span>1</span><span>D\u2074 \u2212 1</span></span> x e<sup>ix</sup> ] = Im[ e<sup>ix</sup> <span class=\"fr\"><span>1</span><span>(D + i)\u2074 \u2212 1</span></span> x ].", "<div class=\"eq\">(D + i)\u2074 \u2212 1 = D\u2074 + 4iD\u00b3 \u2212 6D\u00b2 \u2212 4iD = \u22124iD[1 \u2212 <span class=\"fr\"><span>3i</span><span>2</span></span>D \u2212 D\u00b2 + &hellip;]</div>", "<div class=\"eq\"><span class=\"fr\"><span>1</span><span>(D + i)\u2074 \u2212 1</span></span> x = <span class=\"fr\"><span>i</span><span>4</span></span> <span class=\"fr\"><span>1</span><span>D</span></span>[1 + <span class=\"fr\"><span>3i</span><span>2</span></span>D + &hellip;] x = <span class=\"fr\"><span>i</span><span>4</span></span> <span class=\"fr\"><span>1</span><span>D</span></span>(x + <span class=\"fr\"><span>3i</span><span>2</span></span>) = <span class=\"fr\"><span>i</span><span>4</span></span>(<span class=\"fr\"><span>x\u00b2</span><span>2</span></span> + <span class=\"fr\"><span>3i</span><span>2</span></span>x) = <span class=\"fr\"><span>i x\u00b2</span><span>8</span></span> \u2212 <span class=\"fr\"><span>3x</span><span>8</span></span></div>"], ["<div class=\"eq\">P.I. = Im[(cos x + i sin x)(\u2212<span class=\"fr\"><span>3x</span><span>8</span></span> + i<span class=\"fr\"><span>x\u00b2</span><span>8</span></span>)] = <span class=\"fr\"><span>x\u00b2</span><span>8</span></span> cos x \u2212 <span class=\"fr\"><span>3x</span><span>8</span></span> sin x</div>", "<div class='box'><b>Ans.</b> y = c\u2081e<sup>x</sup> + c\u2082e<sup>\u2212x</sup> + c\u2083 cos x + c\u2084 sin x + <span class=\"fr\"><span>1</span><span>8</span></span>(x\u00b2 cos x \u2212 3x sin x)</div>"]];
+const N=["Welcome. The first question: solve the initial value problem y double dash minus two y dash plus y equals x squared plus four x, with y of zero equal one and y dash of zero equal zero. First the complementary function, which solves the equation with zero on the right. The auxiliary equation is m squared minus two m plus one equals zero, so m minus one all squared, and the root m equal one is repeated. A repeated root gives c one plus c two x, times e to the x. The curves on the graph are this natural motion for several choices of c one and c two.", "Step two. The particular integral is the one curve the right side forces. Write the equation as D minus one all squared, y equals x squared plus four x. So the particular integral is one over D minus one squared, acting on x squared plus four x. Factor out minus one: one minus D, to the minus two. Expand it as one plus two D plus three D squared and so on, which stops quickly because the polynomial has only two derivatives. Applying it gives x squared plus four x, plus two times two x plus four, plus three times two. That is x squared plus eight x plus fourteen. The red curve is this particular integral.", "Step three. The general solution is c one plus c two x, times e to the x, plus x squared plus eight x plus fourteen. All the blue curves are this family. To pick one, use the conditions. Differentiate: y dash equals c one plus c two plus c two x, times e to the x, plus two x plus eight. At zero, y equals c one plus fourteen equals one, so c one is minus thirteen. And y dash equals c one plus c two plus eight equals zero, so c two is five. The red curve passes through the green point zero comma one with slope zero, shown by the short green segment.", "So the answer is y equals five x minus thirteen, times e to the x, plus x squared plus eight x plus fourteen. A reading note: the scan is blurred, and if the right side is x squared minus four x, then the same method gives y equals three minus three x, times e to the x, plus x squared minus two. Both are shown here, the red solid and the blue dashed, and both pass through zero comma one with slope zero. Check with the printed sign if your copy is clear.", "Now the October twenty twenty three question: D to the fourth minus one, times y, equals x sine x. The auxiliary equation is m to the fourth minus one equals zero, so m is plus or minus one and plus or minus i. Four roots give four natural motions: e to the x, e to the minus x, cosine x and sine x. These are the four curves on the graph. The complementary function is c one e to the x, plus c two e to the minus x, plus c three cosine x, plus c four sine x.", "Step two. The right side is x sine x, the dashed curve. Write sine x as the imaginary part of e to the i x. Then the particular integral is the imaginary part of one over D to the fourth minus one, acting on x e to the i x. Move e to the i x to the front: D becomes D plus i. Expand D plus i to the fourth minus one: minus four i D, times one minus three i over two D minus D squared and so on. Dividing and applying to x, only the first two terms matter, giving i x squared over eight minus three x over eight. Multiply by cosine x plus i sine x and take the imaginary part: x squared cosine x minus three x sine x, all over eight.", "Step three. Adding the complementary function and the particular integral gives the answer, y equals c one e to the x plus c two e to the minus x plus c three cosine x plus c four sine x, plus one eighth of x squared cosine x minus three x sine x. To check the particular integral, apply D to the fourth minus one to it. The two numbers printed below, computed at the moving point, are equal, and both are x sine x. So the particular integral is right."];
+const T=["Oct 2024: the complementary function", "Oct 2024: the particular integral", "Oct 2024: use y(0) = 1 and y\u2032(0) = 0", "Oct 2024: the answer and the reading note", "Oct 2023: the four natural motions", "Oct 2023: the particular integral", "Oct 2023: the answer and the check"];
+const cf=(x,cc)=>(cc[0]+cc[1]*x)*Math.exp(x),pi1=x=>x*x+8*x+14,y1=x=>(5*x-13)*Math.exp(x)+x*x+8*x+14,y1b=x=>(3-3*x)*Math.exp(x)+x*x-2,yg1=(x,cc)=>cf(x,cc)+pi1(x),G1=[[-13,5],[-13,2],[-10,5],[-16,5],[-13,8]],pI2=x=>(x*x*Math.cos(x)-3*x*Math.sin(x))/8,pi4=x=>x*(x*Math.cos(x)+5*Math.sin(x))/8,XB=()=>-2.5+4*(.5+.5*Math.sin(performance.now()/1000*.6)),XM=()=>-6+12*(.5+.5*Math.sin(performance.now()/1000*.6)),SL=(F,x)=>(F(x+1e-5)-F(x-1e-5))/2e-5;
+const COL={};
+const WIN=[[-3, 2, -15, 15], [-6, 3, -10, 50], [-4, 3, -10, 90], [-3, 2.5, -60, 60], [-3, 3, -6, 6], [-8, 8, -9, 9], [-8, 8, -9, 9]];
+const S=[{show:[['h',0,'mute'],['fam',cf,[[1,0],[0,1],[1,1],[-1,1],[2,-1]],'wire',2.4],['d',()=>XB(),()=>cf(XB(),[1,1]),'red']],leg:[['m² − 2m + 1 = 0  →  m = 1, 1 (repeated)','ink'],['C.F. = (c₁ + c₂ x) e^x','wire'],['blue: five choices of c₁ and c₂','mute']]},{show:[['f',x=>x*x+4*x,'mute',2,1],['f',pi1,'red',3.5],['d',()=>XB(),()=>pi1(XB()),'red']],leg:[['dashed: the right side x² + 4x','mute'],['red: P.I. = x² + 8x + 14','red'],['(1 − D)⁻² = 1 + 2D + 3D² + …','ink']]},{show:[['fam',yg1,G1,'wire',2],['f',y1,'red',3.5],['s',-.5,1,.5,1,'good',4],['d',0,1,'good','y(0) = 1']],leg:[['blue: general solution, c₁ and c₂ free','wire'],['red: c₁ = −13, c₂ = 5','red'],['green: y(0) = 1 and slope y′(0) = 0','good']]},{show:[['f',y1,'red',3.5],['f',y1b,'wire',3,1],['d',0,1,'good','(0, 1)']],leg:[['red: right side x² + 4x,  y = (5x − 13) e^x + x² + 8x + 14','red'],['blue dashed: if the right side is x² − 4x,  y = (3 − 3x) e^x + x² − 2','wire'],['both satisfy y(0) = 1 and y′(0) = 0','mute']]},{show:[['h',0,'mute'],['f',x=>Math.exp(x),'wire',3],['f',x=>Math.exp(-x),'red',3],['f',x=>Math.cos(x),'good',3],['f',x=>Math.sin(x),'ink',3]],leg:[['m⁴ − 1 = 0  →  m = ±1, ±i','ink'],['blue e^x    red e^(−x)    green cos x    dark sin x','wire'],['C.F. = c₁ e^x + c₂ e^(−x) + c₃ cos x + c₄ sin x','good']]},{show:[['h',0,'mute'],['f',x=>x*Math.sin(x),'mute',2,1],['f',pI2,'red',3.5],['d',()=>XM(),()=>pI2(XM()),'red']],leg:[['dashed: the right side x sin x','mute'],['red: P.I. = (x² cos x − 3x sin x) / 8','red'],['sin x = Im(e^(ix)),  D → D + i','ink']]},{show:[['h',0,'mute'],['f',x=>x*Math.sin(x),'mute',2,1],['f',pI2,'red',3.5],['d',()=>XM(),()=>XM()*Math.sin(XM()),'good']],leg:[[()=>'(D⁴ − 1) P.I. at x = '+XM().toFixed(2)+' :  '+(pi4(XM())-pI2(XM())).toFixed(3),'good'],[()=>'x sin x = '+(XM()*Math.sin(XM())).toFixed(3),'ink'],['y = C.F. + (x² cos x − 3x sin x)/8','mute']]}];
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const Cr=(x,y,r,col,w,fill)=>{c.beginPath();c.arc(x,y,r,0,7);if(fill){c.globalAlpha=.25;c.fillStyle=col;c.fill();c.globalAlpha=1}c.strokeStyle=col;c.lineWidth=w||2;c.stroke()};
+const Pl=(fn,a,b,X,Y,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,5]:[]);c.beginPath();let on=false;for(let i=0;i<=240;i++){const v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){on=false;continue}on?c.lineTo(X(v),Y(y)):c.moveTo(X(v),Y(y));on=true}c.stroke();c.setLineDash([])};
+const tri=v=>{v=v%2;if(v<0)v+=2;return v<1?v:2-v};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+Object.assign(COL,{ink:ink,mute:mute,wire:wire,good:good,red:red});
+const V=v=>typeof v=='function'?v():v;
+const nice=(a,b,n)=>{const r=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p,st=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o};
+const DR=it=>{const k=it[0];
+ if(k=='f')plot(it[1],COL[it[2]],it[3]||3,it[4]);
+ else if(k=='p'){c.strokeStyle=COL[it[5]];c.lineWidth=it[6]||3;c.beginPath();const t0=V(it[3]),t1=V(it[4]);for(let i=0;i<=300;i++){const u=t0+(t1-t0)*i/300,X=GX(it[1](u)),Y=GY(it[2](u));i?c.lineTo(X,Y):c.moveTo(X,Y)}if(it[7]){c.closePath();c.globalAlpha=.22;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}c.stroke()}
+ else if(k=='fill'){c.beginPath();const a=V(it[3]),b=V(it[4]);for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;i?c.lineTo(GX(x),GY(it[1](x))):c.moveTo(GX(x),GY(it[1](x)))}for(let i=80;i>=0;i--){const x=a+(b-a)*i/80;c.lineTo(GX(x),GY(it[2](x)))}c.closePath();c.globalAlpha=.28;c.fillStyle=COL[it[5]];c.fill();c.globalAlpha=1}
+ else if(k=='v'){Ln(GX(V(it[1])),gy,GX(V(it[1])),gy+gh,COL[it[2]||'mute'],1.5,true)}
+ else if(k=='h'){Ln(gx,GY(V(it[1])),gx+gw,GY(V(it[1])),COL[it[2]||'mute'],1.5,true)}
+ else if(k=='s'){Ln(GX(V(it[1])),GY(V(it[2])),GX(V(it[3])),GY(V(it[4])),COL[it[5]],it[6]||3,it[7])}
+ else if(k=='tan'){const x0=V(it[2]),y0=it[1](x0),sl=V(it[3]),w=it[5]||.5;Ln(GX(x0-w),GY(y0-w*sl),GX(x0+w),GY(y0+w*sl),COL[it[4]],4)}
+ else if(k=='trap'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1.5;for(let i=0;i<n;i++){const x0=a+i*h,x1=x0+h;c.beginPath();c.moveTo(GX(x0),GY(0));c.lineTo(GX(x0),GY(it[1](x0)));c.lineTo(GX(x1),GY(it[1](x1)));c.lineTo(GX(x1),GY(0));c.closePath();c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.stroke()}}
+ else if(k=='rect'){const a=it[2],b=it[3],n=Math.round(V(it[4])),h=(b-a)/n;c.strokeStyle=COL[it[5]];c.fillStyle=COL[it[5]];c.lineWidth=1;for(let i=1;i<=n;i++){const x1=a+i*h,y=it[1](x1);c.globalAlpha=.25;c.fillRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y));c.globalAlpha=1;c.strokeRect(GX(x1-h),GY(y),GX(x1)-GX(x1-h),GY(0)-GY(y))}}
+ else if(k=='quad'){const a=it[2],b=it[3],n=it[4],h=(b-a)/n;c.strokeStyle=COL[it[5]];c.lineWidth=3;c.beginPath();for(let i=0;i<n;i+=2){const x0=a+i*h,xm=x0+h,x1=x0+2*h,y0=it[1](x0),ym=it[1](xm),y1=it[1](x1);for(let j=0;j<=20;j++){const u=-1+j/10,y=ym+(y1-y0)*u/2+(y0+y1-2*ym)*u*u/2,x=xm+u*h;(i==0&&j==0)?c.moveTo(GX(x),GY(y)):c.lineTo(GX(x),GY(y))}}c.stroke()}
+ else if(k=='field'){const nx=it[2],ny=it[3];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=W.x0+(W.x1-W.x0)*(i+.5)/nx,y=W.y0+(W.y1-W.y0)*(j+.5)/ny;let s=it[1](x,y);if(!isFinite(s))continue;const px=GX(x),py=GY(y),an=Math.atan(-s*(gh/(W.y1-W.y0))/(gw/(W.x1-W.x0)));const d=Math.min(15,gw/nx*.38);c.strokeStyle=COL[it[4]||'mute'];c.lineWidth=1.6;c.beginPath();c.moveTo(px-d*Math.cos(an),py-d*Math.sin(an));c.lineTo(px+d*Math.cos(an),py+d*Math.sin(an));c.stroke()}}
+ else if(k=='ode'){const f=it[1],x0=V(it[2]),y0=V(it[3]),col=COL[it[4]||'red'],lw=it[5]||3;
+  const run=dir=>{const pts=[[x0,y0]];let x=x0,y=y0;const h=dir*(W.x1-W.x0)/400;for(let i=0;i<400;i++){const k1=f(x,y),k2=f(x+h/2,y+h/2*k1),k3=f(x+h/2,y+h/2*k2),k4=f(x+h,y+h*k3),yn=y+h/6*(k1+2*k2+2*k3+k4);if(!isFinite(yn)||Math.abs(yn)>1e4)break;x+=h;y=yn;pts.push([x,y]);if(x<W.x0||x>W.x1)break}return pts};
+  const part=(pp,lim)=>{c.beginPath();pp.forEach((q,i)=>i?c.lineTo(GX(q[0]),GY(q[1])):c.moveTo(GX(q[0]),GY(q[1])));c.stroke()};
+  c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(it[6]?[6,5]:[]);part(run(1));part(run(-1));c.setLineDash([]);
+  if(it[7]!==0){Dt(GX(x0),GY(y0),col,5)}}
+ else if(k=='fam'){const cs=V(it[2]);cs.forEach(cc=>plot(x=>it[1](x,cc),COL[it[3]||'mute'],it[4]||1.8,it[5]))}
+ else if(k=='tang'){const f=it[1],x0=V(it[2]),y0=V(it[3]),sl=f(x0,y0),w=it[5]||.5*(W.x1-W.x0)/6;if(isFinite(sl))Ln(GX(x0-w),GY(y0-w*sl),GX(x0+w),GY(y0+w*sl),COL[it[4]||'good'],4)}
+ else if(k=='d'){const X=V(it[1]),Y=V(it[2]);Dt(GX(X),GY(Y),COL[it[3]],6);if(it[4])Tx(it[4],GX(X)+8,GY(Y)-8,COL[it[3]],12,true)}
+ else if(k=='t'){Tx(it[1],GX(it[2]),GY(it[3]),COL[it[4]||'ink'],12,true)}};
+const w_=WIN[st];win(w_[0],w_[1],w_[2],w_[3]);frame();
+nice(w_[0],w_[1],5).forEach(v=>{Ln(GX(v),gy+gh,GX(v),gy+gh+4,mute,1);Tx(String(v),GX(v)-6,gy+gh+17,mute,11)});
+nice(w_[2],w_[3],5).forEach(v=>{Ln(gx-4,GY(v),gx,GY(v),mute,1);Tx(String(v),4,GY(v)+4,mute,11)});
+const s_=S[st];clipOn();s_.show.forEach(DR);c.restore();
+(s_.leg||[]).forEach((e,k)=>Tx(V(e[0]),gx,36+k*22,COL[e[1]],13,true));
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [[[0,[40,36],"the auxiliary equation"],[0.5,g2(XB(),cf(XB(),[1,1])),"one member of the C.F."],[0.9,[40,58],"repeated root"]],
+[[0,[40,36],"the forcing x squared plus four x"],[0.5,g2(XB(),pi1(XB())),"the particular integral"],[0.9,[40,80],"expand in D"]],
+[[0,[40,36],"the family"],[0.6,g2(0,1),"starting point and slope zero"],[0.9,g2(1.5,y1(1.5)),"the chosen curve"]],
+[[0,[40,36],"the answer"],[0.5,[40,58],"the alternative reading"]],
+[[0,[40,36],"the roots"],[0.5,g2(1,Math.exp(1)),"e to the x"],[0.8,g2(1.57,1),"sine and cosine"]],
+[[0,[40,36],"the forcing x sin x"],[0.5,g2(XM(),pI2(XM())),"the particular integral"],[0.9,[40,80],"imaginary part"]],
+[[0,[40,36],"the left side of the check"],[0.5,g2(XM(),XM()*Math.sin(XM())),"the right side"],[0.9,[40,80],"the final answer"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
