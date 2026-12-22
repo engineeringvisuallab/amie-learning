@@ -127,3 +127,23 @@ Decided by owner (2026-12-20): English only.
 - Engineering Materials: 15 new lessons merged (23 total). Only engmat lessons in catalog.js changed.
 - v5.25 builder kept as tools/*_v525.py. Do not run it over existing lessons.
 - assets/next-lesson.js adds Previous / Next lesson buttons at the bottom of every lesson.
+
+## Math-I Apr 2023 batch 2 (2026-12-22)
+- DONE: Apr 2023 Q3(b), Q3(c), Q4(a), Q4(b), Q4(c), Q5(a), Q5(b) = lessons/math1/y23-* (7 new lessons), built by `python3 tools/build_apr2023_b2.py` (template: y23-limit-cos/lesson.html; it also patches only the math1 part of assets/catalog.js).
+- Same questions tagged for Apr 2022: Q2(a) (y23-asymptotes), Q3(a) (y23-subtangent-subnormal), Q3(b), Q4(a) (slope only asked), Q4(c).
+- REMAINING: Apr 2023 Q5(c), Q6(a)(b)(c), Q7(a)(b) (6); Apr 2022: 16 (Q6(c) = Apr 2023 Q6(c), tag it); Oct 2022: 20; Nov 2021: 21.
+- DOUBTS: Q3(c) function is marked 'scan unclear' (check hard copy). Q4(b) gives no money unit.
+- KNOWN ISSUE (not changed): 11 older math1 lessons use topic names that are not in math1.topics, so they do not show in 'All topics'.
+- Checked: headless Chromium, desktop 1280 and phone 390 width, no page errors. Real voice NOT RUN.
+
+## Math-I Apr 2023 batch 3 (2026-12-22)
+- DONE: Apr 2023 Q5(c), Q6(a)(b)(c), Q7(a)(b) = 6 lessons, `python3 tools/build_apr2023_b3.py` (reuses build_apr2023_b2.py). Q6(c) also tagged Apr 2022 Q6(c). Apr 2023 is now COMPLETE.
+- REMAINING: Apr 2022: 15, Oct 2022: 20, Nov 2021: 21. Next: Oct 2022.
+- Checked in headless Chromium (desktop + phone width), no page errors. Real voice NOT RUN.
+
+## Math-I Oct 2022 batch 1 (2026-12-22)
+- DONE: Oct 2022 Q1(a)(b)(c), Q2(a)(b)(c), Q3(b) = lessons/math1/z22-* (7), `python3 tools/build_oct2022_b1.py` (reuses build_apr2023_b2.py). Q3(a) already existed.
+- REMAINING: Oct 2022: 13 (Q3(c), Q4-Q7), Apr 2022: 15, Nov 2021: 21.
+- DOUBT: Q1(c) needs a > 0, c > 0 (not printed); assumed in the answer.
+- KNOWN ISSUE (not changed): some older lesson titles contain HTML entities (e.g. y23-taylor-sinpix) that show as raw text in the dropdown / Next button.
+- Checked in headless Chromium (desktop + phone width), no page errors. Real voice NOT RUN.
