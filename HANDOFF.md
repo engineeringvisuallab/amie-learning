@@ -404,3 +404,7 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - v7.3 (2026-12-22): every legend of mechanics, pmm, surveying, c-struct, c-rcc and c-geo read row by row and wrong meanings fixed. Still to review this way: the other 57 sheets (next: eng-econ, draw-civil, c-design, c-hydro, c-transport, c-water).
 
 - v7.4 (2026-12-22): every legend of eng-econ, draw-civil, c-design, c-hydro, c-transport and c-water read row by row and wrong meanings fixed (12 of 63 sheets reviewed this way).
+
+- v7.5 (2026-12-22): every legend of c-pcm, comp-fund, c-steel, c-rail, c-channel and c-soildyn read row by row and fixed (18 of 63 sheets reviewed this way). Load factors are written 1.0×W so that W is not read as watts.
+
+- v7.6 (2026-12-22, owner request): in pdf.html a new question no longer starts on a new page; it continues on the same page after a double line. The question heading and printed question are kept together. Cover and contents stay on their own pages.

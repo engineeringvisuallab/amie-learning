@@ -209,3 +209,11 @@ Decided by owner (2026-12-20): English only.
 
 ## Legend review, Civil part 2 (2026-12-22)
 - DONE: eng-econ, draw-civil, c-design, c-hydro, c-transport, c-water. REMAINING: 51 sheets.
+
+## Legend review, Civil part 3 (2026-12-22)
+- DONE: c-pcm, comp-fund, c-steel, c-rail, c-channel, c-soildyn. REMAINING: 45 sheets (Civil left: c-waste, c-socio, c-prof, c-geology).
+
+## PDF export: questions flow on (2026-12-22)
+- DONE: pdf.html page break before each question removed; headless PDF of physics, math1, chem (one paper each) made.
+- NOT RUN: browser print dialog on a phone.
+- OPEN: parts that share one lesson repeat the whole solution under each part.

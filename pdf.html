@@ -16,7 +16,10 @@ body{margin:0;background:#eef2f1;font:12.2pt/1.55 'Times New Roman',Georgia,seri
 .cover h1{font-size:30pt;margin:0 0 6mm}.cover h2{font-size:17pt;font-weight:normal;margin:0 0 4mm}.cover p{font-size:11pt;color:#444;max-width:130mm}
 .toc{page-break-after:always}.toc h2{border-bottom:1.5px solid #111;padding-bottom:2mm}
 .toc table{width:100%;border-collapse:collapse;font-size:11pt}.toc td{padding:1.2mm 2mm;border-bottom:1px dotted #999}
-.q{page-break-before:always}
+/* questions follow each other on the same page; only the heading and printed question are kept together */
+.q{margin-top:9mm;padding-top:5mm;border-top:2px double #888}
+.toc+.q{margin-top:0;padding-top:0;border-top:0}
+.qs{break-inside:avoid;page-break-inside:avoid}
 .qh{display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:1.5mm;margin-bottom:3mm;font-weight:bold;font-size:13pt}
 .qt{margin:0 0 5mm;padding:3mm 4mm;border:1px solid #888;border-radius:2mm;background:#fafafa}
 .qt .l{font:bold 9pt sans-serif;color:#555;text-transform:uppercase;letter-spacing:.06em}
@@ -76,8 +79,9 @@ async function run(){
  keys.forEach(function(k){var h=by[paper+'|'+k],q=Q[k],marks=h?h.m:(q?q[0]:''),sol=h&&solCache[h.l.folder];
   var status=sol?'Full solution':(q&&q[2]&&q[2].length?'Short outline':'Question only');if(sol)nfull++;
   rows.push('<tr><td><b>'+k+'</b></td><td>'+(h?esc(h.l.title):esc(strip(q[1]).slice(0,70))+'\u2026')+'</td><td>'+marks+' marks</td><td>'+status+'</td></tr>');
-  var b='<section class="q"><div class="qh"><span>Question '+k+'</span><span>['+marks+' marks]</span></div>';
+  var b='<section class="q"><div class="qs"><div class="qh"><span>Question '+k+'</span><span>['+marks+' marks]</span></div>';
   if(q)b+='<div class="qt"><div class="l">Question</div>'+q[1]+'</div>';else if(h)b+='<div class="qt"><div class="l">Topic</div>'+esc(h.l.title)+'</div>';
+  b+='</div>';
   if(sol)b+=solHtml(h.l.folder,sol);
   else if(q&&q[2]&&q[2].length){b+='<div class="ans"><div class="ttl">Ans. to the Q. No. '+k.slice(1)+'</div><ol class="ol">'+q[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="pend">Short outline only. The full exam-style solution with figure is not yet written for this question.</div>'}
   else b+='<div class="pend">Solution not yet written.</div>';
