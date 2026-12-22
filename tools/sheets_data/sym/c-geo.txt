@@ -86,3 +86,17 @@ Q = applied load (kN)
 Q = volume of water collected in time t (m³)
 q = seepage discharge (m³/s; per metre width in q = kH N_f/N_d)
 ## *
+
+## Index properties and classification
+C_c = coefficient of curvature
+## Stresses in soil
+L = length of the footing (m)
+## Permeability and seepage
+H = total head difference (m)
+## Shear strength
+q_u = unconfined compressive strength (kPa)
+## Earth pressure and retaining walls
+H = height of the wall; in ΣH it is the sum of horizontal forces (kN)
+V = sum of vertical forces in ΣV (kN)
+z₀ = depth of the tension crack (m)
+## *

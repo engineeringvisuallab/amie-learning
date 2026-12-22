@@ -62,3 +62,16 @@ N = force in a member due to the actual loads (kN)
 ## Energy methods
 k = axial stiffness AE/L (kN/m)
 ## *
+
+## Deflection of beams
+d = differential (small change)
+y = deflection (m)
+## Arches and cables
+a = -
+V = vertical component of the cable force (kN)
+## Matrix and stiffness methods
+k = member stiffness: AE/L (kN/m) for axial, 4EI/L (kN·m/rad) for rotation
+F = force vector
+K = stiffness matrix
+D = displacement vector
+## *

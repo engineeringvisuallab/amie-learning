@@ -59,3 +59,15 @@ L = span (mm)
 ## Material properties
 n = modular ratio E_s/E_c
 ## *
+
+## Shear design
+N = -
+## Columns
+k = effective length factor
+h = overall depth of the column section (mm)
+## Strength design (USD) of beams
+b_f = effective flange width (mm)
+h_f = flange thickness (mm)
+## Slabs and beams (serviceability)
+ρ = shrinkage and temperature steel ratio (to gross concrete area)
+## *

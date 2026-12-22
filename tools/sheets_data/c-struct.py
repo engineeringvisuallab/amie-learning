@@ -3,7 +3,7 @@ DATA = {
 "intro": "Determinate and indeterminate beams, frames, trusses, arches and cables; deflection methods, slope-deflection, moment distribution and influence lines.",
 "formulas": [
  ["Determinacy and equilibrium", [
-  ["Beams and frames (plane)", "Degree of indeterminacy = r − 3 (beam, r reactions);  frame: 3m + r − 3j"],
+  ["Beams and frames (plane)", "Degree of indeterminacy = r − 3 (beam, r reactions);  frame: 3·m + r − 3j"],
   ["Pin-jointed truss", "m + r − 2j  (m members, r reactions, j joints);  0 = determinate"],
   ["Equilibrium", "ΣFx = 0, ΣFy = 0, ΣM = 0"],
   ["Load relations", "dV/dx = −w;  dM/dx = V"],

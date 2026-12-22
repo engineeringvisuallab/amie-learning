@@ -88,3 +88,12 @@ V = shear force (N)
 D = diameter of the ball (mm)
 d = diameter of the indentation (mm)
 ## *
+
+## Axial, thermal and composite
+σ₁ = stress in bar 1 (Pa)
+σ₂ = stress in bar 2 (Pa)
+## Torsion and bending
+D = outer diameter of the hollow shaft (m)
+## Hardness, fatigue, impact, creep
+S = stress, as in the S–N curve (Pa)
+## *

@@ -72,3 +72,17 @@ k = spring stiffness (N/m)
 T = time period (s)
 α = angular acceleration (rad/s²)
 ## *
+
+## Friction
+N = normal reaction (N)
+P = applied force (N)
+## Kinematics
+N = rotational speed (rpm)
+R = horizontal range (m)
+## Kinetics
+P = power (W)
+## Centroid and moment of inertia
+d = diameter (in π d⁴/64), or distance between the two parallel axes (in A d²) (m)
+## Trusses
+m = number of members
+## *

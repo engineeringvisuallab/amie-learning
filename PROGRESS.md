@@ -203,3 +203,6 @@ Decided by owner (2026-12-20): English only.
 - DONE: amie-sheets-symbols merged; 'as stated' / 'read context' legend lines fixed; random headless checks and fixes; 63 sheets rebuilt.
 - NOT RUN: full manual review of every legend; real phone; print to PDF.
 - OPEN: more wrong single-letter meanings may remain; abbreviation list '(read the context)' entries.
+
+## Legend review, Civil part 1 (2026-12-22)
+- DONE: mechanics, pmm, surveying, c-struct, c-rcc, c-geo. REMAINING: 57 sheets.

@@ -74,3 +74,18 @@ A = cross-section area of the tape (mm²)
 ## Tacheometry
 D = horizontal distance (m)
 ## *
+
+## Chain and tape corrections
+P = pull applied to the tape (N)
+T = temperature (°C)
+## Bearings and compass
+n = number of sides of the traverse
+## Tacheometry
+V = vertical distance (m)
+## Traverse and area
+O₁ = first intermediate ordinate (m)
+θ = whole circle bearing (°)
+## Circular curves
+a = -
+T = tangent length (m)
+## *
