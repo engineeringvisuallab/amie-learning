@@ -1,4 +1,4 @@
-n = number of (periods, items or subordinates), as stated
+n = number of periods
 D = annual demand (units) or demand in a period
 D_t = demand in period t
 D_prev = demand in the previous period
@@ -15,7 +15,7 @@ FC = fixed cost (Tk)
 P = price per unit (Tk)
 VC = variable cost per unit (Tk)
 Q = quantity (units)
-C = cost per unit (Tk) or cost of the asset (Tk), as stated
+C = cost (Tk)
 EOQ = economic order quantity (units)
 H = holding cost per unit per year (Tk)
 α = smoothing constant
@@ -46,5 +46,16 @@ AQL = acceptable quality level
 β = consumer's risk
 ROI = return on investment
 TC = total cost (Tk)
-D_t = depreciation in year t (Tk) or demand in period t, as stated
+D_t = demand in period t
 de = (part of a word)
+## Management principles
+n = number of subordinates
+## Cost and break-even
+n = useful life of the asset (years)
+C = cost of the asset (Tk)
+D_t = depreciation in year t (Tk)
+## Quality control
+n = sample size
+## Inventory control
+C = cost per unit (Tk); in ABC analysis it is the name of class C
+## *

@@ -198,3 +198,8 @@ Decided by owner (2026-12-20): English only.
 ## BFM Oct 2024 batch 1 (2026-12-22)
 - DONE: Q1(b), Q3(b), Q4(b), Q5(b), Q6(c), Q7(b) = lessons/bfm/bf24-*; Q1(a), Q4(a) tagged on old lessons. `python3 tools/build_bfm2024_b1.py`.
 - REMAINING: Q1(c), Q2(b) (figure unclear), Q2(a), Q3(a), Q5(a), Q6(a)(b), Q7(a); Apr 2024 (17), Oct 2022 (16).
+
+## Sheet symbol meanings merged and made exact (2026-12-22)
+- DONE: amie-sheets-symbols merged; 'as stated' / 'read context' legend lines fixed; random headless checks and fixes; 63 sheets rebuilt.
+- NOT RUN: full manual review of every legend; real phone; print to PDF.
+- OPEN: more wrong single-letter meanings may remain; abbreviation list '(read the context)' entries.

@@ -1,6 +1,6 @@
 β = current gain h_fe
 R_L = load resistance (Ω)
-A = gain or area, as stated
+A = area (m²)
 A_v = voltage gain
 A_i = current gain
 A_f = gain with feedback
@@ -58,3 +58,10 @@ dV_o = small change in the output voltage
 dt = small change in time
 V_o = output voltage (V)
 V_io = input offset voltage (V)
+## Feedback amplifiers
+A = open-loop gain of the amplifier
+## *
+
+## Feedback amplifiers
+β = feedback factor
+## *

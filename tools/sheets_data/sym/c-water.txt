@@ -4,9 +4,9 @@ x̄ = average increase of population per decade (persons)
 ȳ = average of the incremental increase per decade (persons)
 n = number of decades
 r = growth rate per decade (%)
-Q = discharge or demand (m³/day, L/min), as stated
-P = population (in thousands) or power (W), as stated
-V = volume of the tank (m³) or velocity (m/s), as stated
+Q = discharge (m³/s)
+P = population (in thousands)
+V = volume of the tank (m³)
 D = pipe diameter (m)
 d = diameter of the particle (m)
 v = velocity (m/s)
@@ -26,7 +26,7 @@ M = peak factor
 g = acceleration due to gravity (9.81 m/s²)
 G = velocity gradient (1/s)
 C = Hazen–Williams coefficient
-t = time (s or days), as stated
+t = time (s)
 f = friction factor
 H = head (m)
 h_f = head loss (m)
@@ -37,8 +37,7 @@ X_e = concentration of solids in the effluent (mg/L)
 Q_w = flow of wasted sludge (m³/day)
 Q_e = effluent flow (m³/day)
 θ_c = sludge age (days)
-F = F/M ratio or force, as stated
-x = increase in population or distance, as stated
+F = food load, the F in the F/M ratio
 k = rate constant (1/day)
 k′ = rate constant on base 10 (1/day)
 k₁ = BOD deoxygenation constant (1/day)
@@ -54,7 +53,25 @@ CaCO₃ = calcium carbonate
 Ca = calcium ion
 Mg = magnesium ion
 TH = total hardness (mg/L as CaCO₃)
-m = a number of (read context)
+m = -
 Σ = sum of
 π = 3.1416
 ΔQ = correction to the flow in the loop (m³/s)
+## Population forecast and demand
+Q = water demand (L/day from population × lpcd; L/min in Q = 3182√P)
+## Treatment units
+Q = flow rate through the unit (m³/day or m³/s)
+P = power input to the water (W)
+t = detention time (s)
+V = volume of the tank (m³)
+## Water distribution
+Q = discharge (m³/s)
+P = pump power (W)
+V = velocity of flow (m/s)
+## Wastewater and sewers
+Q = sewage discharge (m³/s)
+## BOD and biological treatment
+Q = wastewater flow (m³/day)
+t = time (days)
+V = volume of the aeration tank (m³)
+## *

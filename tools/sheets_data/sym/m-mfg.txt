@@ -1,16 +1,16 @@
-V = volume of the casting (m³) or cutting speed (m/min), as stated
-A = surface area of the casting (m²) or area, as stated
-t = solidification time (s) or thickness (mm), as stated
-v = velocity (m/s) or welding speed (mm/s), as stated
-L = length (mm) or length of the cut edge, as stated
+V = volume (m³)
+A = area (m²)
+t = time (s)
+v = velocity (m/s)
+L = length (mm)
 L₀ = original length (mm)
 L_f = final length (mm)
-r = reduction or chip thickness ratio, as stated
+r = radius (mm)
 A₀ = original area (mm²)
 A_f = final area (mm²)
-K = strength coefficient (MPa) or bend factor, as stated
-α = bend angle or rake angle, as stated
-R = roll radius or bend radius (mm), as stated
+K = constant
+α = angle (rad)
+R = radius (mm)
 I = welding current (A)
 N = spindle speed (rpm)
 f = feed (mm/rev)
@@ -20,7 +20,7 @@ Q = flow rate (m³/s)
 σ_f = flow stress (MPa)
 ε = engineering strain
 ε_t = true strain
-n = strain hardening exponent or Taylor exponent, as stated
+n = exponent
 μ = coefficient of friction
 F = force (kN)
 τ = shear strength (MPa)
@@ -40,8 +40,45 @@ BA = bend allowance (mm)
 D_blank = diameter of the blank (mm)
 D_punch = diameter of the punch (mm)
 H = heat input (J/mm)
-P = force or pressure, as stated
+P = load (N)
 C = Taylor constant or a constant
 φ = shear angle (°)
 g = acceleration due to gravity (9.81 m/s²)
 s = leg size of the weld (mm)
+## Casting
+t = solidification time, or pouring time (s)
+V = volume of the casting or riser (m³)
+A = surface area of the casting; flow area in Q = Av
+v = velocity of the molten metal (m/s)
+## Metal forming
+A = cross-section area (mm²)
+L = length after deformation (mm)
+K = strength coefficient (MPa)
+n = strain hardening exponent
+R = roll radius (mm)
+r = reduction of area; radius of the billet in F = σ_f A(1 + 2μr/3h)
+## Sheet metal
+t = sheet thickness (mm)
+L = length of the cut perimeter (mm)
+K = bend allowance factor
+R = inside bend radius (mm)
+α = bend angle (rad)
+## Welding
+t = welding time (s)
+V = arc voltage (V)
+v = welding speed (mm/s)
+L = length of the weld (mm)
+R = electrical resistance (Ω)
+P = load on the fillet weld (N)
+## Machining basics
+t = uncut chip thickness (mm)
+V = cutting speed (m/min)
+L = length of cut (mm)
+n = Taylor tool life exponent
+r = chip thickness ratio
+α = rake angle of the tool
+## *
+
+## Metal forming
+F = forging force (N)
+## *

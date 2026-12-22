@@ -7,10 +7,10 @@ G_c = controller transfer function
 ω_n = natural frequency (rad/s)
 ω_d = damped frequency (rad/s)
 t = time (s)
-R = reference input R(s) or resistance (Ω), as stated
+R = reference input R(s)
 C = output C(s)
 τ = time constant (s)
-K_p = proportional gain (controller) or position error constant, as stated
+K_p = position error constant
 K_i = integral gain
 K_d = derivative gain
 K_v = velocity error constant
@@ -19,7 +19,7 @@ T_i = integral time (s)
 T_d = derivative time (s)
 P_u = ultimate period of oscillation (s)
 K_u = ultimate gain
-e = error signal (or Euler's number, as stated)
+e = error signal
 dt = small change in time
 P = proportional action
 PI = proportional plus integral
@@ -57,3 +57,8 @@ y = output
 x = input
 K = gain
 θ = dead time or angle
+## Instrumentation
+R = electrical resistance (Ω)
+## Controllers
+K_p = proportional gain
+## *

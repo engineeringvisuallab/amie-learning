@@ -1,9 +1,9 @@
 IRR = internal rate of return
 NPV = net present value (Tk)
-n = number of people or years, as stated
+n = number of years
 z = poverty line (Tk per person)
 A = area between the line of equality and the Lorenz curve
-B = area below the Lorenz curve, or benefit, as stated
+B = benefit (Tk)
 r = growth rate (% per year) or discount rate
 Σ = sum of
 i = discount rate (as a fraction) or the i-th person
@@ -33,3 +33,11 @@ IMR = infant mortality rate
 MMR = maternal mortality ratio
 RAP = resettlement action plan
 y_i = income of the i-th person (Tk)
+## Poverty and inequality
+n = total population
+B = area below the Lorenz curve
+## *
+
+## Project appraisal
+i = discount rate (as a fraction)
+## *

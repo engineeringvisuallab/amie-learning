@@ -30,7 +30,7 @@ S = degree of saturation
 S_c = consolidation settlement (m)
 C_c = compression index
 Δσ = increase in vertical stress (kPa)
-Q = point load (kN) or discharge (m³/s), as stated
+Q = load (kN)
 i = hydraulic gradient
 A = area (m²)
 t = time (s)
@@ -46,7 +46,7 @@ OMC = optimum moisture content
 σ′₀ = initial effective stress at mid-depth of the layer (kPa)
 σ₁, σ₃ = major and minor principal stresses (kPa)
 u = pore water pressure (kPa)
-q = discharge per unit width (m³/s per m) or pressure, as stated
+q = pressure on the soil (kPa)
 T_v = time factor
 H_dr = length of the drainage path (m)
 U = degree of consolidation (%)
@@ -80,3 +80,9 @@ A_s = surface area of the pile shaft (m²)
 A_p = area of the pile tip (m²)
 μ = coefficient of friction between the wall base and the soil
 θ = angle (°)
+## Stresses in soil
+Q = applied load (kN)
+## Permeability and seepage
+Q = volume of water collected in time t (m³)
+q = seepage discharge (m³/s; per metre width in q = kH N_f/N_d)
+## *

@@ -1,19 +1,19 @@
 Q = discharge (m³/s)
-T = return period (years) or transmissivity (m²/day), as stated
+T = return period (years)
 A = catchment area (ha or km²)
-K = hydraulic conductivity (m/day) or storage constant, as stated
+K = hydraulic conductivity (m/day)
 P = precipitation (mm)
-n = number of years or of stations, or Manning's roughness, as stated
+n = Manning's roughness coefficient
 Σ = sum of
-C = runoff coefficient or a constant, as stated
+C = coefficient
 f = infiltration capacity (mm/h)
 f₀ = initial infiltration capacity (mm/h)
 f_c = final constant infiltration capacity (mm/h)
-S = storage (m³) or maximum potential retention (mm), as stated
-i = rainfall intensity (mm/h) or hydraulic gradient, as stated
+S = storage (m³)
+i = rainfall intensity (mm/h)
 D = duty (ha/cumec) or diameter
 d = depth (m) or diameter (mm)
-R = runoff (mm) or hydraulic radius (m), as stated
+R = hydraulic radius (m)
 P̄ = mean areal rainfall (mm)
 V = volume of runoff (m³) or velocity (m/s)
 m = rank of the event (or critical velocity ratio)
@@ -76,3 +76,32 @@ PWP = permanent wilting point (%)
 γ_d = dry unit weight of soil (kN/m³)
 G_E = exit gradient
 λ = a constant of the khosla formula
+## Hydrologic cycle and rainfall
+R = runoff (mm)
+n = number of rain gauge stations
+## Evaporation and infiltration
+C = evaporation coefficient
+T = mean temperature (°C)
+## Flood frequency
+n = number of years
+T = return period (years)
+S = channel storage (m³)
+K = frequency factor in x_T = x̄ + Kσ; storage time constant in the Muskingum equation
+## Runoff and hydrographs
+C = runoff coefficient
+i = rainfall intensity (mm/h)
+S = catchment slope in t_c; maximum potential retention (mm) in the CN method
+## Streamflow and groundwater
+C = rating curve constant
+T = transmissivity (m²/day)
+i = hydraulic gradient
+K = hydraulic conductivity (m/day)
+## Canals and weirs
+R = hydraulic mean depth (m)
+n = Manning's n in Q = (1/n)AR^(2/3)S^(1/2); number of end contractions in the Francis formula
+S = bed slope
+## *
+
+## Flood frequency
+P = annual probability of exceedance
+## *

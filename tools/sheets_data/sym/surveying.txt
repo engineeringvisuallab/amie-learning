@@ -1,17 +1,16 @@
 L = length measured (m)
 L′ = actual length of the tape (m)
 L_h = horizontal length (m)
-d = distance (km) or common interval (m), as stated
 θ = angle (slope angle or bearing) (°)
 RL = reduced level (m)
-D = degree of curve or departure (m), as stated
+D = degree of curve
 l = length of a traverse line (m)
 C = combined correction (m)
 K = multiplying constant of the tacheometer (100)
 s = staff intercept (m)
 P = pull applied (N) or perimeter of the traverse (m)
 P₀ = standard pull (N)
-A = cross-sectional area of the tape (mm²) or area (m²), as stated
+A = area (m²)
 E = modulus of elasticity of the tape (N/mm²)
 w = weight of the tape per unit length (N/m)
 T = temperature (°C) or tangent length (m)
@@ -70,3 +69,8 @@ d = common interval of the ordinates (m)
 ## Chain and tape corrections
 L = measured length (m)
 d = distance
+## Chain and tape corrections
+A = cross-section area of the tape (mm²)
+## Tacheometry
+D = horizontal distance (m)
+## *

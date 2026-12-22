@@ -21,13 +21,13 @@ V_p, V_s = primary and secondary voltages (V)
 I_p, I_s = primary and secondary currents (A)
 K_n = nominal ratio of the instrument transformer
 N_p, N_s = primary and secondary turns
-T = time period (s) or temperature, as stated
+T = temperature (K)
 ω = angular frequency (rad/s)
 R = resistance (Ω)
 x̄ = mean of the readings
 x = a reading
 Σ = sum of
-n = number of readings or revolutions, as stated
+n = number of readings
 m = multiplying power
 S = sensitivity (Ω/V)
 Ω = ohm
@@ -57,3 +57,10 @@ R_T = resistance at temperature T (Ω)
 T₀ = reference temperature (K)
 e = thermoelectric EMF (V)
 b = a constant
+## Errors and statistics
+n = number of readings
+## Oscilloscope and signals
+T = time period (s)
+## Transducers and digital meters
+T = absolute temperature (K)
+## *

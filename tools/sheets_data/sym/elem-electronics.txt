@@ -6,7 +6,7 @@ I_E = emitter current (mA)
 I_D = drain current (mA)
 I_DSS = drain current at V_GS = 0 (mA)
 I_CBO = reverse saturation current of the collector junction
-I_S = source current (mA) or reverse saturation current, as stated
+I_S = reverse saturation current
 I_s = reverse saturation current of the diode (A)
 I_Z = Zener current (mA)
 I_L = load current (mA)
@@ -29,7 +29,8 @@ V_th = Thevenin voltage (V)
 V_γ = cut-in (knee) voltage of the diode (V)
 V_Z = Zener voltage (V)
 mV = millivolt
-R₁, R₂ = bias resistors (Ω) or input resistors, as stated
+R₁ = resistors (Ω)
+R₂ = resistors (Ω)
 R_f = feedback resistor (Ω)
 R_C = collector resistor (Ω)
 R_E = emitter resistor (Ω)
@@ -44,7 +45,7 @@ A_p = power gain
 A = amplifier gain (open loop)
 A₁, A₂ = gains of the stages
 f = frequency (Hz)
-r = ripple factor or small-signal resistance, as stated
+r = small-signal resistance (Ω)
 PIV = peak inverse voltage (V)
 q = electron charge (1.602 × 10⁻¹⁹ C)
 k = Boltzmann constant (1.38 × 10⁻²³ J/K)
@@ -69,3 +70,12 @@ P_i = input power (W)
 BW = bandwidth (Hz)
 f_H = upper cut-off frequency (Hz)
 f_L = lower cut-off frequency (Hz)
+## Diodes
+I_S = current from the source (mA)
+## Rectifiers and filters
+r = ripple factor
+## BJT
+R₁, R₂ = voltage divider bias resistors (Ω)
+## Operational amplifier
+R₁, R₂ = input resistors (Ω)
+## *

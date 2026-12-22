@@ -2,20 +2,19 @@ r = radius of the crank or link (m)
 r₁, r₂ = radii (m)
 θ = angle (rad)
 ω = angular velocity (rad/s)
-n = number of links or ratio l/r, as stated
+n = number of links
 m = mass (kg) or return stroke factor
 h = height of the governor (m)
-l = length of the connecting rod (m) or link, as stated
+l = length of a link (m)
 x = distance (m) or displacement
 s = displacement (m) or shortest link
 μ = coefficient of friction
 Σ = sum of
 I = moment of inertia (kg·m²)
 j = number of lower pairs
-N = speed (rpm) or number of teeth, as stated
+N = speed (rpm)
 N₁, N₂ = speeds of gears 1 and 2 (rpm)
-T = tension (N) or number of teeth, as stated
-T₁, T₂ = belt tensions (N) or number of teeth, as stated
+T = tension (N)
 T_c = centrifugal tension (N)
 T_min = minimum number of teeth
 F = force (N)
@@ -59,3 +58,34 @@ c = damping coefficient (N·s/m)
 dt = small change in time
 dθ = small change in angle
 h_cam = follower lift (m)
+## Mechanisms
+l = length of the longest link
+N = number of instantaneous centres
+## Velocity and acceleration
+n = ratio l/r
+l = length of the connecting rod (m)
+## Balancing and governors
+l = distance of the mass from the reference plane (m)
+N = speed (rpm)
+## Gears and gear trains
+T₁, T₂ = number of teeth on gears 1 and 2
+## Belts and friction
+n = number of pairs of friction surfaces
+T = maximum belt tension in T_c = T/3; friction torque in clutch formulas
+T₁ = tight side tension (N)
+T₂ = slack side tension (N)
+## *
+
+## Velocity and acceleration
+x = displacement of the piston (m)
+## Mechanisms
+s = length of the shortest link
+p = length of one of the other two links
+q = length of the other remaining link
+## *
+
+## Gyroscope and vibration
+s = follower displacement (m)
+h = lift of the follower (m)
+β = cam angle of the rise (rad)
+## *

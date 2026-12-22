@@ -1,3 +1,6 @@
+VA = -
+AC = -
+DC = -
 V = voltage (V)
 R = resistance (Ω)
 I = current (A)
@@ -5,19 +8,19 @@ P = power (W)
 L = inductance (H)
 C = capacitance (F)
 f = frequency (Hz)
-I_L = line current (A) or load current, as stated
+I_L = load current (A)
 V_L = line voltage (V)
 I_ph = phase current (A)
 V_ph = phase voltage (V)
 φ = phase angle (power factor angle)
 Z = impedance (Ω)
-N = number of turns or speed (rpm), as stated
+N = number of turns
 N₁, N₂ = number of turns of the primary and secondary
 Φ = magnetic flux (Wb)
-A = area (m²) or parallel paths, as stated
+A = area (m²)
 t = time (s)
 Σ = sum of
-Q = charge (C) or reactive power (VAR), as stated
+Q = charge (C)
 ω = angular frequency (rad/s)
 ωt = angle in radians
 I_a = armature current (A)
@@ -60,7 +63,7 @@ dt = small change in time
 v = instantaneous voltage (V)
 V_m = maximum voltage (V)
 V_a = voltage
-Q = quality factor or reactive power, as stated
+Q = charge (C)
 P_cu = copper loss (W)
 P_i = iron loss (W)
 P_mech = mechanical power (W)
@@ -96,3 +99,18 @@ T_ph = turns per phase
 k = a constant (for example the flux constant)
 a = turns ratio N₁/N₂
 Cu = copper
+## DC circuits
+A = cross-section area of the conductor (m²)
+## Single-phase AC
+A = -
+Q = reactive power (VAR); in Q = ω₀L/R it is the quality factor
+## Three-phase AC
+I_L = line current (A)
+Q = reactive power (VAR)
+## Transformer
+A = cross-section area of the core (m²)
+I_L = line current (A)
+N = number of turns
+## AC machines
+N = rotor speed (rpm)
+## *

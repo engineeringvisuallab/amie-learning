@@ -58,3 +58,7 @@ m = bending moment due to the unit load (kN·m per kN)
 M = bending moment due to the actual loads (kN·m)
 n = force in a member due to a unit load
 N = force in a member due to the actual loads (kN)
+
+## Energy methods
+k = axial stiffness AE/L (kN/m)
+## *

@@ -1,5 +1,5 @@
 d = diameter or wire diameter (mm)
-P = load or power, as stated
+P = load (N)
 τ = shear stress (MPa)
 D = diameter or mean coil diameter (mm)
 T = torque (N·m)
@@ -33,7 +33,7 @@ m = module of the gear (mm)
 S_e = endurance limit of the part (MPa)
 S_e′ = endurance limit of the test specimen (MPa)
 S_ut = ultimate tensile strength (MPa)
-I = second moment of area (mm⁴) or mass moment of inertia (kg·m²), as stated
+I = second moment of area (mm⁴)
 r = radius (mm)
 A = area (mm²)
 V = shear force (N)
@@ -44,7 +44,7 @@ K_w = Wahl factor
 G = modulus of rigidity (MPa)
 F_t = tangential force (N)
 b = face width (mm) or width
-y = Lewis form factor or distance, as stated
+y = distance (mm)
 T₁, T₂ = belt tensions on the tight and slack sides (N)
 ω = angular velocity (rad/s)
 C_s = coefficient of fluctuation of speed
@@ -76,3 +76,20 @@ S_y = yield strength (MPa)
 ω_max = maximum angular speed (rad/s)
 ω_min = minimum angular speed (rad/s)
 ω_mean = mean angular speed (rad/s)
+## Shafts and keys
+P = power transmitted (kW)
+## Gears, belts, bearings
+P = power transmitted (W); in bearing formulas, the equivalent load (N)
+y = Lewis form factor
+## Flywheel, clutch, brake
+I = mass moment of inertia (kg·m²)
+## *
+
+## Fasteners and joints
+L = length of the weld (mm)
+## Gears, belts, bearings
+C = basic dynamic load rating (N)
+p = life exponent
+## Flywheel, clutch, brake
+ΔE = fluctuation of energy (J)
+## *

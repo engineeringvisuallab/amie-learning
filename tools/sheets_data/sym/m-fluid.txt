@@ -15,7 +15,7 @@ V_f = velocity of flow (m/s)
 η_mech = mechanical efficiency
 Q_th = theoretical discharge (m³/s)
 Q_act = actual discharge (m³/s)
-φ = speed ratio u/√(2gH) or angle, as stated
+φ = angle
 ψ = flow ratio V_f/√(2gH)
 N_s = specific speed
 N_u = unit speed (rpm)
@@ -27,3 +27,16 @@ k = blade friction coefficient
 V₁ = velocity of the jet (m/s)
 u = blade (bucket) speed (m/s)
 P = power (kW)
+## Impulse turbine (Pelton)
+φ = outlet angle of the bucket
+## Reaction turbines (Francis, Kaplan)
+φ = speed ratio u/√(2gH)
+## *
+
+## Pipe flow
+ΔP = pressure drop (Pa)
+## *
+
+## Pipe flow
+h = head loss (m)
+## *

@@ -1,3 +1,4 @@
+W_dry = oven-dry mass (kg)
 C₃S = tricalcium silicate
 C₂S = dicalcium silicate
 C₃A = tricalcium aluminate
@@ -34,7 +35,7 @@ V_v = volume of voids (m³)
 V_s = volume of solids (m³)
 V = volume (m³)
 e = void ratio
-n = porosity (%) or number of parts, as stated
+n = porosity (%)
 MC = moisture content (%)
 w = water (mass, kg)
 c = cement (mass, kg)
@@ -67,3 +68,10 @@ ACI = American Concrete Institute
 H = H₂O (water) in cement notation
 W_wet = mass of the wet sample (kg)
 O₂ = oxygen
+## Bricks, plastics, corrosion
+n = electrons transferred in M I t/(nF); number of water molecules in Fe₂O₃·nH₂O
+## *
+
+## Concrete properties
+A = loaded area (mm²)
+## *

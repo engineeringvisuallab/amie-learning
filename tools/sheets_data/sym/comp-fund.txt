@@ -35,3 +35,8 @@ A′B = (NOT A) AND B
 AB′ = A AND (NOT B)
 ## Number systems and conversion
 A, B, C, D, E, F = hexadecimal digits for 10 to 15
+
+## Codes and text
+A = -
+a = -
+## *

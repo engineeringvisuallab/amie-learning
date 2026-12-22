@@ -1,4 +1,4 @@
-C = carbon (% by mass) or a coefficient, as stated
+C = carbon content (% by mass)
 H = hydrogen (% by mass)
 O = oxygen (% by mass)
 S = sulphur (% by mass)
@@ -13,17 +13,15 @@ L = leachate (m³) or latent
 P = precipitation (mm)
 R = runoff (mm)
 ET = evapotranspiration (mm)
-I = rainfall intensity or infiltration, as stated
 W = mass of waste (kg)
 ρ = density (kg/m³)
 MC = moisture content (%)
 CR = compaction ratio
 x = round-trip distance (km)
 a, b = empirical haul constants
-t = time (years or s), as stated
 T = time per trip (h)
 ΔS_waste = change in moisture stored in the waste
-Q = flow or gas rate, as stated
+Q = flow rate (m³/day)
 Q_CH₄ = methane generation rate (m³/year)
 k = decay rate constant (1/year)
 L₀ = methane generation potential (m³/tonne)
@@ -37,3 +35,11 @@ TCLP = toxicity characteristic leaching procedure
 ## Landfill design
 C = infiltration coefficient
 I = rainfall (mm)
+## Landfill design
+Q = leachate flow from infiltration
+C = coefficient of infiltration
+## *
+
+## Landfill design
+L = leachate (mm)
+## *

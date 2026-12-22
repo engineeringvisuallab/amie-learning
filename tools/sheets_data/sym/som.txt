@@ -3,7 +3,7 @@ I = second moment of area (m⁴)
 L = length (m)
 P = axial load (N)
 d = diameter (m)
-θ = angle of twist (rad) or angle of the plane (rad), as stated
+θ = angle of the plane (rad)
 σ = normal stress (Pa)
 A = cross-sectional area (m²)
 δ = elongation or deflection (m)
@@ -76,7 +76,7 @@ R = mean radius of the coil (m)
 d = wire diameter (or rivet diameter) (m)
 n = number of active coils (or rivets)
 G = modulus of rigidity (Pa)
-p = rivet pitch (m) or internal pressure (Pa), as stated
+p = internal pressure (Pa)
 t = plate thickness (m)
 τ = shear stress (Pa)
 ## Torsion
@@ -93,3 +93,14 @@ h = height of fall (m)
 R = radius of curvature (m)
 S = section modulus (m³)
 I_G = second moment of area about the centroidal axis (m⁴)
+## Torsion
+θ = angle of twist (rad)
+## Deflection of beams
+θ = slope of the beam (rad)
+## Springs, rivets, shells and welds
+p = rivet pitch in joint formulas; internal pressure in shell formulas
+## *
+
+## Columns
+r = radius of gyration (m)
+## *

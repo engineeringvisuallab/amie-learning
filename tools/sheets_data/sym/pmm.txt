@@ -15,7 +15,7 @@ J = polar moment of inertia (m⁴)
 I = second moment of area (m⁴)
 δ = elongation (m)
 G = shear modulus (Pa)
-V = shear force (N) or volume (m³), as stated
+V = volume (m³)
 α = coefficient of thermal expansion (1/K)
 ΔT = change in temperature (K)
 T = torque (N·m)
@@ -55,7 +55,7 @@ KG = bulk modulus times shear modulus
 Gθ = shear modulus times angle of twist
 ΔL = change in length (m)
 n = strain hardening exponent or number of cycles
-K = strength coefficient or bulk modulus, as stated
+K = strength coefficient (MPa)
 t = thickness (m)
 HB = Brinell hardness number
 K_t = stress concentration factor
@@ -78,3 +78,13 @@ N = speed (rpm)
 n = number of cycles at a stress level
 N = number of cycles to failure
 K = strength coefficient
+## Elastic constants
+K = bulk modulus (Pa)
+## Torsion and bending
+V = shear force (N)
+## *
+
+## Hardness, fatigue, impact, creep
+D = diameter of the ball (mm)
+d = diameter of the indentation (mm)
+## *

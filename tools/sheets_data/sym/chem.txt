@@ -4,7 +4,7 @@ n = number of moles (mol)
 T = absolute temperature (K)
 R = gas constant (0.0821 L·atm/(mol·K))
 m = molality (mol/kg) or mass (g)
-M = molar mass (g/mol) or molarity (mol/L), as stated
+M = molar mass (g/mol)
 N = number of molecules
 N_A = Avogadro number (6.022 × 10²³ per mol)
 x = mole fraction
@@ -19,13 +19,12 @@ E = cell EMF (V)
 E° = standard EMF (V)
 F = Faraday constant (96485 C/mol)
 I = current (A)
-Q = reaction quotient (or heat, as stated)
 Z = electrochemical equivalent (g/C)
 K = equilibrium constant
 Kp = equilibrium constant in pressures
 Kc = equilibrium constant in concentrations
 K_w = ionic product of water (10⁻¹⁴ at 25 °C)
-K_b = boiling-point elevation constant (K·kg/mol) or base constant, as stated
+K_b = base dissociation constant
 K_f = freezing-point depression constant (K·kg/mol)
 Ka = acid dissociation constant
 Δn = change in moles of gas (products − reactants)
@@ -55,7 +54,6 @@ w₂ = mass of solute (g)
 Λm = molar conductivity
 l = distance between electrodes (m)
 G = conductance (S)
-π = osmotic pressure (atm) or 3.1416, as stated
 Σ = sum of
 P_total = total pressure
 P_A = partial pressure of A
@@ -68,7 +66,7 @@ a, b, c, d = stoichiometric coefficients
 aA, bB, cC, dD = amounts in the balanced equation
 C = number of components (phase rule)
 F = degrees of freedom (phase rule)
-n = principal quantum number or moles, as stated
+n = number of moles
 Z = atomic number
 ## Electrochemistry
 n = number of electrons transferred
@@ -91,3 +89,24 @@ Eₙ = energy of the n-th level (eV)
 J = joule
 v = velocity (m/s)
 Δp = uncertainty in momentum
+## Gases and the mole
+n = number of moles
+M = molarity (mol/L)
+M₁ = molar mass of gas 1 (g/mol)
+M₂ = molar mass of gas 2 (g/mol)
+## Chemical kinetics
+n = order of reaction with respect to B
+## Atomic structure
+n = principal quantum number
+## Solutions
+M₂ = molar mass of the solute (g/mol)
+K_b = boiling-point elevation constant (K·kg/mol)
+## *
+
+## Solutions
+π = osmotic pressure (atm)
+C = molar concentration in π = CRT; number of components in the phase rule
+## Electrochemistry
+C = concentration (mol/L)
+F = Faraday constant (96485 C/mol)
+## *

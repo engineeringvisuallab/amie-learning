@@ -42,3 +42,7 @@ DAC = digital to analog converter
 f = frequency (Hz)
 BC = a product term B·C
 M = a maxterm or modulus
+
+## Flip-flops
+S = set input of the SR flip-flop
+## *

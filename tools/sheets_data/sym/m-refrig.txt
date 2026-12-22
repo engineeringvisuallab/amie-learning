@@ -50,3 +50,18 @@ a = constant
 m_r = mass flow rate of the refrigerant (kg/s)
 p_v = partial pressure of the water vapour (kPa)
 p_g = saturation pressure (kPa)
+
+## Air conditioning loads
+Q = air flow rate (L/s)
+L = -
+s = -
+W = -
+SH = sensible heat (W)
+## Refrigerants and equipment
+R = -
+a = -
+## *
+
+## Refrigerants and equipment
+h = -
+## *

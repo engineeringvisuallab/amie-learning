@@ -5,3 +5,7 @@ Q_c = reactive power of the capacitor bank (kVAR)
 kVAR = kilovolt-ampere reactive
 b = a constant
 pf = power factor
+
+## Load curve and demand analysis
+E = energy (kWh)
+## *

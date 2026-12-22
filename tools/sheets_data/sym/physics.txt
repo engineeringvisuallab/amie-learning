@@ -6,7 +6,7 @@ N = number of molecules
 m = mass (kg)
 M = molar mass (kg/mol)
 R = gas constant (8.314 J/(mol·K))
-c = speed (m/s) or specific heat (J/(kg·K)), as stated
+c = specific heat (J/(kg·K))
 ρ = density (kg/m³)
 d = diameter or separation (m)
 λ = wavelength or mean free path (m)
@@ -14,18 +14,16 @@ d = diameter or separation (m)
 Cp = specific heat at constant pressure
 Cv = specific heat at constant volume
 U = internal energy (J)
-Q = heat (J) or charge (C), as stated
 W = work (J)
 E = energy (J) or electric field (N/C)
 η = efficiency (fraction)
 COP = coefficient of performance
 S = entropy (J/K)
 t = time (s)
-L = length or latent heat, as stated
+L = length (m)
 A = area (m²) or amplitude (m)
-k = spring constant (N/m) or thermal conductivity (W/(m·K)), as stated
+k = spring constant (N/m)
 σ = Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴)) or surface charge density (C/m²)
-ε = emissivity or EMF, as stated
 ε₀ = permittivity of free space (8.854 × 10⁻¹² F/m)
 ω = angular frequency (rad/s)
 f = frequency (Hz) or focal length (m)
@@ -44,17 +42,14 @@ r = distance or radius (m)
 R = resistance (Ω)
 C = capacitance (F)
 F = force (N)
-H = height or fringe parameter (read context)
 u = object distance (m)
 x = displacement (m)
 D = distance to the screen (m)
 β = fringe width (m) or sound level (dB)
-n = refractive index or order number, as stated
 Φ = magnetic flux (Wb)
 L = inductance (H)
 μ = linear mass density (kg/m)
 μ₀ = permeability of free space (4π × 10⁻⁷ H/m)
-e = Euler's number or electron charge, as stated
 l = length (m)
 ΔU = change in internal energy (J)
 Ω = ohm
@@ -111,7 +106,7 @@ k = spring constant (N/m)
 m = mass (kg)
 A = amplitude (m)
 E = total energy (J)
-T = time period (s) or tension in the string (N), as stated
+T = temperature (K)
 μ = mass per unit length of the string (kg/m)
 v = wave speed (m/s)
 v_o = speed of the observer (m/s)
@@ -154,7 +149,7 @@ P = power (W)
 ## Magnetism and induction
 B = magnetic flux density (T)
 I = current (A)
-L = length of the wire (m) or inductance (H), as stated
+L = length (m)
 ε = induced EMF (V)
 Φ = magnetic flux (Wb)
 A = area (m²)
@@ -169,3 +164,12 @@ c = speed of light (3 × 10⁸ m/s)
 e = electron charge (1.602 × 10⁻¹⁹ C)
 g = acceleration due to gravity (9.81 m/s²)
 R = gas constant (8.314 J/(mol·K))
+## Oscillations and waves
+T = time period (s); string tension (N) in v = √(T/μ); temperature (K) in √(γRT/M)
+## Light and optics
+c = speed of light in vacuum (m/s)
+## Electrostatics and current
+k = Coulomb constant (N·m²/C²)
+## Magnetism and induction
+L = length of the wire in F = BIL sin θ; inductance (H) in the emf and energy formulas
+## *

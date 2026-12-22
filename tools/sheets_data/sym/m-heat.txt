@@ -17,7 +17,7 @@ Bi = Biot number
 Fo = Fourier number
 Sh = Sherwood number
 Sc = Schmidt number
-m = fin parameter (1/m) or mass flow rate (kg/s), as stated
+m = mass flow rate (kg/s)
 T = temperature (K)
 T₁, T₂ = temperatures of the surfaces (K)
 T_s = surface temperature (K)
@@ -29,12 +29,12 @@ T_max = maximum temperature (K)
 ΔT₁, ΔT₂ = temperature differences at the two ends of the exchanger (K)
 ΔT_lm = log mean temperature difference (K)
 σ = Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴))
-ε = emissivity or effectiveness, as stated
+ε = emissivity
 C_r = capacity ratio C_min/C_max
 C_min = smaller heat capacity rate (W/K)
-C = heat capacity rate m·c_p (W/K) or a constant, as stated
+C = constant
 Q_max = maximum possible heat transfer (W)
-D = diameter (m) or mass diffusivity (m²/s), as stated
+D = mass diffusivity (m²/s)
 dx = small thickness (m)
 dT = small temperature change (K)
 dC = small concentration change
@@ -48,7 +48,7 @@ r₁, r₂ = inner and outer radii (m)
 P = perimeter of the fin (m)
 t = time (s)
 τ = time constant (s)
-V = volume (m³) or velocity (m/s), as stated
+V = volume (m³)
 c = specific heat (J/(kg·K))
 μ = dynamic viscosity (Pa·s)
 ν = kinematic viscosity (m²/s)
@@ -82,3 +82,22 @@ C_s = concentration at the surface
 Le = Lewis number
 C_inf = concentration far from the surface
 h_m = mass transfer coefficient (m/s)
+## Fins and transient conduction
+m = fin parameter (1/m)
+V = volume of the body (m³)
+## Radiation
+m = -
+K = -
+ε = emissivity
+## Convection
+V = fluid velocity (m/s)
+C = constant of the correlation
+## Heat exchangers
+m = mass flow rate (kg/s)
+C = heat capacity rate, m c_p (W/K)
+ε = effectiveness of the exchanger
+## *
+
+## Fins and transient conduction
+L = fin length, or characteristic length (m)
+## *

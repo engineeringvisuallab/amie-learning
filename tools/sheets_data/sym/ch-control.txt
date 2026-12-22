@@ -14,7 +14,20 @@ C_v = valve flow coefficient
 US = US gallons per minute
 ρ_r = relative density of the fluid
 J = joule
-E = error or energy, as stated
+E = energy
 Pt100 = platinum RTD with 100 Ω at 0 °C
 Ω = ohm
 pH = acidity measure
+## Transfer functions
+R = reference input R(s)
+## Process dynamics
+R = flow resistance, h/q (s/m²)
+## Control valves and flow
+R = valve rangeability
+## Signals, sensors, safety
+R = electrical resistance (Ω)
+J = -
+K = -
+T = -
+E = -
+## *

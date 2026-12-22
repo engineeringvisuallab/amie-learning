@@ -17,3 +17,11 @@ t = tab escape sequence (\t)
 AND = logical AND operator (&&)
 OR = logical OR operator (||)
 NOT = logical NOT operator (!)
+
+## Arrays and strings
+a = name of the array
+## Pointers, structures and files
+r = -
+w = -
+a = -
+## *

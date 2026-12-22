@@ -65,7 +65,7 @@ def mask_units(s):
 
 def _segment(tok, d):
     """split a glued token such as 'nRT' into dictionary keys; None if impossible"""
-    keys = sorted(d, key=len, reverse=True)
+    keys = sorted((k for k in d if d[k] != '-'), key=len, reverse=True)
     def go(i):
         if i == len(tok): return []
         for k in keys:
@@ -85,7 +85,7 @@ def expand(d):
     """add V\u2081, V\u2082 ... for every single-symbol key"""
     out = dict(d)
     for k, v in d.items():
-        if re.fullmatch(r"[A-Za-z\u0391-\u03a9\u03b1-\u03c9][\u2032\u0304]?", k):
+        if v != '-' and re.fullmatch(r"[A-Za-z\u0391-\u03a9\u03b1-\u03c9][\u2032\u0304]?", k):
             unit = re.search(r'\(([^()]*)\)\s*$', v)
             name = re.sub(r'\s*\([^()]*\)\s*$', '', v)
             for sub, txt in _NUM.items():
@@ -103,18 +103,21 @@ def scan(formula, group, base, groups):
     for m in TOK.finditer(formula):
         tok = m.group(0); a, b = m.start(), m.end()
         if any(mask[a:b]): continue
+        if tok == 's' and a and formula[a - 1] in "'\u2019": continue             # 1's, Armstrong's
+        if a and formula[a - 1] == '\u00b0': continue                        # °C, °F are units
         if b < len(formula) and formula[b] in SUBCH and tok[-1] not in SUBCH: pass
         if tok in FUNCS or tok in STOP or re.match(r'(log|ln|sin|cos|tan)[\u2080-\u2089]*$', tok): continue
         if tok in UNIT_MULTI and tok not in d: continue
         nxt = formula[b:b + 1]
         if tok == 'e' and nxt in ('^', '\u02e3'):
             add('e', "Euler's number (2.718)"); continue
-        if tok == '\u03c0': add('\u03c0', 'pi (3.1416)'); continue
+        if tok == '\u03c0': add('\u03c0', d.get('\u03c0', 'pi (3.1416)')); continue
         if nxt == '.' and formula[b + 1:b + 2].isalpha(): continue        # e.g. i.e.
         if len(tok) == 1 and tok.isalpha() and _prose_neighbour(formula, a, b): continue
         if tok == 'a' and re.search(r'[a-z]{2,}\s*$', formula[:a]) and re.match(r'\s*[a-z]{2,}', formula[b:]): continue
         if tok == 'd' and nxt in ('(', '/') and (nxt == '(' or formula[b + 1:b + 3] in ('/d', '/∂')):
             add('d', 'differential (small change)'); continue
+        if d.get(tok) == '-': continue                                       # '-' in a dictionary: no legend here
         if tok in d: add(tok, d[tok]); continue
         if re.fullmatch(r'[A-Z]{3,}', tok): continue                         # a keyword or abbreviation (explained in the abbreviation list)
         base_tok = tok

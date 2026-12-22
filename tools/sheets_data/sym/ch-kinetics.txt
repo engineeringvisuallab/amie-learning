@@ -24,13 +24,13 @@ N_A = moles of A remaining (mol)
 ε_A = volume change factor
 A = pre-exponential factor or reactant A
 R = gas constant (8.314 J/(mol·K))
-E = energy or RTD function E(t), as stated
+E = activation energy (J/mol)
 E_a = activation energy (J/mol)
 dX = small change in conversion
 dt = small change in time
 dV = small volume element
 dN_A = small change in the moles of A
-S = selectivity or substrate concentration, as stated
+S = selectivity
 S_DU = selectivity of the desired product D over the undesired U
 Y_D = yield of the desired product D
 φ = Thiele modulus
@@ -60,3 +60,7 @@ K_m = Michaelis constant (mol/L)
 Σ = sum of
 C_p = heat capacity (J/(mol·K))
 i = species i
+## Non-ideal flow and catalysis
+S = substrate concentration (mol/L)
+E = residence time distribution function E(t) (1/s)
+## *

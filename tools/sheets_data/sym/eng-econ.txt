@@ -40,8 +40,6 @@ APS = average propensity to save
 A = amount after interest (Tk)
 m = number of compounding periods per year
 X = exports (Tk)
-M = imports (Tk) or money supply, as stated
-I = investment (Tk) or interest (Tk), as stated
 C = consumption (Tk)
 G = government spending (Tk)
 Y = income (Tk)
@@ -70,3 +68,8 @@ T = volume of transactions
 ## Interest and time value
 I = interest (Tk)
 P = principal (Tk)
+
+## English grammar: tenses
+V = -
+V₃ = past participle form of the verb
+## *

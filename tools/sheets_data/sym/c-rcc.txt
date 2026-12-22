@@ -55,3 +55,7 @@ D = dead load (kN or kN/m²)
 L = live load (kN or kN/m²)
 ## Slabs and beams (serviceability)
 L = span (mm)
+
+## Material properties
+n = modular ratio E_s/E_c
+## *

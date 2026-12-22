@@ -1,4 +1,4 @@
-P = power (kW or MW), as stated
+P = power (kW)
 η = efficiency
 η_overall = overall efficiency
 η_boiler = boiler efficiency
@@ -10,20 +10,20 @@ P = power (kW or MW), as stated
 η_cc = efficiency of the combined cycle
 H = head of water (m)
 A = area (m²)
-N = speed (rpm) or number of atoms, as stated
+N = speed (rpm)
 N₀ = number of atoms at the start
 ρ = density (kg/m³)
 Q = discharge (m³/s)
 N_s = specific speed
-V = volume (m³) or wind speed, as stated
+V = volume (m³)
 γ = ratio of specific heats
-T = temperature (K) or time, as stated
+T = temperature (K)
 g = acceleration due to gravity (9.81 m/s²)
-E = energy (J or kWh), as stated
+E = energy (J)
 MeV = million electron volts
 U = uranium
 λ = decay constant (1/s)
-C_p = specific heat or power coefficient of the wind turbine, as stated
+C_p = specific heat (kJ/(kg·K))
 G = solar irradiance (W/m²)
 i = interest rate (as a fraction)
 LF = load factor
@@ -50,3 +50,23 @@ T_a = ambient temperature (°C)
 kWh = kilowatt-hour
 n = number of years
 r_p = pressure ratio
+## Gas turbine and diesel plant
+N = engine speed (rpm)
+T = torque (N·m)
+## Hydro power
+N = turbine speed (rpm)
+P = power (kW)
+E = energy (kWh)
+V = volume of stored water (m³)
+## Nuclear power
+N = number of undecayed atoms
+T = half-life, written T½
+P = reactor power (W)
+E = energy released (J)
+V = volume of the reactor core (m³)
+## Renewable power
+P = electrical power (W)
+C_p = power coefficient of the wind turbine
+## Cost of generation
+P = capital amount (Tk)
+## *

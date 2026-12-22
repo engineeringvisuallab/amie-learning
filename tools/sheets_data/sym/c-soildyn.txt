@@ -10,8 +10,7 @@ H = height of the wall (m)
 ω_n = natural circular frequency (rad/s)
 ω_d = damped circular frequency (rad/s)
 ω = forcing circular frequency (rad/s)
-c = damping coefficient (kN·s/m) or cohesion (kPa), as stated
-δ = logarithmic decrement or angle of wall friction, as stated
+c = cohesion (kPa)
 ρ = mass density (kg/m³)
 FS = factor of safety
 B = base width (m)
@@ -67,3 +66,6 @@ c = cohesion (kPa)
 c_a = adhesion between the base and the soil (kPa)
 B = width of the base (m)
 V = volume or velocity
+## Free vibration
+c = damping coefficient (kN·s/m)
+## *

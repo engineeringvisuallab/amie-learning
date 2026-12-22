@@ -1,6 +1,6 @@
 V = speed (km/h)
 R = radius of the curve (m)
-G = effective gauge (mm) or gradient (%), as stated
+G = gradient (%)
 T_a = standard temperature (°C)
 n = number of
 D = degree of curve (°)
@@ -30,3 +30,13 @@ h = elevation above mean sea level (m)
 L_basic = basic runway length (m)
 V_c = crosswind component (km/h)
 C = constant of the Davis or cant formula
+## Curves and cant
+G = effective gauge (mm)
+## *
+
+## Airport runway
+L = runway length (m)
+## Track and gauge
+a = -
+n = number of sleepers per rail; in gradients, the n of 1 in n
+## *

@@ -29,3 +29,9 @@ P = pitch
 ID = inside diameter
 h = height of the letters (mm)
 d_c = core (minor) diameter of the thread (mm)
+
+## Surface finish and symbols
+m = -
+## Limits, fits and tolerances
+H = the basic hole, whose lower deviation is zero
+## *

@@ -15,7 +15,7 @@ h = height or depth (m)
 h̄ = depth of the centroid (m)
 z = elevation (m)
 p = pressure (Pa)
-P = pressure (Pa) or power (W), as stated
+P = pressure (Pa)
 L = length (m)
 D = diameter (m)
 d = diameter (m)
@@ -27,8 +27,8 @@ y = depth (m) or distance from the wall
 θ = angle (rad)
 k = ratio of specific heats or constant
 K = bulk modulus (Pa)
-T = absolute temperature (K) or top width, as stated
-R = gas constant (J/(kg·K)) or hydraulic radius (m), as stated
+T = absolute temperature (K)
+R = gas constant (J/(kg·K))
 R_u = universal gas constant (8314 J/(kmol·K))
 Re = Reynolds number
 Fr = Froude number
@@ -45,7 +45,6 @@ I = second moment of area (m⁴)
 I_G = second moment of area about the centroidal axis (m⁴)
 GM = metacentric height (m)
 BG = distance between buoyancy centre and gravity centre (m)
-S = slope or section, as stated
 s = specific gravity
 η = efficiency
 ω = angular velocity (rad/s)
@@ -78,3 +77,7 @@ y = depth of flow (m)
 S = bed slope
 ## *
 M = molar mass (kg/kmol)
+## Open channel flow
+P = wetted perimeter (m)
+R = hydraulic radius (m)
+## *

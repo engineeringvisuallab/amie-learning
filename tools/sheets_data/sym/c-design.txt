@@ -1,10 +1,9 @@
 a = a constant
 D = dead load
-L = live load or span, as stated
-w = load per unit length or unit weight, as stated
-V = wind speed (m/s) or base shear (kN) or shear force (kN), as stated
+w = load per unit length (kN/m)
+V = shear force (kN)
 A = area (m²)
-I = importance factor (seismic) or second moment of area, as stated
+I = second moment of area (mm⁴)
 e = eccentricity of the load (m)
 V_c = shear strength of the concrete (N)
 d = effective depth (mm)
@@ -12,11 +11,11 @@ Z_x = plastic section modulus (mm³)
 S_x = elastic section modulus (mm³)
 δ = deflection (mm)
 m = a coefficient
-E = modulus of elasticity or earthquake load, as stated
+E = modulus of elasticity (MPa)
 W = total seismic weight (kN) or wind load
-q = velocity pressure (N/m²) or bearing pressure (kPa), as stated
+q = bearing pressure (kPa)
 ρ = density
-C = response coefficient (seismic) or pressure coefficient (wind), as stated
+C = coefficient
 T = fundamental period (s)
 C_t = period coefficient
 B = width of the footing (m)
@@ -68,3 +67,17 @@ E = earthquake load
 ## *
 U = factored load (kN)
 RC = reinforced concrete
+## Loads and load combinations
+w = self-weight load per unit area (kN/m²)
+## Wind and seismic
+q = wind velocity pressure (N/m²)
+V = wind speed (m/s) in q = ½ρV²; seismic base shear (kN) in the other formulas
+I = seismic importance factor
+C = seismic response coefficient
+## *
+
+## Foundations
+L = length of the footing (m)
+## Steel member design
+L = length of the member or weld (mm)
+## *

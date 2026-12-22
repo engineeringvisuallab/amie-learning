@@ -46,7 +46,7 @@ G_k = conductance of branch k (S)
 τ = time constant (s)
 BW = bandwidth (Hz)
 H = transfer function (or henry)
-n = number of (nodes, harmonics), as stated
+n = number of nodes
 l = number of links (chords)
 x = variable (response)
 x₀ = initial value
@@ -66,3 +66,14 @@ jQ = reactive power as an imaginary number (VAR)
 Y₁₁, Y₂₂ = driving-point admittance parameters (S)
 h₁₂, h₂₁ = hybrid parameters (reverse voltage ratio, forward current ratio)
 V_k = voltage of node k (V)
+
+## Two-port networks
+A = ABCD parameter A
+B = ABCD parameter B
+C = ABCD parameter C
+D = ABCD parameter D
+## *
+
+## Filters and graph theory
+H = transfer function
+## *

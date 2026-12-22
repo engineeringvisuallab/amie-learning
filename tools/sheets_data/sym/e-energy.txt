@@ -1,5 +1,8 @@
+VA = -
+AC = -
+DC = -
 @include basic-elec
-S = reluctance (A/Wb) or apparent power (VA), as stated
+S = apparent power (VA)
 F = MMF (A-turns)
 l = length of the magnetic path (m)
 µ₀ = permeability of free space (4π × 10⁻⁷ H/m)
@@ -62,7 +65,7 @@ V = terminal voltage per phase (V)
 E₀ = no-load EMF (V)
 V₁ = primary voltage (V)
 V₂ = secondary voltage (V)
-r = radius or resistance ratio (read context)
+r = radius (m)
 MMF = magnetomotive force
 E_2s = rotor EMF at slip s (V)
 E_2 = rotor EMF at standstill (V)
@@ -70,3 +73,16 @@ P_out = output power (W)
 pf = power factor
 a = turns ratio N₁/N₂
 DC = direct current
+## Magnetic circuits and energy conversion
+S = reluctance of the magnetic circuit (A/Wb)
+r = relative permeability, written μ_r
+A = cross-section area of the magnetic path (m²)
+N = number of turns
+## Special machines
+A = -
+## *
+
+## Induction motor
+Pin = input power (W)
+P_in = input power (W)
+## *

@@ -1,5 +1,5 @@
 m = mass (kg)
-α = angular acceleration (rad/s²) or an angle, as stated
+α = angle
 r = radius (m)
 I = moment of inertia
 θ = angle (rad)
@@ -19,12 +19,12 @@ h = height (m)
 d = perpendicular distance (m)
 μ = coefficient of friction
 g = acceleration due to gravity (9.81 m/s²)
-W = weight (N) or work (J), as stated
+W = weight (N)
 L = length (m)
 b = breadth or base (m)
-k = radius of gyration (m) or spring stiffness (N/m), as stated
+k = radius of gyration (m)
 s = distance (m)
-T = tension (N) or time period (s), as stated
+T = tension (N)
 e = coefficient of restitution
 R = resultant force (N)
 F₁, F₂, F₃ = forces (N)
@@ -59,3 +59,16 @@ n = number of members or revolutions
 T = belt tension (N)
 ## Statics: forces and moments
 α, β, γ = angles opposite the forces F₁, F₂, F₃ (rad)
+## Statics: forces and moments
+W = total load (N)
+## Centroid and moment of inertia
+k = radius of gyration (m)
+## Kinematics
+T = time of flight (s)
+α = angular acceleration (rad/s²)
+## Kinetics
+W = work done (J)
+k = spring stiffness (N/m)
+T = time period (s)
+α = angular acceleration (rad/s²)
+## *

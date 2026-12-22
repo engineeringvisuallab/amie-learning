@@ -27,3 +27,7 @@ f_s = sampling frequency (Hz)
 f_max = highest signal frequency (Hz)
 V_out = output voltage (V)
 LSB = least significant bit (step size)
+
+## Combinational circuits
+D = difference output
+## *

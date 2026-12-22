@@ -1,12 +1,12 @@
 r = radius of the conductor (m)
 r′ = effective radius of a conductor in a bundle (m)
-l = length of the line (km) or span (m), as stated
+l = length of the line (m)
 R = resistance (Ω)
 Z = series impedance of the line (Ω)
 Z_c = characteristic (surge) impedance (Ω)
 Y = shunt admittance of the line (S)
 C = capacitance (F)
-D = distance between the conductors (m) or constant of the ABCD set, as stated
+D = ABCD constant D of the line
 φ = power factor angle
 A, B = constants of the ABCD set
 V_r = receiving end voltage (V)
@@ -16,10 +16,10 @@ I_s = sending end current (A)
 δ = angle between V_s and V_r (rad)
 I = current (A)
 m = a coefficient or surface factor
-n = number of conductors or insulator units, as stated
+n = number of conductors in the bundle
 γ = propagation constant
 w = weight of the conductor per unit length (N/m)
-L = inductance (H/m) or span, as stated
+L = inductance per unit length (H/m)
 ε₀ = permittivity of free space (8.854 × 10⁻¹² F/m)
 ε_r = relative permittivity
 F = force (N)
@@ -71,3 +71,14 @@ A, B, C, D = constants of the transmission line (ABCD set)
 ## Distribution and cables
 R = inner radius of the sheath (m)
 r = radius of the conductor (m)
+## Mechanical design, insulators
+L = total length of the conductor (m)
+l = span between the supports (m)
+n = number of insulator units in the string
+## Corona
+D = distance between the conductors (m)
+## *
+
+## Line parameters
+A = cross-section area of the conductor (m²)
+## *

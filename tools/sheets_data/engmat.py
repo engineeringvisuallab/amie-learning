@@ -16,7 +16,7 @@ DATA = {
   ["Water absorption", "(W_saturated − W_dry) / W_dry × 100"],
   ["Specific gravity", "SG = mass of solid / mass of equal volume of water"],
   ["Void ratio and porosity", "e = V_v / V_s;  n = V_v / V"],
-  ["Moisture content", "MC = (W − W_oven-dry) / W_oven-dry × 100"]]],
+  ["Moisture content", "MC = (W − W_dry) / W_dry × 100"]]],
  ["Concrete properties", [
   ["Water–cement ratio", "w/c = mass of water / mass of cement"],
   ["Abrams' law", "f_c = A / B^(w/c)  (strength falls as w/c rises)"],
@@ -34,7 +34,7 @@ DATA = {
   ["ACI 211.1 steps", "Slump → maximum aggregate size → water and air → w/c → cement = water / (w/c) → coarse aggregate from table → fine aggregate by absolute volume"],
   ["Cement bags", "Number of bags = mass of cement / 50 kg"]]],
  ["Timber", [
-  ["Moisture content", "MC = (W_green − W_oven-dry) / W_oven-dry × 100"],
+  ["Moisture content", "MC = (W_green − W_dry) / W_dry × 100"],
   ["Fibre saturation point", "About 25 to 30 % MC; strength rises as timber dries below it"],
   ["Shrinkage", "Highest tangentially, then radially, least along the grain"]]],
  ["Bricks, plastics, corrosion", [

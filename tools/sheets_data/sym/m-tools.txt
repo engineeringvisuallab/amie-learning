@@ -1,11 +1,11 @@
 N = spindle speed (rpm)
-d = diameter of the work or drill (mm) or depth of cut (mm), as stated
+d = depth of cut (mm)
 D = diameter of the work or cutter (mm)
 f = feed (mm/rev)
 V = cutting speed (m/min)
 T = tool life (min)
 L = length of the work (mm)
-α = rake angle (°) or half angle of the taper, as stated
+α = rake angle (°)
 F = table feed (mm/min)
 A = approach distance (mm)
 z = number of teeth of the cutter
@@ -31,3 +31,11 @@ t_c = chip thickness after cutting (mm)
 u = specific cutting energy (J/mm³)
 f_z = feed per tooth (mm)
 a_v = constants of the extended Taylor equation
+## Lathe
+d = depth of cut in MRR; small diameter of the taper in tan α
+α = half taper angle
+## Drilling
+d = drill diameter (mm)
+## Shaping and planing
+α = crank angle used by the return stroke (°)
+## *

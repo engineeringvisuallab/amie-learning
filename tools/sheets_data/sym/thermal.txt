@@ -17,8 +17,8 @@ Q = heat (kJ)
 h = specific enthalpy (kJ/kg)
 C_p = specific heat at constant pressure (kJ/(kg·K))
 C_v = specific heat at constant volume (kJ/(kg·K))
-C = specific heat (kJ/(kg·K)) or clearance ratio, as stated
-A = area (m²) or piston area (m²), as stated
+C = specific heat (kJ/(kg·K))
+A = area (m²)
 ΔT = change in temperature (K)
 r = compression ratio
 x = dryness fraction
@@ -26,13 +26,13 @@ N = speed (rpm)
 BP = brake power (kW)
 IP = indicated power (kW)
 g = acceleration due to gravity (9.81 m/s²)
-ρ = cut-off ratio (Diesel cycle) or density (kg/m³), as stated
+ρ = density (kg/m³)
 ρ_a = density of the outside air (kg/m³)
 ρ_g = density of the flue gas (kg/m³)
 α = pressure ratio (dual cycle)
 β = cut-off ratio (dual cycle)
-L = stroke length (m) or thickness (m), as stated
-V = volume (m³) or velocity (m/s), as stated
+L = thickness (m)
+V = volume (m³)
 ΔU = change in internal energy (kJ)
 ΔH = change in enthalpy (kJ)
 ΔS = change in entropy (kJ/K)
@@ -46,7 +46,6 @@ CV = calorific value (kJ/kg)
 k = thermal conductivity (W/(m·K))
 σ = Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴))
 ε = emissivity
-U = internal energy (kJ) or overall heat transfer coefficient (W/(m²·K)), as stated
 M = molar mass (kg/kmol)
 z = elevation (m)
 q = heat per unit mass (kJ/kg)
@@ -81,3 +80,16 @@ Q = heat transfer rate (W)
 η_bth = brake thermal efficiency
 η_vol = volumetric efficiency
 η_v = volumetric efficiency of the compressor
+## Laws of thermodynamics
+V = velocity (m/s)
+## IC engines and compressors
+C = clearance ratio
+L = stroke length (m)
+A = piston area (m²)
+## Air standard cycles
+ρ = cut-off ratio (Diesel cycle)
+## *
+
+## Gas laws and processes
+n = polytropic index
+## *

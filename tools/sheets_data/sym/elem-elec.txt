@@ -1,1 +1,10 @@
 @include basic-elec
+
+## DC machines
+N₁ = speed in the first condition (rpm)
+N₂ = speed in the second condition (rpm)
+## *
+
+## Single-phase AC
+T = time period (s)
+## *

@@ -1,4 +1,4 @@
-t = true thickness of the bed (m) or time, as stated
+t = time (years)
 A = amplitude (mm) of the largest wave on the seismogram
 A₀ = amplitude of a standard earthquake of magnitude zero
 δ = true dip of the bed (°)
@@ -26,7 +26,7 @@ J_r = joint roughness number
 J_a = joint alteration number
 J_w = joint water reduction factor
 SRF = stress reduction factor
-T = time or tension, as stated
+T = half-life, written T½ (years)
 M_L = local (Richter) magnitude
 M = magnitude
 M_w = moment magnitude
@@ -42,3 +42,6 @@ R_b = bifurcation ratio
 N_u = number of streams of order u
 R_h = relief ratio
 N_next = number of streams of order u + 1
+## Structural geology
+t = true thickness of the bed (m)
+## *

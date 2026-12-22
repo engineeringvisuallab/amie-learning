@@ -1,13 +1,13 @@
 mV = millivolt
 c = speed of sound (1540 m/s in soft tissue)
 V = voltage (V)
-I = intensity of the transmitted radiation or current, as stated
+I = current (A)
 I₀ = initial intensity
-d = depth (m) or diameter of the vessel (m), as stated
+d = depth (m)
 v = velocity (m/s)
 A = amplitude
 E = potential (V)
-R = gas constant or reflection coefficient, as stated
+R = gas constant (J/(mol·K))
 z = valence of the ion
 C_o = concentration outside the cell
 C_i = concentration inside the cell
@@ -40,7 +40,7 @@ CO = cardiac output (L/min)
 SV = stroke volume (mL)
 mmHg = millimetres of mercury
 SpO₂ = oxygen saturation of the blood (%)
-e = induced EMF (V) or Euler's number, as stated
+e = induced EMF (V)
 ρ = density (kg/m³)
 f₀ = transmitted frequency (Hz)
 θ = angle between the beam and the flow (°)
@@ -50,3 +50,11 @@ go = (part of a word)
 μ = attenuation coefficient (1/m)
 f_d = Doppler frequency shift (Hz)
 E = energy (J)
+## ECG
+I = -
+## Ultrasound and imaging
+R = fraction of intensity reflected
+I = intensity of the transmitted beam
+## Blood pressure, flow and gases
+d = diameter of the blood vessel (m)
+## *

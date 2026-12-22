@@ -1,4 +1,4 @@
-v = vehicle speed (m/s or km/h), as stated
+v = vehicle speed (m/s)
 μ = coefficient of friction between the tyre and the road
 BP = brake power (kW)
 IP = indicated power (kW)
@@ -12,7 +12,7 @@ V_c = clearance volume (cm³)
 T = torque (N·m)
 T_e = engine torque (N·m)
 f = coefficient of rolling resistance
-G = gear ratio or grade, as stated
+G = gradient (%)
 G₁, G₂, G₃ = gear ratios of first, second, third gear
 G_top = ratio of the top gear
 G_overall = overall gear ratio
@@ -26,7 +26,7 @@ TE = tractive effort (N)
 D = wheel diameter (m)
 b = wheel base (m)
 L = stroke length (m)
-A = piston area (m²) or frontal area, as stated
+A = area (m²)
 n = number of cylinders
 m = mass of the vehicle (kg)
 a = acceleration or deceleration (m/s²)
@@ -41,7 +41,7 @@ t = reaction time (s)
 c = distance between the pivots (m)
 δ = steer angle of the outer wheel (rad)
 d = diameter of the cylinder (m)
-r = compression ratio or radius, as stated
+r = radius (m)
 ω = angular velocity (rad/s)
 P = power (kW)
 P_m = mean effective pressure (kPa)
@@ -51,3 +51,16 @@ kWh = kilowatt-hour
 C_d = drag coefficient
 k = spring stiffness (N/m)
 θ_i = steering angle of the inner wheel (rad)
+## Engine
+r = compression ratio
+A = piston area (m²)
+## Resistances and tractive effort
+A = frontal area of the vehicle (m²)
+G = gradient (%)
+## Transmission
+G = overall gear ratio
+## *
+
+## Steering and tyres
+R = turning radius (m)
+## *

@@ -30,7 +30,7 @@ DATA = {
   ["Quick return ratio", "Cutting time / return time = (360 − α) / α"]]],
  ["Cutting forces, power and grinding", [
   ["Merchant's relations", "tan φ = r cos α / (1 − r sin α);  r = t / t_c;  φ = 45° + α/2 − β/2"],
-  ["Cutting power", "P = F_c V / 60 000  (kW;  F_c in N, V in m/min)"],
+  ["Cutting power", "P = F_c V / 60000  (kW;  F_c in N, V in m/min)"],
   ["Specific cutting energy", "u = P / MRR"],
   ["Grinding wheel speed", "V = π D N / 60  (m/s;  D in m, N in rpm);  typical 30 m/s"],
   ["Tool angles", "Rake, clearance (relief), cutting edge, nose radius;  single point tool signature in order of angles"]]]
@@ -48,7 +48,7 @@ DATA = {
  ["Depth of cut", "d", "mm", "m", "length"],
  ["Material removal rate", "MRR", "mm³/min, cm³/min", "m³/s", "volume ÷ time"],
  ["Cutting force", "F_c", "N", "kg·m/s²", "force"],
- ["Power", "P", "kW", "kg·m²/s³", "F V ÷ 60 000"],
+ ["Power", "P", "kW", "kg·m²/s³", "F V ÷ 60000"],
  ["Tool life", "T", "min", "s", "time between tool changes"],
  ["Taylor exponent", "n", "no unit", "—", "material constant"]
 ],

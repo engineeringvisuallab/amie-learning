@@ -1,14 +1,14 @@
 V = design speed (km/h)
 R = radius of the curve (m)
 f = coefficient of friction
-C = Webster constant or a coefficient, as stated
-L = length (m) or total lost time (s), as stated
-N = deviation angle (grade difference) or number, as stated
+C = coefficient
+L = length (m)
+N = number
 k = density (veh/km)
 t = reaction time (s)
 G = grade (%)
 r = rate of change of grade
-S = sight distance (m) or spacing, as stated
+S = sight distance (m)
 SSD = stopping sight distance (m)
 OSD = overtaking sight distance (m)
 l = wheel base (m) or length of vehicle (m)
@@ -34,10 +34,10 @@ h₁, h₂ = heights of eye and object (m)
 C₀ = optimum cycle time (s)
 CBR = California Bearing Ratio (%)
 LEF = load equivalency factor
-A = initial traffic or area, as stated
+A = area (m²)
 ℓ = radius of relative stiffness (m)
 E = modulus of elasticity (MPa)
-μ = Poisson's ratio or friction factor, as stated
+μ = friction factor
 VMA = voids in mineral aggregate
 VFB = voids filled with bitumen
 Δ = deflection angle
@@ -48,3 +48,23 @@ q_max = maximum flow (veh/h)
 λ = a factor
 ω = angular velocity
 π = 3.1416
+## Horizontal alignment
+C = rate of change of centrifugal acceleration (m/s³)
+L = length of the circular curve (m)
+## Vertical alignment
+L = length of the vertical curve (m)
+N = deviation angle (algebraic difference of grades)
+S = sight distance (m)
+## Traffic engineering
+C = traffic capacity (vehicles/h)
+L = total lost time per cycle (s)
+S = minimum spacing between vehicles (m)
+## Pavement design
+N = cumulative number of standard axles
+A = initial traffic (commercial vehicles per day)
+μ = Poisson's ratio of concrete
+## *
+
+## Horizontal alignment
+m = -
+## *

@@ -59,3 +59,13 @@ xᵢ = i-th x value
 j = index
 i = index
 Π = product of
+
+## Gamma and Beta functions
+B = beta function
+m = positive number
+n = positive number
+## *
+
+## Areas, lengths, volumes
+A = area
+## *
