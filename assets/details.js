@@ -1,9 +1,18 @@
-/* One button: full exam script (normal colour) with explanation (blue) under each step. Lesson sets window.DETAILS, one entry per SOL step. */
+/* Small button on the answer script. Explanation (blue) appears inside the script under each step. Lesson sets window.DETAILS, DETAILS[step][line], same shape as SOL. */
 (function(){
- if(!window.DETAILS||typeof SOL==='undefined')return;
- var s=document.createElement('style');s.textContent='#dbox{max-width:900px;margin:18px auto;padding:0 14px}#dbtn{font:600 16px system-ui,sans-serif;padding:12px 20px;border-radius:10px;border:2px solid #1d5fd1;background:#1d5fd1;color:#fff;cursor:pointer}#dpan .ex{margin:14px 0 6px;overflow-x:auto}#dpan .why{color:#1d4ed8;background:rgba(37,99,235,.09);border-left:4px solid #2563eb;padding:10px 14px;border-radius:8px;font:16px/1.65 system-ui,sans-serif;overflow-x:auto}[data-theme="dark"] #dpan .why{color:#93c5fd}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #dpan .why{color:#93c5fd}}';document.head.appendChild(s);
- var box=document.createElement('section');box.id='dbox';
- box.innerHTML='<button id="dbtn" aria-expanded="false">Show details</button><div id="dpan" hidden><p><b>Black text:</b> write this in the exam. <span style="color:#2563eb"><b>Blue text:</b> only for understanding, do not write it.</span></p>'+SOL.map(function(ls,i){return '<div class="ex">'+ls.map(function(t){return '<div>'+t+'</div>'}).join('')+'</div><div class="why">'+DETAILS[i]+'</div>'}).join('')+'</div>';
- var main=document.querySelector('main');main.parentNode.insertBefore(box,main.nextSibling);
- var b=box.querySelector('#dbtn'),p=box.querySelector('#dpan');b.onclick=function(){p.hidden=!p.hidden;b.textContent=p.hidden?'Show details':'Hide details';b.setAttribute('aria-expanded',String(!p.hidden))};
+ var card=document.getElementById('solcard'),el=document.getElementById('sol');
+ if(!window.DETAILS||!card||!el||typeof SOL==='undefined')return;
+ var s=document.createElement('style');s.textContent='#dbtn{display:inline-block;align-self:flex-start;width:auto;align-self:flex-start;font:600 12.5px system-ui,sans-serif;padding:4px 11px;border-radius:999px;border:1.5px solid #3b82f6;background:transparent;color:#3b82f6;cursor:pointer;margin:0 0 8px}#dbtn[aria-pressed="true"]{background:#2563eb;color:#fff}#sol .why{color:#1d4ed8;background:rgba(59,130,246,.12);border-left:3px solid #3b82f6;border-radius:6px;padding:8px 11px;margin:4px 0 12px 14px;font:14.5px/1.6 system-ui,sans-serif}#sol.dk .why{color:#93c5fd}';document.head.appendChild(s);
+ var b=document.createElement('button'),on=false;b.id='dbtn';b.type='button';b.textContent='Show details';b.setAttribute('aria-pressed','false');
+ card.insertBefore(b,card.firstChild);
+ function dark(){var m=getComputedStyle(document.body).color.match(/\d+/g);return m&&(+m[0]+ +m[1]+ +m[2])>380}
+ var base=renderSol;
+ renderSol=function(upto,anim,D,my){
+  base(upto,anim,D,my);if(!on)return;
+  el.classList.toggle('dk',dark());
+  var lines=Array.prototype.slice.call(el.children),n=0;
+  SOL.forEach(function(ls,i){if(i>upto)return;ls.forEach(function(t,j){var h=(DETAILS[i]||[])[j],next=lines[++n]||null;if(!h)return;var w=document.createElement('div');w.className='why';w.innerHTML=h;el.insertBefore(w,next)})});
+  if(!anim)el.scrollTop=0};
+ b.onclick=function(){on=!on;b.textContent=on?'Hide details':'Show details';b.setAttribute('aria-pressed',String(on));
+  if(playing)renderSol(st,false);else renderSol(on?SOL.length-1:st,false)};
 })();
