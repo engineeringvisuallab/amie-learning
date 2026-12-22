@@ -130,3 +130,6 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
 
 /* Next lesson button */
 (function(){if(!document.querySelector('.stage'))return;var s=document.createElement('script');s.src=location.href.split('/lessons/')[0]+'/assets/next-lesson.js';document.body.appendChild(s)})();
+
+/* Fractions and design */
+(function(){if(!document.querySelector('.stage'))return;var s=document.createElement('script');s.src=location.href.split('/lessons/')[0]+'/assets/pretty.js';document.body.appendChild(s)})();
