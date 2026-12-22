@@ -68,3 +68,21 @@ A = initial traffic (commercial vehicles per day)
 ## Horizontal alignment
 m = -
 ## *
+
+## Sight distance
+V = design speed (km/h, or mph in the 1.47Vt form)
+G = grade (% in the km/h form, a fraction in the mph form)
+SSD = stopping sight distance (m, or ft in the mph form)
+## Horizontal alignment
+n = number of lanes
+l = wheel base (m)
+T = tangent length (m)
+## Traffic engineering
+h = time headway (s)
+l = length of the vehicle (m)
+m = -
+## Pavement design
+r = annual traffic growth rate
+h = thickness of the slab (m)
+k = modulus of subgrade reaction
+## *

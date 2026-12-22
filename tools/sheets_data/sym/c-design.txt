@@ -81,3 +81,14 @@ L = length of the footing (m)
 ## Steel member design
 L = length of the member or weld (mm)
 ## *
+
+## Loads and load combinations
+m = -
+## Wind and seismic
+N = -
+m = -
+Z = seismic zone factor
+W = total seismic weight (kN)
+## Steel member design
+n = number of bolts
+## *

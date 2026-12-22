@@ -27,7 +27,7 @@ DATA = {
   ["Flood routing (storage)", "I − O = dS/dt;  Muskingum S = K [x I + (1 − x) O]"],
   ["Muskingum routing", "O₂ = C₀ I₂ + C₁ I₁ + C₂ O₁,  C₀ + C₁ + C₂ = 1"]]],
  ["Streamflow and groundwater", [
-  ["Area-velocity method", "Q = Σ a_i v_i;  mean velocity v = v at 0.6 depth, or ½ (v₀.₂ + v₀.₈)"],
+  ["Area-velocity method", "Q = Σ a_i v_i;  mean velocity v = v at 0.6 depth, or the average of the values at 0.2 and 0.8 depth"],
   ["Rating curve", "Q = C (G − a)ⁿ  (G stage)"],
   ["Darcy for aquifers", "Q = K A i;  transmissivity T = K b"],
   ["Confined well", "Q = 2π K b (h₂ − h₁) / ln(r₂/r₁)"],

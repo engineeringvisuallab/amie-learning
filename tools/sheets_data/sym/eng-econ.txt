@@ -73,3 +73,14 @@ P = principal (Tk)
 V = -
 V₃ = past participle form of the verb
 ## *
+
+## Demand, supply and elasticity
+X = good X
+Y = the other good Y
+## National income
+π = inflation rate (%)
+## Consumption, multiplier and money
+P = general price level
+## English grammar: conditionals, voice, speech
+a = -
+## *

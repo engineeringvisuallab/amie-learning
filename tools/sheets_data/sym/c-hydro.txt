@@ -105,3 +105,25 @@ S = bed slope
 ## Flood frequency
 P = annual probability of exceedance
 ## *
+
+## Runoff and hydrographs
+L = length of the main channel (m)
+V = volume of runoff (m³)
+## Streamflow and groundwater
+b = thickness of the aquifer (m)
+A = cross-section area (m²)
+## Irrigation requirements
+d = depth of water to be applied
+## Canals and weirs
+V = velocity of flow (m/s)
+V₀ = critical velocity (m/s)
+D = depth of water (m)
+m = critical velocity ratio
+f = Lacey's silt factor
+P = wetted perimeter (m)
+d = mean particle size (mm) in f = 1.76√d, or depth of the cut-off (m) in the exit gradient
+A = flow area (m²)
+L = length of the weir crest (m)
+H = head over the crest, or seepage head in exit gradient (m)
+G_E = exit gradient
+## *

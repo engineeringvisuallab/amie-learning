@@ -206,3 +206,6 @@ Decided by owner (2026-12-20): English only.
 
 ## Legend review, Civil part 1 (2026-12-22)
 - DONE: mechanics, pmm, surveying, c-struct, c-rcc, c-geo. REMAINING: 57 sheets.
+
+## Legend review, Civil part 2 (2026-12-22)
+- DONE: eng-econ, draw-civil, c-design, c-hydro, c-transport, c-water. REMAINING: 51 sheets.

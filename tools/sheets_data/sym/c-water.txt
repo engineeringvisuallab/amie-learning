@@ -75,3 +75,16 @@ Q = wastewater flow (m³/day)
 t = time (days)
 V = volume of the aeration tank (m³)
 ## *
+
+## Water quality
+S = -
+## Wastewater and sewers
+n = Manning's roughness coefficient
+A = flow area (m²)
+d = depth of flow (m)
+D = diameter of the sewer (m)
+## BOD and biological treatment
+M = mass of microorganisms in the F/M ratio
+g = -
+L = -
+## *

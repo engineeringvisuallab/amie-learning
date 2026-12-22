@@ -402,3 +402,5 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - v7.2 (2026-12-22): merged into the latest website. All 'as stated' / 'read context' lines in tools/sheets_data/sym/ replaced by exact meanings, many per formula group ('## Group title'). In a dictionary, 'key = -' now means: show no legend for this key (tools/symbols.py). Checked in headless Chromium: 63 sheets load, no script errors; coverage 2143 of 2143 rows. Meanings were spot-checked on random rows only (about 250), so more wrong meanings may remain: the second sample still found several. Fix any reported one with a '## Group title' line, then run build_sheets.py. The abbreviation lists still have a few '(read the context)' entries (not touched).
 
 - v7.3 (2026-12-22): every legend of mechanics, pmm, surveying, c-struct, c-rcc and c-geo read row by row and wrong meanings fixed. Still to review this way: the other 57 sheets (next: eng-econ, draw-civil, c-design, c-hydro, c-transport, c-water).
+
+- v7.4 (2026-12-22): every legend of eng-econ, draw-civil, c-design, c-hydro, c-transport and c-water read row by row and wrong meanings fixed (12 of 63 sheets reviewed this way).
