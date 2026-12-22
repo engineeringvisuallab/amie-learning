@@ -1,0 +1,16 @@
+Σ = sum of
+LD = liquidated damages (Tk)
+a = a rate or constant
+C = cost after escalation (Tk)
+C₀ = original cost (Tk)
+i = rate of escalation per year
+n = number of years
+OTM = open tendering method
+LTM = limited tendering method
+RFQ = request for quotation
+DPM = direct procurement method
+OSTETM = one stage two envelope tendering method
+PPR = Public Procurement Rules 2008
+CPTU = Central Procurement Technical Unit
+PPE = personal protective equipment
+IEB = Institution of Engineers, Bangladesh

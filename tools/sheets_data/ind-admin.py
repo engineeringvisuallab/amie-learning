@@ -19,8 +19,8 @@ DATA = {
   ["Reorder level", "ROL = demand rate × lead time + safety stock"],
   ["ABC analysis", "A = about 10 % of items and 70 % of value;  B = 20 % and 20 %;  C = 70 % and 10 %"]]],
  ["Forecasting", [
-  ["Moving average", "F_(t+1) = (D_t + D_(t−1) + … + D_(t−n+1)) / n"],
-  ["Exponential smoothing", "F_(t+1) = α D_t + (1 − α) F_t"],
+  ["Moving average", "F_next = (D_t + D_prev + … + D_old) / n"],
+  ["Exponential smoothing", "F_next = α D_t + (1 − α) F_t"],
   ["Forecast error", "MAD = Σ |D_t − F_t| / n;  MSE = Σ (D_t − F_t)² / n"]]],
  ["Quality control", [
   ["X-bar chart", "UCL = X̄ + 3σ / √n;  LCL = X̄ − 3σ / √n;  or X̿ ± A₂ R̄"],

@@ -1,0 +1,7 @@
+@include m-power
+a = a constant
+I_L = load current (A)
+Q_c = reactive power of the capacitor bank (kVAR)
+kVAR = kilovolt-ampere reactive
+b = a constant
+pf = power factor

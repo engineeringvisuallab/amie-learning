@@ -1,0 +1,17 @@
+h = height of the letters (mm)
+R = riser (mm)
+T = tread (mm)
+RF = representative fraction
+a = size of the sheet or a length
+A0 = sheet 841 × 1189 mm
+A1 = sheet 594 × 841 mm
+A2 = sheet 420 × 594 mm
+A3 = sheet 297 × 420 mm
+A4 = sheet 210 × 297 mm
+MSD = main scale division
+n = number of divisions
+HP = horizontal plane
+VP = vertical plane
+PP = profile plane
+XY = reference line
+θ = angle (°)

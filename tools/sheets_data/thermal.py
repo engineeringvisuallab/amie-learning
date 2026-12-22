@@ -39,7 +39,7 @@ DATA = {
   ["Volumetric efficiency", "η_v = 1 + C − C (P₂/P₁)^(1/n)  (C = clearance ratio)"]]],
  ["Heat transfer basics", [
   ["Conduction", "Q = k A (T₁ − T₂) / L"],
-  ["Convection", "Q = h A (T_s − T_∞)"],
+  ["Convection", "Q = h A (T_s − T_inf)"],
   ["Radiation", "Q = ε σ A T⁴;  σ = 5.67 × 10⁻⁸ W/(m²·K⁴)"],
   ["Overall coefficient", "1 / U = 1/h₁ + L/k + 1/h₂;  Q = U A ΔT"]]]
 ],

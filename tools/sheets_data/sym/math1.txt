@@ -1,0 +1,55 @@
+x = independent variable
+y = dependent variable (y is a function of x)
+z = third variable (z is a function of x and y)
+f = function of x
+g = second function of x
+u, v = functions of x
+a, b = constants (or end points of an interval)
+c = constant (or a point inside the interval)
+m = slope of a line (or an integer power)
+n = positive integer (order or power)
+r = radius (polar coordinate)
+s = arc length
+t = parameter
+θ = angle (rad)
+φ = angle between tangent and radius vector (rad)
+ψ = angle between two curves (rad)
+α, β, γ = angles made with the x, y, z axes
+κ = curvature (1/m)
+ρ = radius of curvature (m)
+D = differentiation operator d/dx
+J = Jacobian determinant
+Σ = sum of
+∂ = partial derivative
+e = Euler's number (2.718)
+Cᵣ = number of combinations
+x̄, ȳ = coordinates of the centre of curvature
+F = force (N)
+A = a point on the line
+P = given point
+p = perpendicular distance from the pole to the tangent (m)
+d = distance (or constant term of a plane)
+l = direction cosine
+f′, g′, u′, v′, y′ = derivative with respect to x
+q = point of the curve
+i, j, k = unit vectors along x, y, z
+M = moment (N·m)
+W = work (J)
+ω = angular velocity (rad/s)
+## Limits and continuity
+a = point where continuity is tested
+## Maxima and minima
+r = f_xx (second partial derivative)
+s = f_xy (mixed partial derivative)
+t = f_yy (second partial derivative)
+## Partial derivatives
+u, v = functions of x and y
+## Vectors
+a, b, c = vectors
+v = velocity (m/s)
+## 3D geometry
+a, b, c = direction ratios (or plane coefficients)
+l, m, n = direction cosines
+## *
+a′, b′, c′ = derived constants
+nπ = n times pi (n = integer)

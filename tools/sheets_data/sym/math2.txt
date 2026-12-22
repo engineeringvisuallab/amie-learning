@@ -1,0 +1,61 @@
+x = independent variable
+y = dependent variable (y is a function of x)
+z = new variable or third coordinate
+f = function of x
+g = second function of x
+u, v = functions of x (u = first function in by parts, or substitution variable)
+a, b = constants (or limits of integration)
+c = constant
+n = positive integer (power, order or number of strips)
+m = positive number (power) or slope
+k = constant (rate or coefficient)
+h = step size or interval width, h = (b − a)/n
+p = value of the parameter
+r = radius (polar) or number
+s = arc length
+t = variable or parameter
+θ = angle (rad)
+β = constant (coefficient or angle of action)
+Γ = gamma function
+B = beta function (or constant in partial fractions)
+A = area (m²) or constant in partial fractions
+C = constant of integration
+F = antiderivative of f
+P, Q = functions of x (in dy/dx + Py = Q), or polynomials
+M, N = functions in the exact equation M dx + N dy = 0
+V = volume (m³)
+S = surface area (m²)
+IF = integrating factor
+Σ = sum of
+∂ = partial derivative
+e = Euler's number (2.718)
+y₀, y₁, y₂, y₃, y₄ = ordinates (values of y at equally spaced points)
+yₙ = last ordinate, or value of y at step n
+xₙ = value of x at step n
+xⱼ = j-th known x value
+k₁, k₂, k₃, k₄ = Runge–Kutta slope increments
+f′ = derivative of f
+g′, u′ = derivative with respect to x
+Δ = forward difference operator
+π = 3.1416
+ILATE = order for choosing u (Inverse, Log, Algebraic, Trig, Exponential)
+## Numerical methods
+x = variable (or root estimate)
+## Differential equations
+v = new variable v = y/x
+## Areas, lengths, volumes
+r = polar radius (m)
+## *
+y′ = dy/dx
+α = real part of the complex root
+iβ = imaginary part of the complex root
+αx, βx = root times x (in the exponent)
+C₁, C₂ = arbitrary constants
+C₁cos, C₂sin = constant times cos or sin
+PI = particular integral
+y₅, y₆ = ordinates
+yᵢ = i-th ordinate
+xᵢ = i-th x value
+j = index
+i = index
+Π = product of

@@ -30,11 +30,12 @@ function show(D){
  var parts=[['formulas','Formulas'],['abbr','Abbreviations'],['units','Units and how they come'],['conv','Conversions']];
  parts.forEach(function(p){if(p[0]==='conv'&&!(D.conv&&D.conv.length))return;var a=el('a',null,p[1]);a.href='#'+p[0];bar.appendChild(a)});
  var q=el('input');q.type='search';q.placeholder='Search this sheet';q.setAttribute('aria-label','Search this sheet');bar.appendChild(q);
+ var sm=el('button',null,'Symbol meanings: on');sm.onclick=function(){var off=root.classList.toggle('nowh');sm.textContent='Symbol meanings: '+(off?'off':'on')};bar.appendChild(sm);
  var pr=el('button','pri','Print / Save as PDF');pr.onclick=function(){window.print()};bar.appendChild(pr);root.appendChild(bar);
  var blocks=[];function reg(node,text){node._t=text.toLowerCase();blocks.push(node)}
  var h=el('h2',null,'1. Important formulas');h.id='formulas';root.appendChild(h);
  D.formulas.forEach(function(g){var wrap=el('div'),t=el('h3',null,g[0]);wrap.appendChild(t);var tw=el('div','tw'),tb=el('table'),hd=el('tr');['Topic','Formula'].forEach(function(x){hd.appendChild(el('th',null,x))});tb.appendChild(hd);
-  g[1].forEach(function(r){var tr=el('tr');tr.appendChild(el('td','n',r[0]));tr.appendChild(rich(el('td','f'),r[1]));reg(tr,g[0]+' '+r[0]+' '+plain(r[1]));tb.appendChild(tr)});tw.appendChild(tb);wrap.appendChild(tw);root.appendChild(wrap);wrap._g=1});
+  g[1].forEach(function(r){var tr=el('tr');tr.appendChild(el('td','n',r[0]));var fd=rich(el('td','f'),r[1]);if(r[2]&&r[2].length){var wh=el('div','wh');r[2].forEach(function(w){var sp=el('span','wi'),kb=el('b');rich(kb,w[0]);sp.appendChild(kb);sp.appendChild(document.createTextNode(' = '+w[1]));wh.appendChild(sp)});fd.appendChild(wh)}tr.appendChild(fd);reg(tr,g[0]+' '+r[0]+' '+plain(r[1])+' '+(r[2]||[]).map(function(w){return w.join(' ')}).join(' '));tb.appendChild(tr)});tw.appendChild(tb);wrap.appendChild(tw);root.appendChild(wrap);wrap._g=1});
  h=el('h2',null,'2. Abbreviations and symbols');h.id='abbr';root.appendChild(h);
  var ab=el('div','abbr');D.abbr.forEach(function(r){var d=el('div');d.appendChild(el('b',null,r[0]));d.appendChild(document.createTextNode(' = '+r[1]));reg(d,r.join(' '));ab.appendChild(d)});root.appendChild(ab);
  h=el('h2',null,'3. Units, and how each unit comes from the base units');h.id='units';root.appendChild(h);

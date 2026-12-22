@@ -7,6 +7,7 @@ Run from the repo root:  python3 tools/build_sheets.py
 import json, os, sys, glob, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fraction import convert
+import symbols
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(root, 'assets', 'sheets'), exist_ok=True)
 ready, bad = [], []
@@ -25,7 +26,9 @@ for f in sorted(glob.glob(os.path.join(root, 'tools', 'sheets_data', '*.py'))):
         if not D[k]: bad.append((sid, k))
     # stacked fractions: formula text and the 'in base units' column get markers (see tools/fraction.py)
     D = dict(D)
-    D['formulas'] = [[g[0], [[r[0], convert(r[1])] for r in g[1]]] for g in D['formulas']]
+    # symbol meanings ('F = force (N)') from tools/sheets_data/sym/<id>.txt (see tools/symbols.py)
+    sbase, sgroups = symbols.load(sid)
+    D['formulas'] = [[g[0], [[r[0], convert(r[1]), symbols.build_where(r[1], g[0], sbase, sgroups)] for r in g[1]]] for g in D['formulas']]
     D['units'] = [[u[0], u[1], u[2], convert(u[3], True), u[4]] for u in D['units']]
     js = 'window.AMIESHEETS=window.AMIESHEETS||{};window.AMIESHEETS[%s]=%s;\n' % (json.dumps(sid), json.dumps(D, ensure_ascii=False))
     open(os.path.join(root, 'assets', 'sheets', sid + '.js'), 'w', encoding='utf-8', newline='\n').write(js)

@@ -20,8 +20,8 @@ DATA = {
   ["Related measures", "GNP = GDP + net factor income from abroad;  NNP = GNP − depreciation;  NI = NNP − indirect taxes + subsidies"],
   ["Per capita income", "Per capita income = national income / population"],
   ["Real GDP and deflator", "Real GDP = nominal GDP / deflator × 100;  deflator = (nominal GDP / real GDP) × 100"],
-  ["Growth rate", "g = (GDP_t − GDP_{t−1}) / GDP_{t−1} × 100"],
-  ["Inflation rate", "π = (CPI_t − CPI_{t−1}) / CPI_{t−1} × 100"]]],
+  ["Growth rate", "g = (GDP_t − GDP_prev) / GDP_prev × 100"],
+  ["Inflation rate", "π = (CPI_t − CPI_prev) / CPI_prev × 100"]]],
  ["Consumption, multiplier and money", [
   ["MPC and MPS", "MPC = ΔC/ΔY;  MPS = ΔS/ΔY;  MPC + MPS = 1;  APC + APS = 1"],
   ["Multiplier", "k = 1/(1 − MPC) = 1/MPS;  ΔY = k × ΔI"],

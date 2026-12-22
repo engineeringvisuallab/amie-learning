@@ -1,0 +1,25 @@
+@include thermal
+ψ = flow availability (kJ/kg)
+T₀ = ambient temperature (K)
+h₀, s₀ = enthalpy and entropy at the ambient state
+I = irreversibility (kJ)
+S_gen = entropy generated (kJ/K)
+W_rev = reversible work (kJ)
+g = specific Gibbs energy (kJ/kg)
+a = specific Helmholtz energy (kJ/kg)
+u = specific internal energy (kJ/kg)
+y = mole fraction
+y_i = mole fraction of component i
+V_i = partial volume of component i
+P_i = partial pressure of component i
+p_v = partial pressure of the water vapour (kPa)
+p_g = saturation pressure at the dry bulb temperature (kPa)
+ω = specific humidity (kg of vapour per kg of dry air)
+φ = relative humidity
+h_fg = latent heat of evaporation (kJ/kg)
+v_fg = increase in specific volume on evaporation (m³/kg)
+W_actual = actual work (kJ)
+η_II = second law efficiency
+M_i = molar mass of component i (kg/kmol)
+R_mix = gas constant of the mixture (kJ/(kg·K))
+i = component i

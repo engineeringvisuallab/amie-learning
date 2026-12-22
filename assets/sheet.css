@@ -30,6 +30,10 @@
 .sheet .fr>.nu{padding:0 .3em .06em;border-bottom:1.5px solid currentColor}
 .sheet .fr>.de{padding:.06em .3em 0}
 .sheet td.f{line-height:1.7}
+.sheet .wh{margin-top:6px;padding-top:5px;border-top:1px dotted #cdbf9f;font:13px/1.55 system-ui,sans-serif;color:#4a5570}
+.sheet .wh .wi{display:inline-block;margin:0 14px 2px 0;white-space:normal}
+.sheet .wh .wi b{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:14.5px;color:#7a2f12}
+.sheet.nowh .wh{display:none}
 @media print{
  body{background:#fff!important}
  #bg,.site-head,.sheet .bar{display:none!important}

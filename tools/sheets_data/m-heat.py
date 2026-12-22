@@ -15,10 +15,10 @@ DATA = {
   ["Fin heat (insulated tip)", "Q = √(h P k A_c) θ₀ tanh(m L)"],
   ["Fin efficiency", "η_fin = tanh(m L) / (m L)"],
   ["Biot number", "Bi = h L_c / k;  lumped analysis valid if Bi < 0.1"],
-  ["Lumped capacity", "(T − T_∞) / (T_i − T_∞) = e^(−t/τ);  τ = ρ V c / (h A)"],
+  ["Lumped capacity", "(T − T_inf) / (T_i − T_inf) = e^(−t/τ);  τ = ρ V c / (h A)"],
   ["Fourier number", "Fo = α t / L²;  α = k / (ρ c)"]]],
  ["Convection", [
-  ["Newton's law of cooling", "Q = h A (T_s − T_∞)"],
+  ["Newton's law of cooling", "Q = h A (T_s − T_inf)"],
   ["Dimensionless numbers", "Nu = h L / k;  Re = ρ V L / μ;  Pr = μ c_p / k;  Gr = g β ΔT L³ / ν²;  Ra = Gr Pr"],
   ["Pipe flow (Dittus–Boelter)", "Nu = 0.023 Re^0.8 Pr^n  (n = 0.4 heating, 0.3 cooling), Re > 10 000"],
   ["Laminar pipe flow", "Nu = 3.66 (constant wall temperature);  4.36 (constant heat flux)"],
@@ -42,7 +42,7 @@ DATA = {
   ["Overall coefficient", "1 / U = 1/h_i + R_fi + L/k + R_fo + 1/h_o"]]],
  ["Mass transfer", [
   ["Fick's law", "J = − D dC/dx;  N = − D dC/dx (molar flux)"],
-  ["Mass convection", "N = h_m (C_s − C_∞);  Sh = h_m L / D;  Sc = ν / D"],
+  ["Mass convection", "N = h_m (C_s − C_inf);  Sh = h_m L / D;  Sc = ν / D"],
   ["Analogy", "Le = α / D;  Sh and Nu share the same form with Sc replacing Pr"]]]
 ],
 "abbr": [

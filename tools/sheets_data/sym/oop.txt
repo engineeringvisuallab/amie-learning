@@ -1,0 +1,11 @@
+a, b = values (operands or arguments)
+ClassName = the name of the class
+T = a template type parameter (a placeholder for any data type)
+O = big-O notation for complexity
+n = number of elements
+p = pointer to an object
+A = a class
+x = a data member or variable
+f = a function
+e = the exception object
+C = a class or the C++ language

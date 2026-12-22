@@ -1,0 +1,20 @@
+@include m-control
+q = flow rate (m³/s)
+K_c = controller gain
+h = liquid level (m)
+dh = small change in level
+g = acceleration due to gravity
+m = mass (kg)
+U = overall heat transfer coefficient (W/(m²·K))
+PB = proportional band (%)
+G_ff = feedforward controller
+G_d = disturbance transfer function
+G_p = process transfer function
+C_v = valve flow coefficient
+US = US gallons per minute
+ρ_r = relative density of the fluid
+J = joule
+E = error or energy, as stated
+Pt100 = platinum RTD with 100 Ω at 0 °C
+Ω = ohm
+pH = acidity measure

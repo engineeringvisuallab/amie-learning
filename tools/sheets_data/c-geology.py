@@ -35,7 +35,7 @@ DATA = {
   ["Intensity", "Modified Mercalli scale I to XII (effects on people and structures)"]]],
  ["Geomorphology and rivers", [
   ["Drainage density", "D_d = Σ L / A  (total stream length / basin area)"],
-  ["Bifurcation ratio", "R_b = N_u / N_(u+1)  (number of streams of order u over order u + 1)"],
+  ["Bifurcation ratio", "R_b = N_u / N_next  (number of streams of order u over order u + 1 (N_next))"],
   ["Relief ratio", "R_h = basin relief / basin length"],
   ["Sinuosity", "Channel length / straight valley length"],
   ["River landforms", "Meander, oxbow lake, levee, floodplain, delta, braided channel, terrace"],
