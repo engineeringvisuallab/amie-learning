@@ -408,3 +408,7 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - v7.5 (2026-12-22): every legend of c-pcm, comp-fund, c-steel, c-rail, c-channel and c-soildyn read row by row and fixed (18 of 63 sheets reviewed this way). Load factors are written 1.0×W so that W is not read as watts.
 
 - v7.6 (2026-12-22, owner request): in pdf.html a new question no longer starts on a new page; it continues on the same page after a double line. The question heading and printed question are kept together. Cover and contents stay on their own pages.
+
+- v7.7 (2026-12-22): pdf.html prints parts that share one lesson together (all question cards, then the solution once).
+
+- v7.8 (2026-12-22): pdf.html question box uses the exam card layout (part label left, marks at the right margin).

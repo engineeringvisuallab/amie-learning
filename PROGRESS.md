@@ -216,4 +216,4 @@ Decided by owner (2026-12-20): English only.
 ## PDF export: questions flow on (2026-12-22)
 - DONE: pdf.html page break before each question removed; headless PDF of physics, math1, chem (one paper each) made.
 - NOT RUN: browser print dialog on a phone.
-- OPEN: parts that share one lesson repeat the whole solution under each part.
+- DONE: parts sharing one lesson are printed together with the solution once.
