@@ -342,3 +342,46 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - DOUBT: Q1(c) needs a > 0, c > 0 (not printed); assumed in the answer.
 - KNOWN ISSUE (not changed): some older lesson titles contain HTML entities (e.g. y23-taylor-sinpix) that show as raw text in the dropdown / Next button.
 - Checked in headless Chromium (desktop + phone width), no page errors. Real voice NOT RUN.
+
+## Math-I Oct 2022 batch 2 (2026-12-22)
+- DONE: Q3(c), Q4(a)(b)(c) = z22-euler-function, z22-evolute-parabola, z22-tin-can, z22-envelope-intercepts; `python3 tools/build_oct2022_b2.py`.
+- REMAINING: Oct 2022: 9 (Q5-Q7), Apr 2022: 15, Nov 2021: 21. Total 45. Next: Q5(a)(b)(c).
+- NOTE: envelope has no matching topic in math1.topics; filed under "Tangent & normal".
+- Checked: headless Chromium 1280 and 390 width, no page errors, no sideways scroll. Voice NOT RUN.
+
+## Math-I Oct 2022 batch 3 (2026-12-22)
+- DONE: Q5(a)(b)(c), Q6(a) = z22-perpendicular-bisectors, z22-linear-independence-uvw, z22-sin-sum-vector, z22-box-product-cross; `python3 tools/build_oct2022_b3.py`.
+- REMAINING: Oct 2022: 5 (Q6(b)(c), Q7), Apr 2022: 15, Nov 2021: 21. Total 41.
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Oct 2022 batch 4 (2026-12-22)
+- DONE: Q6(b)(c), Q7(a)(b)(c) (5 z22 lessons), `python3 tools/build_oct2022_b4.py`. Oct 2022 is COMPLETE.
+- DOUBTS: Q6(b) assumes the lines meet; Q7(a), Q7(c) check hard copy.
+- REMAINING: Apr 2022: 15, Nov 2021: 21. Total 36.
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Apr 2022 batch 1 (2026-12-22)
+- DONE: Q1(a)(b)(c), Q2(b)(c), Q3(c) = a22-* (6), `python3 tools/build_apr2022_b1.py`.
+- REMAINING: Apr 2022: 9 (Q4(b), Q5, Q6(a)(b), Q7), Nov 2021: 21. Total 30.
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Apr 2022 batch 2 (2026-12-22)
+- DONE: Q4(b), Q5(a)(b)(c), Q6(a)(b), Q7(a) = a22-* (7), `python3 tools/build_apr2022_b2.py`.
+- REMAINING: Apr 2022: Q7(b)(c) (2), Nov 2021: 21. Total 23.
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Apr 2022 batch 3 + Nov 2021 batch 1 (2026-12-22)
+- DONE: Apr 2022 Q7(b)(c) (Apr 2022 COMPLETE); Nov 2021 Q1(a)(b)(c), Q2(a)(b) = n21-*. Scripts: build_apr2022_b3.py, build_nov2021_b1.py.
+- REMAINING: Nov 2021: 16 (Q2(c), Q3-Q7).
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Nov 2021 batch 2 (2026-12-22)
+- DONE: Q2(c), Q3(a)(b)(c), Q4(a)(b)(c) = n21-* (7), `python3 tools/build_nov2021_b2.py`.
+- DOUBT: Q2(c) scan unclear, check hard copy.
+- REMAINING: Nov 2021: 9 (Q5-Q7).
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
+
+## Math-I Nov 2021 batch 3 (2026-12-22)
+- DONE: Q5, Q6, Q7 (9), `python3 tools/build_nov2021_b3.py`. Nov 2021, Apr 2022, Oct 2022 are COMPLETE (all 49 planned lessons).
+- DOUBTS to check on hard copy: Oct 2022 Q7(a)(c), Nov 2021 Q2(c), Q6(c).
+- Checked: headless Chromium 1280/390 load. Voice NOT RUN.
