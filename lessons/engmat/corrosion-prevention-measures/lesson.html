@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Causes of corrosion and corrosion prevention measures (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on the causes of corrosion and the main prevention measures: protective coatings, galvanizing, cathodic protection, corrosion-resistant materials, good design and detailing, and measures for reinforcement in concrete. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Apr 2023 Q2(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Corrosion and ferrocement &middot; AMIE Apr 2023 Q2(a)</div>
+<h1>Causes of corrosion, and how to stop it</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 2 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">2. (a)</b>What are the causes of corrosion? Briefly explain corrosion prevention measures.</div><span class="exm">(8)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a steel gate is painted, a ship hull carries zinc blocks, a pipeline is wrapped, and bridge bars are given a thick concrete cover:</b> corrosion needs a metal, water and oxygen, and a way for the current to flow. Every prevention measure removes one of these: it blocks the water and air, or it makes the steel the cathode, or it picks a metal that does not rust easily.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Corrosion cell on steel, coating blocking water and oxygen, a sacrificial zinc anode protecting a pipe, and cover protecting reinforcement"></canvas><div id="hint">Step 2 shows the cell that causes corrosion. Steps 3 to 5 show a barrier coating, cathodic protection and the measures for reinforcement in concrete.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2023 Q2(a) &middot; 8 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 2(a)</div>","<u>Given:</u> corrosion of metals, in particular steel.","<u>To write:</u> (i) the causes of corrosion, (ii) the corrosion prevention measures."],
+["<u>(i) Causes of corrosion</u>","Corrosion is the gradual destruction of a metal by electrochemical reaction with its environment. It needs a metal, an electrolyte (moisture) and oxygen.","1. Moisture and oxygen in contact with the metal.","2. Difference of potential on a surface (impurities, stress, scale, differential aeration) or between two dissimilar metals in contact (galvanic cell).","3. Aggressive agents: chlorides (sea water, salts), sulphur gases, carbon dioxide and acids.","4. Stray electric currents and high temperature."],
+["<u>(ii) Corrosion prevention measures</u>","1. <u>Protective coatings (barrier):</u> paint, bituminous or epoxy coatings, enamel, and plastic wrapping keep water and oxygen away from the metal. Metallic coatings: galvanizing (zinc), tin, chromium or nickel plating.","2. <u>Cathodic protection:</u> the structure is made the cathode. A sacrificial anode (zinc, magnesium, aluminium) is connected to it and corrodes instead; or a direct current is passed (impressed current).","3. <u>Corrosion-resistant materials:</u> stainless steel, weathering steel, copper-bearing steel, galvanized or epoxy-coated bars, non-metallic (FRP) bars.","4. <u>Good design and detailing:</u> avoid water traps and crevices, give good drainage, avoid contact of dissimilar metals or insulate them, and keep surfaces smooth and accessible."],
+["5. <u>For reinforcement in concrete:</u> sufficient cover as per the code, dense concrete with low w/c ratio, full compaction and good curing, and control of crack widths.","6. <u>Control of chlorides and CO<sub>2</sub>:</u> no sea water or salty sand and aggregate, limited chloride in admixtures, use of blended (composite or pozzolana) cement, surface sealers and waterproofing.","7. <u>Inhibitors and environment control:</u> corrosion inhibitors (for example calcium nitrite) in concrete or water, and lowering the humidity or removing aggressive agents.","<div class='box'>coat it &middot; make it the cathode &middot; choose the right metal &middot; design it dry &middot; cover it well</div>","<u>Conclusion:</u> the method is chosen by the structure and its exposure; regular inspection and maintenance of coatings are also needed."]
+];
+const N=[
+"Welcome. The question has two parts. First, what are the causes of corrosion? Second, briefly explain the corrosion prevention measures. Look at the steel bar in moist air: rust is slowly growing. We first see why, and then how to stop it.",
+"The causes. Corrosion is an electrochemical reaction, and it needs three things: a metal, moisture as the electrolyte, and oxygen. Look at the plate with a drop of water. The centre of the drop has less oxygen, so it becomes the anode, where iron dissolves. The edge has more oxygen, and becomes the cathode. A current flows, and rust forms. More causes: a difference of potential from impurities or stress, two different metals in contact, aggressive agents such as chlorides, carbon dioxide and acids, stray currents and heat.",
+"Prevention, number one: protective coatings. Compare the two plates. On the left, water and oxygen reach the steel, and rust spots grow. On the right, a coating of paint, bitumen, epoxy or zinc blocks them. Galvanizing, which is a zinc coating, protects even when scratched, because the zinc corrodes first. Other metallic coatings are tin, chromium and nickel.",
+"Number two: cathodic protection. See the pipe buried in soil, joined by a wire to a block of zinc. The zinc is more reactive, so it becomes the anode and gives electrons to the pipe, which becomes the cathode. Watch the zinc block slowly dissolve, while the pipe stays safe. That is why it is called a sacrificial anode. The other way is impressed current, where a direct current source pushes electrons onto the structure.",
+"Numbers three to seven. Three: use corrosion resistant materials, such as stainless steel, weathering steel, galvanized or epoxy coated bars. Four: good design, with drainage, no water traps, and no contact between dissimilar metals. For reinforcement in concrete: five, enough cover, dense concrete with low water cement ratio, good compaction, curing and crack control. Six: keep out chlorides, use blended cement, and use sealers. Seven: use corrosion inhibitors and control the environment. Remember: coat it, make it the cathode, choose the right metal, design it dry, and cover it well."
+];
+const T=["Welcome: steel in moist air","(i) Causes of corrosion","(ii) 1: protective coatings","(ii) 2: cathodic protection","(ii) 3-7: materials, design and concrete"];
+const GX0=70;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',CG='#2f9d6b',ST='#7d8794',RU='#b5532a';
+if(st==0){c.fillStyle=ST;c.fillRect(60,170,380,40);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(60,170,380,40);const g=ph((t*.15)%1.2);for(let i=0;i<9;i++){c.fillStyle=RU;c.globalAlpha=ph(g*1.4-i*.1);c.beginPath();c.arc(90+i*40,170,8+4*(i%3),Math.PI,0);c.fill();c.globalAlpha=1}
+ for(let i=0;i<8;i++){Dt(80+i*50,100+((t*30+i*29)%60),CB,3.5)}lo('moisture + oxygen',160,92,CB,13);lo('steel',230,196,'#fff',13);lo('rust',60,160,RU,12);
+ lo('Q: (i) causes of corrosion',24,300,ink,14);lo('   (ii) prevention measures',24,326,ink,14);lo('corrosion needs metal + moisture + oxygen',24,370,mute,13)}
+if(st==1){c.fillStyle=ST;c.fillRect(70,230,360,30);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(70,230,360,30);c.fillStyle='rgba(47,111,208,.35)';c.beginPath();c.ellipse(250,230,110,60,0,Math.PI,0);c.fill();c.strokeStyle=CB;c.stroke();
+ lo('water drop (electrolyte)',190,150,CB,12.5);lo('anode: Fe \u2192 Fe\u00b2\u207a + 2e\u207b',200,290,CA,12);lo('cathode (more O\u2082)',70,222,CG,12);lo('cathode',390,222,CG,12);
+ for(let i=0;i<3;i++){const e=((t*.5+i/3)%1);Dt(250-e*140,246,'#ffd24d',4);Dt(250+e*140,246,'#ffd24d',4)}Dt(250,246,CA,6);lo('rust',236,222,RU,12);
+ ['1. moisture and oxygen','2. potential difference (impurities, stress, two metals)','3. chlorides, CO\u2082, acids, sulphur gases','4. stray currents, high temperature'].forEach((s,i)=>lo(s,24,338+i*26,i==0?red:ink,13))}
+if(st==2){const L=(x,coat)=>{c.fillStyle=ST;c.fillRect(x,230,190,34);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(x,230,190,34);if(coat){c.fillStyle='#d9a441';c.fillRect(x,218,190,12);c.fillStyle='#9ec6e0';c.fillRect(x,206,190,12);c.strokeStyle=ink;c.lineWidth=1.5;c.strokeRect(x,206,190,24)}};L(40,0);L(280,1);
+ for(let i=0;i<7;i++){const y=100+((t*45+i*31)%120),x1=55+i*26,x2=295+i*26;Dt(x1,Math.min(y,225),CB,3.5);const lim=200;Dt(x2,Math.min(y,lim)+0,CB,3.5)}
+ const g=ph((t*.2)%1.3);[70,120,170].forEach((x,i)=>{c.fillStyle=RU;c.globalAlpha=ph(g*1.5-i*.2);c.beginPath();c.arc(x,230,9,Math.PI,0);c.fill();c.globalAlpha=1});
+ lo('uncoated: rust grows',50,290,CA,12.5);lo('coated: water and O\u2082 blocked',290,290,CG,12.5);lo('coating: paint, bitumen, epoxy, zinc (galvanizing)',24,336,ink,13);lo('galvanizing protects even if scratched',24,362,mute,12.5);lo('also: tin, chromium or nickel plating',24,388,mute,12.5)}
+if(st==3){c.fillStyle='#8a6f4a';c.fillRect(30,160,460,150);c.fillStyle=ST;c.fillRect(60,220,260,36);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(60,220,260,36);lo('buried steel pipe (cathode)',90,243,'#fff',12.5);
+ const zw=44*(1-.7*ph((t*.12)%1));c.fillStyle='#b8c4d0';c.fillRect(400,215,zw,46);c.strokeStyle=ink;c.strokeRect(400,215,zw,46);lo('zinc anode',380,206,CA,12.5);Ln(320,238,400,238,ink,2.5);
+ for(let i=0;i<4;i++){Dt(400-((t*60+i*20)%80),238,'#ffd24d',4)}lo('e\u207b',350,230,'#ffd24d',12);lo('zinc corrodes instead of the pipe',24,336,ink,13.5);lo('sacrificial anode: zinc, magnesium, aluminium',24,362,mute,13);lo('or impressed current: a DC source gives the electrons',24,388,mute,13)}
+if(st==4){c.fillStyle='rgba(150,150,150,.35)';c.fillRect(60,90,400,140);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(60,90,400,140);[120,200,280,360].forEach((x,i)=>{c.fillStyle=ST;c.beginPath();c.arc(x,150,12,0,7);c.fill();if(i==1){c.strokeStyle=CG;c.lineWidth=3;c.beginPath();c.arc(x,150,16,0,7);c.stroke()}});lo('epoxy-coated bar',160,186,CG,12);lo('cover',420,206,mute,12);
+ for(let i=0;i<6;i++){const y=250-((t*30+i*23)%140);const a=y>200?1:ph((y-190)/-10+1);c.globalAlpha=a;Dt(90+i*65,Math.max(y,200),CA,3.5);c.globalAlpha=1}lo('Cl\u207b, CO\u2082, water stopped by cover and dense concrete',70,258,CA,12);
+ ['3. resistant materials: stainless, galvanized, epoxy-coated bars','4. design: drainage, no dissimilar metals in contact','5. concrete: cover, low w/c, compaction, curing, cracks','6. no chlorides, blended cement, sealers  7. inhibitors'].forEach((s,i)=>lo(s,24,300+i*26,i==2?good:ink,12.5));lo('coat it \u00b7 cathode \u00b7 right metal \u00b7 design dry \u00b7 cover',24,424,good,13.5)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[250,190],"steel bar"],[.5,[230,100],"moisture and oxygen"],[.9,[330,326],"two questions"]],
+[[0,[250,200],"water drop: anode and cathode"],[.5,[250,246],"current flows"],[.9,[330,364],"more causes"]],
+[[0,[135,246],"water reaches the steel"],[.45,[375,220],"coating blocks water"],[.85,[330,362],"galvanizing"]],
+[[0,[190,238],"the pipe"],[.45,[420,238],"zinc dissolves"],[.85,[330,362],"sacrificial anode"]],
+[[0,[200,150],"epoxy-coated bar"],[.4,[260,222],"cover stops chlorides"],[.8,[330,350],"concrete measures"],[.95,[330,424],"remember"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

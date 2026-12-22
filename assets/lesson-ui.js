@@ -127,3 +127,6 @@ var g2=function(x,y){return[GX(x),GY(y)]},g3=function(p){return pr(p)};
  var t;function later(){clearTimeout(t);t=setTimeout(build,50)}
  addEventListener('load',later);ss.addEventListener&&ss.addEventListener('voiceschanged',later);
 })();
+
+/* Next lesson button */
+(function(){if(!document.querySelector('.stage'))return;var s=document.createElement('script');s.src=location.href.split('/lessons/')[0]+'/assets/next-lesson.js';document.body.appendChild(s)})();

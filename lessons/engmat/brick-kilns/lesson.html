@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Intermittent kiln and Hoffman kiln: advantages and disadvantages (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson comparing the intermittent kiln with the continuous Hoffman kiln for burning bricks, showing the heating cycle and the moving fire zone. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q6(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Bricks and kilns &middot; AMIE Oct 2024 Q6(b)</div>
+<h1>Brick kilns: stop-and-start against a fire that never goes out</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 6 &middot; 5 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Write down the relative advantages and disadvantages of the intermittent kiln and Hoffman kiln for brick manufacturing processes.</div><span class="exm">(5)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a small village brick maker may use one chamber, while a big brick field keeps a ring of chambers burning night and day:</b> an intermittent kiln is cheap and flexible but wastes the heat each time it cools down. A Hoffman kiln keeps the fire moving round a ring, so heat is reused and bricks come out every day.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Temperature cycle of an intermittent kiln and a ring of chambers of a Hoffman kiln with a moving fire zone"></canvas><div id="hint">Step 2 shows the temperature rising and falling in an intermittent kiln. Step 3 shows the fire travelling around the Hoffman ring.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q6(b) &middot; 5 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(b)</div>","<u>Intermittent kiln:</u> one chamber is loaded with dried bricks, fired, cooled and unloaded, and then the cycle is repeated. Examples: clamp (scove) kiln, up-draught and down-draught kilns.","<u>Hoffman kiln:</u> a continuous kiln of many connected chambers in a ring; the fire is kept burning and moves from chamber to chamber, so loading, pre-heating, firing, cooling and unloading go on all the time in different chambers."],
+["<u>Intermittent kiln</u>","<u>Advantages:</u>","1. Simple construction and low initial cost.","2. Flexible: it can be started, stopped and used for small batches or special bricks.","3. Needs little skill and little land; suits small and irregular demand.","<u>Disadvantages:</u>","1. Heavy fuel loss: the kiln is cooled and reheated in every cycle.","2. Low output and a long cycle (several days).","3. Less uniform burning (up-draught: over-burnt bottom, under-burnt top).","4. More labour and higher cost per brick."],
+["<u>Hoffman kiln</u>","<u>Advantages:</u>","1. Continuous operation, high and steady output.","2. Fuel-efficient: hot gases pre-heat the green bricks and the cooling bricks pre-heat the air.","3. Uniform, better quality bricks; less labour and lower cost per brick.","<u>Disadvantages:</u>","1. High initial cost, large land and a tall chimney.","2. Needs skilled supervision and steady demand, raw material and fuel supply.","3. Difficult to stop; not suitable for small or special batches.","4. Chimney smoke needs control (pollution)."],
+["<u>Comparison</u>","<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:4px auto;line-height:1.5;font-size:15px\"><tr><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Point</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Intermittent kiln</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Hoffman kiln</th></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Operation</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Batch: load, fire, cool, unload, then repeat</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Continuous: fire moves from chamber to chamber</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Fuel use</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">High: the kiln is cooled and reheated every cycle</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Low: waste heat dries and pre-heats the green bricks</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Output</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Low, long cycle of several days</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">High and steady</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Quality</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Less uniform, over- and under-burnt bricks</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">More uniform</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Labour per brick</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">More</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Less</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Initial cost</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Low, simple construction</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">High, needs more land and skill</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Flexibility</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Easy to start, stop, fire small batches</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Hard to stop; needs steady demand and supply</td></tr></table></div>","<div class='box'>intermittent: cheap but wasteful &middot; Hoffman: costly but efficient</div>","<u>Conclusion:</u> for a large, continuous production of bricks the Hoffman kiln is preferred; the intermittent kiln suits a small output."]
+];
+const N=[
+"Welcome. A kiln is where dried clay bricks are burnt. There are two kinds in the question. The intermittent kiln is one chamber, loaded, fired, cooled, and unloaded, then the cycle starts again. The Hoffman kiln is a ring of chambers where the fire never goes out. We write the advantages and the disadvantages of each.",
+"The intermittent kiln. Watch the temperature graph. The kiln heats up, holds the burning temperature, then cools down so the bricks can be unloaded. Then it goes cold, and the whole heating starts again from the beginning. The heat in the walls and the bricks is lost in every cooling. So the advantages are simple construction, low cost, flexibility for small batches, and little skill. The disadvantages: heavy fuel loss, low output with a cycle of several days, uneven burning, more labour and higher cost per brick.",
+"The Hoffman kiln. See the ring of chambers. The red chamber is the one being fired. Ahead of the fire, the hot gases pass through the yellow chambers, drying and pre heating the green bricks. Behind the fire, the blue chambers are cooling, and the air that cools them is already warm when it reaches the fire. Green chambers are being loaded and unloaded. The fire moves slowly round the ring. So the advantages are continuous output, low fuel use, uniform bricks, and less labour. The disadvantages: high initial cost, large land, a tall chimney, skilled supervision, a steady demand, difficult to stop, and smoke to control.",
+"To finish, the comparison table in the answer script. Operation: batch against continuous. Fuel: high against low. Output: low against high. Quality: less uniform against more uniform. Initial cost: low against high. Flexibility: easy to stop against hard to stop. Remember: the intermittent kiln is cheap but wasteful, and the Hoffman kiln is costly but efficient. This is a five mark question, so write two or three points on each side, with the table."
+];
+const T=["Welcome: two kinds of kiln","Intermittent kiln: the heating cycle","Hoffman kiln: the moving fire","Comparison"];
+const GX0=70,GX1=480,GY0=300,GY1=100;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CR='#c0392b',CY='#e0b020',CB='#2f6fd0',CG='#2f9d6b',CK='#9aa0a6';
+if(st==0){c.strokeStyle=ink;c.lineWidth=3;c.fillStyle='rgba(150,150,150,.3)';c.fillRect(40,130,140,90);c.strokeRect(40,130,140,90);lo('intermittent kiln',44,118,CR,13.5);lo('one chamber: load, fire,',44,244,mute,12);lo('cool, unload, repeat',44,262,mute,12);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,x=380+80*Math.cos(a),y=180+60*Math.sin(a);c.fillStyle='rgba(150,150,150,.4)';c.fillRect(x-17,y-13,34,26);c.strokeRect(x-17,y-13,34,26)}lo('Hoffman kiln',340,84,CB,13.5);lo('ring of chambers, fire moves on',300,272,mute,12);lo('Burning of dried clay bricks:',24,330,ink,14);lo('Q: advantages and disadvantages of each kiln',24,358,wire,13)}
+if(st==1){const T=(u)=>{u=u%1;return u<.35?u/.35:u<.55?1:1-(u-.55)/.45*1};const tx=x=>GX0+x*(GX1-GX0)/2,ty=v=>GY0-v*(GY0-GY1);Ln(GX0,GY0,GX1,GY0,ink,2);Ln(GX0,GY0,GX0,GY1-20,ink,2);lo('time (two cycles)',GX1-110,GY0+30,mute,12);lo('temperature',GX0-30,GY1-30,mute,12);
+ const pg=ph((t*.3)%1.3);c.fillStyle='rgba(192,57,43,.18)';c.beginPath();c.moveTo(tx(0),GY0);for(let i=0;i<=200*pg;i++){const x=i/100;c.lineTo(tx(x),ty(T(x)))}c.lineTo(tx(2*pg),GY0);c.closePath();c.fill();c.strokeStyle=CR;c.lineWidth=3;c.beginPath();for(let i=0;i<=200*pg;i++){const x=i/100;i?c.lineTo(tx(x),ty(T(x))):c.moveTo(tx(x),ty(T(x)))}c.stroke();
+ lo('heating up',tx(.06),GY0-60,ink,12);lo('burning',tx(.4),GY1-6,ink,12);lo('cooling: heat lost',tx(.62),GY0-40,red,12);lo('cold again: start over',tx(1.05),GY0-10,mute,12);
+ ['simple, cheap, flexible','fuel lost every cycle','low output, uneven burning'].forEach((s,i)=>lo((i+1)+'. '+s,24,350+i*26,i==0?good:ink,13.5))}
+if(st==2){const cx=260,cy=170,rx=170,ry=100,f=(t*.45)%12;c.fillStyle='rgba(120,120,120,.35)';c.beginPath();c.ellipse(cx,cy,rx-34,ry-30,0,0,7);c.fill();lo('chimney',cx-28,cy+4,mute,12);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);let d=((i-f)%12+12)%12,col,z;if(d<1.2){col=CR;z='fire'}else if(d<4){col=CY;z='preheat'}else if(d<8){col=CG;z='load'}else{col=CB;z='cool'}c.fillStyle=col;c.fillRect(x-20,y-15,40,30);c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(x-20,y-15,40,30)}
+ [[CR,'firing'],[CY,'drying, pre-heating'],[CG,'loading / unloading'],[CB,'cooling']].forEach((q,i)=>{Bx(30,300+i*22,16,14,q[0],.9);lo(q[1],54,312+i*22,ink,12)});lo('fire moves round \u21ba',270,314,red,13);lo('continuous, efficient',270,342,good,13);lo('costly, hard to stop',270,368,ink,13)}
+if(st==3){lo('Intermittent',60,90,CR,16);lo('Hoffman',320,90,CB,16);[['batch','continuous'],['high fuel use','low fuel use'],['low output','high output'],['less uniform','more uniform'],['low initial cost','high initial cost'],['easy to stop','hard to stop']].forEach((r,i)=>{lo(r[0],60,130+i*42,ink,14);lo(r[1],320,130+i*42,ink,14)});lo('cheap but wasteful   vs   costly but efficient',60,420,good,14)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[110,175],"intermittent kiln"],[.5,[380,180],"Hoffman ring"],[.9,[24,358],"what is asked"]],
+[[0,[GX0+80,GY0-90],"heats up"],[.4,[GX0+200,GY1+10],"burning"],[.75,[GX0+280,GY0-50],"cools: heat lost"],[.95,[330,376],"disadvantages"]]
+,[[0,[300,100],"fire zone"],[.4,[360,150],"pre-heating ahead"],[.7,[200,250],"cooling behind"],[.95,[400,368],"costly, hard to stop"]],
+[[0,[100,130],"batch"],[.4,[360,130],"continuous"],[.9,[100,420],"remember"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Open graded, uniform graded and gap graded aggregates: characteristics and gradation curves (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on open graded, uniform graded and gap graded aggregates: how each is recognised, what it is used for, and the shape of its gradation curve on a semi-log sieve plot. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Apr 2023 Q6(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Aggregates and gradation &middot; AMIE Apr 2023 Q6(b)</div>
+<h1>Reading the shape of a gradation curve</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 6 &middot; 5 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>State the characteristics of open graded, uniform graded, and gap graded aggregates. Also draw their typical gradation curves.</div><span class="exm">(5)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why the stone under a drain looks all one size, why a road surface can be open and rough, and why some exposed-aggregate floors show a few big stones in plain mortar:</b> the sizes present in an aggregate decide how many voids it has, how fast water drains through it and how much paste it needs. A gradation curve shows this at a glance.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Semi-log gradation curves of open graded, uniform graded and gap graded aggregates"></canvas><div id="hint">Each step draws one curve on a log scale of sieve size. Look at where the curve is steep and where it is flat.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2023 Q6(b) &middot; 5 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 6(b)</div>","<u>Gradation</u> is the distribution of particle sizes in an aggregate, found by sieve analysis and plotted as % passing against sieve size on a logarithmic scale.","<u>To state:</u> the characteristics of open graded, uniform graded and gap graded aggregates, with their typical gradation curves."],
+["<u>1. Open graded aggregate</u>","1. Mostly coarse particles, with few or no fines (small amount passing the 4.75 mm and smaller sieves).","2. Many connected voids, so it is highly permeable, but low in density.","3. The curve is steep in the coarse range and flat and low in the fine range.","4. Uses: drainage layers, porous (no-fines) concrete, open-graded asphalt friction course."],
+["<u>2. Uniform (single-sized) aggregate</u>","1. Almost all particles are of the same size.","2. The curve is nearly vertical, over a very narrow range of sieve sizes.","3. About 40 % voids: it packs poorly, needs a lot of paste, and gives a harsh, weak mix; it is highly permeable.","4. Uses: filters, drainage, railway ballast, and single-size stone for bedding."],
+["<u>3. Gap graded aggregate</u>","1. One or more intermediate sizes are missing, while the coarse and fine sizes are present.","2. The curve has a flat (horizontal) part where the sizes are missing.","3. With a suitable fine fraction it fills the voids well and uses less cement paste, but it can segregate and needs careful handling.","4. Uses: stone-matrix asphalt, exposed-aggregate finish, and pumped or high-strength mixes with controlled proportions.","<div style=\"text-align:center\"><u>Fig. Typical gradation curves</u></div><svg class=\"khata\" viewBox=\"0 0 330 160\"><path pathLength=\"1\" d=\"M30 12V120H310\"/><path pathLength=\"1\" d=\"M72 15L90 31L102 62L131 104L161 112L250 116L310 117\"/><path pathLength=\"1\" d=\"M60 15L69 19L79 68L90 112L102 118L131 120\"/><path pathLength=\"1\" d=\"M60 15L72 36L90 57L102 73L131 75L161 76L191 88L220 99L250 110L280 116L310 119\"/><text x=\"94\" y=\"20\">Uniform</text><text x=\"130\" y=\"100\">Open</text><text x=\"150\" y=\"60\">Gap</text><text x=\"4\" y=\"10\">% passing</text><text x=\"26\" y=\"134\">50</text><text x=\"112\" y=\"134\">10</text><text x=\"190\" y=\"134\">1</text><text x=\"262\" y=\"134\">0.1</text><text x=\"110\" y=\"150\">Sieve size, mm (log scale)</text><text x=\"160\" y=\"90\">flat part: missing sizes</text></svg>","<div class='box'>open: few fines &middot; uniform: one size &middot; gap: a size is missing</div>"]
+];
+const N=[
+"Welcome. Gradation means the distribution of particle sizes, found by sieve analysis. We plot the percent passing against the sieve size, on a logarithmic scale, so large sizes are on the left. The shape of the curve tells us what kind of aggregate we have. The question asks for open graded, uniform graded and gap graded aggregates. The dashed curve here is a well graded one for comparison: a smooth S shape.",
+"Open graded aggregate. It is mostly coarse, with very few fines. So it has many connected voids, and water passes through it easily. Watch the curve: it is steep in the coarse range, then flat and low in the fine range, because there is hardly any fine material. It is used in drainage layers, porous no fines concrete, and open graded asphalt.",
+"Uniform aggregate, also called single sized. Almost all particles are the same size. See the curve: nearly vertical, over a very narrow range of sieves. With about forty percent voids, it packs badly, needs a lot of paste, and gives a harsh, weak concrete. It is used where voids are wanted, like filters, drains and railway ballast.",
+"Gap graded aggregate. One or more intermediate sizes are missing. The curve has a flat horizontal part, where the missing sizes would be. The coarse particles are separated by sand, so there is a good packing if the proportions are right, and less cement paste is needed. But it can segregate easily. It is used in stone matrix asphalt, exposed aggregate finishes, and controlled mixes. In the exam, draw the sketch from the answer script.",
+"To finish, look at all the curves together. Open graded: few fines. Uniform: one size, steep line. Gap graded: a flat part where sizes are missing. And the well graded curve, a smooth S, is the best for general concrete. This is a five mark question, so write three points for each type, and draw the curves with the log scale and labels."
+];
+const T=["Welcome: what a gradation curve shows","Open graded aggregate","Uniform graded aggregate","Gap graded aggregate","All curves together"];
+const GX0=70,GX1=480,GY0=270,GY1=70;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',CG='#2f9d6b',CK='#6b7280';
+const lx=s=>GX0+(Math.log10(50)-Math.log10(s))/Math.log10(50/.075)*(GX1-GX0),py=p=>GY0-p/100*(GY0-GY1);
+const CV={well:[[50,100],[25,85],[10,62],[4.75,45],[2,30],[.6,15],[.15,5],[.075,2]],open:[[19,100],[12.5,85],[9.5,55],[4.75,15],[2.36,8],[.3,4],[.075,3]],uniform:[[25,100],[20,96],[16,50],[12.5,8],[9.5,2],[4.75,0]],gap:[[25,100],[19,80],[12.5,60],[9.5,45],[4.75,43],[2.36,42],[1.18,30],[.6,20],[.3,10],[.15,4],[.075,1]]};
+const draw1=(k,col,dash,full)=>{const p=CV[k],pg=full?1:ph((t*.3)%1.4),n=(p.length-1)*pg;c.strokeStyle=col;c.lineWidth=full?2.5:3.5;c.setLineDash(dash?[6,5]:[]);c.beginPath();for(let i=0;i<p.length;i++){if(i>n+.001)break;const X=lx(p[i][0]),Y=py(p[i][1]);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);if(!dash)p.forEach((q,i)=>{if(i<=n)Dt(lx(q[0]),py(q[1]),col,3.5)})};
+Ln(GX0,GY0,GX1,GY0,ink,2);Ln(GX0,GY0,GX0,GY1-10,ink,2);[50,10,1,.1].forEach(s=>{Ln(lx(s),GY0,lx(s),GY0+5,ink,1.5);lo(''+s,lx(s)-8,GY0+20,mute,11)});[0,50,100].forEach(p=>lo(''+p,GX0-28,py(p)+4,mute,11));lo('sieve size, mm (log scale)',GX0+110,GY0+40,mute,12);lo('% passing',GX0-50,GY1-18,mute,12);
+if(st==0){draw1('well',CG,false,false);lo('well graded: smooth S curve',GX0+200,py(20)-30,CG,12.5);lo('gradation = distribution of particle sizes',24,350,ink,14);lo('plot: % passing against sieve size (log)',24,378,mute,13);lo('asked: open, uniform and gap graded',24,406,wire,13)}
+if(st==1){draw1('well',CK,true,true);draw1('open',CA,false,false);lo('open graded',lx(9)-10,py(75),CA,13);lo('steep in coarse, flat and low in fines',lx(4.5),py(25)-14,CA,12);['mostly coarse, very few fines','many connected voids: very permeable','uses: drainage, porous concrete, open asphalt'].forEach((s,i)=>lo((i+1)+'. '+s,24,350+i*26,ink,13))}
+if(st==2){draw1('well',CK,true,true);draw1('uniform',CB,false,false);lo('uniform (single size)',lx(25)+10,py(60),CB,13);lo('nearly vertical: one narrow size range',lx(11)+10,py(25),CB,12);['almost all particles the same size','about 40 % voids: harsh, needs much paste','uses: filters, drains, ballast'].forEach((s,i)=>lo((i+1)+'. '+s,24,350+i*26,ink,13))}
+if(st==3){draw1('well',CK,true,true);draw1('gap',CG,false,false);lo('flat part: missing sizes',lx(5)-14,py(43)-14,CG,12.5);lo('gap graded',lx(25),py(100)-8,CG,13);['an intermediate size is missing','good packing if proportions are right; can segregate','uses: stone matrix asphalt, exposed aggregate'].forEach((s,i)=>lo((i+1)+'. '+s,24,350+i*26,ink,13))}
+if(st==4){draw1('well',CK,true,true);draw1('open',CA,false,true);draw1('uniform',CB,false,true);draw1('gap',CG,false,true);[['open',CA],['uniform',CB],['gap',CG],['well graded (dashed)',CK]].forEach((q,i)=>{Bx(GX0+260,GY1+10+i*20,14,10,q[1],.9);lo(q[0],GX0+280,GY1+19+i*20,ink,12)});['open: few fines','uniform: one size, steep line','gap: flat part, a size is missing','well graded: smooth S, best for concrete'].forEach((s,i)=>lo(s,24,340+i*24,i==3?good:ink,13))}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[290,200],"well graded: smooth S"],[.5,[24,350],"gradation"],[.9,[330,406],"asked: three types"]],
+[[0,[150,110],"steep in the coarse sizes"],[.5,[330,225],"flat, few fines"],[.9,[330,376],"drainage uses"]],
+[[0,[130,150],"nearly vertical"],[.5,[130,200],"one narrow size range"],[.9,[330,376],"harsh, much paste"]],
+[[0,[250,150],"coarse stone"],[.45,[300,170],"flat: missing sizes"],[.8,[400,225],"sand fraction"],[.95,[330,376],"can segregate"]],
+[[0,[200,130],"all four curves"],[.5,[330,100],"legend"],[.9,[330,388],"best for concrete"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

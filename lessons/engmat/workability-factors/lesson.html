@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Workability of concrete: effect of water content, aggregate type and gradation, and aggregate/cement ratio (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on workability of concrete and the slump test, showing how water content, aggregate shape and texture, gradation and the aggregate/cement ratio change it. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q5(a) and Apr 2023 Q4(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Concrete: workability and strength &middot; AMIE Oct 2024 Q5(a) / Apr 2023 Q4(a)</div>
+<h1>Workability: how easily concrete can be placed and compacted</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 5 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">5. (a)</b>Discuss the effects of water content, aggregate type and gradation, and aggregate/cement ratio on workability of concrete.</div><span class="exm">(10)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 4 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">4. (a)</b>Discuss the effects of water content, aggregate type and gradation, and aggregate/cement ratio on workability of concrete.</div><span class="exm">(10)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a concrete pump needs a runny mix, why crushed stone concrete feels stiffer than river gravel concrete, and why a lean mix is hard to finish:</b> workability decides whether fresh concrete fills the formwork around the bars without voids or segregation. Four things control it: water, aggregate type, gradation and the proportion of aggregate to cement.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Slump cone and pictures of rounded and angular aggregate, well graded and uniform aggregate, and rich and lean mixes"></canvas><div id="hint">Watch the slump cone in step 1 and the particle pictures in steps 3 to 5. Follow the teacher's pointer.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q5(a) / Apr 2023 Q4(a) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(a)</div>","<u>Workability</u> is the ease with which fresh concrete can be mixed, transported, placed, compacted and finished without segregation or bleeding. It is measured by the slump test (or compacting factor test).","<u>To discuss:</u> the effect of (i) water content, (ii) aggregate type and gradation and (iii) aggregate/cement ratio on workability."],
+["<u>(i) Water content</u>","1. More water gives more lubrication between the particles, so slump and workability increase.","2. ACI table (25 mm aggregate, non-air-entrained): 179 kg/m<sup>3</sup> of water gives a slump of 25 to 50 mm, 193 kg/m<sup>3</sup> gives 75 to 100 mm and 202 kg/m<sup>3</sup> gives 150 to 175 mm.","3. Too much water causes segregation and bleeding and, at a constant cement content, a higher w/c ratio and lower strength and durability.","4. Better to raise workability with a plasticizer or more paste than by adding water."],
+["<u>(ii) Aggregate type</u> (shape, texture, size and porosity)","1. Rounded, smooth aggregate (river gravel) rolls easily, so it is more workable and needs less water.","2. Angular, rough or flaky aggregate (crushed stone) has more friction and more surface area, so it is less workable and needs more water and paste.","3. A larger maximum size has less surface area per unit mass, so for the same water the mix is more workable.","4. Porous aggregate absorbs water and reduces workability."],
+["<u>Aggregate gradation</u>","1. A well-graded aggregate has few voids, so little paste fills the voids and the remaining paste lubricates the particles: high workability.","2. A uniform or gap-graded aggregate has many voids to fill, so the mix is harsh and may segregate.","3. Too many fines make the mix sticky and need more water; too few fines make it harsh and cause bleeding."],
+["<u>(iii) Aggregate/cement ratio</u>","1. A high aggregate/cement ratio (lean mix) leaves less paste to coat and lubricate the aggregate, so workability is low and the mix is harsh.","2. A low ratio (rich mix) has plenty of paste, so workability is high, but cost, heat and shrinkage also increase.","<div class='box'>more water, rounder aggregate, good grading, richer mix &rarr; higher workability</div>","<u>Conclusion:</u> workability should be just enough for full compaction without segregation; it is adjusted by grading, paste content and admixtures, and checked by the slump test."]
+];
+const N=[
+"Welcome. Workability is how easily fresh concrete can be mixed, placed, compacted and finished, without the stones separating from the paste. We measure it with the slump test. Watch the cone: it is filled with concrete, lifted, and the concrete slumps. The drop in height is the slump. A bigger slump means a more workable mix. The question asks how water content, aggregate type and gradation, and the aggregate cement ratio change it.",
+"Water first. More water lubricates the particles, so the slump increases. Look at the graph from the ACI table for twenty five millimetre aggregate. One hundred seventy nine kilograms of water gives a slump of twenty five to fifty millimetres. One ninety three gives seventy five to one hundred. And two oh two gives one fifty to one seventy five. But too much water causes segregation and bleeding, and with the same cement, a higher water cement ratio, which lowers strength. So use a plasticizer instead of extra water.",
+"Aggregate type. Look at the two boxes. On the left, rounded smooth aggregate, like river gravel. It rolls over itself easily, so the mix is workable. On the right, angular rough aggregate, like crushed stone. The particles lock together, with more friction and more surface to wet, so it needs more water. A larger maximum size has less surface area per kilogram, so it is more workable. And porous aggregate absorbs water and cuts workability.",
+"Gradation. In the left box, the aggregate is well graded: small particles fill the gaps between big ones, so few voids remain. The paste is free to lubricate, so workability is good. On the right, the aggregate is all one size. Big voids must be filled with paste, so there is little left to lubricate, and the mix is harsh and may segregate. Too many fines make the mix sticky and thirsty for water, and too few cause bleeding.",
+"Finally, the aggregate cement ratio. A rich mix, with a low ratio, has plenty of paste around the particles, so it flows easily, but costs more and gives more heat and shrinkage. A lean mix, with a high ratio, has too little paste, so it is harsh and hard to place. Remember: more water, rounder aggregate, good grading and a richer mix give higher workability. Aim for just enough to compact fully without segregation."
+];
+const T=["Welcome: workability and the slump test","(i) Water content","(ii) Aggregate type","Aggregate gradation","(iii) Aggregate/cement ratio"];
+const GX0=70,GX1=480,GY0=300,GY1=70;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',paste='rgba(70,110,170,.28)',pg=ph((t*.35)%1.4);
+const circ=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=1.5;c.stroke()};
+const poly=(x,y,r,k,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+k*1.3,rr=r*(.7+.3*((k*7+i*5)%4)/3);const X=x+rr*Math.cos(a),Y=y+rr*Math.sin(a);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=1.5;c.stroke()};
+const panel=(x,y,w,h,ttl,col)=>{c.fillStyle=paste;c.fillRect(x,y,w,h);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(x,y,w,h);lo(ttl,x,y-10,col,13.5)};
+const AG='#b8b0a0';
+if(st==0){const w=.5+.5*Math.sin(t*.8),sl=20+110*w;
+ c.fillStyle=paste;c.beginPath();c.moveTo(75,240);c.lineTo(185,240);c.lineTo(155,90);c.lineTo(105,90);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();lo('cone full',95,262,mute,12);
+ const hh=150-sl,wd=55+sl*.8;c.fillStyle=paste;c.beginPath();c.moveTo(330-wd,240);c.lineTo(330+wd,240);c.lineTo(330+wd*.45,240-hh);c.lineTo(330-wd*.45,240-hh);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
+ Ln(200,90,470,90,red,1.5,true);Ln(450,90,450,240-hh,red,2.5);lo('slump \u2248 '+Math.round(sl*1.2)+' mm',350,80,red,13);lo('after lifting the cone',260,262,mute,12);
+ lo('Workability = ease of mixing, placing, compacting,',24,320,ink,14);lo('finishing, without segregation or bleeding',24,344,ink,14);lo('measured by slump: bigger slump = more workable',24,380,wire,13)}
+if(st==1){const lx=w=>GX0+(w-170)/40*(GX1-GX0),ly=s=>GY0-s/175*(GY0-GY1);Ln(GX0,GY0,GX1,GY0,ink,2);Ln(GX0,GY0,GX0,GY1-10,ink,2);[170,180,190,200,210].forEach(w=>lo(''+w,lx(w)-10,GY0+18,mute,11));[0,50,100,150].forEach(s=>lo(''+s,GX0-30,ly(s)+4,mute,11));lo('water, kg/m\u00b3',GX1-90,GY0+36,mute,12);lo('slump, mm',GX0-50,GY1-20,mute,12);
+ const P=[[179,38],[193,88],[202,163]];c.strokeStyle=CB;c.lineWidth=3;c.beginPath();P.forEach((p,i)=>{const X=lx(p[0]),Y=ly(p[1]);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();P.forEach((p,i)=>{if(i/3<pg){Dt(lx(p[0]),ly(p[1]),CB,5.5);lo(p[0]+' \u2192 '+(i==0?'25-50':i==1?'75-100':'150-175')+' mm',lx(p[0])+8,ly(p[1])-8,CB,12)}});
+ lo('ACI table, 25 mm aggregate (printed Table 4)',24,350,mute,12.5);lo('more water: more lubrication, more slump',24,378,ink,14);lo('too much: segregation, bleeding, lower strength',24,404,red,13)}
+if(st==2){panel(40,100,210,170,'rounded, smooth (river gravel)',CB);panel(280,100,210,170,'angular, rough (crushed stone)',CA);
+ for(let i=0;i<9;i++){const x=70+(i%3)*68,y=128+Math.floor(i/3)*52;circ(x+4*Math.sin(t*2+i),y,17,AG);poly(310+(i%3)*68,y,19,i,AG)}
+ lo('rolls easily: workable, less water',40,296,CB,12.5);lo('interlocks: more friction, more water',280,296,CA,12.5);
+ ['larger max size: less surface area, more workable','porous aggregate absorbs water: less workable'].forEach((s,i)=>lo(s,24,340+i*26,ink,13))}
+if(st==3){panel(40,100,210,170,'well graded: few voids',CB);panel(280,100,210,170,'uniform size: many voids',CA);
+ const d=44;for(let r=0;r<4;r++)for(let k=0;k<4;k++){const y=122+r*38,xo=(r%2)*22;circ(62+k*d+xo,y,19,AG);circ(302+k*d+xo,y,19,AG)}for(let r=0;r<3;r++)for(let k=0;k<3;k++){const y=122+r*38,xo=(r%2)*22;circ(62+k*d+xo+d/2,y+19,7,'#6f6858')}
+ lo('small fill the gaps: lubricates',40,296,CB,12);lo('big voids: harsh mix',280,296,CA,12);lo('too many fines: sticky, needs water; too few: harsh, bleeding',24,346,ink,12.5)}
+if(st==4){panel(40,100,210,170,'rich mix (low aggregate/cement)',CB);panel(280,100,210,170,'lean mix (high aggregate/cement)',CA);
+ for(let i=0;i<7;i++)circ(70+((i*61)%150)+8*Math.sin(t+i),125+((i*43)%120),16,AG);
+ for(let r=0;r<5;r++)for(let k=0;k<7;k++)circ(298+k*26+(r%2)*13,118+r*30,12,AG);
+ lo('plenty of paste: flows, but costly, hot',40,296,CB,12.5);lo('little paste: harsh, hard to place',280,296,CA,12.5);lo('more water, rounder aggregate, good grading,',24,346,good,13.5);lo('richer mix \u2192 higher workability',24,372,good,13.5)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[130,170],"the cone"],[.5,[330,170],"concrete slumps"],[.9,[24,344],"what workability means"]],
+[[0,[310,200],"more water, more slump"],[.5,[400,120],"202 kg: slump 150-175"],[.9,[24,404],"too much water: bleeding"]],
+[[0,[145,185],"rounded: rolls easily"],[.5,[385,185],"angular: locks together"],[.9,[24,366],"larger size, porous"]],
+[[0,[145,185],"small fill the gaps"],[.5,[385,185],"big voids need paste"],[.9,[24,346],"fines"]],
+[[0,[145,185],"rich: much paste"],[.5,[385,185],"lean: little paste"],[.9,[24,372],"summary"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

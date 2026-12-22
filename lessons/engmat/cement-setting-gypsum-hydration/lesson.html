@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>False set and flash set, the role of gypsum, and hydration of cement (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on false set and flash set of cement, why gypsum is added to OPC, and a short note on hydration of cement with its reactions and stages. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Apr 2023 Q1(a) and Q1(c).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Cement, lime and hydration &middot; AMIE Apr 2023 Q1(a) and Q1(c)</div>
+<h1>Why cement sets, why it must not set too fast, and what gypsum does</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 1 &middot; 12 marks</span><div class="exr"><div class="exb"><b class="exl">1. (a)</b>Differentiate between false setting and flash setting of cement. Explain the reason for adding gypsum to OPC.</div><span class="exm">(8)</span></div><div class="exr"><div class="exb"><b class="exl">(c)</b>Write short notes on hydration of cement</div><span class="exm">(4)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why a mixer load of cement paste can stiffen like cheese in five minutes, and why every bag of OPC has a little gypsum in it:</b> the compound C3A reacts with water almost at once. Without something to slow it down, the paste would set before it could be placed. Gypsum is that something.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Graphs of stiffness against time for false and flash set, a C3A grain coated by ettringite, and the heat evolution curve of hydrating cement"></canvas><div id="hint">Steps 2 and 3 compare stiffness against time for false set and flash set. Step 4 shows how gypsum coats the C3A grain. Step 5 shows the stages of hydration.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2023 Q1(a) and Q1(c) &middot; 8 marks (Q1(a)) + 4 marks (Q1(c))</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 1(a) and 1(c)</div>","<u>To write:</u> (a) the difference between false setting and flash setting of cement, and the reason for adding gypsum to OPC; (c) short notes on hydration of cement.","Setting is the stiffening of the cement paste from a plastic to a rigid state. For OPC, the initial set must be not earlier than 30 minutes and the final set not later than 10 hours."],
+["<u>(a) False set and flash set</u>","<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:4px auto;line-height:1.5;font-size:15px\"><tr><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Point</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">False set</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Flash set</th></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Meaning</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Abnormal stiffening of the paste a few minutes after mixing, with little heat</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Very sudden stiffening of the paste within minutes, with a lot of heat</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Main cause</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Dehydration of gypsum to hemihydrate during hot grinding; it re-forms gypsum crystals</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Rapid reaction of C<sub>3</sub>A with water because of too little (or no) gypsum</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Heat evolved</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Little</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Large</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Remixing</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Plasticity is regained by remixing without adding water</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Plasticity is not regained</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">After remixing</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Sets normally; the strength is not affected</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Strength is lowered; cement is unusable</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Remedy</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Longer mixing; remix before placing</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Add the correct amount of gypsum to the clinker</td></tr></table></div>"],
+["<u>Reason for adding gypsum</u>","1. The compound C<sub>3</sub>A reacts with water almost instantly, giving a lot of heat and a quick stiffening (flash set).","2. Gypsum (CaSO<sub>4</sub>.2H<sub>2</sub>O, about 2 to 3 %) reacts with C<sub>3</sub>A to form calcium sulphoaluminate (ettringite), which forms a coating round the C<sub>3</sub>A grains and slows the reaction.","3. So the initial set is delayed, and there is time for mixing, transporting, placing and compacting.","4. Too much gypsum causes expansion and sulphate attack (unsoundness), so the SO<sub>3</sub> content is limited."],
+["<u>(c) Hydration of cement</u>","Hydration is the chemical reaction of the cement compounds with water, which produces the products that harden and gain strength, with evolution of heat.",eq("2C<sub>3</sub>S + 6H &rarr; C<sub>3</sub>S<sub>2</sub>H<sub>3</sub> (C-S-H gel) + 3Ca(OH)<sub>2</sub>",1),eq("2C<sub>2</sub>S + 4H &rarr; C<sub>3</sub>S<sub>2</sub>H<sub>3</sub> + Ca(OH)<sub>2</sub>",2),eq("C<sub>3</sub>A + 6H &rarr; C<sub>3</sub>AH<sub>6</sub>  (with gypsum: ettringite, then monosulphate)",3),"C<sub>4</sub>AF reacts to give calcium aluminate and ferrite hydrates."],
+["<u>Stages and features of hydration</u>","1. Initial reaction (minutes): C<sub>3</sub>A and gypsum react, with a quick burst of heat.","2. Dormant period (a few hours): the paste stays plastic.","3. Acceleration (about 3 to 12 hours): C<sub>3</sub>S reacts fast, the paste sets and hardens, and the heat rises to a second peak.","4. Deceleration and steady stage (days to months): C<sub>2</sub>S and the rest react slowly; strength keeps growing.","5. C-S-H gel gives the strength; Ca(OH)<sub>2</sub> gives alkalinity (pH about 12.5) but is weak and soluble.","6. About 23 % water by mass of cement is chemically bound and about 15 % is held in the gel pores, so w/c of about 0.38 is needed for full hydration.","<div class='box'>gypsum controls C<sub>3</sub>A &middot; C<sub>3</sub>S gives set and early strength &middot; C<sub>2</sub>S gives later strength</div>"]
+];
+const N=[
+"Welcome. This lesson answers two parts. In part a, the difference between false set and flash set, and why gypsum is added to ordinary Portland cement. In part c, a short note on the hydration of cement. Setting means the cement paste stiffens from plastic to rigid. For OPC the initial set must not come before thirty minutes, and the final set must come within ten hours.",
+"False set. Look at the green curve of stiffness against time. A few minutes after mixing, the paste stiffens, with very little heat. The cause is that gypsum lost some of its water during hot grinding, and it takes water back and forms crystals. Now watch: at the marker, we remix without adding water. The paste becomes plastic again and then sets normally, with no loss of strength. So false set is harmless, and the remedy is longer mixing.",
+"Flash set. The red curve climbs at once: the paste is rigid in a few minutes, and a lot of heat comes out. The cause is the compound C three A, which reacts with water almost instantly when there is too little gypsum. Remixing does not bring back the plasticity. The strength is lowered, and the cement is unusable. The remedy is the right amount of gypsum in the cement.",
+"Why gypsum? Look at the grain of C three A. Gypsum, about two to three percent, reacts with C three A to form a needle shaped product called ettringite, or calcium sulphoaluminate. Watch the needles grow into a coat around the grain. This coat slows the reaction. So the cement sets after thirty minutes, giving time to mix, transport, place and compact. Too much gypsum causes expansion and sulphate attack, so the sulphate content is limited.",
+"Part c, hydration. It is the reaction of cement with water, giving hardened products and heat. C three S and C two S give C S H gel, which gives the strength, and calcium hydroxide, which gives alkalinity. C three A gives calcium aluminate hydrates and ettringite. The graph shows heat against time: an initial peak in minutes, a quiet dormant period of a few hours, then a second peak at three to twelve hours when the cement sets, and then a slow tail over days. About thirty eight percent water is needed for full hydration: twenty three bound and fifteen in the gel pores."
+];
+const T=["Welcome: setting of cement","False set","Flash set","Why gypsum is added","Hydration of cement"];
+const GX0=70,GX1=480,GY0=300,GY1=90;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',CG='#2f9d6b',pg=ph((t*.3)%1.4);
+const axes=(xl,yl)=>{Ln(GX0,GY0,GX1,GY0,ink,2);Ln(GX0,GY0,GX0,GY1-10,ink,2);lo(xl,GX1-110,GY0+30,mute,12);lo(yl,GX0-50,GY1-22,mute,12)};
+const plot=(f,col,n)=>{c.strokeStyle=col;c.lineWidth=3;c.beginPath();const m=Math.floor(n*pg);for(let i=0;i<=m;i++){const x=i/n,X=GX0+x*(GX1-GX0),Y=GY0-f(x)*(GY0-GY1);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke()};
+if(st==0){c.fillStyle='rgba(150,150,150,.3)';c.fillRect(60,100,400,50);c.strokeStyle=ink;c.lineWidth=2.5;c.strokeRect(60,100,400,50);const p=((t*.12)%1);Bx(60,100,400*p,50,'#7d8794',.6);lo('plastic paste \u2192 rigid',64,92,ink,12.5);lo('initial set \u2265 30 min',60,176,CB,13);lo('final set \u2264 10 hours',300,176,CA,13);
+ lo('(a) false set vs flash set; reason for gypsum',24,250,ink,14);lo('(c) short note on hydration of cement',24,278,ink,14);lo('setting = stiffening of the cement paste',24,330,mute,13)}
+if(st==1){axes('time (minutes)','stiffness');const f=x=>x<.15?x/.15*.1:x<.3?.1+(x-.15)/.15*.65:x<.45?.75:x<.5?.75-(x-.45)/.05*.7:x<.65?.05+(x-.5)/.15*.05:.1+(x-.65)*2.2;plot(f,CG,120);
+ const m=GX0+.47*(GX1-GX0);Ln(m,GY0,m,GY1,red,2,true);lo('remix (no extra water)',m-70,GY1-4,red,12);lo('stiffens, little heat',GX0+60,GY0-170,CG,12);lo('plastic again, then sets normally',GX0+215,GY0-45,CG,12);
+ ['cause: gypsum dehydrates in hot grinding,','then re-forms crystals','remix: plasticity returns, strength unaffected'].forEach((s,i)=>lo(s,24,350+i*24,i<2?ink:good,13))}
+if(st==2){axes('time (minutes)','stiffness / heat');plot(x=>Math.min(1,x*8)*.95,CA,120);plot(x=>.8*Math.exp(-x*12)*Math.min(1,x*30)+.04,'#d49a1a',120);lo('flash set: rigid in minutes',GX0+90,GY0-215,CA,12.5);lo('heat spike',GX0+16,GY0-165,'#d49a1a',12);
+ ['cause: C\u2083A + water, too little gypsum','a lot of heat; remixing does not help','strength lowered: cement unusable'].forEach((s,i)=>lo(s,24,350+i*24,i==2?red:ink,13))}
+if(st==3){const cx=150,cy=190;c.fillStyle='#8a8f98';c.beginPath();c.arc(cx,cy,46,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=2;c.stroke();lo('C\u2083A',cx-16,cy+5,'#fff',14);
+ const g=ph((t*.3)%1.3);for(let i=0;i<24;i++){const a=i*Math.PI/12,l=10+26*g*(.6+.4*Math.sin(i*3));Ln(cx+46*Math.cos(a),cy+46*Math.sin(a),cx+(46+l)*Math.cos(a),cy+(46+l)*Math.sin(a),CG,2.5)}
+ lo('ettringite needles (with gypsum)',60,120,CG,12.5);lo('slow the reaction',100,274,CG,12.5);
+ const cx2=380;c.fillStyle='#8a8f98';c.beginPath();c.arc(cx2,cy,46,0,7);c.fill();c.strokeStyle=ink;c.stroke();lo('C\u2083A',cx2-16,cy+5,'#fff',14);const q=Math.sin(t*10)*3;for(let i=0;i<8;i++){const a=i*Math.PI/4;Dt(cx2+(64+q)*Math.cos(a),cy+(64+q)*Math.sin(a),CA,4)}lo('no gypsum: flash set',310,120,CA,12.5);lo('water attacks at once',320,274,CA,12.5);
+ lo('gypsum about 2-3 %: delays the set for mixing and placing',24,330,ink,13);lo('too much gypsum: expansion, sulphate attack',24,356,red,13)}
+if(st==4){axes('time','rate of heat evolution');const f=x=>.9*Math.exp(-Math.pow(x/.05,1))+(x>.05&&x<.3?.04:0)+.55*Math.exp(-Math.pow((x-.3)/.1,2))+.12*Math.exp(-Math.pow((x-.5)/.15,2))+.03;plot(f,CA,160);
+ lo('initial reaction',GX0+10,GY1+40,ink,12);lo('dormant',GX0+60,GY0-30,mute,12);lo('set: C\u2083S peak',GX0+145,GY1+80,ink,12);lo('C\u2082S: slow tail',GX0+250,GY0-50,ink,12);
+ ['2C\u2083S + 6H \u2192 C-S-H + 3Ca(OH)\u2082','C-S-H gel: strength; Ca(OH)\u2082: alkalinity','w/c about 0.38 for full hydration'].forEach((s,i)=>lo(s,24,350+i*24,i==0?red:ink,13))}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[260,125],"paste stiffens"],[.5,[120,176],"initial set"],[.9,[24,250],"two parts"]],
+[[0,[GX0+60,GY0-120],"stiffens, little heat"],[.5,[GX0+195,GY0-100],"remix"],[.9,[420,374],"harmless"]],
+[[0,[GX0+60,GY0-190],"rigid in minutes"],[.5,[GX0+50,GY0-120],"heat spike"],[.9,[420,398],"unusable"]],
+[[0,[150,190],"C3A grain"],[.5,[180,150],"ettringite needles"],[.9,[420,330],"delays the set"]],
+[[0,[GX0+40,GY1+40],"first burst"],[.4,[GX0+160,GY1+70],"the set"],[.75,[GX0+300,GY0-50],"slow tail"],[.95,[420,374],"how much water"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

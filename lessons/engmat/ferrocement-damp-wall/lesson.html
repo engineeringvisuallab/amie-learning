@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Repairing a damp wall with ferrocement: steps and sketch (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on the steps of repairing a damp wall with ferrocement: remove the cause of dampness, strip the damaged plaster, clean, bond, fix wire mesh, apply mortar in coats and cure, with the exam sketch. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Apr 2023 Q3(b).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Corrosion and ferrocement &middot; AMIE Apr 2023 Q3(b)</div>
+<h1>A damp wall: treat the cause first, then patch with ferrocement</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 3 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Write down the steps of repairing a damp wall with ferrocement. Show neat sketches.</div><span class="exm">(8)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why plaster on the lower part of a wall bubbles, stains and sheds salt, however often it is repainted:</b> water is rising from the ground or leaking in, and the salts it carries break the plaster. A repair works only if the cause of dampness is stopped first. Then a thin, tough ferrocement skin makes the wall watertight.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Wall with a rising damp stain being stripped, cleaned, bonded, covered with wire mesh and plastered with cement mortar"></canvas><div id="hint">Watch the damp stain rise in step 1. Then follow each repair step on the wall, with the layers shown in section on the right.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Apr 2023 Q3(b) &middot; 8 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 3(b)</div>","<u>Given:</u> a damp wall (rising damp or leakage, with stained, salt-affected plaster).","<u>To write:</u> the steps of repairing it with ferrocement, with neat sketches. Ferrocement here is cement mortar reinforced with layers of wire mesh."],
+["<u>Steps of repair</u>","1. <u>Remove the cause of the dampness.</u> Repair leaking pipes and gutters, improve the drainage around the wall, and provide a damp-proof course (DPC) at the base if the damp is rising. Let the wall dry.","2. <u>Strip the damaged plaster.</u> Hack off all loose, damp and salt-affected plaster up to sound masonry (about 1 m above the visible damp), and rake out the joints about 15 mm."],
+["3. <u>Clean the surface.</u> Brush off salts and dust with a wire brush, wash with clean water, and leave the surface damp but free of standing water.","4. <u>Bonding coat.</u> Brush a cement slurry (or a waterproofing bonding agent) on the wall.","5. <u>Fix the wire mesh.</u> Fix two layers of galvanized wire mesh (chicken or welded) to the wall with nails or anchors at about 300 mm centres, tight, overlapped at joints and held 5 to 10 mm off the wall by spacers."],
+["6. <u>First coat of mortar.</u> Apply 1 : 3 cement mortar (w/c about 0.4, with a waterproofing admixture), about 10 to 12 mm thick, pressing it through the mesh so no voids remain; scratch the surface.","7. <u>Second coat.</u> After the first coat has set, apply a second coat so that the total thickness is about 20 to 25 mm and the mesh is fully covered; finish flush.","8. <u>Cure</u> the surface wet for at least 7 days, then apply a waterproof paint.","<div style=\"text-align:center\"><u>Fig. Repair of a damp wall with ferrocement (section)</u></div><svg class=\"khata\" viewBox=\"0 0 330 160\"><path pathLength=\"1\" d=\"M40 15H140V120H40Z\"/><path pathLength=\"1\" d=\"M10 120H320\"/><path pathLength=\"1\" d=\"M40 104H140\"/><path pathLength=\"1\" d=\"M142 15V120\"/><path pathLength=\"1\" d=\"M150 15L156 25L150 35L156 45L150 55L156 65L150 75L156 85L150 95L156 105L150 115\"/><path pathLength=\"1\" d=\"M134 40H152M134 80H152\"/><path pathLength=\"1\" d=\"M144 15H190V120H144Z\"/><path pathLength=\"1\" d=\"M167 15V120\"/><text x=\"42\" y=\"12\">Brick wall</text><text x=\"196\" y=\"40\">1st coat of mortar</text><text x=\"196\" y=\"60\">2nd coat of mortar</text><text x=\"196\" y=\"80\">2 layers of mesh, pinned</text><text x=\"196\" y=\"100\">bonding coat on the wall</text><text x=\"42\" y=\"100\">DPC</text><text x=\"230\" y=\"136\">ground level</text><text x=\"70\" y=\"136\">cause of damp removed</text></svg>","<div class='box'>stop the cause &middot; strip &middot; clean &middot; bond &middot; mesh &middot; mortar in coats &middot; cure</div>","<u>Conclusion:</u> the thin ferrocement skin is tough, crack-resistant and watertight, but it lasts only when the source of the damp has been removed."]
+];
+const N=[
+"Welcome. Look at the wall. A damp stain is rising from the ground, and the plaster is bubbling and shedding salts. That is rising damp. The question asks for the steps of repairing such a wall with ferrocement, which is cement mortar reinforced with layers of wire mesh, and for a neat sketch. We take the steps in order.",
+"Step one, and the most important: remove the cause. Mend leaking pipes and gutters, improve the drainage, and provide a damp proof course at the base if the damp is rising. Let the wall dry. Step two: strip the damaged plaster. Hack off all loose, damp and salty plaster up to sound masonry, about a metre above the visible damp, and rake out the joints about fifteen millimetres.",
+"Step three: clean. Brush off the salts and dust with a wire brush, wash with clean water, and leave the wall damp but with no standing water. Step four: the bonding coat. Brush a cement slurry on the wall. See the green tint. Notice also the dark line at the base: that is the damp proof course.",
+"Step five: fix the mesh. Pin two layers of galvanized wire mesh to the wall with nails or anchors at about three hundred millimetre centres. Keep it tight, overlap it at the joints, and hold it five to ten millimetres off the wall with spacers, so that mortar can pass behind it. In the section on the right, the zigzag line is the mesh.",
+"Steps six to eight. First coat: one to three cement mortar, with water cement ratio about point four, and a waterproofing admixture. Ten to twelve millimetres thick. Press it through the mesh so there are no voids, and scratch it. Second coat: after the first has set, so that the total thickness is twenty to twenty five millimetres and the mesh is covered. Then cure it wet for seven days, and apply a waterproof paint. In the exam, draw the sketch on the right, with its labels."
+];
+const T=["Welcome: a damp wall","Steps 1-2: remove the cause, strip the plaster","Steps 3-4: clean and bonding coat","Step 5: fix the wire mesh","Steps 6-8: mortar in coats, curing"];
+const WX=60,WY=80,WW=250,WH=220;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',CG='#2f9d6b',BR='#c9885f';
+const h=45+55*(.5+.5*Math.sin(t*.8));
+c.fillStyle='#d8d2c0';c.fillRect(WX,WY,WW,WH);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(WX,WY,WW,WH);
+if(st>=1){const x0=WX+40,y0=WY+WH-130,w=170,hh=130;c.fillStyle=BR;c.fillRect(x0,y0,w,hh);c.strokeStyle='#7a4a2c';c.lineWidth=1.5;for(let r=0;r<7;r++){Ln(x0,y0+r*19,x0+w,y0+r*19,'#7a4a2c',1.5);for(let k=0;k<4;k++){const xx=x0+(r%2?20:0)+k*42;Ln(xx,y0+r*19,xx,y0+(r+1)*19,'#7a4a2c',1.5)}}c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(x0,y0,w,hh);lo('plaster stripped to sound masonry',x0-8,y0-8,mute,12)}
+if(st==0){c.fillStyle='rgba(60,120,110,.4)';c.fillRect(WX+3,WY+WH-h,WW-6,h);for(let i=0;i<5;i++)Dt(WX+30+i*48,WY+WH-h+((t*20+i*11)%20),'#eee',3);lo('rising damp, salts',WX+70,WY+WH-h-10,CG,13)}
+if(st>=2){const x0=WX+40,y0=WY+WH-130;c.fillStyle='rgba(47,157,107,.28)';c.fillRect(x0,y0,170,130);c.strokeStyle=CG;c.lineWidth=2;c.strokeRect(x0,y0,170,130);lo('bonding coat',x0+40,y0+70,CG,13);Bx(WX,WY+WH-14,WW,6,'#222',.9);lo('DPC',WX+8,WY+WH-20,'#222',11)}
+if(st>=3){const x0=WX+40,y0=WY+WH-130;c.strokeStyle=CB;c.lineWidth=1.5;for(let i=0;i<=8;i++){Ln(x0+i*21,y0,x0+i*21,y0+130,CB,1.5);if(i<=6)Ln(x0,y0+i*21.6,x0+170,y0+i*21.6,CB,1.5)}[[0,0],[1,0],[0,1],[1,1],[.5,.5]].forEach(q=>Dt(x0+10+q[0]*150,y0+10+q[1]*110,ink,4));if(st==3)lo('mesh + nails',x0+50,y0-14,CB,12)}
+if(st==4){const x0=WX+40,y0=WY+WH-130,p=ph((t*.25)%1.4);c.fillStyle='rgba(120,120,120,.5)';c.fillRect(x0,y0+130*(1-Math.min(1,p*2)),170,130*Math.min(1,p*2));if(p>.5){c.fillStyle='rgba(90,90,90,.45)';c.fillRect(x0,y0+130*(1-ph((p-.5)*2)),170,130*ph((p-.5)*2))}
+ for(let i=0;i<4;i++)Dt(x0+30+i*36,y0-10+((t*25+i*13)%20),CB,3);lo('mortar coats, then curing',x0-8,y0-14,CG,12)}
+// cross-section on the right: layers
+const LX=350,LY=110,S=3;const layers=[['wall',40,BR],['bond',4,CG],['mesh',3,CB],['coat 1',12,'#a5a5a5'],['coat 2',12,'#8a8a8a']],shown=[1,1,st>=2?2:1,st>=3?3:2,st>=4?5:3];let n=[0,1,2,3,4][st]>=0?(st<=1?1:st==2?2:st==3?3:5):1,x=LX;
+for(let i=0;i<n;i++){const wd=layers[i][1]*S*(i==0?.6:1);c.fillStyle=layers[i][2];c.fillRect(x,LY,wd,170);c.strokeStyle=ink;c.lineWidth=1.5;c.strokeRect(x,LY,wd,170);if(i==2){c.strokeStyle=CB;c.lineWidth=2;c.beginPath();for(let k=0;k<12;k++){const yy=LY+k*14;k?c.lineTo(x+2+(k%2?4:-2),yy):c.moveTo(x+1,yy)}c.stroke()}x+=wd}
+lo('section',LX,LY-10,mute,12);
+const TX=[['A damp wall: rising damp, salts, bubbling plaster','cause: leaks, no DPC, poor drainage','repair: stop the cause first, then ferrocement skin'],['1. remove the cause: pipes, drainage, DPC; dry','2. strip damaged plaster to sound masonry','   (about 1 m above the damp); rake joints 15 mm'],['3. wire brush, wash, keep damp, no standing water','4. bonding coat: cement slurry','   DPC at the base (dark line)'],['5. two layers of galvanized mesh,','   nails or anchors at about 300 mm c/c','   5-10 mm off the wall (spacers), overlapped'],['6. 1st coat 1:3 mortar, w/c about 0.4, 10-12 mm','7. 2nd coat: total 20-25 mm, mesh covered','8. cure 7 days, then waterproof paint']];
+TX[st].forEach((s,i)=>lo(s,24,330+i*26,i==0?red:ink,12.5));
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[185,260],"damp stain rising"],[.5,[185,200],"salts, bubbling plaster"],[.9,[330,380],"repair with ferrocement"]]
+,[[0,[145,280],"the damp: find the cause"],[.5,[185,200],"strip to sound masonry"],[.9,[330,356],"rake the joints"]],
+[[0,[185,215],"clean the wall"],[.5,[185,230],"bonding coat"],[.9,[120,293],"DPC at the base"]],
+[[0,[100,180],"wire mesh"],[.5,[185,200],"nails at 300 mm"],[.9,[375,200],"the mesh in section"]],
+[[0,[185,250],"first coat"],[.5,[185,200],"second coat"],[.9,[330,382],"cure 7 days"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>

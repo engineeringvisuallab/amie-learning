@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Common defects in painting, and functions of silica, sodium and lime in glass (voice lesson with exam script)</title>
+<meta name="claude:search" content="Interactive 2D lesson on the common defects in painting (blistering, peeling, cracking, chalking, fading, sagging, wrinkling, flashing) with causes and remedies, and on the functions of silica, soda and lime in soda-lime glass. English voice teacher with the exam answer script. Based on AMIE Engineering Materials Oct 2024 Q5(b) and Apr 2023 Q3(a).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/engmat/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Engineering Materials lessons</a>
+<div class="tag">Engineering Materials &middot; Plastics, rubber, paint and glass &middot; AMIE Oct 2024 Q5(b) / Apr 2023 Q3(a)</div>
+<h1>Why paint fails, and why window glass has three main ingredients</h1>
+<!--examq--><style>.exq{font-family:'Times New Roman',Times,serif;font-size:17px;line-height:2.1}.exq .exr{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.exq .exb{flex:1}.exq .exl{display:inline-block;min-width:2.4em}.exq .exs{display:flex;justify-content:space-between;gap:18px;margin:4px 0 0 2.4em}.exq .exm{font-weight:700;white-space:nowrap}</style><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Oct 2024 Q. No. 5 &middot; 10 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Briefly describe common defects in painting. Write down the functions of Silica, Sodium and Lime in glass.</div><span class="exm">(10)</span></div></div><div class="card exq" style="margin:12px 0"><span class="tag" style="font-family:system-ui,sans-serif">Question &middot; AMIE Apr 2023 Q. No. 3 &middot; 8 marks</span><div class="exr"><div class="exb"><b class="exl">3. (a)</b>Briefly describe common defects in painting.</div><span class="exm">(8)</span></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> <b>Why paint bubbles on a damp wall and peels off, and why a window pane is made from sand, soda and lime:</b> paint fails when it cannot stick to, or breathe through, the surface under it. Window glass is a mixture in which each ingredient fixes a different problem of the other two.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="Cross-sections of paint film showing blistering, peeling, cracking, sagging, chalking and wrinkling, and bars showing the composition of soda-lime glass"></canvas><div id="hint">Look at the paint layers in step 1, the three defect pictures in steps 2 and 3, and the glass bars in steps 4 and 5.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2024 Q5(b) / Apr 2023 Q3(a) &middot; 10 marks (Oct 2024, with glass) / 8 marks (Apr 2023, painting only)</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[
+["<div class='ttl'>Ans. to the Q. No. 5(b) (Oct 2024) and 3(a) (Apr 2023)</div>","<u>To describe:</u> (i) common defects in painting (asked in both papers); (ii) functions of silica, sodium and lime in glass (Oct 2024 only).","A paint film on a wall consists of the surface, a primer, an undercoat and a finishing coat. Most defects come from a wet, dirty or unsuitable surface, from wrong thickness, or from the weather."],
+["<u>(i) Common defects in painting</u>","<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:4px auto;line-height:1.5;font-size:15px\"><tr><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Defect</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Cause</th><th style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Remedy</th></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Blistering</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Moisture, heat or solvent trapped under the film (painting on damp or hot surface)</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Paint only dry surface, not in hot sun</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Peeling / flaking</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Poor adhesion: damp, greasy or dusty surface, no primer, painting over loose old paint</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Clean, dry, prime; scrape off loose paint</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Cracking / crazing / alligatoring</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Coat too thick, hard coat over soft coat, ageing, movement of the base</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Thin coats, compatible paints, allow drying</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Chalking</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Binder broken down by sun and weather, leaving loose pigment powder</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Use good weather-resistant paint</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Fading</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Sunlight, alkali from plaster or weak pigments</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Alkali-resistant primer, stable pigments</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Sagging / running</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Coat too thick or too much thinner, so it flows down</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Apply thin even coats</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Wrinkling</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Thick coat: the surface skins and dries before the paint below</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Thin coats, enough drying time</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Flashing / patchy gloss</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Uneven absorption of the base or uneven coats</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Proper sealing, uniform coats</td></tr><tr><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Efflorescence, alkali burn, mould</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Salts and alkali from damp plaster; damp, dark surfaces</td><td style=\"border:1px solid #444;padding:1px 10px;text-align:center\">Let plaster dry; use alkali-resistant primer, fungicidal paint</td></tr></table></div>","<u>In brief:</u> blistering is bubbles, peeling is loss of adhesion, cracking is broken film, chalking is powdering, sagging is downward flow, wrinkling is a skinned and folded film."],
+["<u>(ii) Functions of silica, sodium and lime in glass</u>","Ordinary (soda-lime) glass is made by melting silica sand, soda ash (sodium carbonate) and limestone at about 1400 to 1500 &deg;C. Typical composition: silica 70 to 75 %, soda (Na<sub>2</sub>O) 13 to 15 %, lime (CaO) 8 to 10 %, with a little magnesia and alumina.","1. <u>Silica (SiO<sub>2</sub>):</u> the main glass former. It forms the network that gives hardness, transparency and chemical resistance. Alone it melts only at about 1700 &deg;C and is difficult to work.","2. <u>Sodium (soda, Na<sub>2</sub>O):</u> a flux. It lowers the melting temperature and makes the molten glass easy to work. In excess, it makes glass soluble in water and weak.","3. <u>Lime (CaO):</u> a stabilizer. It makes the glass insoluble in water, harder and chemically durable. Too much lime makes the glass brittle and prone to devitrification (crystals).","<div class='box'>silica forms &middot; soda melts &middot; lime stabilizes</div>","<u>Conclusion:</u> paint defects are avoided by a clean, dry, primed surface and correct application; each oxide in glass has its own role."]
+];
+const N=[
+"Welcome. This question has two parts: common defects in painting, and the functions of silica, sodium and lime in glass. The April paper asks only the painting defects. Look at the cross section: the wall, then a primer, an undercoat and a finishing coat. Paint is expected to stick to the surface and stay whole. Defects appear when something goes wrong with the surface, the thickness, or the weather.",
+"The first group of defects. Blistering: look at the bubbles forming. Moisture, heat or solvent is trapped under the film, usually because the wall was damp or the sun was hot. Peeling or flaking: the paint loses adhesion and curls off, because the surface was damp, greasy or dusty, or there was no primer. Cracking, crazing or alligatoring: the film breaks into a network of cracks, from a coat that is too thick, a hard coat on a soft one, ageing or movement of the base. In each case, the remedy is a clean, dry, primed surface and thin coats.",
+"The second group. Sagging or running: too thick a coat, or too much thinner, so the paint flows down in curtains. Chalking: sun and weather break down the binder, and loose pigment powder is left on the surface. Wrinkling: a thick coat skins over on top while the paint below is still wet, and the skin folds. Besides these, there is fading from sunlight or alkali, flashing, which is patchy gloss from uneven absorption, and efflorescence, alkali burn and mould on damp plaster. The table in the answer script gives the cause and the remedy for each.",
+"Part two: glass. Ordinary window glass is soda lime glass. See the bar: about seventy two percent silica, fourteen percent soda, ten percent lime, and a little of other oxides. Silica alone would give a very good glass, but it melts only at about seventeen hundred degrees. The raw materials are sand, soda ash and limestone, melted at around fourteen to fifteen hundred degrees. Each plays its own part.",
+"Here are the three functions. Silica, S i O two, is the glass former. It builds the network that gives hardness, transparency and chemical resistance. Sodium, as soda, is the flux. It lowers the melting temperature and makes the glass easy to work, but too much makes the glass dissolve in water. Lime, C a O, is the stabilizer. It makes the glass insoluble, harder and durable, but too much makes it brittle. Remember: silica forms, soda melts, lime stabilizes."
+];
+const T=["Welcome: paint layers","(i) Defects: blistering, peeling, cracking","(i) Defects: sagging, chalking, wrinkling","(ii) Glass: the ingredients","(ii) Glass: the three functions"];
+const GX0=70,GX1=480;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const t=performance.now()/1000,cd=css('--card');
+const Tx=(s,x,y,col,sz,b)=>{c.fillStyle=col;c.font=(b?'bold ':'')+(sz||12)+'px system-ui,sans-serif';c.fillText(s,x,y)};
+const Ln=(x0,y0,x1,y1,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w||1.5;c.setLineDash(dash?[5,4]:[]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])};
+const Dt=(x,y,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r||5,0,7);c.fill()};
+const Bx=(x,y,w,h,col,a)=>{c.globalAlpha=a==null?.5:a;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)};
+const AR=(x0,y0,x1,y1,col,w)=>{Ln(x0,y0,x1,y1,col,w||3);const a=Math.atan2(y1-y0,x1-x0);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-10*Math.cos(a-.4),y1-10*Math.sin(a-.4));c.lineTo(x1-10*Math.cos(a+.4),y1-10*Math.sin(a+.4));c.closePath();c.fill()};
+const ph=v=>Math.max(0,Math.min(1,v)),lo=(s,x,y,col,sz)=>Tx(s,x,y,col,sz||13,true);
+const CA='#c0392b',CB='#2f6fd0',PA='#2f9d6b',wall='#b8b0a0',pf='#d9a441';
+const panel=(x,y,w,h,ttl,col)=>{c.fillStyle=wall;c.fillRect(x,y+h-34,w,34);c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(x,y,w,h);lo(ttl,x,y-10,col,13)};
+if(st==0){const L=[['wall (plaster)',wall],['primer','#8ab4d9'],['undercoat','#e8d9a8'],['finishing coat',pf]];L.forEach((l,i)=>{Bx(100,230-i*40,300,i?32:60,l[1],.9);lo(l[0],110,(i?248:262)-i*40,'#222',13)});lo('paint film = primer + undercoat + finishing coat',40,80,ink,14);lo('defects: wet or dirty surface, wrong thickness, weather',24,320,red,13.5);lo('asked: (i) defects (both papers)   (ii) glass (Oct only)',24,350,mute,12.5)}
+if(st==1){const pw=140,py=90,ph2=130;panel(30,py,pw,ph2,'blistering',CA);panel(190,py,pw,ph2,'peeling',CA);panel(350,py,pw,ph2,'cracking',CA);
+ [[30],[190],[350]].forEach(q=>{c.fillStyle=pf;c.fillRect(q[0],py+ph2-44,pw,10)});
+ for(let i=0;i<3;i++){const g=.6+.4*Math.sin(t*2+i),r=10*g+4;c.fillStyle=pf;c.beginPath();c.arc(55+i*40,py+ph2-44,r,Math.PI,0);c.fill();c.strokeStyle=ink;c.lineWidth=1.5;c.stroke()}
+ const cu=ph((t*.3)%1.2);c.strokeStyle=pf;c.lineWidth=9;c.beginPath();c.moveTo(190+pw,py+ph2-39);c.lineTo(190+40,py+ph2-39);c.quadraticCurveTo(190+8,py+ph2-39,190+14+cu*10,py+ph2-39-cu*34);c.stroke();
+ c.strokeStyle=ink;c.lineWidth=2;[[375,0],[415,0],[455,0]].forEach((q,i)=>{c.beginPath();c.moveTo(q[0],py+ph2-44);c.lineTo(q[0]+6,py+ph2-40);c.lineTo(q[0]-4,py+ph2-36);c.lineTo(q[0]+5,py+ph2-32);c.stroke()});
+ lo('damp or hot base',30,262,ink,11.5);lo('no primer, dirty wall',200,262,ink,11.5);lo('thick or old coat',350,262,ink,11.5);
+ lo('remedy: clean, dry, primed surface; thin coats',24,320,good,13.5);lo('other defects: fading, flashing, blooming, mould',24,350,mute,12.5)}
+if(st==2){const pw=140,py=90,ph2=130;panel(30,py,pw,ph2,'sagging',CA);panel(190,py,pw,ph2,'chalking',CA);panel(350,py,pw,ph2,'wrinkling',CA);
+ c.fillStyle=pf;[30,190,350].forEach(x=>c.fillRect(x,py+ph2-44,pw,10));
+ for(let i=0;i<4;i++){const d=((t*20+i*13)%40);c.fillStyle=pf;c.beginPath();c.ellipse(52+i*30,py+ph2-34+d,5,8,0,0,7);c.fill()}
+ for(let i=0;i<10;i++){const x=200+((i*37+t*14)%120),y=py+ph2-48-((i*19+t*10)%22);Dt(x,y,'#eee',2.5)}
+ c.strokeStyle=pf;c.lineWidth=10;c.beginPath();for(let x=350;x<=490;x+=4){const y=py+ph2-40+Math.sin(x/8)*5;x==350?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
+ lo('too thick a coat',30,262,ink,11.5);lo('sun breaks the binder',196,262,ink,11.5);lo('skin dries first',352,262,ink,11.5);
+ lo('remedy: thin even coats, time to dry,',24,320,good,13.5);lo('weather-resistant paint',24,344,good,13.5);lo('cause and remedy of each: see the table in the script',24,380,mute,12.5)}
+if(st==3){const P=[['silica SiO\u2082',72,CB],['soda Na\u2082O',14,CA],['lime CaO',10,PA],['others',4,'#9aa0a6']];let x=40;P.forEach(p=>{const w=440*p[1]/100*ph(((t*.35)%1.4)*1.6);Bx(x,110,w,70,p[2],.85);if(w>46)lo(p[1]+' %',x+6,150,'#fff',13);x+=440*p[1]/100});
+ lo('72 %',40,200,CB,12);P.forEach((p,i)=>lo(p[0]+' ('+p[1]+' %)',24,236+i*26,p[2],13.5));lo('Soda-lime (window) glass, typical composition',40,96,mute,12.5);
+ lo('sand + soda ash + limestone, melted at about 1400-1500 \u00b0C',24,360,ink,13);lo('silica alone melts only at about 1700 \u00b0C',24,386,mute,13)}
+if(st==4){[['Silica','glass former: network, hardness, transparency',CB],['Soda','flux: lowers melting point, easy to work',CA],['Lime','stabilizer: insoluble, hard, durable',PA]].forEach((r,i)=>{Bx(30,100+i*80,100,50,r[2],.85);lo(r[0],42,132+i*80,'#fff',16);lo(r[1],146,132+i*80,ink,13)});
+ lo('too much soda: dissolves in water, weak',24,350,red,13);lo('too much lime: brittle, crystallizes (devitrification)',24,376,red,13);lo('silica forms \u00b7 soda melts \u00b7 lime stabilizes',24,420,good,14.5)}
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [
+[[0,[250,200],"finishing coat, undercoat, primer"],[.5,[250,232],"the wall"],[.9,[24,320],"what goes wrong"]],
+[[0,[80,170],"blisters"],[.35,[250,190],"peeling"],[.7,[420,175],"cracking"],[.95,[330,320],"remedy"]],
+[[0,[80,200],"sagging"],[.35,[250,185],"chalking"],[.7,[420,175],"wrinkling"],[.95,[330,344],"remedy"]],
+[[0,[150,145],"silica: the main part"],[.45,[320,145],"soda"],[.75,[400,145],"lime"],[.95,[330,360],"melting temperature"]],
+[[0,[80,125],"silica forms"],[.35,[80,205],"soda melts"],[.7,[80,285],"lime stabilizes"],[.95,[330,420],"remember"]]][st]};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end-->
+</body></html>
