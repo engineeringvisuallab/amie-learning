@@ -2789,6 +2789,51 @@ window.AMIE = {
     "short": "Oct 2024",
     "label": "Oct 2024 paper",
     "info": "Section A (Old & New) · October 2024 exam · dated 12/03/2025"
+   },
+   {
+    "id": "apr2024",
+    "short": "Apr 2024",
+    "label": "Apr 2024 paper",
+    "info": "Section A (Old & New) · dated 05/06/2024 · answer any 5 of 7",
+    "parts": {
+     "1": "abc",
+     "2": "ab",
+     "3": "ab",
+     "4": "ab",
+     "5": "ab",
+     "6": "abc",
+     "7": "abc"
+    }
+   },
+   {
+    "id": "oct2023",
+    "short": "Oct 2023",
+    "label": "Oct 2023 paper",
+    "info": "Section A (Old & New) · dated 29/11/2023 · answer any 5 of 7",
+    "parts": {
+     "1": "abc",
+     "2": "ab",
+     "3": "ab",
+     "4": "ab",
+     "5": "abc",
+     "6": "ab",
+     "7": "ab"
+    }
+   },
+   {
+    "id": "apr2023",
+    "short": "Apr 2023",
+    "label": "Apr 2023 paper",
+    "info": "Section A (Old & New) · dated 12/06/2023 · answer any 5 of 7",
+    "parts": {
+     "1": "abc",
+     "2": "ab",
+     "3": "ab",
+     "4": "ab",
+     "5": "ab",
+     "6": "abc",
+     "7": "ab"
+    }
    }
   ],
   "parts": {
