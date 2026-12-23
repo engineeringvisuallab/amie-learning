@@ -464,3 +464,13 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 
 ## BFM older papers (2026-12-23, chat)
 - Added question cards with drawn figures: Oct 2022, Apr 2022, Nov 2021, Oct 2019 (Q1-Q3 only; page 2 not supplied). No lessons yet. Nov 2021 and Oct 2019 scans are poor: check numbers and figures.
+
+## BFM Oct 2022 batch 1 (2026-12-23, chat)
+- DONE: Q1(b)(c), Q2(b), Q3(a)(b) = lessons/bfm/bfz22-* (`python3 tools/build_bfm_oct2022_b1.py`). Tagged Oct 2022 Q1(a), Q2(a), Q4(a), Q5(a)(b) and Apr 2022 Q6(a) to existing lessons.
+- ASSUMED: Q2(b) point 2 is a total head tube (as drawn); roots V1 = 1.29 or 16.5 m/s, 1.29 taken. Voice NOT RUN.
+- NEXT: Oct 2022 Q4(b), Q5(c), Q6(a)(b), Q7(a)(b); then Apr 2022, Nov 2021, Oct 2019.
+
+## BFM Oct 2022 batch 2 (2026-12-23, chat)
+- DONE: Q4(b), Q5(c), Q6(a)(b), Q7(a)(b) (`python3 tools/build_bfm_oct2022_b2.py`). Oct 2022 is complete. Voice NOT RUN.
+- ASSUMED: Q4(b) exits 2 and 3 are free jets (p = 0).
+- NEXT: Apr 2022, then Nov 2021, Oct 2019.

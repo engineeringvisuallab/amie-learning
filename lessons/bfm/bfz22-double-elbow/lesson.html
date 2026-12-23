@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forces on a double-exit elbow</title>
+<meta name="claude:search" content="Forces on a double-exit elbow. AMIE Basic Fluid Mechanics October 2022 Q4(b), solved in exam style with a figure and voice.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Jets & impulse &middot; AMIE Oct 2022 Q4(b)</div>
+<h1>Forces on a double-exit elbow</h1>
+<!--examq--><div class="card exq" style="margin:12px 0"><span class="tag">Question - AMIE Oct 2022 Q. No. 4(b) - 10 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Water is moving steadily through a double-exit elbow as shown in Fig. for Q. No. 4(b). Find the forces in x and y directions from water on the elbow. Assume xy plane is horizontal.</div><span class="exm">(10)</span></div><div style="text-align:center;margin:8px 0;line-height:1.3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="275 770 345 250" width="431" style="max-width:100%;height:auto;background:#fff"><path d="M408 815V845Q408 852 405 852H486V878Q492 900 535 935L505 958Q480 920 452 916L380 916V892Q408 892 408 885V852" fill="#c9d3de" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M408 815Q425 805 447 815Q466 825 486 815V845H408Z" fill="#c9d3de" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M404 845h86v7h-86Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M447 785L447 815" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M447.0 815.0L443.9 806.5L450.1 806.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><circle cx="502" cy="848" r="8" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M490 848L494 848" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M380 905L328 905" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/><path d="M328.0 905.0L336.5 901.9L336.5 908.1Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M522 948L575 1000" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/><path d="M575.0 1000.0L566.8 996.3L571.1 991.9Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M447.0 833.0L408 833" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M408.0 833.0L416.5 829.9L416.5 836.1Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M447.0 833.0L486 833" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M486.0 833.0L477.5 836.1L477.5 829.9Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M394.0 904.0L394 892" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M394.0 892.0L397.1 900.5L390.9 900.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M394.0 904.0L394 916" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M394.0 916.0L390.9 907.5L397.1 907.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M508.0 922.5L496 930" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M496.0 930.0L501.5 922.9L504.8 928.1Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M508.0 922.5L520 915" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M520.0 915.0L514.5 922.1L511.2 916.9Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M410 940L410 980" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M410 980L465 980" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M465.0 980.0L456.5 983.1L456.5 976.9Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M410 980L410 940" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M410.0 940.0L413.1 948.5L406.9 948.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M540 1000L577 1000" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M556 1000A20 20 0 0 1 564 988" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><text x="485" y="797" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">V₁ = 5 m/s</text><text x="485" y="797" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">V₁ = 5 m/s</text><text x="540" y="828" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">p₁ = 25,000 Pa gage</text><text x="540" y="828" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">p₁ = 25,000 Pa gage</text><text x="447" y="837" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">0.5 m</text><text x="447" y="837" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">0.5 m</text><text x="392" y="852" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">①</text><text x="392" y="852" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">①</text><text x="318" y="888" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">V₂ = 10 m/s</text><text x="318" y="888" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">V₂ = 10 m/s</text><text x="375" y="884" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">②</text><text x="375" y="884" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">②</text><text x="420" y="908" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">0.18 m</text><text x="420" y="908" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">0.18 m</text><text x="367" y="933" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">Free jet</text><text x="367" y="933" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">Free jet</text><text x="493" y="930" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">0.2 m</text><text x="493" y="930" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">0.2 m</text><text x="545" y="928" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">③</text><text x="545" y="928" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">③</text><text x="567" y="944" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">Free jet</text><text x="567" y="944" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">Free jet</text><text x="414" y="937" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">y</text><text x="414" y="937" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">y</text><text x="470" y="984" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">x</text><text x="470" y="984" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">x</text><text x="532" y="994" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">45°</text><text x="532" y="994" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">45°</text></svg><div style="font-size:14px">Fig. for Q. No. (b)</div></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> Pipe bends are anchored against this force.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="The elbow turns and splits the water; momentum change needs a force."></canvas><div id="hint">The elbow turns and splits the water; momentum change needs a force.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2022 Q4(b) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 4(b)</div>",`Q<sub>1</sub> = ${f('π','4')}(0.5)²(5) = 0.9817, Q<sub>2</sub> = ${f('π','4')}(0.18)²(10) = 0.2545 m³/s`,`Q<sub>3</sub> = 0.7273 m³/s, V<sub>3</sub> = 23.15 m/s`],[`p<sub>2</sub> = p<sub>3</sub> = 0 (gauge), p<sub>1</sub> = 25 kPa`,`p<sub>1</sub>A<sub>1</sub> = 4909 N downward`],[`R<sub>x</sub> = 1000 [0.7273 (23.15 cos45°) − 0.2545 (10)] = 9362 N`],[`R<sub>y</sub> − 4909 = 1000 [−0.7273 (23.15 sin45°) − 0.9817 (−5)]`,`R<sub>y</sub> = −2090 N`],[`<div class='box'>F<sub>x</sub> = 9.36 kN (left), F<sub>y</sub> = 2.09 kN (up) &nbsp; (Ans.)</div>`]];
+const N=["Use continuity.", "Free jets are at atmospheric pressure.", "Momentum in x, with R the force on the water.", "Momentum in y.", "The force on the elbow is opposite to R."];
+const T=["Step 1: Flow", "Step 2: Pressure", "Step 3: X", "Step 4: Y", "Step 5: Result"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const k=performance.now()/1500;win(-4,4,-4,3);frame();ln2(0,3,0,0,wire,20);ln2(0,0,-3,0,wire,8);ln2(0,0,2.5,-2.5,wire,9);const t=(k/2)%1;pt(0,3-3*t,good,false,'1');pt(-3*t,0,good,false,'2');pt(2.5*t,-2.5*t,good,false,'3');ln2(0,0,-2,.5,red,4);tx('red: force on elbow',14,28,ink,14);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [()=>[[0,g2(0,0),"Flow"]],()=>[[0,g2(0,0),"Pressure"]],()=>[[0,g2(0,0),"X"]],()=>[[0,g2(0,0),"Y"]],()=>[[0,g2(0,0),"Result"]]][st]()};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end--><script>window.DETAILS=[["", "", ""], ["The printed data do not satisfy Bernoulli exactly, so the jets are taken as free.", ""], [""], ["", ""], ["Resultant 9.59 kN."]];</script><script src="../../../assets/details.js"></script>
+</body></html>
