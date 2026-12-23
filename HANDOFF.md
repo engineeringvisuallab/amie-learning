@@ -474,3 +474,8 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - DONE: Q4(b), Q5(c), Q6(a)(b), Q7(a)(b) (`python3 tools/build_bfm_oct2022_b2.py`). Oct 2022 is complete. Voice NOT RUN.
 - ASSUMED: Q4(b) exits 2 and 3 are free jets (p = 0).
 - NEXT: Apr 2022, then Nov 2021, Oct 2019.
+
+## BFM Apr 2022 batch 1 (2026-12-23, chat)
+- DONE: all numerical parts + Q2(a), Q4(b) = lessons/bfm/bfy22-* (12, `python3 tools/build_bfm_apr2022_b1.py`). Voice NOT RUN.
+- ASSUMED: Q4(a) 1.2 m = piezometric head difference; Q5(b) 2400 kPa gauge, ε = 0.15 mm; Q6(b) ρ_air 1.2.
+- NEXT: Apr 2022 Q3(a), Q5(a), Q7(a) (theory), then Nov 2021, Oct 2019.
