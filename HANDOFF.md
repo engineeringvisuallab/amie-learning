@@ -461,3 +461,6 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - Fixed broken question text of Apr 2023 Q4(a) (tools/build_bfm_questions.py); wording to be checked with the paper.
 - ASSUMED: Q1(b) liquid B surfaces at 3.4 and 3.0 (figure unclear).
 - NEXT: Apr 2023 batch 2 = Q5-Q7 (7). Voice NOT RUN.
+
+## BFM older papers (2026-12-23, chat)
+- Added question cards with drawn figures: Oct 2022, Apr 2022, Nov 2021, Oct 2019 (Q1-Q3 only; page 2 not supplied). No lessons yet. Nov 2021 and Oct 2019 scans are poor: check numbers and figures.
