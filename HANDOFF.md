@@ -455,3 +455,9 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - DONE: Q5(a), Q6(b), Q7(a) = lessons/bfm/bfo23-*; tags: Q5(b) pitot-static-tube, Q5(c) orifice-coefficient, Q7(b) bf24-cd-nozzle. `python3 tools/build_bfm_oct2023_b2.py`.
 - ASSUMED: Q6(b) net head 25-13 = 12 m, roughness 0.046 mm.
 - Q6(a) = bfo23-pump-pi. Oct 2023 is COMPLETE except Q2(b). NEXT: Apr 2023 (16). Voice NOT RUN.
+
+## BFM Apr 2023 batch 1 (2026-12-23)
+- DONE: Q1(a)(b)(c), Q2(b), Q3(b), Q4(b) = lessons/bfm/bfs23-*; tags Q2(a) bfo23-inclined-surface, Q3(a) bf24-metacentre, Q4(a) rotating-fluid-paraboloid. `python3 tools/build_bfm_apr2023_b1.py`.
+- Fixed broken question text of Apr 2023 Q4(a) (tools/build_bfm_questions.py); wording to be checked with the paper.
+- ASSUMED: Q1(b) liquid B surfaces at 3.4 and 3.0 (figure unclear).
+- NEXT: Apr 2023 batch 2 = Q5-Q7 (7). Voice NOT RUN.

@@ -106,7 +106,7 @@ papers['apr2023']=rows("""
 2(b)|12|Calculate W &times; L and the exact position of the pointer as shown in Fig. for Q. No. 2(b) to hold the triangular gate in equilibrium.|a23_2b
 3(a)|10|Define and explain Metacentre and Metacentric height. Analytically show how Metacentric height determines stable, unstable and neutral equilibrium of floating bodies.
 3(b)|10|To what depth will a 2 m diameter and 5 m long wooden log and specific gravity 0.425 sink in fresh water?
-4(a)|10|'''+paraboloid+'''. The surface of equal pressure is a paraboloid of revolution.
+4(a)|10|What is relative equilibrium? Show that when a liquid in a container is rotated about the vertical axis with constant angular velocity, the surface of equal pressure is a paraboloid of revolution.
 4(b)|10|The velocity of a 55 mm diameter jet of water is 30 m/s. It strikes a flat plate inclined at an angle of 40&deg; with axis of the jet. If the plate moves away with a velocity of 18 m/s in the direction of jet, find the power developed and efficiency of the system.
 5(a)|10|From the fundamental concept of fluid flow in pipe, derive the expressions for velocity and hence the location of mean velocity for the laminar flow through pipe. Mention the assumptions for this derivation.
 5(b)|10|What is minor loss and why is it so called? Find the flow rate through the pipe as shown in Fig. for Q. No. 5(b). Take &nu; of water at 20&deg;C as 10<sup>-6</sup> m<sup>2</sup>/s. The loss coefficients are: screwed globe valve = 6, squared edge entrance = 0.7, and standard screwed elbow = 0.95. Sketch EGL and HGL for this piping system.|a23_5b
