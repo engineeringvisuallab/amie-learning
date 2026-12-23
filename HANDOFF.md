@@ -424,3 +424,5 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - v7.13 (2026-12-22): legends of e-trans, e-analysis, e-bio, elem-electronics, ch-control and ch-kinetics read row by row and fixed (48 of 63 sheets reviewed this way).
 
 - v7.14 (2026-12-23): legends of the last 15 sheets (chem, physics, math1, math2, bfm, thermal, som, engmat, database, dld, draw-meec, dsa, ind-admin, oop, spl) read and fixed. All 63 sheets have now been reviewed once, row by row.
+
+- SOM questions (2026-12-23): printed Oct 2024 and Oct 2025 questions with drawn SVG figures are in assets/questions_som.js (tools/build_som_questions.py); shown on the subject page and in pdf.html. No question PDF is stored. Oct 2025 has no solutions yet. Doubt: Oct 2025 Q3 prints M0 = 15 kN/m (kept as printed; a moment should be kN-m). Lesson pages do not yet show these cards.

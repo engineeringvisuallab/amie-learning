@@ -169,6 +169,7 @@ data['som'] = dict(papers=[dict(id='2024', short='Oct 2024', label='Oct 2024 pap
              dict(folder='helical-spring', title='Helical spring: turns, stiffness and torque', topic='Springs', qs=[['2024', 'Q8', 12.5]]),
              dict(folder='weld-defects', title='Defects in welds', topic='Welding', qs=[['2024', 'Q9', 12.5]]),
              dict(folder='resilience-yield-rod', title='Steel rod: yield strength, elongation, diameter', topic='Material properties', qs=[['2024', 'Q10', 12.5]])])
+data['som']['papers'].insert(0, dict(id='2025', short='Oct 2025', label='Oct 2025 paper', info='Section A (Old & New) · dated 01/07/2026 · answer any 8 of 10'))
 data['som']['papers'].append(dict(id='book', short='Book', label='Text book problems', info='Pytel and Singer, Strength of Materials, 4th edition'))
 data['som']['topics'].append('Simple stress')
 data['som']['lessons'] += [dict(folder=f, title=t, topic='Simple stress', qs=[['book', q, 0]]) for f, t, q in [
