@@ -430,3 +430,18 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - Figures (2026-12-23): owner rejected scan crops; all SOM and Fluid figures are drawn SVG (tools/bfm_figs.py, tools/build_som_questions.py). Doubt: Fluid Oct 2025 Q1(c) weight exponent is unclear in the scan (drawn as 16x10^3 kg). BFM Oct 2025 (paper id 2026) and Oct 2024 question text is in assets/questions_bfm.js. Doubt: Oct 2024 Q6(c) prints 'outlet section is 1.6 m below the center of the outlet section' (should say inlet). Oct 2025 Q1(c) figure units look like m (110 m dia, 100 m); kept as scanned.
 
 - Fluid questions added for Apr 2024, Oct 2023, Apr 2023 (with drawn figures). Pending: Oct 2022, Apr 2022, Nov 2021, Oct 2019 (last two scans are incomplete or poor). Kept as printed: Apr 2024 Q1(b) 'rmp' (rpm).
+
+## BFM Oct 2024 batch 2 (2026-12-23)
+- DONE: Q2(a), Q3(a), Q5(a), Q6(a), Q6(b), Q7(a) = lessons/bfm/bf24-*; `python3 tools/build_bfm2024_b2.py`. Back link of all bf24 lessons now goes to Fluid Mechanics.
+- WAITING for a clear photo from the owner: Q1(c) (value of H not readable/missing) and Q2(b) (meaning of the 1.2 m dimension unclear).
+- REMAINING after that: Apr 2024 (17), Oct 2023 (16), Apr 2023 (16). Checked: headless Chromium 1280/390. Voice NOT RUN.
+
+## BFM Apr 2024 batch 1 (2026-12-23)
+- DONE: Q1(a)(b)(c), Q2(a), Q3(a)(b), Q4(a)(b) = lessons/bfm/bfa24-*; Q2(b) tagged on pump-jet-power. `python3 tools/build_bfm_apr2024_b1.py`.
+- ASSUMED, to confirm: Q3(a) P is perpendicular to the 5 m arm; Q3(b) central opening vented, no spill.
+- NEXT: Apr 2024 batch 2 = Q5(a)(b), Q6(a)(b)(c), Q7(a)(b)(c). Still waiting: Oct 2024 Q1(c), Q2(b) photos. Voice NOT RUN.
+
+## BFM Apr 2024 batch 2 (2026-12-23)
+- DONE: Q5(a)(b), Q6(b)(c), Q7(a)(b)(c) = lessons/bfm/bfa24-*; Q6(a) tagged on bf24-dimensional-benefits. `python3 tools/build_bfm_apr2024_b2.py`. Apr 2024 is COMPLETE.
+- ASSUMED: Q5(b) 15 m is z1 - z2, pipe roughness 0.15 mm; Q6(c) air 1.2 and water 1000 kg/m3.
+- NEXT: Oct 2023 (16), Apr 2023 (16). Still waiting: Oct 2024 Q1(c), Q2(b) photos. Voice NOT RUN.
