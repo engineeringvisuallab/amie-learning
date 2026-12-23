@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Oil viscosity from the torque on a rotating shaft</title>
+<meta name="claude:search" content="Oil viscosity from the torque on a rotating shaft. AMIE Basic Fluid Mechanics October 2023 Q1(a), solved in exam style with a figure and voice.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Fluid properties & flow types &middot; AMIE Oct 2023 Q1(a)</div>
+<h1>Oil viscosity from the torque on a rotating shaft</h1>
+<!--examq--><div class="card exq" style="margin:12px 0"><span class="tag">Question - AMIE Oct 2023 Q. No. 1(a) - 8 marks</span><div class="exr"><div class="exb"><b class="exl">1. (a)</b>A cylindrical shaft of 90 mm diameter rotates concentrically at 60 rpm inside a cylinder of 91.5 mm diameter as shown in Fig. for Q. No. 1(a). Both the shaft and the cylinder are 0.8 m long. If the torque required to rotate the shaft is 1.5 Nm, find the viscosity of the oil occupying the annular space.</div><span class="exm">(8)</span></div><div style="text-align:center;margin:8px 0;line-height:1.3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="200 165 205 205" width="256" style="max-width:100%;height:auto;background:#fff"><circle cx="302" cy="268" r="82" fill="#9aa8b8" stroke="#111" stroke-width="1.6"/><circle cx="302" cy="268" r="71" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M384.0 268.0L394.53538737085637 277.284507748155" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M382.86374498815985 281.60348288086004L391.71288200644244 292.5071173763488" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M379.4864695978085 294.8299651372845L386.4041153784567 307.05054810345393" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M373.9617700750106 307.31289416554466L378.75621218660007 320.5117500257383" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M366.4427553837097 318.7063238517184L368.98112287799006 332.5176656273582" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M357.1378040148106 328.69450196207504L357.3497497506289 342.73556852358024" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M346.30478908118744 337.0006207542475L344.1844392925787 350.8822844857135" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M334.24393174166136 343.3944882988079L329.8500488206783 356.7320392005381" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M321.2894810108451 347.69890791179165L314.74383499383913 360.12271527506016" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M307.8004505367516 349.79458890153245L299.28444442598015 360.96034508286" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M294.1506690628212 349.62345253564473L283.90031150765554 359.2217149393723" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M280.71842031125567 347.190241608115L269.01778497377416 354.9550084351891" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M267.87595940313435 342.5623889997059L255.04931227221323 348.2784710983452" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M255.9791963523892 335.86814887432877L242.38200918626305 339.37713339251707" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M245.35783254051012 327.29304230254263L231.36693148709205 328.49768286844426" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M236.30622352515144 317.0747158165244L222.30934593668792 315.94162757939614" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M229.0752214065306 305.49635538413656L215.46027026619248 302.05694022661976" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M223.8652228284991 292.8788383241642L211.00951658675388 287.22841460505214" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M220.82061527876346 279.5718406609091L209.080431024585 271.867001606296" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M220.02577560092064 265.94414636479615L209.7264753635464 256.3984203159314" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M221.50273161369154 252.3734270442102L212.92974543002794 241.2513598319396" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M225.2105516421547 239.23577532945117L218.60146728092434 226.84559877357873" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M231.04647887922866 226.89528201575573L226.5844574435808 213.58037173113985" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M238.8487791402339 215.69394581961814L236.65747902575862 201.8233050634075" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M248.40122308918382 205.94219538474988L248.54137297240595 191.90022867100984" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M259.439078718461 197.91028620641512L261.906794550424 184.08614609745248" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M271.6564480090719 191.82081089579754L276.38334065607165 178.59761320827542" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M284.71474444667604 187.84253035146205L291.5698149950399 175.58673666208782" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M298.2520764514364 186.0856967979699L307.0453466507473 175.13695849707597" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M311.89327667366126 186.59899830678745L322.3810539060063 177.26074365700111" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M325.26029920798453 189.36820947762266L337.15193007230715 181.8992345435209" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M337.9826965825036 194.31658567458015L350.94862192835166 188.92388216841135" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M349.707886168452 201.30698989145844L363.38877434564586 198.1400087006921" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M360.11092149188335 210.14569330322786L374.1276267014532 209.2922026778741" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M368.9034976497585 220.58774417696668L382.86756741502495 222.07139736094294" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M375.84194125850746 232.34375635074366L389.3663818171175 236.12343606682737" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M380.73396350533 245.08792914768807L393.44396477516034 251.05888710269508" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M383.4439891512996 258.46707646506115L394.9873120434884 266.4638362955314" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M232 268L372 268" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M302 198L302 338" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M270 232Q300 205 335 232" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M335.0 232.0L326.9 228.1L331.3 223.8Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><text x="345" y="235" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">ω</text><text x="345" y="235" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">ω</text><text x="335" y="300" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">d₁</text><text x="335" y="300" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">d₁</text><text x="367" y="308" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">d₂</text><text x="367" y="308" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">d₂</text></svg><div style="font-size:14px">Fig. for Q. No. (a)</div></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> Viscometers measure viscosity in this way.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="The oil film resists the rotating shaft."></canvas><div id="hint">The oil film resists the rotating shaft.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2023 Q1(a) &middot; 8 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 1(a)</div>",`<u>Given:</u> d<sub>1</sub> = 90 mm, d<sub>2</sub> = 91.5 mm, N = 60 rpm, L = 0.8 m, T = 1.5 N·m`,`h = ${f('91.5 − 90','2')} = 0.75 mm, ω = ${f('2π × 60','60')} = 6.283 rad/s`],[`τ = μ ${f('ωr','h')}, &nbsp; T = τ (2πrL) r = ${f('2πμωr³L','h')}`],[`μ = ${f('1.5 × 0.00075','2π × 6.283 × 0.045³ × 0.8')}`,`<div class='box'>μ = 0.391 N·s/m² = 3.91 poise &nbsp; (Ans.)</div>`]];
+const N=["Write the data and film thickness.", "Torque equals shear force times radius.", "Solve for viscosity."];
+const T=["Step 1: Data", "Step 2: Torque", "Step 3: Solve"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const k=performance.now()/1500;win(-4,4,-4,4);frame();const C=(r,col,w)=>{for(let i=0;i<60;i++){const a=i*Math.PI/30,b=a+Math.PI/30;ln2(r*Math.cos(a),r*Math.sin(a),r*Math.cos(b),r*Math.sin(b),col,w)}};C(3,wire,8);C(2.5,good,4);ln2(0,0,2.5*Math.cos(k*3),2.5*Math.sin(k*3),red,3);tx('oil in the annular gap',14,28,ink,14);
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [()=>[[0,g2(0,0),"Data"]],()=>[[0,g2(0,0),"Torque"]],()=>[[0,g2(0,0),"Solve"]]][st]()};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end--><script>window.DETAILS=[["", "", ""], ["Linear velocity profile in a thin film."], ["", ""]];</script><script src="../../../assets/details.js"></script>
+</body></html>

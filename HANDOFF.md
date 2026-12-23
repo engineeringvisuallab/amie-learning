@@ -445,3 +445,13 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - DONE: Q5(a)(b), Q6(b)(c), Q7(a)(b)(c) = lessons/bfm/bfa24-*; Q6(a) tagged on bf24-dimensional-benefits. `python3 tools/build_bfm_apr2024_b2.py`. Apr 2024 is COMPLETE.
 - ASSUMED: Q5(b) 15 m is z1 - z2, pipe roughness 0.15 mm; Q6(c) air 1.2 and water 1000 kg/m3.
 - NEXT: Oct 2023 (16), Apr 2023 (16). Still waiting: Oct 2024 Q1(c), Q2(b) photos. Voice NOT RUN.
+
+## BFM Oct 2023 batch 1 (2026-12-23)
+- DONE: Q1(a)(b)(c), Q2(a), Q3(a)(b), Q4(a)(b) = lessons/bfm/bfo23-*. `python3 tools/build_bfm_oct2023_b1.py`.
+- ASSUMED: Q4(b) zero pressure at the midpoint of the horizontal tube and at A. Q2(b) waits (same unclear figure as Oct 2024 Q2(b)).
+- NEXT: Oct 2023 batch 2 = Q5(a)(b)(c), Q6(a)(b), Q7(a)(b) (5(b), 5(c), 7(b) repeat old lessons). Then Apr 2023. Voice NOT RUN.
+
+## BFM Oct 2023 batch 2 (2026-12-23)
+- DONE: Q5(a), Q6(b), Q7(a) = lessons/bfm/bfo23-*; tags: Q5(b) pitot-static-tube, Q5(c) orifice-coefficient, Q7(b) bf24-cd-nozzle. `python3 tools/build_bfm_oct2023_b2.py`.
+- ASSUMED: Q6(b) net head 25-13 = 12 m, roughness 0.046 mm.
+- Q6(a) = bfo23-pump-pi. Oct 2023 is COMPLETE except Q2(b). NEXT: Apr 2023 (16). Voice NOT RUN.

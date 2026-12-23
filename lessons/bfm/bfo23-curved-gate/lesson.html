@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Resultant force on a curved gate</title>
+<meta name="claude:search" content="Resultant force on a curved gate. AMIE Basic Fluid Mechanics October 2023 Q3(b), solved in exam style with a figure and voice.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f1;--ink:#1d2b4a;--mute:#5b6a85;--wire:#b8683a;--card:#fbfdfc;--line:#c9d6d3;--good:#2f7d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202e;--ink:#e6edf7;--mute:#9bb0cc;--wire:#e29a6b;--card:#1b2b3d;--line:#2d4157;--good:#6fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.tag{font:13px system-ui,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin:12px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.dots{flex:1;text-align:center;color:var(--mute)}
+.say{font-size:1.05rem}.say b{color:var(--wire)}
+.math{font-family:'Courier New',monospace;background:var(--bg);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wire)}
+.read{font:15px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
+.read b{color:var(--ink)}
+.ok{color:var(--good)}
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px system-ui,sans-serif;margin-bottom:10px}
+.voice select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#cap{font:italic 15px/1.5 Georgia,serif;color:var(--mute);margin:6px 0 12px;min-height:3em}
+#play{background:var(--wire);border-color:var(--wire);color:#fff;font-weight:bold;padding:10px 22px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.split .card{margin:0}
+#sol{min-height:300px;padding:6px 8px 6px 30px;border-left:2px solid #d96a6a;background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px}
+.ttl{font-weight:bold;text-decoration:underline;text-align:center}
+.eq{text-align:center;position:relative;padding:4px 36px}
+.eq .no{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute);font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+#sol h3{margin:0 0 8px;font-size:1rem}
+.ln{padding:5px 8px;margin:3px 0;border-left:3px solid transparent;font-size:1.02rem;transition:opacity .6s,transform .6s}
+.ln.cur{border-left-color:var(--wire);background:var(--bg)}
+.ln.hide{opacity:0;transform:translateY(6px)}
+.ln i{font-style:normal;color:var(--wire);font-weight:bold}
+.box{display:inline-block;border:2px solid var(--good);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rl{font-size:1rem}.rl b{color:var(--wire)}
+#hint{font:13px system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:4px}
+canvas{touch-action:none;cursor:grab}
+:root{--red:#c0392b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff8a7a}}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 16px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:2px 8px;vertical-align:middle;margin-left:6px}
+</style><link rel="stylesheet" href="../../../assets/lesson-ui.css">
+</head><body><main>
+<a href="../../../subjects/bfm/index.html" style="font:14px system-ui,sans-serif;color:var(--mute)">&larr; Basic Fluid Mechanics lessons</a>
+<div class="tag">Basic Fluid Mechanics &middot; Hydrostatic force on surfaces &middot; AMIE Oct 2023 Q3(b)</div>
+<h1>Resultant force on a curved gate</h1>
+<!--examq--><div class="card exq" style="margin:12px 0"><span class="tag">Question - AMIE Oct 2023 Q. No. 3(b) - 10 marks</span><div class="exr"><div class="exb"><b class="exl">(b)</b>Find the resultant force and its location on a circular gate AB as shown in Fig. for Q. No. 3(b). Consider unit depth of the gate.</div><span class="exm">(10)</span></div><div style="text-align:center;margin:8px 0;line-height:1.3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="520 490 235 155" width="293" style="max-width:100%;height:auto;background:#fff"><rect x="577" y="521" width="165" height="104" fill="#d6e9f8"/><path d="M583 528L736 528" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M592 537L736 537" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M583 546L736 546" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M592 555L736 555" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M583 564L736 564" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M592 573L736 573" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M583 582L736 582" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M592 591L736 591" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M583 600L736 600" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M592 609L736 609" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M583 618L736 618" fill="none" stroke="#111" stroke-width="0.6" stroke-dasharray="10 8" stroke-linejoin="round"/><path d="M571 575C573 610 590 625 624 626H571Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M574 575C576 608 592 624 624 626" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M566 504h8v71h-8Z" fill="#999" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M574 521L745 521" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M624 626L745 626" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round"/><path d="M624 626L631 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M633 626L640 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M642 626L649 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M651 626L658 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M660 626L667 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M669 626L676 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M678 626L685 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M687 626L694 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M696 626L703 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M705 626L712 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M714 626L721 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M723 626L730 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M732 626L739 634" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M574 575L624 575" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M624 521L624 626" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M553.0 548.0L553 521" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 521.0L556.1 529.5L549.9 529.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 548.0L553 575" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 575.0L549.9 566.5L556.1 566.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 600.5L553 575" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 575.0L556.1 583.5L549.9 583.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 600.5L553 626" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M553.0 626.0L549.9 617.5L556.1 617.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M657.0 563.0L657 521" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M657.0 521.0L660.1 529.5L653.9 529.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M657.0 563.0L657 605" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/><path d="M657.0 605.0L653.9 596.5L660.1 596.5Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><path d="M720 610L627 610" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round"/><path d="M627.0 610.0L635.5 606.9L635.5 613.1Z" fill="#111" stroke="#111" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/><text x="580" y="517" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">C</text><text x="580" y="517" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">C</text><text x="622" y="517" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">D</text><text x="622" y="517" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">D</text><text x="567" y="579" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">B</text><text x="567" y="579" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">B</text><text x="636" y="579" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">E</text><text x="636" y="579" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">E</text><text x="615" y="640" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">A</text><text x="615" y="640" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">A</text><text x="540" y="552" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">2 m</text><text x="540" y="552" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">2 m</text><text x="540" y="605" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">2 m</text><text x="540" y="605" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">2 m</text><text x="668" y="568" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">h x</text><text x="668" y="568" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">h x</text><text x="727" y="568" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">Water</text><text x="727" y="568" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">Water</text><text x="690" y="605" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#fff" stroke="#fff" stroke-width="3">F x</text><text x="690" y="605" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#111">F x</text></svg><div style="font-size:14px">Fig. for Q. No. (b)</div></div></div><!--/examq-->
+<div class="card rl"><b>Real life:</b> Curved gates are used on spillways and tanks.</div>
+<div class="split"><div><canvas id="cv" width="520" height="520" aria-label="The resultant passes through the centre of the arc."></canvas><div id="hint">The resultant passes through the centre of the arc.</div></div>
+<div class="card" id="solcard"><h3>Answer script (BUET pattern) <span class="tag">AMIE Oct 2023 Q3(b) &middot; 10 marks</span></h3><div id="sol"></div></div></div>
+<div class="card" id="story" style="margin-top:14px">
+<div class="voice"><button id="play">&#9654; Play voice lesson</button><button id="replay">Replay</button>
+<label>Speed <select id="spd"><option value="0.85" selected>Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label></div>
+<div id="cap" aria-live="polite">Press Play. A teacher will explain every step in English while the picture and the solution appear.</div>
+<div class="nav"><button id="prev">Back</button><span class="dots" id="dots"></span><button id="next">Next</button></div></div>
+</main>
+<script>
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=(t,n)=>`<div class="eq">${t}${n?`<span class="no">(${n})</span>`:''}</div>`;
+const TH='&there4;',IM='&rArr;';
+const det=(a,b)=>`<span class="det"><b>i</b><b>j</b><b>k</b>${a.map(v=>`<span>${v}</span>`).join('')}${b.map(v=>`<span>${v}</span>`).join('')}</span>`;
+const pd=(a,b)=>f("&part;"+a,"&part;"+b);
+const ad=(a,b)=>a.map((v,i)=>v+b[i]),sc=(a,k)=>a.map(v=>v*k),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},O=[0,0,0];
+const SOL=[["<div class='ttl'>Ans. to the Q. No. 3(b)</div>",`<u>Read from figure:</u> AB is a quarter circle of radius 2 m with centre E; B is 2 m and A is 4 m below water; width 1 m.`],[`F<sub>H</sub> = γh̄A = 9.81 × 3 × (2 × 1) = 58.86 kN (to the left)`,`Acts at 3 + ${f('2³/12','3 × 2')} = 3.111 m below the surface`],[`Area = 2 × 2 + ${f('π × 2²','4')} = 7.142 m²`,`F<sub>V</sub> = 9.81 × 7.142 = 70.06 kN (downward)`,`x̄ = ${f('4 × 1 + 3.142 × 0.849','7.142')} = 0.933 m left of DE`],[`<div class='box'>R = √(58.86² + 70.06²) = 91.50 kN &nbsp; (Ans.)</div>`,`<div class='box'>θ = tan<sup>−1</sup> ${f('70.06','58.86')} = 49.96° below horizontal &nbsp; (Ans.)</div>`,`It passes through E and cuts the gate 3.53 m below the surface, 1.29 m left of DE.`]];
+const N=["Read the gate.", "Force on the vertical projection.", "Weight of water above the arc.", "Combine the two forces."];
+const T=["Step 1: Data", "Step 2: Horizontal", "Step 3: Vertical", "Step 4: Resultant"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+let st=0,yaw=.9,pitch=.5,drag=null,tok=0,playing=false,rate=.85;const last=N.length-1,ss=window.speechSynthesis;
+function pr(p){const x1=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),y1=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);
+ const y2=y1*Math.cos(pitch)-p[2]*Math.sin(pitch),z2=y1*Math.sin(pitch)+p[2]*Math.cos(pitch),q=1/(1+y2/40);return[260+34*x1*q,270-34*z2*q]}
+function arrow(a,b,col,w,dash,lab){const p=pr(a),q=pr(b);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.setLineDash(dash?[6,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);
+ const an=Math.atan2(q[1]-p[1],q[0]-p[0]),h=9+w;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-h*Math.cos(an-.4),q[1]-h*Math.sin(an-.4));c.lineTo(q[0]-h*Math.cos(an+.4),q[1]-h*Math.sin(an+.4));c.closePath();c.fill();
+ if(lab){c.font='bold 14px system-ui';c.fillText(lab,q[0]+6,q[1]-6)}}
+function dot(p,col,lab){const q=pr(p);c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],5,0,7);c.fill();c.font='bold 15px system-ui';c.fillText(lab,q[0]+8,q[1]+16)}
+function seg(a,b,col,w,dash){const p=pr(a),q=pr(b);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])}
+let W={x0:-1,x1:1,y0:-1,y1:1};const gx=34,gy=120,gw=460,gh=350;
+const GX=x=>gx+(x-W.x0)/(W.x1-W.x0)*gw,GY=y=>gy+gh-(y-W.y0)/(W.y1-W.y0)*gh;
+function win(a,b,c1,d1){W={x0:a,x1:b,y0:c1,y1:d1}}
+function frame(){c.lineWidth=1;c.strokeStyle=css('--line');c.strokeRect(gx,gy,gw,gh);c.strokeStyle=css('--mute');
+ if(W.y0<0&&W.y1>0){c.beginPath();c.moveTo(gx,GY(0));c.lineTo(gx+gw,GY(0));c.stroke()}
+ if(W.x0<0&&W.x1>0){c.beginPath();c.moveTo(GX(0),gy);c.lineTo(GX(0),gy+gh);c.stroke()}}
+function clipOn(){c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip()}
+function plot(fn,col,w,dash,a,b){a=a==null?W.x0:a;b=b==null?W.x1:b;c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash?[6,4]:[]);c.beginPath();let pen=false,py=0;
+ for(let i=0;i<=400;i++){const x=a+(b-a)*i/400,y=fn(x);if(!isFinite(y)||(pen&&Math.abs(y-py)>(W.y1-W.y0)*.8)){pen=false;py=y;continue}const X=GX(x),Y=GY(y);pen?c.lineTo(X,Y):c.moveTo(X,Y);pen=true;py=y}c.stroke();c.setLineDash([])}
+function pt(x,y,col,hollow,lab){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(GX(x),GY(y),5.5,0,7);if(hollow){c.fillStyle=css('--card');c.fill();c.stroke()}else c.fill();if(lab){c.fillStyle=col;c.font='bold 13px system-ui';c.fillText(lab,GX(x)+8,GY(y)-8)}}
+function ln2(x1,y1,x2,y2,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash?[6,4]:[]);c.beginPath();c.moveTo(GX(x1),GY(y1));c.lineTo(GX(x2),GY(y2));c.stroke();c.setLineDash([])}
+function tx(s2,x,y,col,size){c.fillStyle=col||css('--ink');c.font=(size||14)+'px ui-monospace,Menlo,monospace';c.fillText(s2,x,y)}
+function draw(){const ink=css('--ink'),mute=css('--mute'),wire=css('--wire'),good=css('--good'),red=css('--red'),line=css('--line');c.clearRect(0,0,520,520);
+const k=performance.now()/1500;win(-4,1,-4.5,0.8);frame();ln2(-3,0,0,0,good,2);ln2(-2,0,-2,-2,wire,8);for(let i=0;i<30;i++){const a=Math.PI+i*Math.PI/60,b=a+Math.PI/60;ln2(2*Math.cos(a),-2+2*Math.sin(a),2*Math.cos(b),-2+2*Math.sin(b),wire,6)}ln2(-3,-4,1,-4,ink,3);const L=1+0.08*Math.sin(k*3);ln2(0,-2,-1.287*L,-2-1.531*L,red,3);pt(0,-2,ink,false,'E');pt(-2,-2,ink,false,'B');pt(0,-4,ink,false,'A');pt(-1.287,-3.53,red,false,'R');
+}
+(function loop(){draw();requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+function renderSol(upto,anim,D,my){const el=$('sol');el.innerHTML='';SOL.forEach((ls,i)=>{if(i>upto)return;ls.forEach((t,j)=>{const d=document.createElement('div');d.className='ln'+(i==upto?' cur':'');d.innerHTML=t;el.appendChild(d);
+ if(anim&&i==upto){d.classList.add('hide');setTimeout(()=>{if(my===tok){d.classList.remove('hide');d.scrollIntoView({block:'nearest',behavior:'smooth'})}},500+j*D*0.5/ls.length)}})})}
+function show(snap=true){$('dots').textContent=T[st];$('prev').disabled=st==0;$('next').disabled=st==last;if(snap)renderSol(st,false)}
+function setBtn(){$('play').innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play voice lesson'}
+function voice(){const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));return v.find(x=>/Google US English|Natural|Aria|Jenny|Samantha|Daniel/i.test(x.name))||v.find(x=>/en-US|en-GB/i.test(x.lang))||v[0]}
+function runStep(){const my=++tok,text=N[st];$('cap').textContent=text;renderSol(st,true,Math.max(3500,text.split(' ').length*380/rate),my);
+ ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ u.onend=()=>{if(my!==tok||!playing)return;if(st<last){st++;show(false);runStep()}else{playing=false;setBtn()}};ss.speak(u)}
+function pause(){playing=false;tok++;renderSol(st,false);if(ss)ss.cancel();setBtn()}
+function start(from0){if(!ss){$('cap').textContent='This browser has no voice. Try Chrome, Edge or Safari. You can still use Next and Back.';return}
+ if(from0||st==last&&!playing)st=0;playing=true;setBtn();show(false);runStep()}
+$('play').onclick=()=>playing?pause():start(false);$('replay').onclick=()=>{pause();start(true)};
+$('spd').onchange=e=>{rate=+e.target.value;if(playing)runStep()};
+$('next').onclick=()=>{pause();st++;show()};$('prev').onclick=()=>{pause();st--;show()};
+if(ss)ss.getVoices();show();
+</script><!--ui-start--><script>PTR=function(st){return [()=>[[0,g2(0,0),"Data"]],()=>[[0,g2(0,0),"Horizontal"]],()=>[[0,g2(0,0),"Vertical"]],()=>[[0,g2(0,0),"Resultant"]]][st]()};</script><script src="../../../assets/lesson-ui.js"></script><!--ui-end--><script>window.DETAILS=[["", ""], ["", ""], ["", "", ""], ["", "", ""]];</script><script src="../../../assets/details.js"></script>
+</body></html>
