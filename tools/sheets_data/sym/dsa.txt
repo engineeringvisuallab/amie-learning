@@ -25,3 +25,13 @@ LRN = postorder traversal (Left, Right, Node)
 BST = binary search tree
 BFS = breadth first search
 DFS = depth first search
+
+## Stack, queue, list
+a = an operand
+b = another operand
+## Trees
+a = -
+## Hashing
+h = hash function h(k)
+k = key
+## *

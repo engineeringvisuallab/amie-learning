@@ -59,3 +59,19 @@ n = sample size
 ## Inventory control
 C = cost per unit (Tk); in ABC analysis it is the name of class C
 ## *
+
+## Management principles
+de = -
+## Cost and break-even
+D = depreciation per year (Tk)
+S = salvage value (Tk)
+R = declining balance rate
+## Inventory control
+D = annual demand (units)
+S = ordering cost per order (Tk)
+N = number of orders per year
+A = class A items in ABC analysis
+B = class B items in ABC analysis
+## Work study and wages
+R = wage rate (Tk per hour)
+## *

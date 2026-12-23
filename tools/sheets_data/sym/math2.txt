@@ -69,3 +69,22 @@ n = positive number
 ## Areas, lengths, volumes
 A = area
 ## *
+
+## Methods of integration
+A = constant in the partial fractions
+B = constant in the partial fractions
+## Definite integrals
+r = summation index
+## Differential equations
+m = root of the auxiliary equation
+m₁ = first root of the auxiliary equation
+m₂ = second root of the auxiliary equation
+C₁cos = -
+C₂sin = -
+αx = -
+βx = -
+CF = complementary function
+C = constant of integration
+## Numerical methods
+c = mid-point of the interval, or the new root estimate
+## *

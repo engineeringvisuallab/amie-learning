@@ -93,3 +93,8 @@ A = piston area (m²)
 ## Gas laws and processes
 n = polytropic index
 ## *
+
+## IC engines and compressors
+T = torque (N·m); absolute temperature (K) elsewhere
+IP = indicated power (W, from the formula)
+## *

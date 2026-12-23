@@ -25,3 +25,12 @@ r = -
 w = -
 a = -
 ## *
+
+## Input and output
+d = a decimal integer variable, or format %d for int
+f = format %f for float
+s = format %s for string
+c = format %c for char
+n = -
+t = -
+## *

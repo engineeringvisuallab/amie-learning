@@ -15,7 +15,7 @@ DATA = {
   ["Dissociation, N₂O₄ ⇌ 2NO₂", "Kp = 4α² P/(1 − α²)"],
   ["Free energy and K", "ΔG° = −RT ln K = −2.303 RT log K"],
   ["Van't Hoff equation", "ln(K₂/K₁) = (ΔH°/R)(1/T₁ − 1/T₂)"],
-  ["Le Chatelier's principle", "A system at equilibrium shifts to oppose any change of concentration, pressure or temperature"]]],
+  ["Le Chatelier's principle", "The system at equilibrium shifts to oppose any change of concentration, pressure or temperature"]]],
  ["Chemical kinetics", [
   ["Zero order", "[A] = [A]₀ − kt;  t½ = [A]₀/(2k)"],
   ["First order", "ln[A] = ln[A]₀ − kt;  k = (2.303/t) log([A]₀/[A]);  t½ = 0.693/k"],

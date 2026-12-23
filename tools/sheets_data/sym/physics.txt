@@ -173,3 +173,26 @@ k = Coulomb constant (N·m²/C²)
 ## Magnetism and induction
 L = length of the wire in F = BIL sin θ; inductance (H) in the emf and energy formulas
 ## *
+
+## Kinetic theory of gases
+R = gas constant (J/(mol·K))
+## Thermodynamics
+R = gas constant (J/(mol·K))
+## Oscillations and waves
+R = gas constant (J/(mol·K))
+f′ = observed frequency (Hz)
+## Light and optics
+v = image distance (m); in n = c/v, the speed of light in the medium
+## Heat transfer
+m = -
+K = -
+## Electrostatics and current
+dA = small area element of the closed surface
+## Constants
+C = -
+F = -
+m = -
+J = -
+K = -
+s = -
+## *

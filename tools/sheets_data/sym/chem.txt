@@ -110,3 +110,31 @@ C = molar concentration in π = CRT; number of components in the phase rule
 C = concentration (mol/L)
 F = Faraday constant (96485 C/mol)
 ## *
+
+## Gases and the mole
+r₁ = rate of diffusion of gas 1
+r₂ = rate of diffusion of gas 2
+m = molality (mol/kg)
+## Chemical equilibrium
+C = species C (its concentration is written [C])
+D = species D
+A = species A
+## Chemical kinetics
+A = reactant A; in k = A e^(−Ea/RT), the pre-exponential factor
+m = order of reaction with respect to A
+## Solutions
+P = vapour pressure; in F = C − P + 2, the number of phases
+K = equilibrium constant; in ΔT = i K m, the colligative constant
+m = molality (mol/kg)
+## Ionic equilibrium
+H = hydrogen ion (H⁺)
+## Electrochemistry
+m = mass deposited (g)
+Z = electrochemical equivalent (g/C)
+A = electrode area (m²)
+## Atomic structure
+E = energy of the photon (J)
+c = speed of light (m/s)
+m = mass of the particle (kg)
+Δx = uncertainty in position
+## *

@@ -232,3 +232,7 @@ Decided by owner (2026-12-20): English only.
 
 ## Legend review part 8 (2026-12-22)
 - DONE: e-trans, e-analysis, e-bio, elem-electronics, ch-control, ch-kinetics. REMAINING: 15 sheets.
+
+## Legend review finished (2026-12-23)
+- DONE: all 63 sheets reviewed once. sym_coverage: missing 0. Headless: all sheets load.
+- NOT RUN: a second independent review; real phone; print to PDF of the sheets.

@@ -75,3 +75,14 @@ n = electrons transferred in M I t/(nF); number of water molecules in Fe₂O₃�
 ## Concrete properties
 A = loaded area (mm²)
 ## *
+
+## Cement chemistry (cement notation)
+A = Al₂O₃ (alumina, % by mass)
+F = Fe₂O₃ (iron oxide, % by mass)
+## Concrete properties
+A = loaded area (mm²); in f_c = A/B^(w/c), an empirical constant
+## Bricks, plastics, corrosion
+e = electron (written e⁻)
+## Mix design and quantities
+g = -
+## *

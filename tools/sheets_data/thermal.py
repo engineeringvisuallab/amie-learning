@@ -31,7 +31,7 @@ DATA = {
   ["Factor of evaporation", "F = (h − h_fw) / 2257"],
   ["Draught", "h_w = H (ρ_a − ρ_g) g;  chimney height in m of gas column"]]],
  ["IC engines and compressors", [
-  ["Indicated power", "IP = P_m L A N n / 60  (W;  N rpm, n = cylinders, N/2 working strokes for 4-stroke)"],
+  ["Indicated power", "IP = P_m L A N n / 60  (in W;  N rpm, n = cylinders, N/2 working strokes for 4-stroke)"],
   ["Brake power", "BP = 2π N T / 60"],
   ["Efficiencies", "η_mech = BP / IP;  η_bth = BP / (m_f × CV);  η_vol = actual air / swept volume"],
   ["Specific fuel consumption", "BSFC = m_f / BP  (kg/kWh)"],

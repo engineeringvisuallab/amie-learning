@@ -53,3 +53,15 @@ l, m, n = direction cosines
 ## *
 a′, b′, c′ = derived constants
 nπ = n times pi (n = integer)
+
+## Derivatives
+du = small change in u
+## Successive derivatives and Leibnitz
+m = power of (ax + b)
+r = summation index
+## Mean value theorems and series
+m = power (exponent)
+## Vectors
+r = position vector
+d = displacement, or distance in the 3D formulas
+## *

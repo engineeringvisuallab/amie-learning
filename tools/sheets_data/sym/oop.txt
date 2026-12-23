@@ -9,3 +9,9 @@ x = a data member or variable
 f = a function
 e = the exception object
 C = a class or the C++ language
+
+## Core concepts
+A = -
+## Overloading and polymorphism
+a = -
+## *

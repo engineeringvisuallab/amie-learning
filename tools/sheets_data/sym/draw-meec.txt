@@ -35,3 +35,10 @@ m = -
 ## Limits, fits and tolerances
 H = the basic hole, whose lower deviation is zero
 ## *
+
+## Projections and sections
+A = -
+## Surface finish and symbols
+P = -
+ID = -
+## *

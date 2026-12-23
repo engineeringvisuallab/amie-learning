@@ -104,3 +104,17 @@ p = rivet pitch in joint formulas; internal pressure in shell formulas
 ## Columns
 r = radius of gyration (m)
 ## *
+
+## Deflection of beams
+d = differential (small change)
+P = point load (N)
+## Columns
+P_cr = critical (buckling) load (N)
+## Bending
+Fy = force in the y direction (N)
+## Springs, rivets, shells and welds
+P = strength of the weld (N)
+L = length of the weld (m)
+s = weld leg size (m)
+d = wire, rivet or shell diameter (m)
+## *

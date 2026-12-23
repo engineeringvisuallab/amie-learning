@@ -19,3 +19,15 @@ Y = a set of attributes
 IN = SQL operator IN
 IS = SQL operator IS
 BY = part of GROUP BY and ORDER BY
+
+## Relational model
+M = many (as in M:N)
+N = many, the second side (as in 1:N, M:N)
+## Transactions
+A = -
+## SQL
+a = -
+## Storage and indexing
+b = number of blocks in the file
+R = record size (bytes)
+## *

@@ -81,3 +81,24 @@ M = molar mass (kg/kmol)
 P = wetted perimeter (m)
 R = hydraulic radius (m)
 ## *
+
+## Flow equations
+a = area (m²)
+a₁ = area at the inlet, value 1 (m²)
+a₂ = area at the throat, value 2 (m²)
+## Jets and power
+a = area of the jet (m²)
+u = vane speed (m/s)
+## Pipe flow
+ΔP = pressure drop (Pa)
+## Open channel flow
+n = Manning's roughness coefficient
+SI = -
+I = -
+## Dimensional analysis
+π = dimensionless π term
+n = number of variables
+m = number of fundamental dimensions
+## Compressible flow
+k = ratio of specific heats
+## *
