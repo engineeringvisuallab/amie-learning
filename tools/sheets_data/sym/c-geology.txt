@@ -45,3 +45,11 @@ N_next = number of streams of order u + 1
 ## Structural geology
 t = true thickness of the bed (m)
 ## *
+
+## Minerals and rocks
+n = porosity (%)
+## Structural geology
+A = -
+## Geomorphology and rivers
+A = area of the drainage basin (km²)
+## *

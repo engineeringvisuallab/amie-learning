@@ -9,3 +9,9 @@ pf = power factor
 ## Load curve and demand analysis
 E = energy (kWh)
 ## *
+
+## Substation and switchgear
+S = apparent power (VA)
+φ₁ = power factor angle before correction
+φ₂ = power factor angle after correction
+## *

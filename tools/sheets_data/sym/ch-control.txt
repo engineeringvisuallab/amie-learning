@@ -31,3 +31,22 @@ K = -
 T = -
 E = -
 ## *
+
+## Process dynamics
+c = specific heat (J/(kg·K))
+θ = dead time (s)
+## Control valves and flow
+SG = specific gravity of the liquid
+SI = -
+S = -
+ΔP = pressure drop across the valve
+x = fraction of valve opening
+## Signals, sensors, safety
+I = signal current (mA)
+P = pressure (Pa)
+V = -
+PV = process variable
+ΔP = pressure difference (Pa)
+H = hydrogen ion, in [H⁺]
+S = -
+## *

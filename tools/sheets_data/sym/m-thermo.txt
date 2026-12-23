@@ -23,3 +23,12 @@ W_actual = actual work (kJ)
 M_i = molar mass of component i (kg/kmol)
 R_mix = gas constant of the mixture (kJ/(kg·K))
 i = component i
+
+## Laws of thermodynamics
+g = acceleration due to gravity (9.81 m/s²)
+## Availability and property relations
+V = velocity (m/s)
+g = acceleration due to gravity in ψ (9.81 m/s²), specific Gibbs energy in g = h − Ts
+## Gas mixtures and psychrometrics
+T = dry bulb temperature (°C)
+## *

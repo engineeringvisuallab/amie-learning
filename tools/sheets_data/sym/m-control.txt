@@ -62,3 +62,9 @@ R = electrical resistance (Ω)
 ## Controllers
 K_p = proportional gain
 ## *
+
+## Time response
+c = output of the system, c(t)
+## Stability
+k = an integer (0, 1, 2, …)
+## *

@@ -8,3 +8,16 @@ N₂ = speed in the second condition (rpm)
 ## Single-phase AC
 T = time period (s)
 ## *
+
+## DC circuits
+L = length of the conductor (m)
+R_a = star-equivalent resistance at terminal a (Ω)
+## Single-phase AC
+T = time period (s)
+Z = impedance (Ω)
+## DC machines
+N₁ = speed in the first condition (rpm)
+N₂ = speed in the second condition (rpm)
+## AC machines
+E₀ = no-load EMF (V)
+## *

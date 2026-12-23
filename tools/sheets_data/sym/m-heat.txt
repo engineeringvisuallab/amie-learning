@@ -101,3 +101,10 @@ C = heat capacity rate, m c_p (W/K)
 ## Fins and transient conduction
 L = fin length, or characteristic length (m)
 ## *
+
+## Conduction
+r_c = critical radius of insulation (m)
+q_g = heat generated per unit volume (W/m³)
+## Mass transfer
+N = molar flux (mol/(m²·s))
+## *

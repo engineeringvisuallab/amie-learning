@@ -89,3 +89,22 @@ s = follower displacement (m)
 h = lift of the follower (m)
 β = cam angle of the rise (rad)
 ## *
+
+## Mechanisms
+F = degrees of freedom
+h = number of higher pairs
+## Belts and friction
+a = -
+V = -
+β = half angle of the V groove (rad)
+P = power transmitted (W)
+L = length of the belt (m)
+x = centre distance between the pulleys (m)
+## Balancing and governors
+m = rotating mass (kg)
+N₁ = minimum speed (rpm)
+N₂ = maximum speed (rpm)
+## Gyroscope and vibration
+C = gyroscopic couple (N·m)
+m = mass (kg)
+## *

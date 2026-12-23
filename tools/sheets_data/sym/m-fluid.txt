@@ -1,3 +1,4 @@
+SI = -
 @include bfm
 H_m = manometric head (m)
 H_s = suction head (m)
@@ -39,4 +40,34 @@ P = power (kW)
 
 ## Pipe flow
 h = head loss (m)
+## *
+
+## Fluid properties
+du = small change in velocity
+dy = small distance across the flow
+dP = change in pressure
+dV = change in volume
+P = absolute pressure (Pa)
+## Flow equations
+a = area of the orifice or meter section (m²)
+a₁ = area at the inlet, value 1 (m²)
+a₂ = area at the throat, value 2 (m²)
+## Jets and power
+a = area of the jet (m²)
+P = power (W)
+## Open channel flow
+I = -
+n = Manning's roughness coefficient
+b = channel width (m)
+## Dimensional analysis
+π = dimensionless π term
+n = number of variables
+m = number of fundamental dimensions
+## Compressible flow
+k = ratio of specific heats
+## Impulse turbine (Pelton)
+W = work done per second (W)
+P = power (W)
+## Reaction turbines (Francis, Kaplan)
+W = work done per second (W)
 ## *

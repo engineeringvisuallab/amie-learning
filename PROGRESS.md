@@ -217,3 +217,18 @@ Decided by owner (2026-12-20): English only.
 - DONE: pdf.html page break before each question removed; headless PDF of physics, math1, chem (one paper each) made.
 - NOT RUN: browser print dialog on a phone.
 - DONE: parts sharing one lesson are printed together with the solution once.
+
+## Legend review part 4 (2026-12-22)
+- DONE: c-waste, c-socio, c-prof, c-geology, m-auto, m-control. REMAINING: 39 sheets.
+
+## Legend review part 5 (2026-12-22)
+- DONE: m-design, m-fluid, m-heat, m-mfg, m-power, m-theory. REMAINING: 33 sheets.
+
+## Legend review part 6 (2026-12-22)
+- DONE: m-thermo, m-refrig, m-tools, basic-elec, elem-elec, e-circuit. REMAINING: 27 sheets.
+
+## Legend review part 7 (2026-12-22)
+- DONE: e-digital, e-energy, e-measure, e-network, e-protect, e-station. REMAINING: 21 sheets.
+
+## Legend review part 8 (2026-12-22)
+- DONE: e-trans, e-analysis, e-bio, elem-electronics, ch-control, ch-kinetics. REMAINING: 15 sheets.

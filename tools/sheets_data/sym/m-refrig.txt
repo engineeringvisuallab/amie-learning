@@ -65,3 +65,12 @@ a = -
 ## Refrigerants and equipment
 h = -
 ## *
+
+## Refrigeration basics
+h = -
+## Vapour compression cycle
+V = volume flow rate (m³/s)
+## Psychrometrics
+P = total air pressure (kPa)
+T = dry bulb temperature (°C)
+## *

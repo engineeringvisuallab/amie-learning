@@ -70,3 +70,7 @@ C_p = power coefficient of the wind turbine
 ## Cost of generation
 P = capital amount (Tk)
 ## *
+
+## Cost of generation
+A = annual depreciation amount (Tk)
+## *

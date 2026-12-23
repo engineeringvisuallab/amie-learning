@@ -39,3 +39,18 @@ d = drill diameter (mm)
 ## Shaping and planing
 α = crank angle used by the return stroke (°)
 ## *
+
+## Lathe
+T = machining time (min)
+## Drilling
+T = machining time (min)
+L = depth of the hole (mm)
+## Milling
+T = machining time (min)
+N = spindle speed (rpm); in "Crank turns = 40/N", the number of divisions
+## Shaping and planing
+T = machining time (min)
+## Cutting forces, power and grinding
+D = grinding wheel diameter (m)
+V = cutting speed (m/min), or wheel surface speed (m/s) in grinding
+## *

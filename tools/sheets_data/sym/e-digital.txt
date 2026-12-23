@@ -31,3 +31,17 @@ LSB = least significant bit (step size)
 ## Combinational circuits
 D = difference output
 ## *
+
+## Number systems and codes
+Σ = sum of
+A = binary number A
+B = binary number B
+## Boolean algebra
+A = a Boolean variable
+## Gates and K-maps
+a = -
+## Flip-flops
+D = data input of the D flip-flop
+## Converters
+Σ = sum of
+## *

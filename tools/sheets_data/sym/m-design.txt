@@ -93,3 +93,35 @@ p = life exponent
 ## Flywheel, clutch, brake
 ΔE = fluctuation of energy (J)
 ## *
+
+## Stress and failure theories
+σ₁ = principal stress (MPa)
+## Shafts and keys
+d = shaft diameter, inner diameter if hollow (mm)
+D = outer diameter of the hollow shaft (mm)
+l = length of the key (mm)
+t = thickness of the key (mm)
+## Fasteners and joints
+p = pitch of the rivets (mm)
+n = number of rivets or bolts
+d = rivet or bolt diameter (mm)
+s = weld leg size (mm)
+## Springs
+D = mean coil diameter (mm)
+d = wire diameter (mm)
+n = number of active coils
+## Gears, belts, bearings
+D = pitch circle diameter of the gear (mm)
+m = module of the gear (mm)
+b = face width (mm)
+## Flywheel, clutch, brake
+E = energy stored (J)
+m = mass of the disc (kg)
+R = radius of the disc (m), or outer radius of the clutch lining (mm)
+n = number of friction surfaces
+W = axial force on the clutch (N)
+r = inner radius (mm)
+## *
+## Springs
+C = spring index D/d
+## *

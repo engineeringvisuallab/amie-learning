@@ -79,3 +79,9 @@ R₁, R₂ = voltage divider bias resistors (Ω)
 ## Operational amplifier
 R₁, R₂ = input resistors (Ω)
 ## *
+
+## Diodes
+I_D = dc current of the diode (mA)
+## Feedback and oscillators
+β = feedback factor
+## *

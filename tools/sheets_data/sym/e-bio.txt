@@ -58,3 +58,12 @@ I = intensity of the transmitted beam
 ## Blood pressure, flow and gases
 d = diameter of the blood vessel (m)
 ## *
+
+## Bio-potentials
+E = membrane (Nernst) potential (V)
+T = absolute temperature (K)
+V = -
+## Electrical safety
+go = -
+A = -
+## *

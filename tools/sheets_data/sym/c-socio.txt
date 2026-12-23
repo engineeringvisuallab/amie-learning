@@ -41,3 +41,7 @@ B = area below the Lorenz curve
 ## Project appraisal
 i = discount rate (as a fraction)
 ## *
+
+## Demographic rates
+r = growth rate (% per year)
+## *

@@ -86,3 +86,11 @@ A = -
 Pin = input power (W)
 P_in = input power (W)
 ## *
+
+## Magnetic circuits and energy conversion
+F = MMF (A-turns) in F = NI and ½ΦF; force (N) in F = ∂W/∂x
+∂x = small change in position
+## Synchronous machines
+K_p = pitch factor
+P = power (W); in N_s = 120f/P, the number of poles
+## *

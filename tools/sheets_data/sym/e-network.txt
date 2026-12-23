@@ -77,3 +77,12 @@ D = ABCD parameter D
 ## Filters and graph theory
 H = transfer function
 ## *
+
+## Transients and Laplace
+f = time function f(t)
+## Filters and graph theory
+A = reduced incidence matrix
+B = tie-set matrix
+Q = cut-set matrix
+f = frequency (Hz) in the filter formulas; a periodic signal f(t) in the Fourier series
+## *

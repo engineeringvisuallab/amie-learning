@@ -65,3 +65,9 @@ A = open-loop gain of the amplifier
 ## Feedback amplifiers
 β = feedback factor
 ## *
+
+## Power amplifiers
+C = class C amplifier
+## Feedback amplifiers
+D = desensitivity factor
+## *

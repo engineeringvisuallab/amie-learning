@@ -64,3 +64,9 @@ i = species i
 S = substrate concentration (mol/L)
 E = residence time distribution function E(t) (1/s)
 ## *
+
+## First-order reactor results
+R = recycle ratio
+## Multiple reactions
+A = reactant A
+## *

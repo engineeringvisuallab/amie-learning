@@ -82,3 +82,12 @@ r = chip thickness ratio
 ## Metal forming
 F = forging force (N)
 ## *
+
+## Welding
+Q = heat generated (J)
+## Machining basics
+D = diameter of the work or cutter (mm)
+d = depth of cut (mm)
+T = tool life (min) in V Tⁿ = C, machining time (min) in T = L/(fN)
+C = Taylor constant
+## *

@@ -64,3 +64,15 @@ G = overall gear ratio
 ## Steering and tyres
 R = turning radius (m)
 ## *
+
+## Transmission
+μ = coefficient of friction of the clutch lining
+W = axial clamping force (N)
+n = number of friction surfaces
+## Braking
+η = braking efficiency (%)
+## Steering and tyres
+θ = steering angle of the inner wheel
+f = natural frequency of the suspension (Hz)
+m = sprung mass on the spring (kg)
+## *

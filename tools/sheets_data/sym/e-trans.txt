@@ -82,3 +82,17 @@ D = distance between the conductors (m)
 ## Line parameters
 A = cross-section area of the conductor (m²)
 ## *
+
+## Line parameters
+H = -
+m = -
+F = -
+## Corona
+δ = air density correction factor
+b = barometric pressure (cm of Hg)
+## Distribution and cables
+R = resistance of the line (Ω), or inner radius of the cable sheath (m) in C and g_max
+F = -
+m = -
+φ = power factor angle; in "1 φ, 3 φ" it means phase
+## *

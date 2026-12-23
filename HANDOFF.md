@@ -412,3 +412,13 @@ Solve only the exam papers already listed in the app (2026, Oct 2024, Apr 2024, 
 - v7.7 (2026-12-22): pdf.html prints parts that share one lesson together (all question cards, then the solution once).
 
 - v7.8 (2026-12-22): pdf.html question box uses the exam card layout (part label left, marks at the right margin).
+
+- v7.9 (2026-12-22): legends of c-waste, c-socio, c-prof, c-geology, m-auto and m-control read row by row and fixed (24 of 63 sheets reviewed this way; all Civil sheets done).
+
+- v7.10 (2026-12-22): legends of m-design, m-fluid, m-heat, m-mfg, m-power and m-theory read row by row and fixed (30 of 63 sheets reviewed this way).
+
+- v7.11 (2026-12-22): legends of m-thermo, m-refrig, m-tools, basic-elec, elem-elec and e-circuit read row by row and fixed (36 of 63 sheets reviewed this way).
+
+- v7.12 (2026-12-22): legends of e-digital, e-energy, e-measure, e-network, e-protect and e-station read row by row and fixed (42 of 63 sheets reviewed this way).
+
+- v7.13 (2026-12-22): legends of e-trans, e-analysis, e-bio, elem-electronics, ch-control and ch-kinetics read row by row and fixed (48 of 63 sheets reviewed this way).
